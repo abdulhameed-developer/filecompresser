@@ -65,6 +65,7 @@
       "href": "/blog/honest-file-size-reporting"
     }
   ],
+  "faqMode": "custom",
   "faq": [
     {
       "q": "Can I compress PNG without losing transparency?",
@@ -80,7 +81,7 @@
     },
     {
       "q": "Can I reduce PNG to 100KB?",
-      "a": "You can use Target Size to attempt a maximum of 100 KB. Whether this is achievable depends on the image and selected processing options."
+      "a": "Choose a 100 KB maximum (100,000 bytes). Target mode may visibly reduce colors. A successful result stays at or below the limit. If the tested PNG settings cannot fit while preserving display dimensions, transparency and protected 16-bit samples, the attempt fails without a new output. Your original is retained."
     },
     {
       "q": "Does the PNG compressor change image dimensions?",
@@ -92,6 +93,5 @@
     }
   ],
   "seoTitle": "PNG Compressor Online Free – Reduce PNG File Size",
-  "seoDescription": "Compress PNG images online while keeping transparent backgrounds. Choose lossless or color reduction settings and compare actual file sizes.",
-  "faqMode": "custom"
+  "seoDescription": "Compress PNG images online while keeping transparent backgrounds. Choose lossless or color reduction settings and compare actual file sizes."
 }
