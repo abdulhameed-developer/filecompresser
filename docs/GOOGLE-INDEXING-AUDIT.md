@@ -1,6 +1,12 @@
 # Google indexing audit
 
-28 November 2026 (Asia/Karachi). This record separates the signed-in engine report, individual URL inspections, pre-release public delivery, and pending Phase 3 publication. An HTTP 200 response, accepted sitemap or indexing request establishes none of the other stages. No new indexing submission is claimed here.
+28 November 2026 (Asia/Karachi). This record separates the signed-in engine report, individual URL inspections, earlier pre-release public delivery, and later post-code request receipts. An HTTP 200 response, accepted sitemap or indexing request establishes none of the other stages. A later post-code addendum records three accepted native recrawl requests; earlier index-status observations retain their own dates.
+
+## Post-code actions: three accepted request receipts
+
+After the published `f5a8cd7d80c0accf204d1b3cad3bebfce7695d08` code checkpoint, the native interface records **Indexing requested** for [PNG](https://filecompresser.com/png-compressor), [JPG](https://filecompresser.com/jpg-compressor) and [WebM to MP4](https://filecompresser.com/webm-to-mp4). Each full screenshot shows the exact URL and **REQUEST AGAIN**. Receipt-image saves are 28 November 2026 at 15:21:37, 15:23:49 and 15:27:11 UTC respectively; these are capture times, not invented request-processing times. PNG's AX text is only a no-change delta, so its full screenshot supplies the actual receipt observation. JPG/WebM also have full post-action AX status.
+
+These are **three accepted recrawl receipts**, not three newly indexed pages: each screen already says URL is on Google /Page is indexed. No later crawl date, refreshed indexed copy, ranking or traffic gain has been observed. The earlier 27/27 index register below remains dated baseline evidence. [Sanitized action proof](evidence/2026-11-28/post-code-indexing-actions.json) pins all 15 private before/after/preparation files; raw account screenshots/trees remain private.
 
 ## Fresh account evidence and aggregate categories
 
@@ -50,13 +56,13 @@ Current native index-status coverage: **27/27 URLs inspected**. Additional live-
 | [/blog/how-browser-compression-works](https://filecompresser.com/blog/how-browser-compression-works) | 200; index; self; XML | Indexed | 22 Nov 2026, 01:08:18 | 2026-11-28T08:59:12.249Z | Keep canonical; verify new text after release. No request just to raise a count. |
 | [/compress](https://filecompresser.com/compress) | 200; index; self; XML | Indexed | 28 Nov 2026, 12:08:45 | 2026-11-28T09:00:47.624Z | Keep canonical; verify new text after release. No request just to raise a count. |
 | [/image-compressor](https://filecompresser.com/image-compressor) | 200; index; self; XML | Indexed | 28 Nov 2026, 12:08:45 | 2026-11-28T09:01:19.589Z | Keep canonical; verify new text after release. No request just to raise a count. |
-| [/jpg-compressor](https://filecompresser.com/jpg-compressor) | 200; index; self; XML | Indexed | 27 Nov 2026, 17:20:26 | 2026-11-28T09:03:48.295Z | Keep canonical; verify new text after release. No request just to raise a count. |
+| [/jpg-compressor](https://filecompresser.com/jpg-compressor) | 200; index; self; XML | Indexed | 27 Nov 2026, 17:20:26 | 2026-11-28T09:03:48.295Z | Post-code native Indexing requested receipt recorded 28 Nov; await later crawl/content observation. |
 | [/jpeg-compressor](https://filecompresser.com/jpeg-compressor) | 200; index; self; XML | Indexed | 22 Nov 2026, 04:22:23 | 2026-11-28T09:06:43.577Z | Keep canonical; verify new text after release. No request just to raise a count. |
-| [/png-compressor](https://filecompresser.com/png-compressor) | 200; index; self; XML | Indexed | 22 Nov 2026, 04:45:44 | 2026-11-28T09:11:44.303Z | Keep canonical; verify new text after release. No request just to raise a count. |
+| [/png-compressor](https://filecompresser.com/png-compressor) | 200; index; self; XML | Indexed | 22 Nov 2026, 04:45:44 | 2026-11-28T09:11:44.303Z | Post-code native Indexing requested receipt recorded 28 Nov; await later crawl/content observation. |
 | [/webp-compressor](https://filecompresser.com/webp-compressor) | 200; index; self; XML | Indexed | 24 Nov 2026, 16:29:50 | 2026-11-28T09:12:44.764Z | Keep canonical; verify new text after release. No request just to raise a count. |
 | [/gif-compressor](https://filecompresser.com/gif-compressor) | 200; index; self; XML | Indexed | 22 Nov 2026, 01:45:53 | 2026-11-28T09:14:54.439Z | Keep canonical; verify new text after release. No request just to raise a count. |
 | [/video-compressor](https://filecompresser.com/video-compressor) | 200; index; self; XML | Indexed | 24 Nov 2026, 07:44:47 | 2026-11-28T09:16:56.656Z | Keep canonical; verify new text after release. No request just to raise a count. |
-| [/webm-to-mp4](https://filecompresser.com/webm-to-mp4) | 200; index; self; XML | Indexed | 27 Nov 2026, 17:14:26 | 2026-11-28T09:21:40.396Z | Keep canonical; verify new text after release. No request just to raise a count. |
+| [/webm-to-mp4](https://filecompresser.com/webm-to-mp4) | 200; index; self; XML | Indexed | 27 Nov 2026, 17:14:26 | 2026-11-28T09:21:40.396Z | Post-code native Indexing requested receipt recorded 28 Nov; await later crawl/content observation. |
 | [/mp3-compressor](https://filecompresser.com/mp3-compressor) | 200; index; self; XML | Indexed | 22 Nov 2026, 06:52:21 | 2026-11-28T09:25:12.219Z | Keep canonical; verify new text after release. No request just to raise a count. |
 | [/wav-compressor](https://filecompresser.com/wav-compressor) | 200; index; self; XML | Indexed | 22 Nov 2026, 01:51:32 | 2026-11-28T09:34:06.313Z | Keep canonical; verify new text after release. No request just to raise a count. |
 | [/pdf-compressor](https://filecompresser.com/pdf-compressor) | 200; index; self; XML | Indexed | 21 Nov 2026, 22:16:10 | 2026-11-28T09:34:29.922Z | Keep canonical; verify new text after release. No request just to raise a count. |
@@ -66,9 +72,9 @@ Current native index-status coverage: **27/27 URLs inspected**. Additional live-
 
 ## Correction and submission decisions
 
-The earlier Phase 2 audit recorded accepted requests for the WebM converter, Contact and JPG page on 27 November. Those receipts are historical requests, not proof that a later indexed state resulted from them. No new request is represented as completed in this Phase 3 document.
+The earlier Phase 2 audit recorded accepted requests for the WebM converter, Contact and JPG page on 27 November. Those receipts are historical requests, not proof that a later indexed state resulted from them. That earlier audit made no new request; the later three post-code receipts are recorded in the addendum above.
 
-After the final release is public and independently checked, prioritize genuinely changed tool pages and useful article revisions that need a crawl. Keep the existing canonical destinations and natural internal links. Reinspect a URL before requesting it. Do not repeat requests for unchanged content or submit all legal/utility/alias pages to inflate an indexed total. Google's [recrawl guidance](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl) explains that requests have quotas, repeated requests do not speed crawling, and inclusion is not guaranteed.
+For future substantive changes, first verify the exact public release and then prioritize changed tool pages and useful article revisions that need a crawl. Keep the existing canonical destinations and natural internal links. Reinspect a URL before requesting it. Do not repeat requests for unchanged content or submit all legal/utility/alias pages to inflate an indexed total. Google's [recrawl guidance](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl) explains that requests have quotas, repeated requests do not speed crawling, and inclusion is not guaranteed.
 
 The next observation should record the exact URL, final content/release identity, request receipt if used, engine-reported crawl date, and later index result separately. A request pending at handover remains pending; no ranking or traffic gain is inferred from it.
 
@@ -79,7 +85,7 @@ The next observation should record the exact URL, final content/release identity
 | Pages aggregate and three displayed categories | Fresh 28 November capture; report data updated 23 November. |
 | Individual URL status | Exact checked timestamps in the register and evidence JSON; uncovered rows remain UNINSPECTED. |
 | Page fetch, canonical, crawl/index allowance and discovery fields | Extracted per inspected URL, including actual missing/error values. |
-| Current Phase 3 HTML, sitemap and publication identity | Await final release; pre-release technical checks are dated separately. |
+| Phase3 code/action scope | Published C1 checkpoint and three native post-code request receipts are recorded separately; no after-action recrawl of the updated content is established. |
 | Performance | Fresh 4 clicks / 130 impressions / 3.1% CTR / position 39.8, three-month Web (text) view; 39 query and 24 page rows with actual CTR/position. No joined query/page/country/device attribution. [Sanitized detail](PHASE3-KEYWORD-STRATEGY.md). |
 | Manual actions and security | Fresh 28 November native panels both say No issues detected. This is a Google report, not a complete security certification. |
 | Core Web Vitals | Freshly observed; report updated 27 November. Both mobile and desktop lack sufficient usage data in the last 90 days. Synthetic Lighthouse remains separate. |

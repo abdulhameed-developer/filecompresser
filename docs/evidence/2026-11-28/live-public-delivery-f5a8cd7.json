@@ -1,0 +1,139 @@
+{
+  "verifiedAt": "2026-11-28T15:08:24.677210+00:00",
+  "status": "NO_PUBLIC_DELIVERY_FAILURE_REPRODUCED_IN_TWO_FRESH_CLIENTS",
+  "scope": "Bounded public unauthenticated HTTPS delivery observation only. No account login/token access, encoding, content/save/publish test, browser/network/security overrides or app/infrastructure changes. No new browser jobs after parent requested stop.",
+  "actualDiagnosticExitCode": 0,
+  "liveSourceSha": "f5a8cd7d80c0accf204d1b3cad3bebfce7695d08",
+  "engines": [
+    {
+      "engine": "chromium",
+      "version": "156.0.8078.47",
+      "freshUnauthenticatedProfile": true,
+      "normalCertificateValidation": true,
+      "chromiumSandboxEnabled": true,
+      "closedNormally": true,
+      "publicReleaseSha": "f5a8cd7d80c0accf204d1b3cad3bebfce7695d08",
+      "publicReleaseJsonSha256": "fe631cd850e9240270caea035a6996f08c9df102427328da29d0ea26a0b13f47",
+      "pages": [
+        {
+          "url": "https://filecompresser.com/",
+          "status": 200,
+          "title": "Free Online File Compressor \u2013 Compress Files Privately",
+          "visibleShell": "Rendered FileCompresser product homepage",
+          "documentSha256": "9f4aee0cd724eccd13591547817d6a75b4f2b9681a944db7e3d88d89dcb69134",
+          "documentBytes": 108595,
+          "actualNavigationProtocol": "h3",
+          "chromeCdpDocumentProtocol": "h3",
+          "chromeSecurityState": "secure",
+          "staticResourcesObserved": 13,
+          "staticResourceHttpFailures": 0,
+          "pageExceptions": [],
+          "networkTransportFailures": [],
+          "unauthenticatedTinaBillingState401": false,
+          "consoleBoundaryDiagnostics": [],
+          "screenshot": ".qa-results/phase3/live/delivery-transport-diagnostic-f5a8cd7/chromium-canonical-home.png"
+        },
+        {
+          "url": "https://filecompresser.com/admin/",
+          "status": 200,
+          "title": "TinaCMS",
+          "visibleShell": "Rendered TinaCMS unauthenticated welcome/Login modal; screenshot visually inspected",
+          "documentSha256": "3423c4d7262445e0999bd18be954b75e509eb6eaffb9eaff0aa82b6cd83f12ce",
+          "documentBytes": 2290,
+          "actualNavigationProtocol": "h3",
+          "chromeCdpDocumentProtocol": "h3",
+          "chromeSecurityState": "secure",
+          "staticResourcesObserved": 2,
+          "staticResourceHttpFailures": 0,
+          "pageExceptions": [],
+          "networkTransportFailures": [],
+          "unauthenticatedTinaBillingState401": true,
+          "consoleBoundaryDiagnostics": [
+            {
+              "type": "warning",
+              "text": "TinaCMS: no TinaCloud session found. If login fails, check the console inside the login popup window for the underlying error."
+            },
+            {
+              "type": "error",
+              "text": "Failed to load resource: the server responded with a status of 401 ()"
+            },
+            {
+              "type": "error",
+              "text": "undefined"
+            }
+          ],
+          "screenshot": ".qa-results/phase3/live/delivery-transport-diagnostic-f5a8cd7/chromium-canonical-admin.png"
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "version": "163.0a1",
+      "freshUnauthenticatedProfile": true,
+      "normalCertificateValidation": true,
+      "chromiumSandboxEnabled": null,
+      "closedNormally": true,
+      "publicReleaseSha": "f5a8cd7d80c0accf204d1b3cad3bebfce7695d08",
+      "publicReleaseJsonSha256": "fe631cd850e9240270caea035a6996f08c9df102427328da29d0ea26a0b13f47",
+      "pages": [
+        {
+          "url": "https://filecompresser.com/",
+          "status": 200,
+          "title": "Free Online File Compressor \u2013 Compress Files Privately",
+          "visibleShell": "Rendered FileCompresser product homepage",
+          "documentSha256": "9f4aee0cd724eccd13591547817d6a75b4f2b9681a944db7e3d88d89dcb69134",
+          "documentBytes": 108595,
+          "actualNavigationProtocol": "h3",
+          "chromeCdpDocumentProtocol": null,
+          "chromeSecurityState": null,
+          "staticResourcesObserved": 15,
+          "staticResourceHttpFailures": 0,
+          "pageExceptions": [],
+          "networkTransportFailures": [],
+          "unauthenticatedTinaBillingState401": false,
+          "consoleBoundaryDiagnostics": [],
+          "screenshot": ".qa-results/phase3/live/delivery-transport-diagnostic-f5a8cd7/firefox-canonical-home.png"
+        },
+        {
+          "url": "https://filecompresser.com/admin/",
+          "status": 200,
+          "title": "TinaCMS",
+          "visibleShell": "Rendered TinaCMS unauthenticated welcome/Login modal; screenshot visually inspected",
+          "documentSha256": "3423c4d7262445e0999bd18be954b75e509eb6eaffb9eaff0aa82b6cd83f12ce",
+          "documentBytes": 2290,
+          "actualNavigationProtocol": "h3",
+          "chromeCdpDocumentProtocol": null,
+          "chromeSecurityState": null,
+          "staticResourcesObserved": 3,
+          "staticResourceHttpFailures": 0,
+          "pageExceptions": [],
+          "networkTransportFailures": [],
+          "unauthenticatedTinaBillingState401": true,
+          "consoleBoundaryDiagnostics": [
+            {
+              "type": "warning",
+              "text": "TinaCMS: no TinaCloud session found. If login fails, check the console inside the login popup window for the underlying error."
+            },
+            {
+              "type": "error",
+              "text": "undefined"
+            }
+          ],
+          "screenshot": ".qa-results/phase3/live/delivery-transport-diagnostic-f5a8cd7/firefox-canonical-admin.png"
+        }
+      ]
+    }
+  ],
+  "immutableFallback": "Not attempted by this child because canonical home and admin both returned200 and rendered in both browsers. Parent immutable-domain authentication attempt is a separate account allowlist observation.",
+  "parentReportedIabContext": {
+    "originalReloadAndFreshTab": "ERR_QUIC_PROTOCOL_ERROR preserved by root; not independently replayed or overwritten by this child",
+    "subsequentRecovery": "Parent reports a fresh ordinary canonical HTTPS admin tab recovered, with no browser flags, certificate/settings or infrastructure changes.",
+    "causalBoundary": "Both independent clients successfully use HTTP/3, so this observation does not reproduce an origin-wide HTTPS/QUIC failure. It does not establish the precise cause of the earlier IAB incident."
+  },
+  "remainingLimitations": [
+    "Authenticated Tina editor/publishing is outside this public-only check.",
+    "No-session warning, unauthorized public Tina billing-state response and its SDK console diagnostics are retained; they are not mislabeled as zero admin console warnings/errors.",
+    "Official Nightly163 is a prerelease engine; this is delivery evidence, not stable Firefox/physical-device certification."
+  ],
+  "privateEvidence": ".qa-results/phase3/live/delivery-transport-diagnostic-f5a8cd7"
+}

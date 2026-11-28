@@ -1,0 +1,509 @@
+{
+  "documentedAtUtc": "2026-11-28T16:02:47.073145+00:00",
+  "status": "ALL_551_READ_ONLY_VIEWS_VISITED_QUALIFIED_MACHINE_PARITY_NOT_COMPLETE",
+  "scope": "Native hosted Tina visible mounted-control audit against exact committed C1 source. This is not an API response, hidden/internal editor-state read, Save, future release or all-fields machine PASS.",
+  "sourceCommit": "f5a8cd7d80c0accf204d1b3cad3bebfce7695d08",
+  "auditRecordedAtUtc": "2026-11-28T15:59:35.910Z",
+  "sourceSnapshot": {
+    "rawRecords": 29,
+    "rawLeaves": 1238,
+    "all29RecordsMatchCommittedSource": true,
+    "sourceManifestSha256": "0006486095808d4573a95b6f5d05498d0a25b686e1ccff1db48dae8ee61d9396"
+  },
+  "viewCoverage": {
+    "plannedViews": 551,
+    "actualUniquePlannedViewsCaptured": 551,
+    "allExpectedViewIdentitiesCapturedExactly": true,
+    "recordsVisited": 29,
+    "captureIssues": 0,
+    "allCapturedCleanAndSaveDisabled": true,
+    "parentNativeReaderStopped": false
+  },
+  "machineResults": {
+    "matched": 1236,
+    "notObserved": 1,
+    "mismatches": 1,
+    "fieldCoverageComplete": false,
+    "branchIdentityVerifiedInEditor": false,
+    "complete": false,
+    "allRawFieldsMatchRecords": 27,
+    "qualifiedOrPartialRecords": 2,
+    "interpretation": "The original machine report remains unchanged. A later visual observation does not change1236 to1237 machine matches or erase the one masked mismatch."
+  },
+  "fieldQualifications": [
+    {
+      "file": "content/posts/how-browser-compression-works.json",
+      "field": "featuredImage.src",
+      "expectedValue": "/uploads/pipeline.webp",
+      "machineStatus": "NOT_OBSERVED",
+      "reason": "The image-widget source string was not captured as an actual visible native control. Plan/source membership is not a hosted observation. No value is inferred from code, an image thumbnail or a public asset.",
+      "observations": 0
+    },
+    {
+      "file": "content/settings/site.json",
+      "field": "supportEmail",
+      "expectedPublicValue": "info@filecompresser.com",
+      "originalMachineStatus": "MISMATCH",
+      "originalCapturedValue": "<redacted>",
+      "originalCaptureAtUtc": "2026-11-28T15:36:29.644Z",
+      "separateNativeVisualStatus": "MATCH",
+      "visualObservation": "The focused ordinary Support email address textbox visibly reads info@filecompresser.com in the retained native screenshot. This child actually viewed the original image. The unchanged follow-up native AX still reports <redacted>, demonstrating serialized observation masking rather than a visually literal hosted <redacted> value.",
+      "visualObservationDoesNotRewriteMachineResult": true,
+      "safetyObservedInFollowupAx": {
+        "noUnsavedChanges": true,
+        "saveDisabled": true,
+        "resetDisabled": true
+      },
+      "image": "hosted-support-email-visual-match.png",
+      "imageSha256": "30236b67be5357990597411b0b1a726249378ea1e3b2f4be17872393751494b3",
+      "privacyReview": "Image personally inspected before copying; only public site settings, public support mailbox and Tina controls are visible. No account identity, credential, account menu, token or personal account detail. Copied verbatim without crop/resize/retouching."
+    }
+  ],
+  "branchQualification": {
+    "configuredBranch": "main",
+    "configurationEvidenceMode": "PROJECT_CONFIGURATION_ONLY",
+    "visibleEditorBranchSelectorObserved": false,
+    "qualifiedCaptures": 551,
+    "interpretation": "Project configuration says main; this editor did not expose a visibly selected branch. Exact source comparisons remain useful, but direct editor-branch identity and strict overall completeness remain false."
+  },
+  "screenshotAttemptDisposition": {
+    "earlierAttempts": [
+      {
+        "method": "native getScreenshot",
+        "outcome": "failed before usable proof",
+        "provenance": "Parent-reported tool-history diagnostic; not a551-view capture issue."
+      },
+      {
+        "method": "playwright.screenshot",
+        "outcome": "wrong/unsupported API attempt",
+        "provenance": "Parent-reported tool-history diagnostic; not a551-view capture issue."
+      }
+    ],
+    "successfulMethod": "actual owned tab.screenshot",
+    "successfulArtifact": "hosted-support-email-visual-match.png",
+    "interpretation": "Earlier failed attempts are retained separately; they are not relabelled successful or added to the551 completed view captures."
+  },
+  "perRecord": [
+    {
+      "file": "content/home/home.json",
+      "collectionName": "homepage",
+      "documentId": "home",
+      "sourceSha256": "a16ae77b0775057e25385ca5658fb44061304e692b2a912169618c9f570f67ab",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 23,
+      "rawLeaves": 51,
+      "machineMatched": 51,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/pages/about.json",
+      "collectionName": "managedPage",
+      "documentId": "about",
+      "sourceSha256": "369f0994a2fa2852986739919ac80c37b28a19be7f38a6555b5e816cb47fd3cf",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 17,
+      "rawLeaves": 47,
+      "machineMatched": 47,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/pages/blog.json",
+      "collectionName": "managedPage",
+      "documentId": "blog",
+      "sourceSha256": "d2516604af5c3fed4e539d1e6b7ed4bad4eed7024e20fafccdf429dc8556e4bf",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 6,
+      "rawLeaves": 7,
+      "machineMatched": 7,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/pages/contact.json",
+      "collectionName": "managedPage",
+      "documentId": "contact",
+      "sourceSha256": "30f534de974b6c289c7b91cabc2596c6e0970d9c3bd2d0f4a503bd341e58a989",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 14,
+      "rawLeaves": 38,
+      "machineMatched": 38,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/pages/disclaimer.json",
+      "collectionName": "managedPage",
+      "documentId": "disclaimer",
+      "sourceSha256": "84a875312be6b85b6936a05dc0c9a2e946ba4f792a7f4017f56a6c71cac81278",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 13,
+      "rawLeaves": 27,
+      "machineMatched": 27,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/pages/privacy.json",
+      "collectionName": "managedPage",
+      "documentId": "privacy",
+      "sourceSha256": "08adb923cecd99b2384cbaa0a6c12db6d3f397c12018f2764d4f8ffa5eddfeb4",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 17,
+      "rawLeaves": 39,
+      "machineMatched": 39,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/pages/terms.json",
+      "collectionName": "managedPage",
+      "documentId": "terms",
+      "sourceSha256": "43db748b4d36d30ade5924ef1aae8ab0b4a074909d8baa0bcc5bf3ef86444d6d",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 13,
+      "rawLeaves": 26,
+      "machineMatched": 26,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/posts/choosing-a-compression-mode.json",
+      "collectionName": "post",
+      "documentId": "choosing-a-compression-mode",
+      "sourceSha256": "589940ee17e2bf2d1d773cb8a91ee98fe2ec6f5d758cbe1f6c412fb9798e8251",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 29,
+      "rawLeaves": 64,
+      "machineMatched": 64,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/posts/compressing-files-for-the-web.json",
+      "collectionName": "post",
+      "documentId": "compressing-files-for-the-web",
+      "sourceSha256": "c57e2d0af484e0fdc431d06134f945d74f9ab6ecf7a467f1d1493a0e4c284b43",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 21,
+      "rawLeaves": 47,
+      "machineMatched": 47,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/posts/honest-file-size-reporting.json",
+      "collectionName": "post",
+      "documentId": "honest-file-size-reporting",
+      "sourceSha256": "b3b71333d0ae48f4025d574e8a2d0568587fd23d2b553f67aa872d62e1ac2582",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 19,
+      "rawLeaves": 44,
+      "machineMatched": 44,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/posts/how-browser-compression-works.json",
+      "collectionName": "post",
+      "documentId": "how-browser-compression-works",
+      "sourceSha256": "30b15d4c15f343eb3cdcab2e534e749468cd7fb7693e0290e3623cc4992df391",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 20,
+      "rawLeaves": 47,
+      "machineMatched": 46,
+      "machineNotObserved": 1,
+      "machineMismatches": 0,
+      "machineRecordStatus": "PARTIAL_OR_FAILED"
+    },
+    {
+      "file": "content/posts/png-lossless-smart-maximum-measured.json",
+      "collectionName": "post",
+      "documentId": "png-lossless-smart-maximum-measured",
+      "sourceSha256": "8a82485f6bcea844c62f28a3ea05a9da41ec1184ef614f2e73c37401b691584b",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 23,
+      "rawLeaves": 74,
+      "machineMatched": 74,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/posts/what-privacy-claim-really-means.json",
+      "collectionName": "post",
+      "documentId": "what-privacy-claim-really-means",
+      "sourceSha256": "3afef029f90930bc5bb08ff95514bfd72a4089881dda2b6c233d95cc5f5b984e",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 22,
+      "rawLeaves": 50,
+      "machineMatched": 50,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/redirects/rules.json",
+      "collectionName": "redirects",
+      "documentId": "rules",
+      "sourceSha256": "e1095bab5e6ca59b7c8d3fa2b164bfe7f831c9eb6c81a66bff22811276e35d99",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 1,
+      "rawLeaves": 1,
+      "machineMatched": 1,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/settings/site.json",
+      "collectionName": "siteSettings",
+      "documentId": "site",
+      "sourceSha256": "969892d130eebe2644018df5d8cf71ec6d4cfbc57afd8c659f554cf465a7df42",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 1,
+      "rawLeaves": 10,
+      "machineMatched": 9,
+      "machineNotObserved": 0,
+      "machineMismatches": 1,
+      "machineRecordStatus": "PARTIAL_OR_FAILED"
+    },
+    {
+      "file": "content/tools/archive-compressor.json",
+      "collectionName": "toolPage",
+      "documentId": "archive-compressor",
+      "sourceSha256": "ec1467b9ffdfc58629c4f4aac10aabd44766b1a514dd113dd25566f3e82c9215",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 23,
+      "rawLeaves": 49,
+      "machineMatched": 49,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/tools/compress.json",
+      "collectionName": "toolPage",
+      "documentId": "compress",
+      "sourceSha256": "2f35b6ace5aba9953344e8398a9736eeeeaef363b7436dca719a667de9e2d313",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 22,
+      "rawLeaves": 47,
+      "machineMatched": 47,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/tools/gif-compressor.json",
+      "collectionName": "toolPage",
+      "documentId": "gif-compressor",
+      "sourceSha256": "6e72a736c7341fc7a92e1908cfe26ee31e20540f60695d1ab4106bc144660f1a",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 24,
+      "rawLeaves": 51,
+      "machineMatched": 51,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/tools/image-compressor.json",
+      "collectionName": "toolPage",
+      "documentId": "image-compressor",
+      "sourceSha256": "9a9e55c7459711042d021340412532d60f4b80610d40673ece0b1bc282db5198",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 25,
+      "rawLeaves": 53,
+      "machineMatched": 53,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/tools/jpeg-compressor.json",
+      "collectionName": "toolPage",
+      "documentId": "jpeg-compressor",
+      "sourceSha256": "6a65d7987a23d740cc2ae5d90ee1480f31112f31dd3fcaed8ffee83feb24bb46",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 28,
+      "rawLeaves": 59,
+      "machineMatched": 59,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/tools/jpg-compressor.json",
+      "collectionName": "toolPage",
+      "documentId": "jpg-compressor",
+      "sourceSha256": "209884dcf270dbe6ea483308b037dd488931043250ee011d03169b01d8ccf06e",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 26,
+      "rawLeaves": 55,
+      "machineMatched": 55,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/tools/mp3-compressor.json",
+      "collectionName": "toolPage",
+      "documentId": "mp3-compressor",
+      "sourceSha256": "e151e6cd270bcca81cd07f0f1c6290b64ffc0b385c770a89afc92da91dd7eead",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 19,
+      "rawLeaves": 41,
+      "machineMatched": 41,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/tools/pdf-compressor.json",
+      "collectionName": "toolPage",
+      "documentId": "pdf-compressor",
+      "sourceSha256": "b81b67d7020e0d7b9a7b7ac65881f5c4c6a5c3cee51b4956e553df021a89562b",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 20,
+      "rawLeaves": 43,
+      "machineMatched": 43,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/tools/png-compressor.json",
+      "collectionName": "toolPage",
+      "documentId": "png-compressor",
+      "sourceSha256": "b5241e863d8625dc6261f2c0fda46916c64dd19b215f78ee49cc488b53a40761",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 22,
+      "rawLeaves": 47,
+      "machineMatched": 47,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/tools/video-compressor.json",
+      "collectionName": "toolPage",
+      "documentId": "video-compressor",
+      "sourceSha256": "7516015b1b1be76b6e3df885f5ab1335ad46cf0644148680cd8a3b1dd855b425",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 28,
+      "rawLeaves": 59,
+      "machineMatched": 59,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/tools/wav-compressor.json",
+      "collectionName": "toolPage",
+      "documentId": "wav-compressor",
+      "sourceSha256": "bcda5191029d3b01550d33e2987f25513d7093652406c068db8b596bf9efb17c",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 20,
+      "rawLeaves": 43,
+      "machineMatched": 43,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/tools/webm-to-mp4.json",
+      "collectionName": "toolPage",
+      "documentId": "webm-to-mp4",
+      "sourceSha256": "ff8421fe67c1b6bfbb2e4811ebad08b1fffe58e718e3de6e11c4434573e962dd",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 11,
+      "rawLeaves": 25,
+      "machineMatched": 25,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/tools/webp-compressor.json",
+      "collectionName": "toolPage",
+      "documentId": "webp-compressor",
+      "sourceSha256": "a9633bcb5978c9f84c678bae50f277ae1110d5c72962fe607f2837444c635d72",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 23,
+      "rawLeaves": 49,
+      "machineMatched": 49,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    },
+    {
+      "file": "content/tools/zip-compressor.json",
+      "collectionName": "toolPage",
+      "documentId": "zip-compressor",
+      "sourceSha256": "75eb2df37ef4dd6926f653d43ff3b1f2875f52a5ca1308d7e977f35a82ad50d7",
+      "sourceMatchesCommittedHead": true,
+      "viewsCaptured": 21,
+      "rawLeaves": 45,
+      "machineMatched": 45,
+      "machineNotObserved": 0,
+      "machineMismatches": 0,
+      "machineRecordStatus": "ALL_RAW_FIELDS_MATCH"
+    }
+  ],
+  "privateEvidence": {
+    "match-final.json": {
+      "privatePath": ".qa-results/phase3/cms/native-final-f5a8cd7d80c0-20261128T150119588Z/match-final.json",
+      "sha256": "5469a17d0d09bd347f18389aa1ce3cc2838b93e2144ef1b242821300dfa38193",
+      "bytes": 1363970
+    },
+    "expected-fields.json": {
+      "privatePath": ".qa-results/phase3/cms/native-final-f5a8cd7d80c0-20261128T150119588Z/expected-fields.json",
+      "sha256": "0006486095808d4573a95b6f5d05498d0a25b686e1ccff1db48dae8ee61d9396",
+      "bytes": 1545010
+    },
+    "navigation-plan.json": {
+      "privatePath": ".qa-results/phase3/cms/native-final-f5a8cd7d80c0-20261128T150119588Z/navigation-plan.json",
+      "sha256": "aedb1c963abeb8e4ce06ac8743b4fd0b169f371614094cbfe2c8659b2c103151",
+      "bytes": 2128745
+    },
+    "observed/progress.json": {
+      "privatePath": ".qa-results/phase3/cms/native-final-f5a8cd7d80c0-20261128T150119588Z/observed/progress.json",
+      "sha256": "f4118b72b4d1e03db9f8e2bbe27a809165e0b3e862e07827bb2488d08afcd10e",
+      "bytes": 2478335
+    },
+    "observed/0239-siteSettings-site-root.json": {
+      "privatePath": ".qa-results/phase3/cms/native-final-f5a8cd7d80c0-20261128T150119588Z/observed/0239-siteSettings-site-root.json",
+      "sha256": "37106a6bec3b71488e3efffcd2937badf00b35fb0a30fbafd7e6709aab43a043",
+      "bytes": 6912
+    },
+    "support-email-visual-review.txt": {
+      "privatePath": ".qa-results/phase3/cms/native-final-f5a8cd7d80c0-20261128T150119588Z/support-email-visual-review.txt",
+      "sha256": "5da8726997874f9a36adedb148ef77bfe6c7a678aba3d4ad5898c5d7fc84ac13",
+      "bytes": 3108
+    },
+    "support-email-focused-review.png": {
+      "privatePath": ".qa-results/phase3/cms/native-final-f5a8cd7d80c0-20261128T150119588Z/support-email-focused-review.png",
+      "sha256": "30236b67be5357990597411b0b1a726249378ea1e3b2f4be17872393751494b3",
+      "bytes": 61980
+    }
+  },
+  "remainingGates": [
+    "One featuredImage.src leaf remains natively unobserved.",
+    "The original supportEmail machine mismatch remains, with separate native visual MATCH qualification.",
+    "Visible editor branch selection remains unobserved; configuration-only main qualification retained.",
+    "No genuine hosted Tina Save, resulting Git diff/build/public roundtrip or later release proof is established by this read-only audit."
+  ],
+  "sanitization": "Public record omits raw account/editor AX trees and absolute personal workspace paths. Full source/capture artifacts stay private and are hash-pinned; only the independently inspected safe public-settings screenshot is copied."
+}

@@ -1,0 +1,92 @@
+{
+  "createdAt": "2026-11-28T15:01:12.590295+00:00",
+  "releaseCommitWithOriginalWarning": "f5a8cd7d80c0accf204d1b3cad3bebfce7695d08",
+  "status": "PASS_ARCHIVAL_CLASSIFICATION_AND_POST_EDIT_CHECKS",
+  "originalWarning": {
+    "file": "docs/evidence/2026-11-28/target-number-readability-audit-v2.mjs",
+    "line": 80,
+    "column": 261,
+    "rule": "no-console",
+    "message": "Unexpected console statement. Only these console methods are allowed: warn, error",
+    "wholeRepoLintErrors": 0,
+    "wholeRepoLintWarnings": 1,
+    "actualBeforeLintExitCode": 0,
+    "beforeLogSha256": "5154863bbbb43fec00b2284f5803954dad74289f7fb1ab902fefc3ece97b42ab"
+  },
+  "classification": {
+    "before": "docs/evidence/2026-11-28/target-number-readability-audit-v2.mjs",
+    "after": "docs/evidence/2026-11-28/target-number-readability-audit-v2.mjs.txt",
+    "sha256BeforeAfter": "f820c95a85536fd952c82659f9a47073b9b4a20e33866bbd94ab8a45fd624e5b",
+    "verbatimBytesPreserved": true,
+    "privateHarnessPath": ".qa-results/phase3/ui/target-number-readability-audit-v2.mjs",
+    "privateHarnessSha256Unchanged": "f820c95a85536fd952c82659f9a47073b9b4a20e33866bbd94ab8a45fd624e5b"
+  },
+  "scope": "Documentation/evidence archival classification and public path references only. No application/configuration/lint-rule/QA-behavior edits; original private execution paths/results remain intact.",
+  "postEditChecks": [
+    {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "startedAt": "2026-11-28T15:01:37.563075+00:00",
+      "finishedAt": "2026-11-28T15:01:47.957880+00:00",
+      "actualExitCode": 0,
+      "log": ".qa-results/phase3/ui/archival-harness-classification/lint-after.log",
+      "output": "\n> filecompresser@1.0.0 lint\n> eslint .\n\n",
+      "logSha256": "55da4ae1ac4a63d94aeed794e4304fde703670f2411805c6e4f7283324bd5de5"
+    },
+    {
+      "command": [
+        "node",
+        "scripts/check-source-secrets.mjs"
+      ],
+      "startedAt": "2026-11-28T15:01:37.571723+00:00",
+      "finishedAt": "2026-11-28T15:01:37.996406+00:00",
+      "actualExitCode": 0,
+      "log": ".qa-results/phase3/ui/archival-harness-classification/source-secrets-after.log",
+      "output": "Source checks passed for 597 repository-owned file paths. This heuristic scan does not replace a human secret review.\n",
+      "logSha256": "f3395c0d4f27f167f2c3a07ce869b4ed01494f38ea9124d80121dbb1af840aeb"
+    }
+  ],
+  "completedAt": "2026-11-28T15:02:12.265904+00:00",
+  "wholeRepositoryLintAfter": {
+    "actualExitCode": 0,
+    "errors": 0,
+    "warnings": 0
+  },
+  "preservedPrivateHarnessSha256": "f820c95a85536fd952c82659f9a47073b9b4a20e33866bbd94ab8a45fd624e5b",
+  "publicLogCopyFormatting": {
+    "recordedAt": "2026-11-28T16:04:44.839587+00:00",
+    "scope": "Formatting of only the two published lint-log copies. Their complete raw bytes were first preserved in a new private directory. All bytes before the terminal CR/LF run are identical; the terminal run becomes exactly one LF. No printed log line, original private execution log, harness or lint result changed.",
+    "reason": "Staged whitespace check flagged terminal blank lines in these two archival public copies.",
+    "transform": "raw.rstrip(CR_or_LF) + LF",
+    "copies": [
+      {
+        "publicFile": "docs/evidence/2026-11-28/archival-harness-lint-before.txt",
+        "preservedRawCopy": ".qa-results/phase3/ui/archival-harness-classification/raw-public-log-copies/archival-harness-lint-before.txt",
+        "rawCopySha256": "5154863bbbb43fec00b2284f5803954dad74289f7fb1ab902fefc3ece97b42ab",
+        "normalizedPublicCopySha256": "1ec9475c25a6378af1ecce7ffb14f07eb8386a1466b70eea6823bbd21f7f339b",
+        "rawBytes": 331,
+        "normalizedBytes": 330,
+        "onlyTerminalNewlinesChanged": true,
+        "printedLinesAndAllPrecedingBytesPreserved": true,
+        "originalPrivateExecutionLog": ".qa-results/phase3/ui/archival-harness-classification/lint-before.log",
+        "originalPrivateExecutionLogSha256Unchanged": "5154863bbbb43fec00b2284f5803954dad74289f7fb1ab902fefc3ece97b42ab"
+      },
+      {
+        "publicFile": "docs/evidence/2026-11-28/archival-harness-lint-after.txt",
+        "preservedRawCopy": ".qa-results/phase3/ui/archival-harness-classification/raw-public-log-copies/archival-harness-lint-after.txt",
+        "rawCopySha256": "55da4ae1ac4a63d94aeed794e4304fde703670f2411805c6e4f7283324bd5de5",
+        "normalizedPublicCopySha256": "aac528d2e5158cb5493190f6f853bf60a7817e47f0547f215a64e86717f553af",
+        "rawBytes": 41,
+        "normalizedBytes": 40,
+        "onlyTerminalNewlinesChanged": true,
+        "printedLinesAndAllPrecedingBytesPreserved": true,
+        "originalPrivateExecutionLog": ".qa-results/phase3/ui/archival-harness-classification/lint-after.log",
+        "originalPrivateExecutionLogSha256Unchanged": "55da4ae1ac4a63d94aeed794e4304fde703670f2411805c6e4f7283324bd5de5"
+      }
+    ],
+    "hashReferenceQualification": "originalWarning.beforeLogSha256 and postEditChecks[].logSha256 still identify the unchanged original private execution logs. normalizedPublicCopySha256 explicitly identifies each formatted public copy."
+  }
+}

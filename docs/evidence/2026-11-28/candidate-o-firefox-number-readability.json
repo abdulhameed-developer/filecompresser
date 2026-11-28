@@ -11,11 +11,13 @@
     "browserPreferenceOrSecurityChanges": false
   },
   "harness": {
-    "path": "docs/evidence/2026-11-28/target-number-readability-audit-v2.mjs",
+    "path": "docs/evidence/2026-11-28/target-number-readability-audit-v2.mjs.txt",
     "sha256": "f820c95a85536fd952c82659f9a47073b9b4a20e33866bbd94ab8a45fd624e5b",
     "sameBytesForNAndO": true,
     "method": "Native click/ControlOrMeta+A/Backspace/sequential keys, actual font canvas width versus clientWidth minus computed padding plus2px caret capacity, body/frame geometry, native panel wheel only when error-summary reveal is needed. No app DOM value/event/style injection.",
-    "preliminaryV1Retained": ".qa-results/phase3/ui/candidate-o-firefox-number-readability/completion.json"
+    "preliminaryV1Retained": ".qa-results/phase3/ui/candidate-o-firefox-number-readability/completion.json",
+    "archivalClassification": "Verbatim text artifact; copy to a private .mjs path for reproduction. The exact executed private harness and all historical paths/hashes are unchanged.",
+    "reproductionInstructions": "docs/evidence/2026-11-28/target-number-readability-REPRODUCTION.md"
   },
   "retainedNRed": {
     "actualExitCode": 1,

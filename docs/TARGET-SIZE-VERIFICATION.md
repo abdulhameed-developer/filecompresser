@@ -1,6 +1,22 @@
 # Target-size verification — Phase 3
 
-28 November 2026, Asia/Karachi. **Final candidate I: 124/124 actual browser cases passed; production/live matrix pending.** This is candidate evidence, not a claim of completed live verification or universal achievable limits.
+28 November 2026, Asia/Karachi. **Live code release C1 (`f5a8cd7d80c0accf204d1b3cad3bebfce7695d08`): all 124 distinct target-case identities have successful assertions across 125 actual attempts, with one original failed attempt retained.** This is explicitly cross-attempt C1 coverage, **not an uninterrupted 124/124 run**, the later native Tina FAQ Save, or a later-commit measurement.
+
+## Current live C1 evidence
+
+The first live full 112-case run closed normally with **111/112 passing**. Five static Next JavaScript requests received `net::ERR_CONNECTION_RESET` during `precision-16-large-1MB`, before processing; the client workflow did not initialize and the processing action did not become available within the 30-second wait. The failure screenshot, failed row and all ten request/console diagnostics remain unchanged. No above-target output was produced. The subsequent two cases in that original run passed.
+
+Ordinary requests then returned 200 and the expected bytes for all five assets on both the custom and immutable Cloudflare hosts. The actual C1 release, all 85 delivered-resource pins on each host, and all 306 accepted source inputs remained unchanged. This independently recorded post-failure diagnosis is separate from the original run’s before-receipt; an original after-check was not invented.
+
+A narrowly selected repeat of the exact failed case passed with the **same original assertions and validator**. The original six-case `/compress` and six-case `/image-compressor` contexts also passed, all with normal closure and zero diagnostics. The resulting coverage contains **125 attempts: 124 successful assertions, one retained failure, and 124 unique case identities**. Successful assertions include 22 truthful refusals, rather than treating them as processing successes.
+
+All **102 actual selected downloads** were rehashed and independently decoded: **68 unique byte sequences and 34 duplicate download proofs**, comprising 31 byte-exact originals and 71 re-encoded files. Format, oriented dimensions, full alpha, protected16-bit samples, actual byte limits and download hashes passed; above-target successes equal zero. The supplemental 13 cases and the complete output reinspection sit within their own actual global check of 85 resources on both hosts and 306 source files before and after the run, while each strict subreport retains its own five-worker before/after checks.
+
+[Public sanitized C1 case coverage, retained failure, exact bytes and evidence hashes](evidence/2026-11-28/code-release-c1-target-coverage.json). Private raw coverage: `.qa-results/phase3/target-size/code-release-c1/followup-1/coverage-adjudication.json` (SHA-256 `1f2f3f4b709f2a1a253119b6983e3c5c4fd7b9e68e9300a8d498c22d4902243a`). Original failed full run: `target-size/code-release-c1/attempt-1/full-112-visible-details/`; recovery diagnosis and supplemental reports remain separately retained.
+
+**Timing qualification:** the unchanged target harness routes requests to prohibit writes. Installed Playwright API documentation states that routing disables HTTP cache. Its recorded click-to-terminal processing time includes initialization, decoding, encoding and verification; the full matrix also repeats navigation and independent output decoding. These are bounded QA samples with their actual cache conditions, not normal warm-user latency, a universal speed promise, or a competitor benchmark. The connection-reset cause is not established or erased by this qualification. A Pillow palette-transparency conversion warning remains in the native verification log; explicit RGBA alpha/sample checks passed, and that warning was not suppressed or presented as a browser error.
+
+The engineering history and local candidate I evidence below are retained as historical results. Their earlier pending/live and display-unit statements describe those runs; C1 uses decimal KB/MB for file/result sizes and MiB for unchanged binary resource capacities. No local I or C1 measurement is relabeled as the later final FAQ commit.
 
 ## Contract and scope
 
@@ -33,7 +49,7 @@ PNG Target also inherited Maximum's 34 dB / 64 maximum-channel-error thresholds,
 
 The browser contract audit changes only the target expectations that previously permitted an above-limit download. Its complete previous source and explicit diff are retained in `.qa-results/phase3/target-size/`. The unreachable JPG case now expects failure with no result; it no longer adds a downloaded file to the regression total.
 
-## Verification currently executed
+## Historical verification executed before C1
 
 | Gate | Result | Evidence |
 | --- | --- | --- |
@@ -50,7 +66,7 @@ The browser contract audit changes only the target expectations that previously 
 
 Paths in this table are under `.qa-results/phase3/` unless stated otherwise. The initial validator attempt with the system Python failed because NumPy was absent; the existing private Phase 2 quality environment is selected explicitly for browser runs. No runtime dependency was added to the website.
 
-## Final candidate I result and quality boundaries
+## Historical local candidate I result and quality boundaries
 
 The immutable preview was `http://127.0.0.1:3323`, build `M34muGWfVTCv-xRgtWWqN`, homepage SHA-256 `2ca99e2bea55fc605bf25e3bc16d70067f2624640d1d3fa945aaf5b73323992a`. All five worker files matched current source before and after all three runs, and the final homepage/worker identity was checked again. Exact source and response hashes are retained in the linked evidence. No app, worker or export bytes changed during this matrix.
 

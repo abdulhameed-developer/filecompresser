@@ -1,0 +1,398 @@
+{
+  "documentedAtUtc": "2026-11-28T15:38:04.790893+00:00",
+  "status": "NATIVE_REQUEST_RECEIPTS_RECORDED_NOT_INDEXING_OR_RANKING_COMPLETION",
+  "site": "https://filecompresser.com",
+  "codeReleaseContext": {
+    "sourceCommit": "f5a8cd7d80c0accf204d1b3cad3bebfce7695d08",
+    "scope": "Actions follow the parent-verified published C1 code checkpoint. They do not prove that a later Tina Save or release was crawled.",
+    "separateDeliveryEvidence": "live-public-delivery-f5a8cd7.json"
+  },
+  "google": {
+    "acceptedReceiptCount": 3,
+    "uniqueUrls": 3,
+    "method": "Native Google Search Console Request indexing interface",
+    "receipts": [
+      {
+        "url": "https://filecompresser.com/png-compressor",
+        "recordedReceipt": "Indexing requested",
+        "subsequentButtonLabel": "REQUEST AGAIN",
+        "receiptActuallyViewedInScreenshot": true,
+        "existingIndexStatusDisplayed": "URL is on Google; Page is indexed",
+        "existingIndexStatusIsNotClaimedNewlyAchieved": true,
+        "axReceiptContainsFullStatus": false,
+        "axQualification": "PNG AX snapshot is a no-change delta, not a full post-action tree; its exact URL and accepted receipt were actually read in the full screenshot.",
+        "beforePrivateSource": "gsc-png-before.txt",
+        "receiptPrivateText": "gsc-png-requested.txt",
+        "receiptPrivateImage": "gsc-png-requested.png",
+        "receiptImageSavedAtUtc": "2026-11-28T15:21:37.455044+00:00"
+      },
+      {
+        "url": "https://filecompresser.com/jpg-compressor",
+        "recordedReceipt": "Indexing requested",
+        "subsequentButtonLabel": "REQUEST AGAIN",
+        "receiptActuallyViewedInScreenshot": true,
+        "existingIndexStatusDisplayed": "URL is on Google; Page is indexed",
+        "existingIndexStatusIsNotClaimedNewlyAchieved": true,
+        "axReceiptContainsFullStatus": true,
+        "axQualification": "Full post-action AX tree contains the exact URL, Indexing requested and REQUEST AGAIN.",
+        "beforePrivateSource": "gsc-jpg-before.txt",
+        "receiptPrivateText": "gsc-jpg-requested.txt",
+        "receiptPrivateImage": "gsc-jpg-requested.png",
+        "receiptImageSavedAtUtc": "2026-11-28T15:23:49.600960+00:00"
+      },
+      {
+        "url": "https://filecompresser.com/webm-to-mp4",
+        "recordedReceipt": "Indexing requested",
+        "subsequentButtonLabel": "REQUEST AGAIN",
+        "receiptActuallyViewedInScreenshot": true,
+        "existingIndexStatusDisplayed": "URL is on Google; Page is indexed",
+        "existingIndexStatusIsNotClaimedNewlyAchieved": true,
+        "axReceiptContainsFullStatus": true,
+        "axQualification": "Full post-action AX tree contains the exact URL, Indexing requested and REQUEST AGAIN.",
+        "beforePrivateSource": "gsc-webm-before.txt",
+        "receiptPrivateText": "gsc-webm-requested.txt",
+        "receiptPrivateImage": "gsc-webm-requested.png",
+        "receiptImageSavedAtUtc": "2026-11-28T15:27:11.706523+00:00"
+      }
+    ],
+    "interpretation": "Accepted recrawl requests for changed tool content. All three screens already report indexed status; no new index inclusion, crawl completion, ranking or traffic gain follows from the receipts."
+  },
+  "bing": {
+    "acceptedSubmittedRows": 23,
+    "uniqueSubmittedUrls": 23,
+    "quotaBefore": 100,
+    "quotaAfter": 77,
+    "quotaDecrease": 23,
+    "submittedTodayBefore": 0,
+    "submittedTodayAfter": 23,
+    "displayedPagination": "1  \u2014  23  of 23",
+    "displayedSubmissionTimeAllRows": "Today at 20:29",
+    "timeQualification": "Today/time is preserved exactly as displayed; raw capture save times are separately pinned in UTC. No unseen engine processing timestamp is invented.",
+    "method": "Native Bing Webmaster Tools URL Submission; not IndexNow",
+    "allActualRowsExactlyMatchReviewedBatch": true,
+    "rows": [
+      {
+        "url": "https://filecompresser.com/contact",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/archive-compressor",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/jpeg-compressor",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/mp3-compressor",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/blog/what-privacy-claim-really-means",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/webm-to-mp4",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/blog",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/wav-compressor",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/video-compressor",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/blog/how-browser-compression-works",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/blog/honest-file-size-reporting",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/compress",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/zip-compressor",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/about",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/blog/choosing-a-compression-mode",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/blog/compressing-files-for-the-web",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/gif-compressor",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/image-compressor",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/pdf-compressor",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/webp-compressor",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/png-compressor",
+        "displayedSubmissionTime": "Today at 20:29"
+      },
+      {
+        "url": "https://filecompresser.com/jpg-compressor",
+        "displayedSubmissionTime": "Today at 20:29"
+      }
+    ],
+    "reviewedSourceFiles": [
+      {
+        "url": "https://filecompresser.com/",
+        "changedSourceFile": "content/home/home.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/about",
+        "changedSourceFile": "content/pages/about.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/blog",
+        "changedSourceFile": "content/pages/blog.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/contact",
+        "changedSourceFile": "content/pages/contact.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/blog/choosing-a-compression-mode",
+        "changedSourceFile": "content/posts/choosing-a-compression-mode.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/blog/compressing-files-for-the-web",
+        "changedSourceFile": "content/posts/compressing-files-for-the-web.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/blog/honest-file-size-reporting",
+        "changedSourceFile": "content/posts/honest-file-size-reporting.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/blog/how-browser-compression-works",
+        "changedSourceFile": "content/posts/how-browser-compression-works.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/blog/what-privacy-claim-really-means",
+        "changedSourceFile": "content/posts/what-privacy-claim-really-means.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/archive-compressor",
+        "changedSourceFile": "content/tools/archive-compressor.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/compress",
+        "changedSourceFile": "content/tools/compress.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/gif-compressor",
+        "changedSourceFile": "content/tools/gif-compressor.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/image-compressor",
+        "changedSourceFile": "content/tools/image-compressor.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/jpeg-compressor",
+        "changedSourceFile": "content/tools/jpeg-compressor.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/jpg-compressor",
+        "changedSourceFile": "content/tools/jpg-compressor.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/mp3-compressor",
+        "changedSourceFile": "content/tools/mp3-compressor.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/pdf-compressor",
+        "changedSourceFile": "content/tools/pdf-compressor.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/png-compressor",
+        "changedSourceFile": "content/tools/png-compressor.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/video-compressor",
+        "changedSourceFile": "content/tools/video-compressor.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/wav-compressor",
+        "changedSourceFile": "content/tools/wav-compressor.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/webm-to-mp4",
+        "changedSourceFile": "content/tools/webm-to-mp4.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/webp-compressor",
+        "changedSourceFile": "content/tools/webp-compressor.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      },
+      {
+        "url": "https://filecompresser.com/zip-compressor",
+        "changedSourceFile": "content/tools/zip-compressor.json",
+        "reason": "Reviewed factual content/FAQ/date presentation changed in the verified C1 release."
+      }
+    ],
+    "historicalPreparedFile": {
+      "privatePath": ".qa-results/phase3/indexing/after-code/bing-reviewed-changed-urls.json",
+      "submittedFlagRemainsFalse": true,
+      "sha256": "787a337ae778bea7fb3be58d92df80143379c2992c73d485c6903c1194708a8d",
+      "interpretation": "A pre-action preparation record remains unchanged. This separate post-action record establishes the later receipt."
+    },
+    "scope": "Homepage, About, Blog, Contact, five published guides and fourteen tools. Final review includes substantively changed Contact, increasing the earlier22-URL draft to23. Legal pages, HTML sitemap, draft, aliases and assets excluded.",
+    "interpretation": "Exact submitted-list/quota receipt establishes interface acceptance only. All earlier26 discovered/not-crawled and one not-discovered inspections retain their original timestamps; no post-action crawl/index/ranking gain is claimed."
+  },
+  "evidenceReview": {
+    "sourceFilesHashed": 15,
+    "googleFullReceiptScreenshotsActuallyViewed": 3,
+    "bingBeforeAndAfterScreenshotsActuallyViewed": 2,
+    "bingFull23RowsReadFromActualPostActionAx": true,
+    "accountSanitization": "Raw screenshots and AX trees remain private. This record contains only normalized FileCompresser URLs, relevant UI labels/counts, relative evidence paths and hashes. Account names, email addresses, IDs, navigation tokens and DOM IDs are omitted.",
+    "privateSources": {
+      "bing-after-submit.png": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/bing-after-submit.png",
+        "sha256": "380c0c6b610777d9d40f9af47cc086142c678888838d4f17f174f6530cca4894",
+        "bytes": 96209,
+        "fileSavedAtUtc": "2026-11-28T15:30:19.817876+00:00"
+      },
+      "bing-after-submit.txt": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/bing-after-submit.txt",
+        "sha256": "19024b0dd439d7612553749726b3ce86200c1d5119add4a52acdd89838afa432",
+        "bytes": 19156,
+        "fileSavedAtUtc": "2026-11-28T15:30:19.342878+00:00"
+      },
+      "bing-reviewed-before-submit.png": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/bing-reviewed-before-submit.png",
+        "sha256": "2a8a6e56b42fc3cd2307194145121864cca899b1df9c42d0893b98478dc8defb",
+        "bytes": 104308,
+        "fileSavedAtUtc": "2026-11-28T15:29:42.379019+00:00"
+      },
+      "bing-reviewed-before-submit.txt": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/bing-reviewed-before-submit.txt",
+        "sha256": "15e0e23d4d4eabae21234e2c0984d9827208e4a120a1aa09f90395aa62827df0",
+        "bytes": 8505,
+        "fileSavedAtUtc": "2026-11-28T15:29:41.956021+00:00"
+      },
+      "bing-reviewed-changed-urls.json": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/bing-reviewed-changed-urls.json",
+        "sha256": "787a337ae778bea7fb3be58d92df80143379c2992c73d485c6903c1194708a8d",
+        "bytes": 5803,
+        "fileSavedAtUtc": "2026-11-28T15:29:13.598049+00:00"
+      },
+      "bing-reviewed-changed-urls.txt": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/bing-reviewed-changed-urls.txt",
+        "sha256": "b4b9ac9c5b1478a3aa7d73ccbdba263a917c9bf0ebfa133ef90376c325563a01",
+        "bytes": 1024,
+        "fileSavedAtUtc": "2026-11-28T15:29:13.598177+00:00"
+      },
+      "gsc-jpg-before.txt": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/gsc-jpg-before.txt",
+        "sha256": "09aef38f954d705f546a0e884691799bde0c1993516e1865d07c269e57f718e5",
+        "bytes": 6531,
+        "fileSavedAtUtc": "2026-11-28T15:22:52.001019+00:00"
+      },
+      "gsc-jpg-requested.png": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/gsc-jpg-requested.png",
+        "sha256": "7e2568e89c7642e25416b6468187b129c3220bd6c69b628796f782e13b7802d5",
+        "bytes": 72759,
+        "fileSavedAtUtc": "2026-11-28T15:23:49.600960+00:00"
+      },
+      "gsc-jpg-requested.txt": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/gsc-jpg-requested.txt",
+        "sha256": "7b58b249a99793ca480dc7a5b290aa316f944db6164a127846125c185de1e395",
+        "bytes": 6455,
+        "fileSavedAtUtc": "2026-11-28T15:23:49.186960+00:00"
+      },
+      "gsc-png-before.txt": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/gsc-png-before.txt",
+        "sha256": "93c9896682df866ff9bea2f46b743064cfa77ec6f43200123c0ac630d8c9ac75",
+        "bytes": 395,
+        "fileSavedAtUtc": "2026-11-28T15:20:32.680009+00:00"
+      },
+      "gsc-png-requested.png": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/gsc-png-requested.png",
+        "sha256": "45dbe90ff034d69d02efdc2abe2f3b54f879e8eba05a68c32c0f9be4366d43df",
+        "bytes": 72847,
+        "fileSavedAtUtc": "2026-11-28T15:21:37.455044+00:00"
+      },
+      "gsc-png-requested.txt": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/gsc-png-requested.txt",
+        "sha256": "3f3a71e1b38fa80d5896d038aac4c4eba5ed8516d51f02c1593cf4c7c7e80f7d",
+        "bytes": 288,
+        "fileSavedAtUtc": "2026-11-28T15:21:37.055043+00:00"
+      },
+      "gsc-webm-before.txt": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/gsc-webm-before.txt",
+        "sha256": "0789650b8594fcba061cc7775eb19545f84ebebb41e55c48a031ed68eabc5b24",
+        "bytes": 6528,
+        "fileSavedAtUtc": "2026-11-28T15:26:00.021714+00:00"
+      },
+      "gsc-webm-requested.png": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/gsc-webm-requested.png",
+        "sha256": "fd64b08f8b562f1b42b96d59070dbe71ecbf4eedffded7b660aea7d383119a95",
+        "bytes": 71231,
+        "fileSavedAtUtc": "2026-11-28T15:27:11.706523+00:00"
+      },
+      "gsc-webm-requested.txt": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/gsc-webm-requested.txt",
+        "sha256": "04492d89f54bcaeb23b7ea06076c8e90c9f9dfd6b8347d434690d9b0b0bb4c04",
+        "bytes": 6452,
+        "fileSavedAtUtc": "2026-11-28T15:27:11.349524+00:00"
+      }
+    }
+  },
+  "remainingLimitations": [
+    "No after-action recrawl/fetch date or updated indexed-content comparison observed.",
+    "No new indexing inclusion, ranking improvement or traffic attribution established.",
+    "No IndexNow key or automation created.",
+    "This documentation-only child performed no account UI operation, request, application/release change or test."
+  ]
+}

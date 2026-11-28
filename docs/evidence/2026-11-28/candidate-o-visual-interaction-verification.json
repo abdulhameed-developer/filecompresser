@@ -271,7 +271,8 @@
     "conditions": "Actual native keys, measured text/caret capacity, whole focus ring, exact100,050/199,999,999-byte summaries, complete precision error/red ring, disabled processing and preserved invalid draft on reopen, settled-viewport backdrop wheel lock, exact Escape/focus/entry-scroll return, three actual83020-byte pixel-equalPNG downloads.",
     "originalResizeRegression": "Unchangedfec71f\u2026 harness passes all24states each inChrome/WebKit on O (48total), measuring before any retyping/click can reveal the active field.",
     "firefoxQualification": "Original N strict across-responsive pageY equality audit remains FAIL. Native scroll-anchoring drift was independently reproduced without React. O new native test asserts lock only after viewport settles, records responsive offsets and preserves exact Escape return. This is a separately defined readability/wheel test, not a relabeled strict24 Firefox pass.",
-    "publicExactHarness": "target-number-readability-audit-v2.mjs"
+    "publicExactHarness": "target-number-readability-audit-v2.mjs.txt",
+    "publicExactHarnessReproduction": "target-number-readability-REPRODUCTION.md"
   },
   "actualSixRouteNumericControls": {
     "routes": [
@@ -297,7 +298,7 @@
     "firefoxIndependentReview": {
       "file": "candidate-o-firefox-number-readability.json",
       "scope": "All28 actual control regions via4 sheets plus four fullstates320max,320invalid,481max and844x390applied were independently viewed. Complete values/error/ring above footer; minimum measured text surplus26.73px.",
-      "sha256": "4900ea84570f97fe48f6260fd3d0f4cf945dffc4a17a4f995bdfb8221d1ffd56"
+      "sha256": "3c7c7d3f376b960aee1fb4f8ec75153bc4c27f37b214d4e05c292bc82876303e"
     }
   },
   "retainedFailures": [

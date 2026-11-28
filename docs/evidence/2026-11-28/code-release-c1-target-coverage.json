@@ -1,0 +1,4882 @@
+{
+  "recordedAt": "2026-11-28T15:59:55.582284+00:00",
+  "kind": "CODE_RELEASE_C1_CROSS_ATTEMPT_TARGET_COVERAGE",
+  "verificationStage": "CODE_RELEASE_C1",
+  "sourceCommit": "f5a8cd7d80c0accf204d1b3cad3bebfce7695d08",
+  "scope": "Actual C1 production Target-size checks across retained and narrowly supplemental runs. This is not an uninterrupted124/124 run and is not the later native Tina FAQ Save/final-SHA release.",
+  "nativeTinaSave": "NOT_PERFORMED_NOT_CLAIMED",
+  "finalAfterTinaRelease": false,
+  "uninterrupted124RunPassed": false,
+  "originalFullRunPassed": false,
+  "coverageStatus": "ALL124_UNIQUE_CASE_IDENTITIES_HAVE_SUCCESSFUL_ASSERTIONS",
+  "coverageVerified": true,
+  "actualTargetAttempts": 125,
+  "successfulTargetAssertions": 124,
+  "retainedFailedTargetAttempts": 1,
+  "uniqueCoveredCaseIdentities": 124,
+  "actualDownloadedFiles": 102,
+  "uniqueDownloadedByteSequences": 68,
+  "duplicateDownloadProofs": 34,
+  "byteExactOriginalDownloads": 31,
+  "reencodedDownloads": 71,
+  "truthfulRefusals": 22,
+  "oneByteRefusals": 20,
+  "aboveTargetSuccesses": 0,
+  "everyActualSelectedDownloadIndependentlyRehashedAndDecoded": true,
+  "originalFullRun": {
+    "file": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+    "sha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+    "passed": false,
+    "caseCount": 112,
+    "passingCaseCount": 111,
+    "failedCaseIndex": 109,
+    "failedCaseKey": "[\"/png-compressor\",\"precision-16-large\",\"1MB\",1000000,\"42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f\",671040,\"PNG\",[4000,1200]]",
+    "failedCaseId": "precision-16-large-1MB",
+    "failure": "Five static Next JS GET connection resets before processing prevented hydration; enabled primary action timed out after30seconds. Original run and all ten diagnostics are retained. The exact case later passed without source, protocol, cache or infrastructure changes.",
+    "normalBrowserClose": true,
+    "diagnostics": [
+      {
+        "caseId": "precision-16-large-1MB",
+        "inProcessing": false,
+        "type": "requestfailed",
+        "url": "https://filecompresser.com/_next/static/chunks/794-a07363c91e88b990.js",
+        "error": "net::ERR_CONNECTION_RESET"
+      },
+      {
+        "caseId": "precision-16-large-1MB",
+        "type": "console",
+        "error": "Failed to load resource: net::ERR_CONNECTION_RESET"
+      },
+      {
+        "caseId": "precision-16-large-1MB",
+        "inProcessing": false,
+        "type": "requestfailed",
+        "url": "https://filecompresser.com/_next/static/chunks/app/layout-42479b84b6092d18.js",
+        "error": "net::ERR_CONNECTION_RESET"
+      },
+      {
+        "caseId": "precision-16-large-1MB",
+        "type": "console",
+        "error": "Failed to load resource: net::ERR_CONNECTION_RESET"
+      },
+      {
+        "caseId": "precision-16-large-1MB",
+        "inProcessing": false,
+        "type": "requestfailed",
+        "url": "https://filecompresser.com/_next/static/chunks/app/%5Btool%5D/page-cf5731281e3e9632.js",
+        "error": "net::ERR_CONNECTION_RESET"
+      },
+      {
+        "caseId": "precision-16-large-1MB",
+        "type": "console",
+        "error": "Failed to load resource: net::ERR_CONNECTION_RESET"
+      },
+      {
+        "caseId": "precision-16-large-1MB",
+        "inProcessing": false,
+        "type": "requestfailed",
+        "url": "https://filecompresser.com/_next/static/chunks/157-412aa33814b01223.js",
+        "error": "net::ERR_CONNECTION_RESET"
+      },
+      {
+        "caseId": "precision-16-large-1MB",
+        "type": "console",
+        "error": "Failed to load resource: net::ERR_CONNECTION_RESET"
+      },
+      {
+        "caseId": "precision-16-large-1MB",
+        "inProcessing": false,
+        "type": "requestfailed",
+        "url": "https://filecompresser.com/_next/static/chunks/app/error-4efa7dd1cdd433d4.js",
+        "error": "net::ERR_CONNECTION_RESET"
+      },
+      {
+        "caseId": "precision-16-large-1MB",
+        "type": "console",
+        "error": "Failed to load resource: net::ERR_CONNECTION_RESET"
+      }
+    ]
+  },
+  "followupRuns": [
+    {
+      "name": "exact-failed-case-1",
+      "exitCode": 0,
+      "signal": null,
+      "reportSha256": "1825b47d2e33c5fac98fabd3a9bf860c9010b774651693c21dab323701ec22b2",
+      "summary": {
+        "total": 1,
+        "passed": 1,
+        "met": 1,
+        "unreachable": 0,
+        "aboveTargetSuccesses": 0
+      },
+      "reportFile": ".qa-results/phase3/target-size/code-release-c1/followup-1/exact-failed-case-1/report.json"
+    },
+    {
+      "name": "context-compress-6",
+      "exitCode": 0,
+      "signal": null,
+      "reportSha256": "c9cc79ba9c9de7f5d4d23902b05bd4d3b8feabe94c1a4ae6598e8301aa34ac54",
+      "summary": {
+        "total": 6,
+        "passed": 6,
+        "met": 4,
+        "unreachable": 2,
+        "aboveTargetSuccesses": 0
+      },
+      "reportFile": ".qa-results/phase3/target-size/code-release-c1/followup-1/context-compress-6/report.json"
+    },
+    {
+      "name": "context-image-6",
+      "exitCode": 0,
+      "signal": null,
+      "reportSha256": "b893d59da1e013b8025adcad0f488d511368499363be359ab188949fc208c623",
+      "summary": {
+        "total": 6,
+        "passed": 6,
+        "met": 4,
+        "unreachable": 2,
+        "aboveTargetSuccesses": 0
+      },
+      "reportFile": ".qa-results/phase3/target-size/code-release-c1/followup-1/context-image-6/report.json"
+    }
+  ],
+  "normalOrdinaryGetRecovery": {
+    "file": ".qa-results/phase3/target-size/code-release-c1/attempt-1-ordinary-get-diagnostics/report.json",
+    "sha256": "5a9346f599c59999d43da0c2ff404dab119c2d01f2fcc30692286a22e5068c11",
+    "passed": true,
+    "fiveFailedAssetsBothHostsExpected200AndBytes": true,
+    "all85PerHostPinsRecovered": true,
+    "source306Unchanged": true
+  },
+  "sourceAndDeliveryGuardScope": {
+    "file": ".qa-results/phase3/target-size/code-release-c1/followup-1/guard-receipts.json",
+    "sha256": "60020f278d6044de57dbf51fe26355960c2cfd1bb0929e0173952126419b88c6",
+    "sourceBeforeAfterCount": 306,
+    "perHostResourceBeforeAfterCount": 85,
+    "sourcePinsUnchanged": true,
+    "eachHostRawBodyPinsUnchanged": true,
+    "originalBeforeAndDiagnosisAfterAreSeparateReceipts": true,
+    "supplemental13GlobalBeforeAfterInterval": true,
+    "eachStrictSubreportHasOwnActualFiveWorkerBeforeAfterChecks": true
+  },
+  "expectedKeyManifest": {
+    "file": ".qa-results/phase3/target-size/code-release-c1/followup-1/expected-124-case-keys.json",
+    "sha256": "899b242fcc800a7ec49eb6c2b748374fe73510639de48a01f0fe88e3ab409061"
+  },
+  "privateRawCoverage": {
+    "file": ".qa-results/phase3/target-size/code-release-c1/followup-1/coverage-adjudication.json",
+    "sha256": "1f2f3f4b709f2a1a253119b6983e3c5c4fd7b9e68e9300a8d498c22d4902243a"
+  },
+  "privateIndependentOutputReview": {
+    "file": ".qa-results/phase3/target-size/code-release-c1/followup-1/independent-output-review.json",
+    "sha256": "421622c150c4d057b48fdfc555e0c63a3881c30bcbba67ceecd5806ef1d7eb00",
+    "records": 102,
+    "passed": true
+  },
+  "privateFollowupCompletion": {
+    "file": ".qa-results/phase3/target-size/code-release-c1/followup-1/completion.json",
+    "sha256": "9c99b20729c090eaeffe54f713171a5e09a99e7e262879163345c41d81cc0a2d",
+    "startedAt": "2026-11-28T15:51:50.333Z",
+    "finishedAt": "2026-11-28T15:56:25.729Z",
+    "normalProcessExitVerified": true
+  },
+  "cases": [
+    {
+      "expectedIndex": 0,
+      "key": "[\"/png-compressor\",\"screenshot\",\"75percent\",2917677,\"5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218\",3890236,\"PNG\",[1440,900]]",
+      "route": "/png-compressor",
+      "fixture": "screenshot",
+      "targetName": "75percent",
+      "targetBytes": 2917677,
+      "inputSha256": "5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218",
+      "inputBytes": 3890236,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 0,
+      "outputBytes": 80966,
+      "outputSha256": "630c2b037936868bbc3dd74edd37bd95cca222d9bd7a13cb601bdd9d7fe70fc7",
+      "independentOutputReviewIndex": 0,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 80966,
+        "outputSha256": "630c2b037936868bbc3dd74edd37bd95cca222d9bd7a13cb601bdd9d7fe70fc7"
+      }
+    },
+    {
+      "expectedIndex": 1,
+      "key": "[\"/png-compressor\",\"screenshot\",\"50percent\",1945118,\"5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218\",3890236,\"PNG\",[1440,900]]",
+      "route": "/png-compressor",
+      "fixture": "screenshot",
+      "targetName": "50percent",
+      "targetBytes": 1945118,
+      "inputSha256": "5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218",
+      "inputBytes": 3890236,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 1,
+      "outputBytes": 80966,
+      "outputSha256": "630c2b037936868bbc3dd74edd37bd95cca222d9bd7a13cb601bdd9d7fe70fc7",
+      "independentOutputReviewIndex": 1,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 80966,
+        "outputSha256": "630c2b037936868bbc3dd74edd37bd95cca222d9bd7a13cb601bdd9d7fe70fc7"
+      }
+    },
+    {
+      "expectedIndex": 2,
+      "key": "[\"/png-compressor\",\"screenshot\",\"25percent\",972559,\"5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218\",3890236,\"PNG\",[1440,900]]",
+      "route": "/png-compressor",
+      "fixture": "screenshot",
+      "targetName": "25percent",
+      "targetBytes": 972559,
+      "inputSha256": "5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218",
+      "inputBytes": 3890236,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 2,
+      "outputBytes": 80966,
+      "outputSha256": "630c2b037936868bbc3dd74edd37bd95cca222d9bd7a13cb601bdd9d7fe70fc7",
+      "independentOutputReviewIndex": 2,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 80966,
+        "outputSha256": "630c2b037936868bbc3dd74edd37bd95cca222d9bd7a13cb601bdd9d7fe70fc7"
+      }
+    },
+    {
+      "expectedIndex": 3,
+      "key": "[\"/png-compressor\",\"screenshot\",\"50KB\",50000,\"5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218\",3890236,\"PNG\",[1440,900]]",
+      "route": "/png-compressor",
+      "fixture": "screenshot",
+      "targetName": "50KB",
+      "targetBytes": 50000,
+      "inputSha256": "5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218",
+      "inputBytes": 3890236,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 3,
+      "outputBytes": 42930,
+      "outputSha256": "52cd00d15cd07fd1cf7bdb78db852b804366da69fe37f13653c14a33409b3e45",
+      "independentOutputReviewIndex": 3,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 42930,
+        "outputSha256": "52cd00d15cd07fd1cf7bdb78db852b804366da69fe37f13653c14a33409b3e45"
+      }
+    },
+    {
+      "expectedIndex": 4,
+      "key": "[\"/png-compressor\",\"screenshot\",\"1MB\",1000000,\"5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218\",3890236,\"PNG\",[1440,900]]",
+      "route": "/png-compressor",
+      "fixture": "screenshot",
+      "targetName": "1MB",
+      "targetBytes": 1000000,
+      "inputSha256": "5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218",
+      "inputBytes": 3890236,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 4,
+      "outputBytes": 80966,
+      "outputSha256": "630c2b037936868bbc3dd74edd37bd95cca222d9bd7a13cb601bdd9d7fe70fc7",
+      "independentOutputReviewIndex": 4,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 80966,
+        "outputSha256": "630c2b037936868bbc3dd74edd37bd95cca222d9bd7a13cb601bdd9d7fe70fc7"
+      }
+    },
+    {
+      "expectedIndex": 5,
+      "key": "[\"/png-compressor\",\"screenshot\",\"above-original\",3891236,\"5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218\",3890236,\"PNG\",[1440,900]]",
+      "route": "/png-compressor",
+      "fixture": "screenshot",
+      "targetName": "above-original",
+      "targetBytes": 3891236,
+      "inputSha256": "5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218",
+      "inputBytes": 3890236,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 5,
+      "outputBytes": 3890236,
+      "outputSha256": "5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218",
+      "independentOutputReviewIndex": 5,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 3890236,
+        "outputSha256": "5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218"
+      }
+    },
+    {
+      "expectedIndex": 6,
+      "key": "[\"/png-compressor\",\"screenshot\",\"1B\",1,\"5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218\",3890236,\"PNG\",[1440,900]]",
+      "route": "/png-compressor",
+      "fixture": "screenshot",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218",
+      "inputBytes": 3890236,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 6,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 7,
+      "key": "[\"/jpeg-compressor\",\"text-high-quality\",\"75percent\",261380,\"6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee\",348507,\"JPEG\",[1440,900]]",
+      "route": "/jpeg-compressor",
+      "fixture": "text-high-quality",
+      "targetName": "75percent",
+      "targetBytes": 261380,
+      "inputSha256": "6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee",
+      "inputBytes": 348507,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 7,
+      "outputBytes": 251722,
+      "outputSha256": "79e5862fd8f47593ad95f7354f5df2fe00164a02823e10d262b99c9a9d223bf9",
+      "independentOutputReviewIndex": 6,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 251722,
+        "outputSha256": "79e5862fd8f47593ad95f7354f5df2fe00164a02823e10d262b99c9a9d223bf9"
+      }
+    },
+    {
+      "expectedIndex": 8,
+      "key": "[\"/jpeg-compressor\",\"text-high-quality\",\"50percent\",174253,\"6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee\",348507,\"JPEG\",[1440,900]]",
+      "route": "/jpeg-compressor",
+      "fixture": "text-high-quality",
+      "targetName": "50percent",
+      "targetBytes": 174253,
+      "inputSha256": "6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee",
+      "inputBytes": 348507,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 8,
+      "outputBytes": 170603,
+      "outputSha256": "00585a51a01d1c9f7fdb471e438efc2b54f2077875815af62d9e91ebe8a3d9f6",
+      "independentOutputReviewIndex": 7,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 170603,
+        "outputSha256": "00585a51a01d1c9f7fdb471e438efc2b54f2077875815af62d9e91ebe8a3d9f6"
+      }
+    },
+    {
+      "expectedIndex": 9,
+      "key": "[\"/jpeg-compressor\",\"text-high-quality\",\"25percent\",87126,\"6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee\",348507,\"JPEG\",[1440,900]]",
+      "route": "/jpeg-compressor",
+      "fixture": "text-high-quality",
+      "targetName": "25percent",
+      "targetBytes": 87126,
+      "inputSha256": "6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee",
+      "inputBytes": 348507,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 9,
+      "outputBytes": 86775,
+      "outputSha256": "e10f00db7bfc8f6d9d8bf98ed169492f3fd215879557252a7c86ad5a04115541",
+      "independentOutputReviewIndex": 8,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 86775,
+        "outputSha256": "e10f00db7bfc8f6d9d8bf98ed169492f3fd215879557252a7c86ad5a04115541"
+      }
+    },
+    {
+      "expectedIndex": 10,
+      "key": "[\"/jpeg-compressor\",\"text-high-quality\",\"50KB\",50000,\"6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee\",348507,\"JPEG\",[1440,900]]",
+      "route": "/jpeg-compressor",
+      "fixture": "text-high-quality",
+      "targetName": "50KB",
+      "targetBytes": 50000,
+      "inputSha256": "6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee",
+      "inputBytes": 348507,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 10,
+      "outputBytes": 49748,
+      "outputSha256": "8a64d6419836bb1503a3d2b5e1881b467af69aa3c452d10fea20bed23c1f13cc",
+      "independentOutputReviewIndex": 9,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 49748,
+        "outputSha256": "8a64d6419836bb1503a3d2b5e1881b467af69aa3c452d10fea20bed23c1f13cc"
+      }
+    },
+    {
+      "expectedIndex": 11,
+      "key": "[\"/jpeg-compressor\",\"text-high-quality\",\"1MB\",1000000,\"6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee\",348507,\"JPEG\",[1440,900]]",
+      "route": "/jpeg-compressor",
+      "fixture": "text-high-quality",
+      "targetName": "1MB",
+      "targetBytes": 1000000,
+      "inputSha256": "6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee",
+      "inputBytes": 348507,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 11,
+      "outputBytes": 348507,
+      "outputSha256": "6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee",
+      "independentOutputReviewIndex": 10,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 348507,
+        "outputSha256": "6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee"
+      }
+    },
+    {
+      "expectedIndex": 12,
+      "key": "[\"/jpeg-compressor\",\"text-high-quality\",\"above-original\",349507,\"6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee\",348507,\"JPEG\",[1440,900]]",
+      "route": "/jpeg-compressor",
+      "fixture": "text-high-quality",
+      "targetName": "above-original",
+      "targetBytes": 349507,
+      "inputSha256": "6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee",
+      "inputBytes": 348507,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 12,
+      "outputBytes": 348507,
+      "outputSha256": "6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee",
+      "independentOutputReviewIndex": 11,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 348507,
+        "outputSha256": "6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee"
+      }
+    },
+    {
+      "expectedIndex": 13,
+      "key": "[\"/jpeg-compressor\",\"text-high-quality\",\"1B\",1,\"6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee\",348507,\"JPEG\",[1440,900]]",
+      "route": "/jpeg-compressor",
+      "fixture": "text-high-quality",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee",
+      "inputBytes": 348507,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 13,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 14,
+      "key": "[\"/png-compressor\",\"screenshot-optimized\",\"75percent\",83976,\"ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e\",111968,\"PNG\",[1440,900]]",
+      "route": "/png-compressor",
+      "fixture": "screenshot-optimized",
+      "targetName": "75percent",
+      "targetBytes": 83976,
+      "inputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "inputBytes": 111968,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 14,
+      "outputBytes": 80966,
+      "outputSha256": "630c2b037936868bbc3dd74edd37bd95cca222d9bd7a13cb601bdd9d7fe70fc7",
+      "independentOutputReviewIndex": 12,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 80966,
+        "outputSha256": "630c2b037936868bbc3dd74edd37bd95cca222d9bd7a13cb601bdd9d7fe70fc7"
+      }
+    },
+    {
+      "expectedIndex": 15,
+      "key": "[\"/png-compressor\",\"screenshot-optimized\",\"50percent\",55984,\"ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e\",111968,\"PNG\",[1440,900]]",
+      "route": "/png-compressor",
+      "fixture": "screenshot-optimized",
+      "targetName": "50percent",
+      "targetBytes": 55984,
+      "inputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "inputBytes": 111968,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 15,
+      "outputBytes": 42930,
+      "outputSha256": "52cd00d15cd07fd1cf7bdb78db852b804366da69fe37f13653c14a33409b3e45",
+      "independentOutputReviewIndex": 13,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 42930,
+        "outputSha256": "52cd00d15cd07fd1cf7bdb78db852b804366da69fe37f13653c14a33409b3e45"
+      }
+    },
+    {
+      "expectedIndex": 16,
+      "key": "[\"/png-compressor\",\"screenshot-optimized\",\"25percent\",27992,\"ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e\",111968,\"PNG\",[1440,900]]",
+      "route": "/png-compressor",
+      "fixture": "screenshot-optimized",
+      "targetName": "25percent",
+      "targetBytes": 27992,
+      "inputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "inputBytes": 111968,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 16,
+      "outputBytes": 25808,
+      "outputSha256": "7ca92098e66bc4d1af31b7b35c021edff7cd43478b711ee6732c62575376ae6d",
+      "independentOutputReviewIndex": 14,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 25808,
+        "outputSha256": "7ca92098e66bc4d1af31b7b35c021edff7cd43478b711ee6732c62575376ae6d"
+      }
+    },
+    {
+      "expectedIndex": 17,
+      "key": "[\"/png-compressor\",\"screenshot-optimized\",\"50KB\",50000,\"ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e\",111968,\"PNG\",[1440,900]]",
+      "route": "/png-compressor",
+      "fixture": "screenshot-optimized",
+      "targetName": "50KB",
+      "targetBytes": 50000,
+      "inputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "inputBytes": 111968,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 17,
+      "outputBytes": 42930,
+      "outputSha256": "52cd00d15cd07fd1cf7bdb78db852b804366da69fe37f13653c14a33409b3e45",
+      "independentOutputReviewIndex": 15,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 42930,
+        "outputSha256": "52cd00d15cd07fd1cf7bdb78db852b804366da69fe37f13653c14a33409b3e45"
+      }
+    },
+    {
+      "expectedIndex": 18,
+      "key": "[\"/png-compressor\",\"screenshot-optimized\",\"1MB\",1000000,\"ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e\",111968,\"PNG\",[1440,900]]",
+      "route": "/png-compressor",
+      "fixture": "screenshot-optimized",
+      "targetName": "1MB",
+      "targetBytes": 1000000,
+      "inputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "inputBytes": 111968,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 18,
+      "outputBytes": 111968,
+      "outputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "independentOutputReviewIndex": 16,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 111968,
+        "outputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e"
+      }
+    },
+    {
+      "expectedIndex": 19,
+      "key": "[\"/png-compressor\",\"screenshot-optimized\",\"above-original\",112968,\"ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e\",111968,\"PNG\",[1440,900]]",
+      "route": "/png-compressor",
+      "fixture": "screenshot-optimized",
+      "targetName": "above-original",
+      "targetBytes": 112968,
+      "inputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "inputBytes": 111968,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 19,
+      "outputBytes": 111968,
+      "outputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "independentOutputReviewIndex": 17,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 111968,
+        "outputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e"
+      }
+    },
+    {
+      "expectedIndex": 20,
+      "key": "[\"/png-compressor\",\"screenshot-optimized\",\"1B\",1,\"ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e\",111968,\"PNG\",[1440,900]]",
+      "route": "/png-compressor",
+      "fixture": "screenshot-optimized",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "inputBytes": 111968,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 20,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 21,
+      "key": "[\"/png-compressor\",\"transparent\",\"75percent\",55878,\"401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9\",74504,\"PNG\",[768,512]]",
+      "route": "/png-compressor",
+      "fixture": "transparent",
+      "targetName": "75percent",
+      "targetBytes": 55878,
+      "inputSha256": "401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9",
+      "inputBytes": 74504,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        768,
+        512
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 21,
+      "outputBytes": 28027,
+      "outputSha256": "f77bfebba3fe0177dfe6ade938b392c4853b833c2182c94df965d90ed1d268fc",
+      "independentOutputReviewIndex": 18,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          768,
+          512
+        ],
+        "sourceDimensions": [
+          768,
+          512
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 28027,
+        "outputSha256": "f77bfebba3fe0177dfe6ade938b392c4853b833c2182c94df965d90ed1d268fc"
+      }
+    },
+    {
+      "expectedIndex": 22,
+      "key": "[\"/png-compressor\",\"transparent\",\"50percent\",37252,\"401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9\",74504,\"PNG\",[768,512]]",
+      "route": "/png-compressor",
+      "fixture": "transparent",
+      "targetName": "50percent",
+      "targetBytes": 37252,
+      "inputSha256": "401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9",
+      "inputBytes": 74504,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        768,
+        512
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 22,
+      "outputBytes": 28027,
+      "outputSha256": "f77bfebba3fe0177dfe6ade938b392c4853b833c2182c94df965d90ed1d268fc",
+      "independentOutputReviewIndex": 19,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          768,
+          512
+        ],
+        "sourceDimensions": [
+          768,
+          512
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 28027,
+        "outputSha256": "f77bfebba3fe0177dfe6ade938b392c4853b833c2182c94df965d90ed1d268fc"
+      }
+    },
+    {
+      "expectedIndex": 23,
+      "key": "[\"/png-compressor\",\"transparent\",\"25percent\",18626,\"401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9\",74504,\"PNG\",[768,512]]",
+      "route": "/png-compressor",
+      "fixture": "transparent",
+      "targetName": "25percent",
+      "targetBytes": 18626,
+      "inputSha256": "401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9",
+      "inputBytes": 74504,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        768,
+        512
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 23,
+      "outputBytes": 11610,
+      "outputSha256": "f5e1db9f4d3e46329ed0148e926e93d134de04f9884c326e4e41a5fcfe0ba784",
+      "independentOutputReviewIndex": 20,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          768,
+          512
+        ],
+        "sourceDimensions": [
+          768,
+          512
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 11610,
+        "outputSha256": "f5e1db9f4d3e46329ed0148e926e93d134de04f9884c326e4e41a5fcfe0ba784"
+      }
+    },
+    {
+      "expectedIndex": 24,
+      "key": "[\"/png-compressor\",\"transparent\",\"50KB\",50000,\"401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9\",74504,\"PNG\",[768,512]]",
+      "route": "/png-compressor",
+      "fixture": "transparent",
+      "targetName": "50KB",
+      "targetBytes": 50000,
+      "inputSha256": "401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9",
+      "inputBytes": 74504,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        768,
+        512
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 24,
+      "outputBytes": 28027,
+      "outputSha256": "f77bfebba3fe0177dfe6ade938b392c4853b833c2182c94df965d90ed1d268fc",
+      "independentOutputReviewIndex": 21,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          768,
+          512
+        ],
+        "sourceDimensions": [
+          768,
+          512
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 28027,
+        "outputSha256": "f77bfebba3fe0177dfe6ade938b392c4853b833c2182c94df965d90ed1d268fc"
+      }
+    },
+    {
+      "expectedIndex": 25,
+      "key": "[\"/png-compressor\",\"transparent\",\"1MB\",1000000,\"401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9\",74504,\"PNG\",[768,512]]",
+      "route": "/png-compressor",
+      "fixture": "transparent",
+      "targetName": "1MB",
+      "targetBytes": 1000000,
+      "inputSha256": "401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9",
+      "inputBytes": 74504,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        768,
+        512
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 25,
+      "outputBytes": 74504,
+      "outputSha256": "401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9",
+      "independentOutputReviewIndex": 22,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          768,
+          512
+        ],
+        "sourceDimensions": [
+          768,
+          512
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 74504,
+        "outputSha256": "401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9"
+      }
+    },
+    {
+      "expectedIndex": 26,
+      "key": "[\"/png-compressor\",\"transparent\",\"above-original\",75504,\"401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9\",74504,\"PNG\",[768,512]]",
+      "route": "/png-compressor",
+      "fixture": "transparent",
+      "targetName": "above-original",
+      "targetBytes": 75504,
+      "inputSha256": "401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9",
+      "inputBytes": 74504,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        768,
+        512
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 26,
+      "outputBytes": 74504,
+      "outputSha256": "401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9",
+      "independentOutputReviewIndex": 23,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          768,
+          512
+        ],
+        "sourceDimensions": [
+          768,
+          512
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 74504,
+        "outputSha256": "401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9"
+      }
+    },
+    {
+      "expectedIndex": 27,
+      "key": "[\"/png-compressor\",\"transparent\",\"1B\",1,\"401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9\",74504,\"PNG\",[768,512]]",
+      "route": "/png-compressor",
+      "fixture": "transparent",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9",
+      "inputBytes": 74504,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        768,
+        512
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 27,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 28,
+      "key": "[\"/png-compressor\",\"gradient\",\"75percent\",179933,\"e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95\",239911,\"PNG\",[1600,900]]",
+      "route": "/png-compressor",
+      "fixture": "gradient",
+      "targetName": "75percent",
+      "targetBytes": 179933,
+      "inputSha256": "e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95",
+      "inputBytes": 239911,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1600,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 28,
+      "outputBytes": 72797,
+      "outputSha256": "53350a1f7b369db4836917de80b1a27dc78b3cfaf202f3abccb2ecfd9d10bf1c",
+      "independentOutputReviewIndex": 24,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "sourceDimensions": [
+          1600,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 72797,
+        "outputSha256": "53350a1f7b369db4836917de80b1a27dc78b3cfaf202f3abccb2ecfd9d10bf1c"
+      }
+    },
+    {
+      "expectedIndex": 29,
+      "key": "[\"/png-compressor\",\"gradient\",\"50percent\",119955,\"e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95\",239911,\"PNG\",[1600,900]]",
+      "route": "/png-compressor",
+      "fixture": "gradient",
+      "targetName": "50percent",
+      "targetBytes": 119955,
+      "inputSha256": "e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95",
+      "inputBytes": 239911,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1600,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 29,
+      "outputBytes": 72797,
+      "outputSha256": "53350a1f7b369db4836917de80b1a27dc78b3cfaf202f3abccb2ecfd9d10bf1c",
+      "independentOutputReviewIndex": 25,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "sourceDimensions": [
+          1600,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 72797,
+        "outputSha256": "53350a1f7b369db4836917de80b1a27dc78b3cfaf202f3abccb2ecfd9d10bf1c"
+      }
+    },
+    {
+      "expectedIndex": 30,
+      "key": "[\"/png-compressor\",\"gradient\",\"25percent\",59977,\"e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95\",239911,\"PNG\",[1600,900]]",
+      "route": "/png-compressor",
+      "fixture": "gradient",
+      "targetName": "25percent",
+      "targetBytes": 59977,
+      "inputSha256": "e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95",
+      "inputBytes": 239911,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1600,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 30,
+      "outputBytes": 30498,
+      "outputSha256": "a956f8bb6c10583a337fc6b793970239799474dfc54ddf3e2b399d6f97e39abf",
+      "independentOutputReviewIndex": 26,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "sourceDimensions": [
+          1600,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 30498,
+        "outputSha256": "a956f8bb6c10583a337fc6b793970239799474dfc54ddf3e2b399d6f97e39abf"
+      }
+    },
+    {
+      "expectedIndex": 31,
+      "key": "[\"/png-compressor\",\"gradient\",\"50KB\",50000,\"e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95\",239911,\"PNG\",[1600,900]]",
+      "route": "/png-compressor",
+      "fixture": "gradient",
+      "targetName": "50KB",
+      "targetBytes": 50000,
+      "inputSha256": "e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95",
+      "inputBytes": 239911,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1600,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 31,
+      "outputBytes": 30498,
+      "outputSha256": "a956f8bb6c10583a337fc6b793970239799474dfc54ddf3e2b399d6f97e39abf",
+      "independentOutputReviewIndex": 27,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "sourceDimensions": [
+          1600,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 30498,
+        "outputSha256": "a956f8bb6c10583a337fc6b793970239799474dfc54ddf3e2b399d6f97e39abf"
+      }
+    },
+    {
+      "expectedIndex": 32,
+      "key": "[\"/png-compressor\",\"gradient\",\"1MB\",1000000,\"e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95\",239911,\"PNG\",[1600,900]]",
+      "route": "/png-compressor",
+      "fixture": "gradient",
+      "targetName": "1MB",
+      "targetBytes": 1000000,
+      "inputSha256": "e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95",
+      "inputBytes": 239911,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1600,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 32,
+      "outputBytes": 239911,
+      "outputSha256": "e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95",
+      "independentOutputReviewIndex": 28,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "sourceDimensions": [
+          1600,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 239911,
+        "outputSha256": "e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95"
+      }
+    },
+    {
+      "expectedIndex": 33,
+      "key": "[\"/png-compressor\",\"gradient\",\"above-original\",240911,\"e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95\",239911,\"PNG\",[1600,900]]",
+      "route": "/png-compressor",
+      "fixture": "gradient",
+      "targetName": "above-original",
+      "targetBytes": 240911,
+      "inputSha256": "e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95",
+      "inputBytes": 239911,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1600,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 33,
+      "outputBytes": 239911,
+      "outputSha256": "e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95",
+      "independentOutputReviewIndex": 29,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "sourceDimensions": [
+          1600,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 239911,
+        "outputSha256": "e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95"
+      }
+    },
+    {
+      "expectedIndex": 34,
+      "key": "[\"/png-compressor\",\"gradient\",\"1B\",1,\"e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95\",239911,\"PNG\",[1600,900]]",
+      "route": "/png-compressor",
+      "fixture": "gradient",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95",
+      "inputBytes": 239911,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1600,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 34,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 35,
+      "key": "[\"/jpg-compressor\",\"fine-details\",\"75percent\",4183467,\"f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd\",5577957,\"JPEG\",[2048,1365]]",
+      "route": "/jpg-compressor",
+      "fixture": "fine-details",
+      "targetName": "75percent",
+      "targetBytes": 4183467,
+      "inputSha256": "f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd",
+      "inputBytes": 5577957,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2048,
+        1365
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 35,
+      "outputBytes": 3799670,
+      "outputSha256": "58eb27b78b41b1f98bed6a45d0f5fc80368ee69a185527ecf310695290b49017",
+      "independentOutputReviewIndex": 30,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2048,
+          1365
+        ],
+        "sourceDimensions": [
+          2048,
+          1365
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 3799670,
+        "outputSha256": "58eb27b78b41b1f98bed6a45d0f5fc80368ee69a185527ecf310695290b49017"
+      }
+    },
+    {
+      "expectedIndex": 36,
+      "key": "[\"/jpg-compressor\",\"fine-details\",\"50percent\",2788978,\"f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd\",5577957,\"JPEG\",[2048,1365]]",
+      "route": "/jpg-compressor",
+      "fixture": "fine-details",
+      "targetName": "50percent",
+      "targetBytes": 2788978,
+      "inputSha256": "f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd",
+      "inputBytes": 5577957,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2048,
+        1365
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 36,
+      "outputBytes": 2724767,
+      "outputSha256": "900f330d43051c65acd731fd04e0fadd4037f3384e4474787cf35539bd1f7170",
+      "independentOutputReviewIndex": 31,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2048,
+          1365
+        ],
+        "sourceDimensions": [
+          2048,
+          1365
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 2724767,
+        "outputSha256": "900f330d43051c65acd731fd04e0fadd4037f3384e4474787cf35539bd1f7170"
+      }
+    },
+    {
+      "expectedIndex": 37,
+      "key": "[\"/jpg-compressor\",\"fine-details\",\"25percent\",1394489,\"f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd\",5577957,\"JPEG\",[2048,1365]]",
+      "route": "/jpg-compressor",
+      "fixture": "fine-details",
+      "targetName": "25percent",
+      "targetBytes": 1394489,
+      "inputSha256": "f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd",
+      "inputBytes": 5577957,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2048,
+        1365
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 37,
+      "outputBytes": 1368805,
+      "outputSha256": "0480c107d09e3185565c7836f4ff4f1c157901de5fce72aed878396532c97d57",
+      "independentOutputReviewIndex": 32,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2048,
+          1365
+        ],
+        "sourceDimensions": [
+          2048,
+          1365
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 1368805,
+        "outputSha256": "0480c107d09e3185565c7836f4ff4f1c157901de5fce72aed878396532c97d57"
+      }
+    },
+    {
+      "expectedIndex": 38,
+      "key": "[\"/jpg-compressor\",\"fine-details\",\"50KB\",50000,\"f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd\",5577957,\"JPEG\",[2048,1365]]",
+      "route": "/jpg-compressor",
+      "fixture": "fine-details",
+      "targetName": "50KB",
+      "targetBytes": 50000,
+      "inputSha256": "f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd",
+      "inputBytes": 5577957,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2048,
+        1365
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 38,
+      "outputBytes": 31094,
+      "outputSha256": "85df599be4e665f32fe8f6d7acd86ce53e0087d14b70472218bfcbe87328a010",
+      "independentOutputReviewIndex": 33,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2048,
+          1365
+        ],
+        "sourceDimensions": [
+          2048,
+          1365
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 31094,
+        "outputSha256": "85df599be4e665f32fe8f6d7acd86ce53e0087d14b70472218bfcbe87328a010"
+      }
+    },
+    {
+      "expectedIndex": 39,
+      "key": "[\"/jpg-compressor\",\"fine-details\",\"1MB\",1000000,\"f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd\",5577957,\"JPEG\",[2048,1365]]",
+      "route": "/jpg-compressor",
+      "fixture": "fine-details",
+      "targetName": "1MB",
+      "targetBytes": 1000000,
+      "inputSha256": "f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd",
+      "inputBytes": 5577957,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2048,
+        1365
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 39,
+      "outputBytes": 984715,
+      "outputSha256": "f87e62b77d02aa2cc57ff7977f4a443d6e9c2665b873a7c73ff662cdfd55d516",
+      "independentOutputReviewIndex": 34,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2048,
+          1365
+        ],
+        "sourceDimensions": [
+          2048,
+          1365
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 984715,
+        "outputSha256": "f87e62b77d02aa2cc57ff7977f4a443d6e9c2665b873a7c73ff662cdfd55d516"
+      }
+    },
+    {
+      "expectedIndex": 40,
+      "key": "[\"/jpg-compressor\",\"fine-details\",\"above-original\",5578957,\"f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd\",5577957,\"JPEG\",[2048,1365]]",
+      "route": "/jpg-compressor",
+      "fixture": "fine-details",
+      "targetName": "above-original",
+      "targetBytes": 5578957,
+      "inputSha256": "f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd",
+      "inputBytes": 5577957,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2048,
+        1365
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 40,
+      "outputBytes": 5577957,
+      "outputSha256": "f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd",
+      "independentOutputReviewIndex": 35,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2048,
+          1365
+        ],
+        "sourceDimensions": [
+          2048,
+          1365
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 5577957,
+        "outputSha256": "f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd"
+      }
+    },
+    {
+      "expectedIndex": 41,
+      "key": "[\"/jpg-compressor\",\"fine-details\",\"1B\",1,\"f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd\",5577957,\"JPEG\",[2048,1365]]",
+      "route": "/jpg-compressor",
+      "fixture": "fine-details",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd",
+      "inputBytes": 5577957,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2048,
+        1365
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 41,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 42,
+      "key": "[\"/jpg-compressor\",\"portrait-hq\",\"75percent\",823228,\"91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f\",1097638,\"JPEG\",[1280,1599]]",
+      "route": "/jpg-compressor",
+      "fixture": "portrait-hq",
+      "targetName": "75percent",
+      "targetBytes": 823228,
+      "inputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "inputBytes": 1097638,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1280,
+        1599
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 42,
+      "outputBytes": 776971,
+      "outputSha256": "e37ac6c33245450223c3366ad15a1d6fb20b8db5abc694dad76a0fecc116344d",
+      "independentOutputReviewIndex": 36,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1599
+        ],
+        "sourceDimensions": [
+          1280,
+          1599
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 776971,
+        "outputSha256": "e37ac6c33245450223c3366ad15a1d6fb20b8db5abc694dad76a0fecc116344d"
+      }
+    },
+    {
+      "expectedIndex": 43,
+      "key": "[\"/jpg-compressor\",\"portrait-hq\",\"50percent\",548819,\"91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f\",1097638,\"JPEG\",[1280,1599]]",
+      "route": "/jpg-compressor",
+      "fixture": "portrait-hq",
+      "targetName": "50percent",
+      "targetBytes": 548819,
+      "inputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "inputBytes": 1097638,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1280,
+        1599
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 43,
+      "outputBytes": 519933,
+      "outputSha256": "a53ae114dc31621141d9a4c68afa2c322408632b8e25a386e9f68541119b47ee",
+      "independentOutputReviewIndex": 37,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1599
+        ],
+        "sourceDimensions": [
+          1280,
+          1599
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 519933,
+        "outputSha256": "a53ae114dc31621141d9a4c68afa2c322408632b8e25a386e9f68541119b47ee"
+      }
+    },
+    {
+      "expectedIndex": 44,
+      "key": "[\"/jpg-compressor\",\"portrait-hq\",\"25percent\",274409,\"91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f\",1097638,\"JPEG\",[1280,1599]]",
+      "route": "/jpg-compressor",
+      "fixture": "portrait-hq",
+      "targetName": "25percent",
+      "targetBytes": 274409,
+      "inputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "inputBytes": 1097638,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1280,
+        1599
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 44,
+      "outputBytes": 266095,
+      "outputSha256": "5c166ed47e02e5f084393c6e97d6ee9f64198467164fd43354b8ee1c03cbee70",
+      "independentOutputReviewIndex": 38,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1599
+        ],
+        "sourceDimensions": [
+          1280,
+          1599
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 266095,
+        "outputSha256": "5c166ed47e02e5f084393c6e97d6ee9f64198467164fd43354b8ee1c03cbee70"
+      }
+    },
+    {
+      "expectedIndex": 45,
+      "key": "[\"/jpg-compressor\",\"portrait-hq\",\"50KB\",50000,\"91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f\",1097638,\"JPEG\",[1280,1599]]",
+      "route": "/jpg-compressor",
+      "fixture": "portrait-hq",
+      "targetName": "50KB",
+      "targetBytes": 50000,
+      "inputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "inputBytes": 1097638,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1280,
+        1599
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 45,
+      "outputBytes": 48385,
+      "outputSha256": "2bd36a5a3c36d9cb02f29090b4cc315ef3c6d38b0226b3c81d75189a078db5b6",
+      "independentOutputReviewIndex": 39,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1599
+        ],
+        "sourceDimensions": [
+          1280,
+          1599
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 48385,
+        "outputSha256": "2bd36a5a3c36d9cb02f29090b4cc315ef3c6d38b0226b3c81d75189a078db5b6"
+      }
+    },
+    {
+      "expectedIndex": 46,
+      "key": "[\"/jpg-compressor\",\"portrait-hq\",\"1MB\",1000000,\"91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f\",1097638,\"JPEG\",[1280,1599]]",
+      "route": "/jpg-compressor",
+      "fixture": "portrait-hq",
+      "targetName": "1MB",
+      "targetBytes": 1000000,
+      "inputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "inputBytes": 1097638,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1280,
+        1599
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 46,
+      "outputBytes": 879147,
+      "outputSha256": "cc829003d78f5919c1d8b348e03614d9eecac7c5a2fa45a8031dbcf64e7642b3",
+      "independentOutputReviewIndex": 40,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1599
+        ],
+        "sourceDimensions": [
+          1280,
+          1599
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 879147,
+        "outputSha256": "cc829003d78f5919c1d8b348e03614d9eecac7c5a2fa45a8031dbcf64e7642b3"
+      }
+    },
+    {
+      "expectedIndex": 47,
+      "key": "[\"/jpg-compressor\",\"portrait-hq\",\"above-original\",1098638,\"91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f\",1097638,\"JPEG\",[1280,1599]]",
+      "route": "/jpg-compressor",
+      "fixture": "portrait-hq",
+      "targetName": "above-original",
+      "targetBytes": 1098638,
+      "inputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "inputBytes": 1097638,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1280,
+        1599
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 47,
+      "outputBytes": 1097638,
+      "outputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "independentOutputReviewIndex": 41,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1599
+        ],
+        "sourceDimensions": [
+          1280,
+          1599
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 1097638,
+        "outputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f"
+      }
+    },
+    {
+      "expectedIndex": 48,
+      "key": "[\"/jpg-compressor\",\"portrait-hq\",\"1B\",1,\"91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f\",1097638,\"JPEG\",[1280,1599]]",
+      "route": "/jpg-compressor",
+      "fixture": "portrait-hq",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "inputBytes": 1097638,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1280,
+        1599
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 48,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 49,
+      "key": "[\"/jpg-compressor\",\"portrait-large\",\"75percent\",1907115,\"3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597\",2542820,\"JPEG\",[2687,3356]]",
+      "route": "/jpg-compressor",
+      "fixture": "portrait-large",
+      "targetName": "75percent",
+      "targetBytes": 1907115,
+      "inputSha256": "3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597",
+      "inputBytes": 2542820,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2687,
+        3356
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 49,
+      "outputBytes": 1845216,
+      "outputSha256": "ab11d4080fa72b70156cd222dbc3ded8681f69f2dc633cf6f6473e46a335278f",
+      "independentOutputReviewIndex": 42,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2687,
+          3356
+        ],
+        "sourceDimensions": [
+          2687,
+          3356
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 1845216,
+        "outputSha256": "ab11d4080fa72b70156cd222dbc3ded8681f69f2dc633cf6f6473e46a335278f"
+      }
+    },
+    {
+      "expectedIndex": 50,
+      "key": "[\"/jpg-compressor\",\"portrait-large\",\"50percent\",1271410,\"3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597\",2542820,\"JPEG\",[2687,3356]]",
+      "route": "/jpg-compressor",
+      "fixture": "portrait-large",
+      "targetName": "50percent",
+      "targetBytes": 1271410,
+      "inputSha256": "3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597",
+      "inputBytes": 2542820,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2687,
+        3356
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 50,
+      "outputBytes": 1163028,
+      "outputSha256": "52d249770b5caccda91ea4da9b58cc0c51cf265c6eaba1e4a86456546c754e2b",
+      "independentOutputReviewIndex": 43,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2687,
+          3356
+        ],
+        "sourceDimensions": [
+          2687,
+          3356
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 1163028,
+        "outputSha256": "52d249770b5caccda91ea4da9b58cc0c51cf265c6eaba1e4a86456546c754e2b"
+      }
+    },
+    {
+      "expectedIndex": 51,
+      "key": "[\"/jpg-compressor\",\"portrait-large\",\"25percent\",635705,\"3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597\",2542820,\"JPEG\",[2687,3356]]",
+      "route": "/jpg-compressor",
+      "fixture": "portrait-large",
+      "targetName": "25percent",
+      "targetBytes": 635705,
+      "inputSha256": "3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597",
+      "inputBytes": 2542820,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2687,
+        3356
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 51,
+      "outputBytes": 634863,
+      "outputSha256": "3fbea4553356746f2ed3042472e2a4b6993bd66770c4ca5c9e88626e8b3802a5",
+      "independentOutputReviewIndex": 44,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2687,
+          3356
+        ],
+        "sourceDimensions": [
+          2687,
+          3356
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 634863,
+        "outputSha256": "3fbea4553356746f2ed3042472e2a4b6993bd66770c4ca5c9e88626e8b3802a5"
+      }
+    },
+    {
+      "expectedIndex": 52,
+      "key": "[\"/jpg-compressor\",\"portrait-large\",\"50KB\",50000,\"3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597\",2542820,\"JPEG\",[2687,3356]]",
+      "route": "/jpg-compressor",
+      "fixture": "portrait-large",
+      "targetName": "50KB",
+      "targetBytes": 50000,
+      "inputSha256": "3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597",
+      "inputBytes": 2542820,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2687,
+        3356
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 52,
+      "outputBytes": 44519,
+      "outputSha256": "9b9a404e1ac3a71215388fbe116b88c5c30fb6c70d54d1c6ac6fe3bf89fe2106",
+      "independentOutputReviewIndex": 45,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2687,
+          3356
+        ],
+        "sourceDimensions": [
+          2687,
+          3356
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 44519,
+        "outputSha256": "9b9a404e1ac3a71215388fbe116b88c5c30fb6c70d54d1c6ac6fe3bf89fe2106"
+      }
+    },
+    {
+      "expectedIndex": 53,
+      "key": "[\"/jpg-compressor\",\"portrait-large\",\"1MB\",1000000,\"3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597\",2542820,\"JPEG\",[2687,3356]]",
+      "route": "/jpg-compressor",
+      "fixture": "portrait-large",
+      "targetName": "1MB",
+      "targetBytes": 1000000,
+      "inputSha256": "3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597",
+      "inputBytes": 2542820,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2687,
+        3356
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 53,
+      "outputBytes": 990846,
+      "outputSha256": "43a004ba352bff44ad957586d2c7e8665c7899c40cd2c79e2003ad29126a53d7",
+      "independentOutputReviewIndex": 46,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2687,
+          3356
+        ],
+        "sourceDimensions": [
+          2687,
+          3356
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 990846,
+        "outputSha256": "43a004ba352bff44ad957586d2c7e8665c7899c40cd2c79e2003ad29126a53d7"
+      }
+    },
+    {
+      "expectedIndex": 54,
+      "key": "[\"/jpg-compressor\",\"portrait-large\",\"above-original\",2543820,\"3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597\",2542820,\"JPEG\",[2687,3356]]",
+      "route": "/jpg-compressor",
+      "fixture": "portrait-large",
+      "targetName": "above-original",
+      "targetBytes": 2543820,
+      "inputSha256": "3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597",
+      "inputBytes": 2542820,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2687,
+        3356
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 54,
+      "outputBytes": 2542820,
+      "outputSha256": "3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597",
+      "independentOutputReviewIndex": 47,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2687,
+          3356
+        ],
+        "sourceDimensions": [
+          2687,
+          3356
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 2542820,
+        "outputSha256": "3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597"
+      }
+    },
+    {
+      "expectedIndex": 55,
+      "key": "[\"/jpg-compressor\",\"portrait-large\",\"1B\",1,\"3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597\",2542820,\"JPEG\",[2687,3356]]",
+      "route": "/jpg-compressor",
+      "fixture": "portrait-large",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597",
+      "inputBytes": 2542820,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2687,
+        3356
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 55,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 56,
+      "key": "[\"/jpg-compressor\",\"landscape-hq\",\"75percent\",1652664,\"f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e\",2203552,\"JPEG\",[2560,1150]]",
+      "route": "/jpg-compressor",
+      "fixture": "landscape-hq",
+      "targetName": "75percent",
+      "targetBytes": 1652664,
+      "inputSha256": "f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e",
+      "inputBytes": 2203552,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2560,
+        1150
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 56,
+      "outputBytes": 1609456,
+      "outputSha256": "613f77c9a132b06be0c9d7547dfebdfc98e6cf26ac22de13347c70df4713939f",
+      "independentOutputReviewIndex": 48,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2560,
+          1150
+        ],
+        "sourceDimensions": [
+          2560,
+          1150
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 1609456,
+        "outputSha256": "613f77c9a132b06be0c9d7547dfebdfc98e6cf26ac22de13347c70df4713939f"
+      }
+    },
+    {
+      "expectedIndex": 57,
+      "key": "[\"/jpg-compressor\",\"landscape-hq\",\"50percent\",1101776,\"f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e\",2203552,\"JPEG\",[2560,1150]]",
+      "route": "/jpg-compressor",
+      "fixture": "landscape-hq",
+      "targetName": "50percent",
+      "targetBytes": 1101776,
+      "inputSha256": "f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e",
+      "inputBytes": 2203552,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2560,
+        1150
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 57,
+      "outputBytes": 1077197,
+      "outputSha256": "2cb630aec36789f9ad74ac0beb54f2c0c4bb081d2c19a0d2be0ee244666f066a",
+      "independentOutputReviewIndex": 49,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2560,
+          1150
+        ],
+        "sourceDimensions": [
+          2560,
+          1150
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 1077197,
+        "outputSha256": "2cb630aec36789f9ad74ac0beb54f2c0c4bb081d2c19a0d2be0ee244666f066a"
+      }
+    },
+    {
+      "expectedIndex": 58,
+      "key": "[\"/jpg-compressor\",\"landscape-hq\",\"25percent\",550888,\"f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e\",2203552,\"JPEG\",[2560,1150]]",
+      "route": "/jpg-compressor",
+      "fixture": "landscape-hq",
+      "targetName": "25percent",
+      "targetBytes": 550888,
+      "inputSha256": "f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e",
+      "inputBytes": 2203552,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2560,
+        1150
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 58,
+      "outputBytes": 537914,
+      "outputSha256": "aee81af2c4cb58c4a46333c5c2b5d2d9ba78b97f314beabf7e8dedd0a70c156d",
+      "independentOutputReviewIndex": 50,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2560,
+          1150
+        ],
+        "sourceDimensions": [
+          2560,
+          1150
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 537914,
+        "outputSha256": "aee81af2c4cb58c4a46333c5c2b5d2d9ba78b97f314beabf7e8dedd0a70c156d"
+      }
+    },
+    {
+      "expectedIndex": 59,
+      "key": "[\"/jpg-compressor\",\"landscape-hq\",\"50KB\",50000,\"f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e\",2203552,\"JPEG\",[2560,1150]]",
+      "route": "/jpg-compressor",
+      "fixture": "landscape-hq",
+      "targetName": "50KB",
+      "targetBytes": 50000,
+      "inputSha256": "f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e",
+      "inputBytes": 2203552,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2560,
+        1150
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 59,
+      "outputBytes": 45570,
+      "outputSha256": "8afa7a0ff225cd0f5f391721849137dd974227649a07f9c2cc80165c234d0f52",
+      "independentOutputReviewIndex": 51,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2560,
+          1150
+        ],
+        "sourceDimensions": [
+          2560,
+          1150
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 45570,
+        "outputSha256": "8afa7a0ff225cd0f5f391721849137dd974227649a07f9c2cc80165c234d0f52"
+      }
+    },
+    {
+      "expectedIndex": 60,
+      "key": "[\"/jpg-compressor\",\"landscape-hq\",\"1MB\",1000000,\"f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e\",2203552,\"JPEG\",[2560,1150]]",
+      "route": "/jpg-compressor",
+      "fixture": "landscape-hq",
+      "targetName": "1MB",
+      "targetBytes": 1000000,
+      "inputSha256": "f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e",
+      "inputBytes": 2203552,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2560,
+        1150
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 60,
+      "outputBytes": 953261,
+      "outputSha256": "cda236e8ccfee43d4112b6c958924d11633cc88e285751b85ebcab661752d6d9",
+      "independentOutputReviewIndex": 52,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2560,
+          1150
+        ],
+        "sourceDimensions": [
+          2560,
+          1150
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 953261,
+        "outputSha256": "cda236e8ccfee43d4112b6c958924d11633cc88e285751b85ebcab661752d6d9"
+      }
+    },
+    {
+      "expectedIndex": 61,
+      "key": "[\"/jpg-compressor\",\"landscape-hq\",\"above-original\",2204552,\"f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e\",2203552,\"JPEG\",[2560,1150]]",
+      "route": "/jpg-compressor",
+      "fixture": "landscape-hq",
+      "targetName": "above-original",
+      "targetBytes": 2204552,
+      "inputSha256": "f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e",
+      "inputBytes": 2203552,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2560,
+        1150
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 61,
+      "outputBytes": 2203552,
+      "outputSha256": "f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e",
+      "independentOutputReviewIndex": 53,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2560,
+          1150
+        ],
+        "sourceDimensions": [
+          2560,
+          1150
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 2203552,
+        "outputSha256": "f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e"
+      }
+    },
+    {
+      "expectedIndex": 62,
+      "key": "[\"/jpg-compressor\",\"landscape-hq\",\"1B\",1,\"f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e\",2203552,\"JPEG\",[2560,1150]]",
+      "route": "/jpg-compressor",
+      "fixture": "landscape-hq",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e",
+      "inputBytes": 2203552,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2560,
+        1150
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 62,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 63,
+      "key": "[\"/jpg-compressor\",\"landscape-optimized\",\"75percent\",306877,\"0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12\",409170,\"JPEG\",[2560,1150]]",
+      "route": "/jpg-compressor",
+      "fixture": "landscape-optimized",
+      "targetName": "75percent",
+      "targetBytes": 306877,
+      "inputSha256": "0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12",
+      "inputBytes": 409170,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2560,
+        1150
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 63,
+      "outputBytes": 301225,
+      "outputSha256": "29d21baeb3f7c49d628a8168077d8671c61bb5e69de4b08e83ab3d6ef61da0c2",
+      "independentOutputReviewIndex": 54,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2560,
+          1150
+        ],
+        "sourceDimensions": [
+          2560,
+          1150
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 301225,
+        "outputSha256": "29d21baeb3f7c49d628a8168077d8671c61bb5e69de4b08e83ab3d6ef61da0c2"
+      }
+    },
+    {
+      "expectedIndex": 64,
+      "key": "[\"/jpg-compressor\",\"landscape-optimized\",\"50percent\",204585,\"0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12\",409170,\"JPEG\",[2560,1150]]",
+      "route": "/jpg-compressor",
+      "fixture": "landscape-optimized",
+      "targetName": "50percent",
+      "targetBytes": 204585,
+      "inputSha256": "0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12",
+      "inputBytes": 409170,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2560,
+        1150
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 64,
+      "outputBytes": 201532,
+      "outputSha256": "fbd8247007a896b08abf367ac28c8a59313f5340c3b1abca8dc200bb5414adca",
+      "independentOutputReviewIndex": 55,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2560,
+          1150
+        ],
+        "sourceDimensions": [
+          2560,
+          1150
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 201532,
+        "outputSha256": "fbd8247007a896b08abf367ac28c8a59313f5340c3b1abca8dc200bb5414adca"
+      }
+    },
+    {
+      "expectedIndex": 65,
+      "key": "[\"/jpg-compressor\",\"landscape-optimized\",\"25percent\",102292,\"0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12\",409170,\"JPEG\",[2560,1150]]",
+      "route": "/jpg-compressor",
+      "fixture": "landscape-optimized",
+      "targetName": "25percent",
+      "targetBytes": 102292,
+      "inputSha256": "0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12",
+      "inputBytes": 409170,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2560,
+        1150
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 65,
+      "outputBytes": 99857,
+      "outputSha256": "20c21ca9f9a2a274cd8fb82617cfd59fa6e9fc432bc27e130dff998cdf4a8640",
+      "independentOutputReviewIndex": 56,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2560,
+          1150
+        ],
+        "sourceDimensions": [
+          2560,
+          1150
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 99857,
+        "outputSha256": "20c21ca9f9a2a274cd8fb82617cfd59fa6e9fc432bc27e130dff998cdf4a8640"
+      }
+    },
+    {
+      "expectedIndex": 66,
+      "key": "[\"/jpg-compressor\",\"landscape-optimized\",\"50KB\",50000,\"0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12\",409170,\"JPEG\",[2560,1150]]",
+      "route": "/jpg-compressor",
+      "fixture": "landscape-optimized",
+      "targetName": "50KB",
+      "targetBytes": 50000,
+      "inputSha256": "0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12",
+      "inputBytes": 409170,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2560,
+        1150
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 66,
+      "outputBytes": 45990,
+      "outputSha256": "9425550a56c974d6560d836d52e11b2b2fe8671758150922bc4d7786e3e3cba3",
+      "independentOutputReviewIndex": 57,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2560,
+          1150
+        ],
+        "sourceDimensions": [
+          2560,
+          1150
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 45990,
+        "outputSha256": "9425550a56c974d6560d836d52e11b2b2fe8671758150922bc4d7786e3e3cba3"
+      }
+    },
+    {
+      "expectedIndex": 67,
+      "key": "[\"/jpg-compressor\",\"landscape-optimized\",\"1MB\",1000000,\"0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12\",409170,\"JPEG\",[2560,1150]]",
+      "route": "/jpg-compressor",
+      "fixture": "landscape-optimized",
+      "targetName": "1MB",
+      "targetBytes": 1000000,
+      "inputSha256": "0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12",
+      "inputBytes": 409170,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2560,
+        1150
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 67,
+      "outputBytes": 409170,
+      "outputSha256": "0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12",
+      "independentOutputReviewIndex": 58,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2560,
+          1150
+        ],
+        "sourceDimensions": [
+          2560,
+          1150
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 409170,
+        "outputSha256": "0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12"
+      }
+    },
+    {
+      "expectedIndex": 68,
+      "key": "[\"/jpg-compressor\",\"landscape-optimized\",\"above-original\",410170,\"0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12\",409170,\"JPEG\",[2560,1150]]",
+      "route": "/jpg-compressor",
+      "fixture": "landscape-optimized",
+      "targetName": "above-original",
+      "targetBytes": 410170,
+      "inputSha256": "0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12",
+      "inputBytes": 409170,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2560,
+        1150
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 68,
+      "outputBytes": 409170,
+      "outputSha256": "0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12",
+      "independentOutputReviewIndex": 59,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          2560,
+          1150
+        ],
+        "sourceDimensions": [
+          2560,
+          1150
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 409170,
+        "outputSha256": "0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12"
+      }
+    },
+    {
+      "expectedIndex": 69,
+      "key": "[\"/jpg-compressor\",\"landscape-optimized\",\"1B\",1,\"0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12\",409170,\"JPEG\",[2560,1150]]",
+      "route": "/jpg-compressor",
+      "fixture": "landscape-optimized",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12",
+      "inputBytes": 409170,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        2560,
+        1150
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 69,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 70,
+      "key": "[\"/png-compressor\",\"landscape-photo\",\"75percent\",1025382,\"3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc\",1367176,\"PNG\",[1280,575]]",
+      "route": "/png-compressor",
+      "fixture": "landscape-photo",
+      "targetName": "75percent",
+      "targetBytes": 1025382,
+      "inputSha256": "3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc",
+      "inputBytes": 1367176,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1280,
+        575
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 70,
+      "outputBytes": 430619,
+      "outputSha256": "9750566e2d511f3a8bfcb9ad745e2c6d239d58272782b7c4a985148005a4a5eb",
+      "independentOutputReviewIndex": 60,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1280,
+          575
+        ],
+        "sourceDimensions": [
+          1280,
+          575
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 430619,
+        "outputSha256": "9750566e2d511f3a8bfcb9ad745e2c6d239d58272782b7c4a985148005a4a5eb"
+      }
+    },
+    {
+      "expectedIndex": 71,
+      "key": "[\"/png-compressor\",\"landscape-photo\",\"50percent\",683588,\"3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc\",1367176,\"PNG\",[1280,575]]",
+      "route": "/png-compressor",
+      "fixture": "landscape-photo",
+      "targetName": "50percent",
+      "targetBytes": 683588,
+      "inputSha256": "3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc",
+      "inputBytes": 1367176,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1280,
+        575
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 71,
+      "outputBytes": 430619,
+      "outputSha256": "9750566e2d511f3a8bfcb9ad745e2c6d239d58272782b7c4a985148005a4a5eb",
+      "independentOutputReviewIndex": 61,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1280,
+          575
+        ],
+        "sourceDimensions": [
+          1280,
+          575
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 430619,
+        "outputSha256": "9750566e2d511f3a8bfcb9ad745e2c6d239d58272782b7c4a985148005a4a5eb"
+      }
+    },
+    {
+      "expectedIndex": 72,
+      "key": "[\"/png-compressor\",\"landscape-photo\",\"25percent\",341794,\"3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc\",1367176,\"PNG\",[1280,575]]",
+      "route": "/png-compressor",
+      "fixture": "landscape-photo",
+      "targetName": "25percent",
+      "targetBytes": 341794,
+      "inputSha256": "3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc",
+      "inputBytes": 1367176,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1280,
+        575
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 72,
+      "outputBytes": 334474,
+      "outputSha256": "5145b62dfe7146422b19b09636e5266beb5097e37246c9092e78ddb504a4b2cb",
+      "independentOutputReviewIndex": 62,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1280,
+          575
+        ],
+        "sourceDimensions": [
+          1280,
+          575
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 334474,
+        "outputSha256": "5145b62dfe7146422b19b09636e5266beb5097e37246c9092e78ddb504a4b2cb"
+      }
+    },
+    {
+      "expectedIndex": 73,
+      "key": "[\"/png-compressor\",\"landscape-photo\",\"50KB\",50000,\"3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc\",1367176,\"PNG\",[1280,575]]",
+      "route": "/png-compressor",
+      "fixture": "landscape-photo",
+      "targetName": "50KB",
+      "targetBytes": 50000,
+      "inputSha256": "3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc",
+      "inputBytes": 1367176,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1280,
+        575
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 73,
+      "outputBytes": 28440,
+      "outputSha256": "cddab5b27fa66f9ff6fb4c39533c1f478a0858a03af454f426659fc00c98136b",
+      "independentOutputReviewIndex": 63,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1280,
+          575
+        ],
+        "sourceDimensions": [
+          1280,
+          575
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 28440,
+        "outputSha256": "cddab5b27fa66f9ff6fb4c39533c1f478a0858a03af454f426659fc00c98136b"
+      }
+    },
+    {
+      "expectedIndex": 74,
+      "key": "[\"/png-compressor\",\"landscape-photo\",\"1MB\",1000000,\"3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc\",1367176,\"PNG\",[1280,575]]",
+      "route": "/png-compressor",
+      "fixture": "landscape-photo",
+      "targetName": "1MB",
+      "targetBytes": 1000000,
+      "inputSha256": "3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc",
+      "inputBytes": 1367176,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1280,
+        575
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 74,
+      "outputBytes": 430619,
+      "outputSha256": "9750566e2d511f3a8bfcb9ad745e2c6d239d58272782b7c4a985148005a4a5eb",
+      "independentOutputReviewIndex": 64,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1280,
+          575
+        ],
+        "sourceDimensions": [
+          1280,
+          575
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 430619,
+        "outputSha256": "9750566e2d511f3a8bfcb9ad745e2c6d239d58272782b7c4a985148005a4a5eb"
+      }
+    },
+    {
+      "expectedIndex": 75,
+      "key": "[\"/png-compressor\",\"landscape-photo\",\"above-original\",1368176,\"3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc\",1367176,\"PNG\",[1280,575]]",
+      "route": "/png-compressor",
+      "fixture": "landscape-photo",
+      "targetName": "above-original",
+      "targetBytes": 1368176,
+      "inputSha256": "3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc",
+      "inputBytes": 1367176,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1280,
+        575
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 75,
+      "outputBytes": 1367176,
+      "outputSha256": "3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc",
+      "independentOutputReviewIndex": 65,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1280,
+          575
+        ],
+        "sourceDimensions": [
+          1280,
+          575
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 1367176,
+        "outputSha256": "3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc"
+      }
+    },
+    {
+      "expectedIndex": 76,
+      "key": "[\"/png-compressor\",\"landscape-photo\",\"1B\",1,\"3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc\",1367176,\"PNG\",[1280,575]]",
+      "route": "/png-compressor",
+      "fixture": "landscape-photo",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc",
+      "inputBytes": 1367176,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1280,
+        575
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 76,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 77,
+      "key": "[\"/webp-compressor\",\"landscape-hq-webp\",\"75percent\",271654,\"15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e\",362206,\"WEBP\",[1280,575]]",
+      "route": "/webp-compressor",
+      "fixture": "landscape-hq-webp",
+      "targetName": "75percent",
+      "targetBytes": 271654,
+      "inputSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e",
+      "inputBytes": 362206,
+      "inputFormat": "WEBP",
+      "expectedDisplayDimensions": [
+        1280,
+        575
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 77,
+      "outputBytes": 249004,
+      "outputSha256": "f773e2c2e46a418d911aa73b8968bb08eeea11d3fa62a3c5fa5193d7b1c5a75e",
+      "independentOutputReviewIndex": 66,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "WEBP",
+        "dimensions": [
+          1280,
+          575
+        ],
+        "sourceDimensions": [
+          1280,
+          575
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 249004,
+        "outputSha256": "f773e2c2e46a418d911aa73b8968bb08eeea11d3fa62a3c5fa5193d7b1c5a75e"
+      }
+    },
+    {
+      "expectedIndex": 78,
+      "key": "[\"/webp-compressor\",\"landscape-hq-webp\",\"50percent\",181103,\"15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e\",362206,\"WEBP\",[1280,575]]",
+      "route": "/webp-compressor",
+      "fixture": "landscape-hq-webp",
+      "targetName": "50percent",
+      "targetBytes": 181103,
+      "inputSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e",
+      "inputBytes": 362206,
+      "inputFormat": "WEBP",
+      "expectedDisplayDimensions": [
+        1280,
+        575
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 78,
+      "outputBytes": 179500,
+      "outputSha256": "e070633e7bd7ad8e38d91a08c629a22d598c260045fbc83f2897c7c59273818f",
+      "independentOutputReviewIndex": 67,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "WEBP",
+        "dimensions": [
+          1280,
+          575
+        ],
+        "sourceDimensions": [
+          1280,
+          575
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 179500,
+        "outputSha256": "e070633e7bd7ad8e38d91a08c629a22d598c260045fbc83f2897c7c59273818f"
+      }
+    },
+    {
+      "expectedIndex": 79,
+      "key": "[\"/webp-compressor\",\"landscape-hq-webp\",\"25percent\",90551,\"15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e\",362206,\"WEBP\",[1280,575]]",
+      "route": "/webp-compressor",
+      "fixture": "landscape-hq-webp",
+      "targetName": "25percent",
+      "targetBytes": 90551,
+      "inputSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e",
+      "inputBytes": 362206,
+      "inputFormat": "WEBP",
+      "expectedDisplayDimensions": [
+        1280,
+        575
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 79,
+      "outputBytes": 90238,
+      "outputSha256": "e317510cb2eba8f39b6c84a525870919650e452e489a336dadb350b36c733058",
+      "independentOutputReviewIndex": 68,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "WEBP",
+        "dimensions": [
+          1280,
+          575
+        ],
+        "sourceDimensions": [
+          1280,
+          575
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 90238,
+        "outputSha256": "e317510cb2eba8f39b6c84a525870919650e452e489a336dadb350b36c733058"
+      }
+    },
+    {
+      "expectedIndex": 80,
+      "key": "[\"/webp-compressor\",\"landscape-hq-webp\",\"50KB\",50000,\"15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e\",362206,\"WEBP\",[1280,575]]",
+      "route": "/webp-compressor",
+      "fixture": "landscape-hq-webp",
+      "targetName": "50KB",
+      "targetBytes": 50000,
+      "inputSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e",
+      "inputBytes": 362206,
+      "inputFormat": "WEBP",
+      "expectedDisplayDimensions": [
+        1280,
+        575
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 80,
+      "outputBytes": 49404,
+      "outputSha256": "98a3c1061560d262e336e7bb9a6e038879efe66b1e5ebe6dbfb181396e2fe889",
+      "independentOutputReviewIndex": 69,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "WEBP",
+        "dimensions": [
+          1280,
+          575
+        ],
+        "sourceDimensions": [
+          1280,
+          575
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 49404,
+        "outputSha256": "98a3c1061560d262e336e7bb9a6e038879efe66b1e5ebe6dbfb181396e2fe889"
+      }
+    },
+    {
+      "expectedIndex": 81,
+      "key": "[\"/webp-compressor\",\"landscape-hq-webp\",\"1MB\",1000000,\"15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e\",362206,\"WEBP\",[1280,575]]",
+      "route": "/webp-compressor",
+      "fixture": "landscape-hq-webp",
+      "targetName": "1MB",
+      "targetBytes": 1000000,
+      "inputSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e",
+      "inputBytes": 362206,
+      "inputFormat": "WEBP",
+      "expectedDisplayDimensions": [
+        1280,
+        575
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 81,
+      "outputBytes": 362206,
+      "outputSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e",
+      "independentOutputReviewIndex": 70,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "WEBP",
+        "dimensions": [
+          1280,
+          575
+        ],
+        "sourceDimensions": [
+          1280,
+          575
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 362206,
+        "outputSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e"
+      }
+    },
+    {
+      "expectedIndex": 82,
+      "key": "[\"/webp-compressor\",\"landscape-hq-webp\",\"above-original\",363206,\"15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e\",362206,\"WEBP\",[1280,575]]",
+      "route": "/webp-compressor",
+      "fixture": "landscape-hq-webp",
+      "targetName": "above-original",
+      "targetBytes": 363206,
+      "inputSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e",
+      "inputBytes": 362206,
+      "inputFormat": "WEBP",
+      "expectedDisplayDimensions": [
+        1280,
+        575
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 82,
+      "outputBytes": 362206,
+      "outputSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e",
+      "independentOutputReviewIndex": 71,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "WEBP",
+        "dimensions": [
+          1280,
+          575
+        ],
+        "sourceDimensions": [
+          1280,
+          575
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 362206,
+        "outputSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e"
+      }
+    },
+    {
+      "expectedIndex": 83,
+      "key": "[\"/webp-compressor\",\"landscape-hq-webp\",\"1B\",1,\"15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e\",362206,\"WEBP\",[1280,575]]",
+      "route": "/webp-compressor",
+      "fixture": "landscape-hq-webp",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e",
+      "inputBytes": 362206,
+      "inputFormat": "WEBP",
+      "expectedDisplayDimensions": [
+        1280,
+        575
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 83,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 84,
+      "key": "[\"/jpg-compressor\",\"orientation-6\",\"75percent\",254131,\"0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324\",338842,\"JPEG\",[1200,900]]",
+      "route": "/jpg-compressor",
+      "fixture": "orientation-6",
+      "targetName": "75percent",
+      "targetBytes": 254131,
+      "inputSha256": "0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324",
+      "inputBytes": 338842,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1200,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 84,
+      "outputBytes": 252383,
+      "outputSha256": "52d4eee9ea1cbb590a738574dc721066e5c1b4d1cf5d5aff2c313210b97da018",
+      "independentOutputReviewIndex": 72,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1200,
+          900
+        ],
+        "sourceDimensions": [
+          1200,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 252383,
+        "outputSha256": "52d4eee9ea1cbb590a738574dc721066e5c1b4d1cf5d5aff2c313210b97da018"
+      }
+    },
+    {
+      "expectedIndex": 85,
+      "key": "[\"/jpg-compressor\",\"orientation-6\",\"50percent\",169421,\"0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324\",338842,\"JPEG\",[1200,900]]",
+      "route": "/jpg-compressor",
+      "fixture": "orientation-6",
+      "targetName": "50percent",
+      "targetBytes": 169421,
+      "inputSha256": "0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324",
+      "inputBytes": 338842,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1200,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 85,
+      "outputBytes": 158475,
+      "outputSha256": "7415234a2140ce451339162dc829d9b8bbc04c1d45e12405bac237789502242a",
+      "independentOutputReviewIndex": 73,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1200,
+          900
+        ],
+        "sourceDimensions": [
+          1200,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 158475,
+        "outputSha256": "7415234a2140ce451339162dc829d9b8bbc04c1d45e12405bac237789502242a"
+      }
+    },
+    {
+      "expectedIndex": 86,
+      "key": "[\"/jpg-compressor\",\"orientation-6\",\"25percent\",84710,\"0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324\",338842,\"JPEG\",[1200,900]]",
+      "route": "/jpg-compressor",
+      "fixture": "orientation-6",
+      "targetName": "25percent",
+      "targetBytes": 84710,
+      "inputSha256": "0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324",
+      "inputBytes": 338842,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1200,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 86,
+      "outputBytes": 81707,
+      "outputSha256": "0d5ff25fe5525d982b90cc04873255d2faeafe489d20f5a03a7956e1661d8618",
+      "independentOutputReviewIndex": 74,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1200,
+          900
+        ],
+        "sourceDimensions": [
+          1200,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 81707,
+        "outputSha256": "0d5ff25fe5525d982b90cc04873255d2faeafe489d20f5a03a7956e1661d8618"
+      }
+    },
+    {
+      "expectedIndex": 87,
+      "key": "[\"/jpg-compressor\",\"orientation-6\",\"50KB\",50000,\"0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324\",338842,\"JPEG\",[1200,900]]",
+      "route": "/jpg-compressor",
+      "fixture": "orientation-6",
+      "targetName": "50KB",
+      "targetBytes": 50000,
+      "inputSha256": "0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324",
+      "inputBytes": 338842,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1200,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 87,
+      "outputBytes": 49643,
+      "outputSha256": "55dd29240e146319e6f54f0b5d4ea5828bb3948a6adfd6a37519f3f787b5dcfb",
+      "independentOutputReviewIndex": 75,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1200,
+          900
+        ],
+        "sourceDimensions": [
+          1200,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 49643,
+        "outputSha256": "55dd29240e146319e6f54f0b5d4ea5828bb3948a6adfd6a37519f3f787b5dcfb"
+      }
+    },
+    {
+      "expectedIndex": 88,
+      "key": "[\"/jpg-compressor\",\"orientation-6\",\"1MB\",1000000,\"0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324\",338842,\"JPEG\",[1200,900]]",
+      "route": "/jpg-compressor",
+      "fixture": "orientation-6",
+      "targetName": "1MB",
+      "targetBytes": 1000000,
+      "inputSha256": "0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324",
+      "inputBytes": 338842,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1200,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 88,
+      "outputBytes": 338842,
+      "outputSha256": "0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324",
+      "independentOutputReviewIndex": 76,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1200,
+          900
+        ],
+        "sourceDimensions": [
+          1200,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 338842,
+        "outputSha256": "0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324"
+      }
+    },
+    {
+      "expectedIndex": 89,
+      "key": "[\"/jpg-compressor\",\"orientation-6\",\"above-original\",339842,\"0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324\",338842,\"JPEG\",[1200,900]]",
+      "route": "/jpg-compressor",
+      "fixture": "orientation-6",
+      "targetName": "above-original",
+      "targetBytes": 339842,
+      "inputSha256": "0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324",
+      "inputBytes": 338842,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1200,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 89,
+      "outputBytes": 338842,
+      "outputSha256": "0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324",
+      "independentOutputReviewIndex": 77,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1200,
+          900
+        ],
+        "sourceDimensions": [
+          1200,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 338842,
+        "outputSha256": "0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324"
+      }
+    },
+    {
+      "expectedIndex": 90,
+      "key": "[\"/jpg-compressor\",\"orientation-6\",\"1B\",1,\"0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324\",338842,\"JPEG\",[1200,900]]",
+      "route": "/jpg-compressor",
+      "fixture": "orientation-6",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324",
+      "inputBytes": 338842,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1200,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 90,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 91,
+      "key": "[\"/png-compressor\",\"profiled-srgb\",\"75percent\",100743,\"0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b\",134325,\"PNG\",[960,600]]",
+      "route": "/png-compressor",
+      "fixture": "profiled-srgb",
+      "targetName": "75percent",
+      "targetBytes": 100743,
+      "inputSha256": "0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b",
+      "inputBytes": 134325,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        960,
+        600
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 91,
+      "outputBytes": 46500,
+      "outputSha256": "e52545f74c72940dfb362894e8d14c7c616951c837417a8bab4bea6e76800562",
+      "independentOutputReviewIndex": 78,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          960,
+          600
+        ],
+        "sourceDimensions": [
+          960,
+          600
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 46500,
+        "outputSha256": "e52545f74c72940dfb362894e8d14c7c616951c837417a8bab4bea6e76800562"
+      }
+    },
+    {
+      "expectedIndex": 92,
+      "key": "[\"/png-compressor\",\"profiled-srgb\",\"50percent\",67162,\"0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b\",134325,\"PNG\",[960,600]]",
+      "route": "/png-compressor",
+      "fixture": "profiled-srgb",
+      "targetName": "50percent",
+      "targetBytes": 67162,
+      "inputSha256": "0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b",
+      "inputBytes": 134325,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        960,
+        600
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 92,
+      "outputBytes": 46500,
+      "outputSha256": "e52545f74c72940dfb362894e8d14c7c616951c837417a8bab4bea6e76800562",
+      "independentOutputReviewIndex": 79,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          960,
+          600
+        ],
+        "sourceDimensions": [
+          960,
+          600
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 46500,
+        "outputSha256": "e52545f74c72940dfb362894e8d14c7c616951c837417a8bab4bea6e76800562"
+      }
+    },
+    {
+      "expectedIndex": 93,
+      "key": "[\"/png-compressor\",\"profiled-srgb\",\"25percent\",33581,\"0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b\",134325,\"PNG\",[960,600]]",
+      "route": "/png-compressor",
+      "fixture": "profiled-srgb",
+      "targetName": "25percent",
+      "targetBytes": 33581,
+      "inputSha256": "0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b",
+      "inputBytes": 134325,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        960,
+        600
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 93,
+      "outputBytes": 31430,
+      "outputSha256": "e8cdbadcc8e8a336d5c24802306e68b6242ae27ea99ea93d12d50e729d80c1d4",
+      "independentOutputReviewIndex": 80,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          960,
+          600
+        ],
+        "sourceDimensions": [
+          960,
+          600
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 31430,
+        "outputSha256": "e8cdbadcc8e8a336d5c24802306e68b6242ae27ea99ea93d12d50e729d80c1d4"
+      }
+    },
+    {
+      "expectedIndex": 94,
+      "key": "[\"/png-compressor\",\"profiled-srgb\",\"50KB\",50000,\"0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b\",134325,\"PNG\",[960,600]]",
+      "route": "/png-compressor",
+      "fixture": "profiled-srgb",
+      "targetName": "50KB",
+      "targetBytes": 50000,
+      "inputSha256": "0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b",
+      "inputBytes": 134325,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        960,
+        600
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 94,
+      "outputBytes": 46500,
+      "outputSha256": "e52545f74c72940dfb362894e8d14c7c616951c837417a8bab4bea6e76800562",
+      "independentOutputReviewIndex": 81,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          960,
+          600
+        ],
+        "sourceDimensions": [
+          960,
+          600
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 46500,
+        "outputSha256": "e52545f74c72940dfb362894e8d14c7c616951c837417a8bab4bea6e76800562"
+      }
+    },
+    {
+      "expectedIndex": 95,
+      "key": "[\"/png-compressor\",\"profiled-srgb\",\"1MB\",1000000,\"0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b\",134325,\"PNG\",[960,600]]",
+      "route": "/png-compressor",
+      "fixture": "profiled-srgb",
+      "targetName": "1MB",
+      "targetBytes": 1000000,
+      "inputSha256": "0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b",
+      "inputBytes": 134325,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        960,
+        600
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 95,
+      "outputBytes": 134325,
+      "outputSha256": "0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b",
+      "independentOutputReviewIndex": 82,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          960,
+          600
+        ],
+        "sourceDimensions": [
+          960,
+          600
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 134325,
+        "outputSha256": "0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b"
+      }
+    },
+    {
+      "expectedIndex": 96,
+      "key": "[\"/png-compressor\",\"profiled-srgb\",\"above-original\",135325,\"0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b\",134325,\"PNG\",[960,600]]",
+      "route": "/png-compressor",
+      "fixture": "profiled-srgb",
+      "targetName": "above-original",
+      "targetBytes": 135325,
+      "inputSha256": "0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b",
+      "inputBytes": 134325,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        960,
+        600
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 96,
+      "outputBytes": 134325,
+      "outputSha256": "0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b",
+      "independentOutputReviewIndex": 83,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          960,
+          600
+        ],
+        "sourceDimensions": [
+          960,
+          600
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 134325,
+        "outputSha256": "0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b"
+      }
+    },
+    {
+      "expectedIndex": 97,
+      "key": "[\"/png-compressor\",\"profiled-srgb\",\"1B\",1,\"0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b\",134325,\"PNG\",[960,600]]",
+      "route": "/png-compressor",
+      "fixture": "profiled-srgb",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b",
+      "inputBytes": 134325,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        960,
+        600
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 97,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 98,
+      "key": "[\"/png-compressor\",\"precision-16\",\"75percent\",6060,\"f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e\",8080,\"PNG\",[512,256]]",
+      "route": "/png-compressor",
+      "fixture": "precision-16",
+      "targetName": "75percent",
+      "targetBytes": 6060,
+      "inputSha256": "f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e",
+      "inputBytes": 8080,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        512,
+        256
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 98,
+      "outputBytes": 1652,
+      "outputSha256": "f811e56c2959ebc277bbbe2f0b1525ae51bfc7f375dfa0895cecbbb1168831e7",
+      "independentOutputReviewIndex": 84,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          512,
+          256
+        ],
+        "sourceDimensions": [
+          512,
+          256
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": true,
+        "pixelsExact": true,
+        "outputBytes": 1652,
+        "outputSha256": "f811e56c2959ebc277bbbe2f0b1525ae51bfc7f375dfa0895cecbbb1168831e7"
+      }
+    },
+    {
+      "expectedIndex": 99,
+      "key": "[\"/png-compressor\",\"precision-16\",\"50percent\",4040,\"f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e\",8080,\"PNG\",[512,256]]",
+      "route": "/png-compressor",
+      "fixture": "precision-16",
+      "targetName": "50percent",
+      "targetBytes": 4040,
+      "inputSha256": "f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e",
+      "inputBytes": 8080,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        512,
+        256
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 99,
+      "outputBytes": 1652,
+      "outputSha256": "f811e56c2959ebc277bbbe2f0b1525ae51bfc7f375dfa0895cecbbb1168831e7",
+      "independentOutputReviewIndex": 85,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          512,
+          256
+        ],
+        "sourceDimensions": [
+          512,
+          256
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": true,
+        "pixelsExact": true,
+        "outputBytes": 1652,
+        "outputSha256": "f811e56c2959ebc277bbbe2f0b1525ae51bfc7f375dfa0895cecbbb1168831e7"
+      }
+    },
+    {
+      "expectedIndex": 100,
+      "key": "[\"/png-compressor\",\"precision-16\",\"25percent\",2020,\"f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e\",8080,\"PNG\",[512,256]]",
+      "route": "/png-compressor",
+      "fixture": "precision-16",
+      "targetName": "25percent",
+      "targetBytes": 2020,
+      "inputSha256": "f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e",
+      "inputBytes": 8080,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        512,
+        256
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 100,
+      "outputBytes": 1652,
+      "outputSha256": "f811e56c2959ebc277bbbe2f0b1525ae51bfc7f375dfa0895cecbbb1168831e7",
+      "independentOutputReviewIndex": 86,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          512,
+          256
+        ],
+        "sourceDimensions": [
+          512,
+          256
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": true,
+        "pixelsExact": true,
+        "outputBytes": 1652,
+        "outputSha256": "f811e56c2959ebc277bbbe2f0b1525ae51bfc7f375dfa0895cecbbb1168831e7"
+      }
+    },
+    {
+      "expectedIndex": 101,
+      "key": "[\"/png-compressor\",\"precision-16\",\"50KB\",50000,\"f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e\",8080,\"PNG\",[512,256]]",
+      "route": "/png-compressor",
+      "fixture": "precision-16",
+      "targetName": "50KB",
+      "targetBytes": 50000,
+      "inputSha256": "f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e",
+      "inputBytes": 8080,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        512,
+        256
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 101,
+      "outputBytes": 8080,
+      "outputSha256": "f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e",
+      "independentOutputReviewIndex": 87,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          512,
+          256
+        ],
+        "sourceDimensions": [
+          512,
+          256
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": true,
+        "pixelsExact": true,
+        "outputBytes": 8080,
+        "outputSha256": "f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e"
+      }
+    },
+    {
+      "expectedIndex": 102,
+      "key": "[\"/png-compressor\",\"precision-16\",\"1MB\",1000000,\"f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e\",8080,\"PNG\",[512,256]]",
+      "route": "/png-compressor",
+      "fixture": "precision-16",
+      "targetName": "1MB",
+      "targetBytes": 1000000,
+      "inputSha256": "f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e",
+      "inputBytes": 8080,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        512,
+        256
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 102,
+      "outputBytes": 8080,
+      "outputSha256": "f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e",
+      "independentOutputReviewIndex": 88,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          512,
+          256
+        ],
+        "sourceDimensions": [
+          512,
+          256
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": true,
+        "pixelsExact": true,
+        "outputBytes": 8080,
+        "outputSha256": "f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e"
+      }
+    },
+    {
+      "expectedIndex": 103,
+      "key": "[\"/png-compressor\",\"precision-16\",\"above-original\",9080,\"f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e\",8080,\"PNG\",[512,256]]",
+      "route": "/png-compressor",
+      "fixture": "precision-16",
+      "targetName": "above-original",
+      "targetBytes": 9080,
+      "inputSha256": "f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e",
+      "inputBytes": 8080,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        512,
+        256
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 103,
+      "outputBytes": 8080,
+      "outputSha256": "f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e",
+      "independentOutputReviewIndex": 89,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          512,
+          256
+        ],
+        "sourceDimensions": [
+          512,
+          256
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": true,
+        "pixelsExact": true,
+        "outputBytes": 8080,
+        "outputSha256": "f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e"
+      }
+    },
+    {
+      "expectedIndex": 104,
+      "key": "[\"/png-compressor\",\"precision-16\",\"1B\",1,\"f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e\",8080,\"PNG\",[512,256]]",
+      "route": "/png-compressor",
+      "fixture": "precision-16",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e",
+      "inputBytes": 8080,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        512,
+        256
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 104,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 105,
+      "key": "[\"/png-compressor\",\"precision-16-large\",\"75percent\",503280,\"42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f\",671040,\"PNG\",[4000,1200]]",
+      "route": "/png-compressor",
+      "fixture": "precision-16-large",
+      "targetName": "75percent",
+      "targetBytes": 503280,
+      "inputSha256": "42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f",
+      "inputBytes": 671040,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        4000,
+        1200
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 105,
+      "outputBytes": 177556,
+      "outputSha256": "bb5e2ddd939f0057215c1fce0365132bab621da4429c531eff748ccd7c5841d3",
+      "independentOutputReviewIndex": 90,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          4000,
+          1200
+        ],
+        "sourceDimensions": [
+          4000,
+          1200
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": true,
+        "pixelsExact": true,
+        "outputBytes": 177556,
+        "outputSha256": "bb5e2ddd939f0057215c1fce0365132bab621da4429c531eff748ccd7c5841d3"
+      }
+    },
+    {
+      "expectedIndex": 106,
+      "key": "[\"/png-compressor\",\"precision-16-large\",\"50percent\",335520,\"42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f\",671040,\"PNG\",[4000,1200]]",
+      "route": "/png-compressor",
+      "fixture": "precision-16-large",
+      "targetName": "50percent",
+      "targetBytes": 335520,
+      "inputSha256": "42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f",
+      "inputBytes": 671040,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        4000,
+        1200
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 106,
+      "outputBytes": 177556,
+      "outputSha256": "bb5e2ddd939f0057215c1fce0365132bab621da4429c531eff748ccd7c5841d3",
+      "independentOutputReviewIndex": 91,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          4000,
+          1200
+        ],
+        "sourceDimensions": [
+          4000,
+          1200
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": true,
+        "pixelsExact": true,
+        "outputBytes": 177556,
+        "outputSha256": "bb5e2ddd939f0057215c1fce0365132bab621da4429c531eff748ccd7c5841d3"
+      }
+    },
+    {
+      "expectedIndex": 107,
+      "key": "[\"/png-compressor\",\"precision-16-large\",\"25percent\",167760,\"42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f\",671040,\"PNG\",[4000,1200]]",
+      "route": "/png-compressor",
+      "fixture": "precision-16-large",
+      "targetName": "25percent",
+      "targetBytes": 167760,
+      "inputSha256": "42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f",
+      "inputBytes": 671040,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        4000,
+        1200
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 107,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 108,
+      "key": "[\"/png-compressor\",\"precision-16-large\",\"50KB\",50000,\"42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f\",671040,\"PNG\",[4000,1200]]",
+      "route": "/png-compressor",
+      "fixture": "precision-16-large",
+      "targetName": "50KB",
+      "targetBytes": 50000,
+      "inputSha256": "42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f",
+      "inputBytes": 671040,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        4000,
+        1200
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 108,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 109,
+      "key": "[\"/png-compressor\",\"precision-16-large\",\"1MB\",1000000,\"42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f\",671040,\"PNG\",[4000,1200]]",
+      "route": "/png-compressor",
+      "fixture": "precision-16-large",
+      "targetName": "1MB",
+      "targetBytes": 1000000,
+      "inputSha256": "42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f",
+      "inputBytes": 671040,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        4000,
+        1200
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/followup-1/exact-failed-case-1/report.json",
+      "sourceReportSha256": "1825b47d2e33c5fac98fabd3a9bf860c9010b774651693c21dab323701ec22b2",
+      "sourceCaseIndex": 0,
+      "outputBytes": 671040,
+      "outputSha256": "42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f",
+      "independentOutputReviewIndex": 93,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          4000,
+          1200
+        ],
+        "sourceDimensions": [
+          4000,
+          1200
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": true,
+        "pixelsExact": true,
+        "outputBytes": 671040,
+        "outputSha256": "42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f"
+      }
+    },
+    {
+      "expectedIndex": 110,
+      "key": "[\"/png-compressor\",\"precision-16-large\",\"above-original\",672040,\"42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f\",671040,\"PNG\",[4000,1200]]",
+      "route": "/png-compressor",
+      "fixture": "precision-16-large",
+      "targetName": "above-original",
+      "targetBytes": 672040,
+      "inputSha256": "42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f",
+      "inputBytes": 671040,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        4000,
+        1200
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 110,
+      "outputBytes": 671040,
+      "outputSha256": "42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f",
+      "independentOutputReviewIndex": 92,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          4000,
+          1200
+        ],
+        "sourceDimensions": [
+          4000,
+          1200
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": true,
+        "pixelsExact": true,
+        "outputBytes": 671040,
+        "outputSha256": "42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f"
+      }
+    },
+    {
+      "expectedIndex": 111,
+      "key": "[\"/png-compressor\",\"precision-16-large\",\"1B\",1,\"42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f\",671040,\"PNG\",[4000,1200]]",
+      "route": "/png-compressor",
+      "fixture": "precision-16-large",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "42e5abe66009abd57f69e6606df8faea1acd32fdcfe989980c97ae6e075e598f",
+      "inputBytes": 671040,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        4000,
+        1200
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/attempt-1/full-112-visible-details/report.json",
+      "sourceReportSha256": "ca0dd81c62fcb43a49da7221466014fed44a42ce1ab2df11dd7e25c72d82ec77",
+      "sourceCaseIndex": 111,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 112,
+      "key": "[\"/compress\",\"screenshot-optimized\",\"20KB\",20000,\"ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e\",111968,\"PNG\",[1440,900]]",
+      "route": "/compress",
+      "fixture": "screenshot-optimized",
+      "targetName": "20KB",
+      "targetBytes": 20000,
+      "inputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "inputBytes": 111968,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/followup-1/context-compress-6/report.json",
+      "sourceReportSha256": "c9cc79ba9c9de7f5d4d23902b05bd4d3b8feabe94c1a4ae6598e8301aa34ac54",
+      "sourceCaseIndex": 0,
+      "outputBytes": 9042,
+      "outputSha256": "34ef5b62d3d1904fa6dcd4c41add8085bff400c19c6491b0af97dab520971d2b",
+      "independentOutputReviewIndex": 94,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 9042,
+        "outputSha256": "34ef5b62d3d1904fa6dcd4c41add8085bff400c19c6491b0af97dab520971d2b"
+      }
+    },
+    {
+      "expectedIndex": 113,
+      "key": "[\"/compress\",\"screenshot-optimized\",\"above-original\",112968,\"ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e\",111968,\"PNG\",[1440,900]]",
+      "route": "/compress",
+      "fixture": "screenshot-optimized",
+      "targetName": "above-original",
+      "targetBytes": 112968,
+      "inputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "inputBytes": 111968,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/followup-1/context-compress-6/report.json",
+      "sourceReportSha256": "c9cc79ba9c9de7f5d4d23902b05bd4d3b8feabe94c1a4ae6598e8301aa34ac54",
+      "sourceCaseIndex": 1,
+      "outputBytes": 111968,
+      "outputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "independentOutputReviewIndex": 95,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 111968,
+        "outputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e"
+      }
+    },
+    {
+      "expectedIndex": 114,
+      "key": "[\"/compress\",\"screenshot-optimized\",\"1B\",1,\"ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e\",111968,\"PNG\",[1440,900]]",
+      "route": "/compress",
+      "fixture": "screenshot-optimized",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "inputBytes": 111968,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/followup-1/context-compress-6/report.json",
+      "sourceReportSha256": "c9cc79ba9c9de7f5d4d23902b05bd4d3b8feabe94c1a4ae6598e8301aa34ac54",
+      "sourceCaseIndex": 2,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 115,
+      "key": "[\"/compress\",\"portrait-hq\",\"20KB\",20000,\"91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f\",1097638,\"JPEG\",[1280,1599]]",
+      "route": "/compress",
+      "fixture": "portrait-hq",
+      "targetName": "20KB",
+      "targetBytes": 20000,
+      "inputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "inputBytes": 1097638,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1280,
+        1599
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/followup-1/context-compress-6/report.json",
+      "sourceReportSha256": "c9cc79ba9c9de7f5d4d23902b05bd4d3b8feabe94c1a4ae6598e8301aa34ac54",
+      "sourceCaseIndex": 3,
+      "outputBytes": 19634,
+      "outputSha256": "2c6075d6961c10417fd9a9aa14323e2a03e2ed835a57d1721726bd5ad0167900",
+      "independentOutputReviewIndex": 96,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1599
+        ],
+        "sourceDimensions": [
+          1280,
+          1599
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 19634,
+        "outputSha256": "2c6075d6961c10417fd9a9aa14323e2a03e2ed835a57d1721726bd5ad0167900"
+      }
+    },
+    {
+      "expectedIndex": 116,
+      "key": "[\"/compress\",\"portrait-hq\",\"above-original\",1098638,\"91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f\",1097638,\"JPEG\",[1280,1599]]",
+      "route": "/compress",
+      "fixture": "portrait-hq",
+      "targetName": "above-original",
+      "targetBytes": 1098638,
+      "inputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "inputBytes": 1097638,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1280,
+        1599
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/followup-1/context-compress-6/report.json",
+      "sourceReportSha256": "c9cc79ba9c9de7f5d4d23902b05bd4d3b8feabe94c1a4ae6598e8301aa34ac54",
+      "sourceCaseIndex": 4,
+      "outputBytes": 1097638,
+      "outputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "independentOutputReviewIndex": 97,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1599
+        ],
+        "sourceDimensions": [
+          1280,
+          1599
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 1097638,
+        "outputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f"
+      }
+    },
+    {
+      "expectedIndex": 117,
+      "key": "[\"/compress\",\"portrait-hq\",\"1B\",1,\"91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f\",1097638,\"JPEG\",[1280,1599]]",
+      "route": "/compress",
+      "fixture": "portrait-hq",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "inputBytes": 1097638,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1280,
+        1599
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/followup-1/context-compress-6/report.json",
+      "sourceReportSha256": "c9cc79ba9c9de7f5d4d23902b05bd4d3b8feabe94c1a4ae6598e8301aa34ac54",
+      "sourceCaseIndex": 5,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 118,
+      "key": "[\"/image-compressor\",\"screenshot-optimized\",\"20KB\",20000,\"ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e\",111968,\"PNG\",[1440,900]]",
+      "route": "/image-compressor",
+      "fixture": "screenshot-optimized",
+      "targetName": "20KB",
+      "targetBytes": 20000,
+      "inputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "inputBytes": 111968,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/followup-1/context-image-6/report.json",
+      "sourceReportSha256": "b893d59da1e013b8025adcad0f488d511368499363be359ab188949fc208c623",
+      "sourceCaseIndex": 0,
+      "outputBytes": 9042,
+      "outputSha256": "34ef5b62d3d1904fa6dcd4c41add8085bff400c19c6491b0af97dab520971d2b",
+      "independentOutputReviewIndex": 98,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 9042,
+        "outputSha256": "34ef5b62d3d1904fa6dcd4c41add8085bff400c19c6491b0af97dab520971d2b"
+      }
+    },
+    {
+      "expectedIndex": 119,
+      "key": "[\"/image-compressor\",\"screenshot-optimized\",\"above-original\",112968,\"ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e\",111968,\"PNG\",[1440,900]]",
+      "route": "/image-compressor",
+      "fixture": "screenshot-optimized",
+      "targetName": "above-original",
+      "targetBytes": 112968,
+      "inputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "inputBytes": 111968,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/followup-1/context-image-6/report.json",
+      "sourceReportSha256": "b893d59da1e013b8025adcad0f488d511368499363be359ab188949fc208c623",
+      "sourceCaseIndex": 1,
+      "outputBytes": 111968,
+      "outputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "independentOutputReviewIndex": 99,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "PNG",
+        "dimensions": [
+          1440,
+          900
+        ],
+        "sourceDimensions": [
+          1440,
+          900
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 111968,
+        "outputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e"
+      }
+    },
+    {
+      "expectedIndex": 120,
+      "key": "[\"/image-compressor\",\"screenshot-optimized\",\"1B\",1,\"ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e\",111968,\"PNG\",[1440,900]]",
+      "route": "/image-compressor",
+      "fixture": "screenshot-optimized",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "inputBytes": 111968,
+      "inputFormat": "PNG",
+      "expectedDisplayDimensions": [
+        1440,
+        900
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/followup-1/context-image-6/report.json",
+      "sourceReportSha256": "b893d59da1e013b8025adcad0f488d511368499363be359ab188949fc208c623",
+      "sourceCaseIndex": 2,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    },
+    {
+      "expectedIndex": 121,
+      "key": "[\"/image-compressor\",\"portrait-hq\",\"20KB\",20000,\"91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f\",1097638,\"JPEG\",[1280,1599]]",
+      "route": "/image-compressor",
+      "fixture": "portrait-hq",
+      "targetName": "20KB",
+      "targetBytes": 20000,
+      "inputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "inputBytes": 1097638,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1280,
+        1599
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/followup-1/context-image-6/report.json",
+      "sourceReportSha256": "b893d59da1e013b8025adcad0f488d511368499363be359ab188949fc208c623",
+      "sourceCaseIndex": 3,
+      "outputBytes": 19634,
+      "outputSha256": "2c6075d6961c10417fd9a9aa14323e2a03e2ed835a57d1721726bd5ad0167900",
+      "independentOutputReviewIndex": 100,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1599
+        ],
+        "sourceDimensions": [
+          1280,
+          1599
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": false,
+        "outputBytes": 19634,
+        "outputSha256": "2c6075d6961c10417fd9a9aa14323e2a03e2ed835a57d1721726bd5ad0167900"
+      }
+    },
+    {
+      "expectedIndex": 122,
+      "key": "[\"/image-compressor\",\"portrait-hq\",\"above-original\",1098638,\"91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f\",1097638,\"JPEG\",[1280,1599]]",
+      "route": "/image-compressor",
+      "fixture": "portrait-hq",
+      "targetName": "above-original",
+      "targetBytes": 1098638,
+      "inputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "inputBytes": 1097638,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1280,
+        1599
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "MET",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/followup-1/context-image-6/report.json",
+      "sourceReportSha256": "b893d59da1e013b8025adcad0f488d511368499363be359ab188949fc208c623",
+      "sourceCaseIndex": 4,
+      "outputBytes": 1097638,
+      "outputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "independentOutputReviewIndex": 101,
+      "nativeOutputChecks": {
+        "decoded": true,
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1599
+        ],
+        "sourceDimensions": [
+          1280,
+          1599
+        ],
+        "alphaExact": true,
+        "bitDepthPreserved": true,
+        "source16SamplesExact": null,
+        "pixelsExact": true,
+        "outputBytes": 1097638,
+        "outputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f"
+      }
+    },
+    {
+      "expectedIndex": 123,
+      "key": "[\"/image-compressor\",\"portrait-hq\",\"1B\",1,\"91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f\",1097638,\"JPEG\",[1280,1599]]",
+      "route": "/image-compressor",
+      "fixture": "portrait-hq",
+      "targetName": "1B",
+      "targetBytes": 1,
+      "inputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "inputBytes": 1097638,
+      "inputFormat": "JPEG",
+      "expectedDisplayDimensions": [
+        1280,
+        1599
+      ],
+      "assertionsPassed": true,
+      "resultStatus": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "sourceReportFile": ".qa-results/phase3/target-size/code-release-c1/followup-1/context-image-6/report.json",
+      "sourceReportSha256": "b893d59da1e013b8025adcad0f488d511368499363be359ab188949fc208c623",
+      "sourceCaseIndex": 5,
+      "outputBytes": null,
+      "outputSha256": null,
+      "independentOutputReviewIndex": null
+    }
+  ],
+  "limitations": [
+    "The original full112 attempt remains111/112FAIL due five pre-processing connection resets; its ten diagnostics and exact failed row remain retained.",
+    "This is125 actual attempts with124 uniquely covered successful case assertions across retained and supplemental runs, not an uninterrupted124/124PASS.",
+    "Timing and quality measurements belong only to C1 and their actual individual run; no later Tina/docs commit is relabeled as this source.",
+    "The unchanged target harness intercepts requests to forbid writes. Installed Playwright documentation states routing disables HTTP cache; these bounded QA initialization/processing timings are not a normal warm-user or competitor speed benchmark.",
+    "A Pillow palette-transparency conversion warning remains in the native verification log; explicit RGBA alpha and protected16-bit sample comparisons passed. This is not a browser/app error and was not suppressed.",
+    "No perceptual-quality, physical-device, universal codec/input or uninterrupted network-availability certification is implied."
+  ]
+}
