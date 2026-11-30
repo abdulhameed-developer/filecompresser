@@ -1,6 +1,8 @@
-import { editorialUrlFieldValidator } from '../lib/editorial-markup.mjs'
+import { editorialUrlFieldValidator, editorialFieldValidator } from '../lib/editorial-markup.mjs'
+import { editorialDate } from '../lib/editorial-metadata.mjs'
 
 const linkValidation = editorialUrlFieldValidator()
+const inlineValidation = editorialFieldValidator({ literalHtml: true })
 const optionalLinkValidation = editorialUrlFieldValidator({ required: false })
 const string = (name, label, required = true) => ({ type: 'string', name, label, required })
 const textarea = (name, label, required = true) => ({ ...string(name, label, required), ui: { component: 'textarea' } })
@@ -50,8 +52,7 @@ export const managedPageCollection = {
       ...string('updated', 'Last reviewed date', false), description: 'Use YYYY-MM-DD. Only update after the document is actually reviewed.',
       ui: { validate(value) {
         if (!value) return
-        const parsed = new Date(`${value}T00:00:00Z`)
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value) return 'Use a real YYYY-MM-DD date.'
+        try { editorialDate(value, { published: true }) } catch (error) { return error.message }
       } },
     },
     {
@@ -64,8 +65,8 @@ export const managedPageCollection = {
         { type: 'string', name: 'placement', label: 'Display style', options: [{ value: 'card', label: 'Feature or help card' }, { value: 'detail', label: 'Detailed explanation' }, { value: 'text', label: 'Normal text section' }] },
         string('label', 'Section label', false),
         { type: 'string', name: 'icon', label: 'Existing icon', options: ['file', 'shield', 'check', 'clock', 'image', 'download'] },
-        { ...string('body', 'Paragraphs', false), list: true, description: 'Inline links use [link text](/page) or [link text](https://example.com). HTML is displayed as text here.', ui: { component: 'list', field: { component: 'textarea' } } },
-        { ...string('items', 'Bullet list items', false), list: true, description: 'Add one bullet per item. Inline Markdown links are supported.', ui: { component: 'list', field: { component: 'textarea' } } },
+        { ...string('body', 'Paragraphs', false), list: true, description: 'Inline links use [link text](/page) or [link text](https://example.com). HTML is displayed as text here.', ui: { component: 'list', field: { component: 'textarea', validate: inlineValidation } } },
+        { ...string('items', 'Bullet list items', false), list: true, description: 'Add one bullet per item. Inline Markdown links are supported.', ui: { component: 'list', field: { component: 'textarea', validate: inlineValidation } } },
         { ...link('links', 'Section links'), list: true },
       ],
     },

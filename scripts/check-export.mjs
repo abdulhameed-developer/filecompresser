@@ -4,6 +4,7 @@ import { createStaticHandler } from './serve-static.mjs'
 import { checkImageCodecs, checkImageCodecDelivery } from './check-image-codecs.mjs'
 import { checkEditorialExport, checkEditorialSource } from './check-editorial.mjs'
 import { auditContentParity } from './content-parity.mjs'
+import { isIndexableBuild } from '../lib/indexing-policy.mjs'
 
 // Exercise the existing crawler against the actual export and preview handler,
 // without opening a network socket. This is not a browser/encoding test.
@@ -12,8 +13,7 @@ checkEditorialSource()
 const editorial = await checkEditorialExport('out')
 console.log(`Public editorial policy passed for ${editorial.pages} generated HTML files.`)
 const canonicalOrigin = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').origin
-const previewBranch = Boolean(process.env.CF_PAGES_BRANCH) && process.env.CF_PAGES_BRANCH !== (process.env.NEXT_PUBLIC_TINA_BRANCH || 'main')
-const expectIndexable = process.env.NEXT_PUBLIC_ENABLE_INDEXING === 'true' && Boolean(process.env.NEXT_PUBLIC_SITE_URL) && new URL(canonicalOrigin).protocol === 'https:' && !['localhost', '127.0.0.1', '[::1]'].includes(new URL(canonicalOrigin).hostname) && !previewBranch
+const expectIndexable = isIndexableBuild(canonicalOrigin)
 // CI intentionally builds noindex/follow. Published-domain verification has
 // its own hard index/follow default and forbids remote noindex overrides.
 const parity = await auditContentParity({ exportDirectory: 'out', origin: canonicalOrigin, expectedIndexable: expectIndexable, expectedFollow: true })

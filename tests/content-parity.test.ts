@@ -301,6 +301,29 @@ describe('article image and publication-date parity', () => {
     return `<html>${head(article.title, article.description, article.route).replace('</head>', '<meta property="article:published_time" content="2026-09-04"><meta property="article:modified_time" content="2026-11-28"></head>')}<body><main><article class="postPage"><div class="sectionLabel"><time datetime="2026-11-28">Updated November 28, 2026</time></div><h1>Checked guide</h1><p class="toolIntro">A useful guide.</p><figure class="articleHero"><img src="/uploads/cover.png" alt="Cover description"></figure><p>Actual article text.</p><figure class="postFigure postUploadedImage"><img src="/uploads/chart.png" alt="Measured chart"><figcaption>Actual output bytes.</figcaption></figure><script type="application/ld+json">${JSON.stringify({ '@type': 'BlogPosting', headline: post.title, description: post.description, datePublished: post.date, dateModified: post.updated, mainEntityOfPage: origin + article.route, image: origin + article.image.src })}</script></article></main></body></html>`
   }
   it('accepts one visible update while retaining the earlier publication metadata', () => { expect(inspectPageHtml(article, markup()).passed).toBe(true) })
+  it('checks resolved article tool labels, destinations, order and absence in the actual CTA', () => {
+    const expected = { ...article, relatedTools: [{ slug: 'png-compressor', title: 'PNG Compressor' }, { slug: 'webp-compressor', title: 'WebP Compressor' }] }
+    const html = markup().replace('</article>', '<aside class="articleToolCta"><h2>Try these tools</h2><div><a href="/png-compressor">PNG Compressor</a><a href="/webp-compressor">WebP Compressor</a></div></aside></article>')
+    expect(inspectPageHtml(expected, html).passed).toBe(true)
+    for (const invalid of [markup(), change(html, '.articleToolCta a', element => element.setAttribute('href', '/jpg-compressor')), change(html, '.articleToolCta a', element => { element.textContent = 'Wrong tool' }), change(html, '.articleToolCta > div', element => element.prepend(element.lastElementChild!))]) {
+      expect(inspectPageHtml(expected, invalid).mismatches).toContainEqual(expect.objectContaining({ field: 'relatedTools' }))
+    }
+  })
+  it('checks the same table body and single visible caption in legacy and accessible external-caption wrappers', () => {
+    const table = { type: 'table', columns: ['Input', 'Output'], rows: [{ cells: ['100 bytes', '75 bytes'] }], caption: 'Measured output bytes.' }
+    const expected = { ...article, post: { ...post, body: [post.body[0], table] } }
+    const cells = '<thead><tr><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>100 bytes</td><td>75 bytes</td></tr></tbody>'
+    const wrap = (body: string) => change(markup(), '.postUploadedImage', element => { element.outerHTML = body })
+    const legacy = wrap(`<div class="postTableWrap"><table><caption>Measured output bytes.</caption>${cells}</table></div>`)
+    const accessible = wrap(`<figure class="postTableWrap"><figcaption id="table-caption">Measured output bytes.</figcaption><div class="postTableScroll" role="region" tabindex="0" aria-labelledby="table-caption"><table aria-labelledby="table-caption">${cells}</table></div></figure>`)
+    for (const html of [legacy, accessible]) expect(inspectPageHtml(expected, html).passed).toBe(true)
+    const badCaption = change(accessible, 'figcaption', element => { element.textContent = 'Old caption' })
+    expect(inspectPageHtml(expected, badCaption).mismatches).toContainEqual(expect.objectContaining({ field: 'body[1].caption' }))
+    const duplicated = change(accessible, 'table', element => element.insertAdjacentHTML('afterbegin', '<caption>Measured output bytes.</caption>'))
+    expect(inspectPageHtml(expected, duplicated).mismatches).toContainEqual(expect.objectContaining({ field: 'body[1].captionCount' }))
+    const wrongCell = change(accessible, 'tbody td', element => { element.textContent = 'Unverified bytes' })
+    expect(inspectPageHtml(expected, wrongCell).mismatches).toContainEqual(expect.objectContaining({ field: 'body[1].rows' }))
+  })
   it('finds a false new publication date and a stale modification date separately', () => {
     const stale = change(markup(), 'script', element => { const value = JSON.parse(element.textContent!); value.datePublished = '2026-11-28'; value.dateModified = '2026-09-04'; element.textContent = JSON.stringify(value) })
     const fields = inspectPageHtml(article, stale).mismatches.map((value: { field: string }) => value.field)

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import ts from 'typescript'
 import { JSDOM } from 'jsdom'
 import { effectiveHomeFields, inspectPageHtml } from './content-parity-core.mjs'
+import { literalPublicImagePaths, selectedPageImageAssets } from './content-image-assets.mjs'
 
 const sha256 = value => createHash('sha256').update(value).digest('hex')
 const jsonCollections = ['home', 'tools', 'pages', 'posts', 'settings', 'redirects']
@@ -16,7 +17,20 @@ const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
  */
 export async function buildContentManifest({ projectRoot = process.cwd(), origin = 'https://filecompresser.com', sourceRef } = {}) {
   if (new URL(origin).origin !== origin || !['https:', 'http:'].includes(new URL(origin).protocol)) throw new Error('Use a plain HTTP(S) canonical origin.')
-  const read = relative => sourceRef ? execFileSync('git', ['show', `${sourceRef}:${relative}`], { cwd: projectRoot, maxBuffer: 5_000_000 }) : readFileSync(path.join(projectRoot, relative))
+  const read = relative => sourceRef ? execFileSync('git', ['show', `${sourceRef}:${relative}`], { cwd: projectRoot, maxBuffer: relative.startsWith('public/') ? 16_000_000 : 5_000_000 }) : readFileSync(path.join(projectRoot, relative))
+  const readAsset = relative => {
+    if (sourceRef) {
+      const entry = execFileSync('git', ['ls-tree', sourceRef, '--', relative], { cwd: projectRoot, encoding: 'utf8' })
+      if (!/^100(?:644|755) blob [a-f0-9]+\t/.test(entry)) throw new Error(`Selected image must be a regular source asset: ${relative}`)
+    } else {
+      const parts = relative.split('/')
+      for (let count = 1; count <= parts.length; count++) {
+        const info = lstatSync(path.join(projectRoot, ...parts.slice(0, count)))
+        if (info.isSymbolicLink() || (count < parts.length ? !info.isDirectory() : !info.isFile())) throw new Error(`Selected image must be a regular source asset: ${relative}`)
+      }
+    }
+    return read(relative)
+  }
   const tracked = relative => {
     try { return execFileSync('git', ['show', `HEAD:${relative}`], { cwd: projectRoot, maxBuffer: 5_000_000 }) } catch { return undefined }
   }
@@ -36,13 +50,26 @@ export async function buildContentManifest({ projectRoot = process.cwd(), origin
       records.push({ file: relative, collection, slug, sha256: sha256(bytes), bytes: bytes.length, committedHeadSha256: committed ? sha256(committed) : null, matchesCommittedHead: Boolean(committed && bytes.equals(committed)), publication: collection === 'posts' && (value.published !== true || value.archived === true) ? 'DRAFT_OR_ARCHIVED' : 'PUBLISHED_OR_CONFIGURATION' })
     }
   }
-  const moduleData = async relative => {
+  const moduleUrls = new Map()
+  const moduleUrl = relative => {
+    if (moduleUrls.has(relative)) return moduleUrls.get(relative)
     const bytes = read(relative)
     const code = ts.transpileModule(bytes.toString('utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText
-    return import(`data:text/javascript;base64,${Buffer.from(code).toString('base64')}`)
+    const source = ts.createSourceFile(relative, code, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS)
+    const transformed = ts.transform(source, [context => root => ts.visitEachChild(root, node => {
+      if (!ts.isImportDeclaration(node)) return node
+      if (relative !== 'lib/blog-art.ts' || !ts.isStringLiteral(node.moduleSpecifier) || node.moduleSpecifier.text !== './blog-related-tools.mjs') throw new Error(`Update the independent manifest mapper for the new source dependency in ${relative}.`)
+      return context.factory.updateImportDeclaration(node, node.modifiers, node.importClause, context.factory.createStringLiteral(moduleUrl('lib/blog-related-tools.mjs')), node.attributes)
+    }, context)])
+    const encoded = `data:text/javascript;base64,${Buffer.from(ts.createPrinter().printFile(transformed.transformed[0])).toString('base64')}`
+    transformed.dispose(); moduleUrls.set(relative, encoded)
+    return encoded
   }
+  const moduleData = relative => import(moduleUrl(relative))
   const { TOOLS: tools, relatedTools } = await moduleData('lib/tools.ts')
   const { BLOG_ART: art } = await moduleData('lib/blog-art.ts')
+  const hasArticleToolResolver = sourceRef ? Boolean(execFileSync('git', ['ls-tree', '--name-only', sourceRef, '--', 'lib/blog-related-tools.mjs'], { cwd: projectRoot, encoding: 'utf8' }).trim()) : existsSync(path.join(projectRoot, 'lib/blog-related-tools.mjs'))
+  const articleToolResolver = hasArticleToolResolver ? (await moduleData('lib/blog-related-tools.mjs')).resolvePostRelatedToolSlugs : post => [...art[post.figure].tools]
   const homeSource = read('app/page.tsx').toString('utf8')
   const source = ts.createSourceFile('home.tsx', homeSource, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX)
   let homeFaq
@@ -65,7 +92,7 @@ export async function buildContentManifest({ projectRoot = process.cwd(), origin
   const stepsFallback = await import(`data:text/javascript;base64,${Buffer.from(`export default ${defaultSteps}`).toString('base64')}`)
   const settings = data['settings/site']
   if (!settings) throw new Error('Missing site settings.')
-  const drafts = records.filter(record => record.collection === 'posts' && record.publication === 'DRAFT_OR_ARCHIVED').map(record => ({ slug: record.slug, title: data[`posts/${record.slug}`].title }))
+  const drafts = records.filter(record => record.collection === 'posts' && record.publication === 'DRAFT_OR_ARCHIVED').map(record => ({ slug: record.slug, title: data[`posts/${record.slug}`].title, archived: data[`posts/${record.slug}`].archived === true }))
   const posts = records.filter(record => record.collection === 'posts' && record.publication !== 'DRAFT_OR_ARCHIVED').map(record => ({ ...data[`posts/${record.slug}`], slug: record.slug })).sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
   for (const post of posts) {
     if (!slugPattern.test(post.slug)) throw new Error('Invalid article slug.')
@@ -88,7 +115,14 @@ export async function buildContentManifest({ projectRoot = process.cwd(), origin
     const value = data[`pages/${slug}`]
     pages.push({ route: `/${slug}`, record: `content/pages/${slug}.json`, kind: ['privacy', 'terms', 'disclaimer'].includes(slug) ? 'legal' : slug, heading: value.title.replace(/\n/g, ' '), title: title(value.seoTitle), description: value.seoDescription, managed: value, ...(slug === 'blog' ? { cards: posts } : {}) })
   }
-  for (const post of posts) pages.push({ route: `/blog/${post.slug}`, record: `content/posts/${post.slug}.json`, kind: 'post', heading: post.title, title: title(post.seoTitle ?? post.title), description: post.seoDescription ?? post.description, post, image: post.image, relatedPosts: posts.filter(other => other.slug !== post.slug).slice(0, 3) })
+  for (const post of posts) {
+    const articleTools = articleToolResolver(post).map(slug => {
+      const tool = tools.find(value => value.slug === slug)
+      if (!tool) throw new Error(`Article ${post.slug} references an unknown canonical tool: ${slug}`)
+      return { slug: tool.slug, title: tool.title }
+    })
+    pages.push({ route: `/blog/${post.slug}`, record: `content/posts/${post.slug}.json`, kind: 'post', heading: post.title, title: title(post.seoTitle ?? post.title), description: post.seoDescription ?? post.description, post, image: post.image, relatedTools: articleTools, relatedPosts: posts.filter(other => other.slug !== post.slug).slice(0, 3) })
+  }
   pages.push({ route: '/sitemap', record: 'app/sitemap/page.tsx', kind: 'sitemap', heading: 'Every tool. Every guide.', title: title('Sitemap'), description: 'Every tool on filecompresser, grouped by type.', sitemapLinks: [...tools.map(tool => ({ href: `/${tool.slug}`, label: tool.title })), ...posts.map(post => ({ href: `/blog/${post.slug}`, label: post.title }))] })
   for (const page of pages) {
     Object.assign(page, { settings, drafts, footerTools: tools.map(tool => ({ slug: tool.slug, title: tool.title })) })
@@ -98,6 +132,15 @@ export async function buildContentManifest({ projectRoot = process.cwd(), origin
       page.social = { 'og:title': baseTitle, 'og:description': page.description, 'og:url': `${origin}${(page.canonical ?? page.route) === '/' ? '' : page.canonical ?? page.route}`, 'og:image': `${origin}${image.src}`, 'og:image:alt': image.alt, 'twitter:title': baseTitle, 'twitter:description': page.description }
     }
   }
+  const { STOCK_BLOG_ART: stockArt } = await moduleData('lib/stock-blog-art-data.mjs')
+  const sharedImages = [...new Set(['components/SiteHeaderNavigation.tsx', 'components/SiteFooter.tsx', 'app/layout.tsx'].flatMap(file => literalPublicImagePaths(read(file).toString('utf8'))))]
+  // This static image route has no public source file to hash. Track its exact
+  // revision's renderer (comments removed), explicitly distinguished from real
+  // asset bytes; its SITE_WORDMARK input is already part of each page settings.
+  const imageRenderer = 'app/opengraph-image.tsx'
+  const generatedCode = ts.transpileModule(read(imageRenderer).toString('utf8'), { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.Preserve, removeComments: true } }).outputText
+  const generatedImages = { '/opengraph-image': { kind: 'GENERATED_IMAGE_RENDERER_SOURCE', source: imageRenderer, sha256: sha256(generatedCode) } }
+  const imagePinnedPages = selectedPageImageAssets({ pages, origin, sharedImages, stockArt, readAsset, generatedImages })
   const canonicalRoutes = pages.filter(page => !page.canonical).map(page => page.route)
   const inactiveFaqRows = records.filter(record => ['home', 'tools'].includes(record.collection)).flatMap(record => {
     const value = data[`${record.collection}/${record.slug}`]
@@ -115,7 +158,7 @@ export async function buildContentManifest({ projectRoot = process.cwd(), origin
   if (sourceRef) runtimeFiles.push(...execFileSync('git', ['ls-tree', '-r', '--name-only', sourceRef, 'app/', 'components/', 'lib/'], { cwd: projectRoot, encoding: 'utf8' }).trim().split('\n').filter(file => /\.(?:ts|tsx|mjs|css)$/.test(file)))
   else for (const directory of ['app', 'components', 'lib']) collect(directory)
   const pinnedInputs = [...new Set(runtimeFiles)].sort().map(file => ({ file, sha256: sha256(read(file)) }))
-  return { schemaVersion: 1, createdAt: new Date().toISOString(), sourceRef: sourceRef ?? 'WORKING_TREE', committedHead: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: projectRoot, encoding: 'utf8' }).trim(), sourceRecords: records, sourceInputs: pinnedInputs, allContentMatchesCommittedHead: records.every(record => record.matchesCommittedHead), origin, pages, canonicalRoutes, drafts, inactiveFaqRows, redirects: data['redirects/rules']?.rules ?? [], sitemapLastmod: Object.fromEntries([...posts.map(post => [`/blog/${post.slug}`, post.updated ?? post.date]), ...['about', 'contact', 'privacy', 'terms', 'disclaimer'].map(slug => [`/${slug}`, data[`pages/${slug}`].updated]), ['/blog', [data['pages/blog'].updated, ...posts.map(post => post.updated ?? post.date)].filter(Boolean).sort().at(-1)]]) }
+  return { schemaVersion: 1, createdAt: new Date().toISOString(), sourceRef: sourceRef ?? 'WORKING_TREE', committedHead: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: projectRoot, encoding: 'utf8' }).trim(), sourceRecords: records, sourceInputs: pinnedInputs, allContentMatchesCommittedHead: records.every(record => record.matchesCommittedHead), origin, pages: imagePinnedPages, canonicalRoutes, drafts, inactiveFaqRows, redirects: data['redirects/rules']?.rules ?? [], sitemapLastmod: Object.fromEntries([...posts.map(post => [`/blog/${post.slug}`, post.updated ?? post.date]), ...['about', 'contact', 'privacy', 'terms', 'disclaimer'].map(slug => [`/${slug}`, data[`pages/${slug}`].updated]), ['/blog', [data['pages/blog'].updated, ...posts.map(post => post.updated ?? post.date)].filter(Boolean).sort().at(-1)]]) }
 }
 
 export function inspectSitemap(manifest, xml) {
@@ -165,7 +208,26 @@ export function readExportDocument(directory, route) {
 /** Read the configured origin only; redirects stay visible as failed delivery. */
 export async function readRemoteDocument(baseUrl, route) {
   const response = await fetch(`${baseUrl.replace(/\/$/, '')}${route}`, { redirect: 'manual', signal: AbortSignal.timeout(20_000) })
-  return { status: response.status, html: await response.text(), contentType: response.headers.get('content-type'), xRobotsTag: response.headers.get('x-robots-tag') ?? '' }
+  return { status: response.status, html: await response.text(), contentType: response.headers.get('content-type'), xRobotsTag: response.headers.get('x-robots-tag') ?? '', location: response.headers.get('location') }
+}
+
+/** Never accept unpublished HTML. Only an explicitly archived article may
+ * replace its 404 with the exact approved 301 to a current canonical page. */
+export function inspectUnpublishedDelivery(manifest, draft, response) {
+  const route = `/blog/${draft.slug}`
+  if (response.exportFilePresent === undefined && draft.archived === true) {
+    const rule = manifest.redirects?.find(item => item.from === route)
+    if (rule) {
+      const expected = { status: 301, destination: `${manifest.origin}${rule.to}` }
+      let destination = null
+      try { if (response.location) destination = new URL(response.location, `${manifest.origin}${route}`).href } catch { /* Invalid locations fail the exact comparison. */ }
+      const actual = { status: response.status, destination }
+      const passed = manifest.canonicalRoutes.includes(rule.to) && JSON.stringify(actual) === JSON.stringify(expected)
+      return { route, expected, actual, passed }
+    }
+  }
+  const published = response.exportFilePresent ?? (response.status !== 404)
+  return { route, expected: 'ABSENT_OR_404', actual: published ? 'PUBLISHED_OR_NON404' : 'ABSENT_OR_404', passed: !published }
 }
 
 /**
@@ -192,8 +254,8 @@ export async function auditContentParity({ projectRoot = process.cwd(), exportDi
     for (const draft of manifest.drafts) {
       const route = `/blog/${draft.slug}`
       try {
-        const published = label === 'export' ? Boolean(exportFile(exportDirectory, route)) : (await readRemote(route)).status !== 404
-        result.drafts.push({ route, expected: 'ABSENT_OR_404', actual: published ? 'PUBLISHED_OR_NON404' : 'ABSENT_OR_404', passed: !published })
+        const response = label === 'export' ? { exportFilePresent: Boolean(exportFile(exportDirectory, route)) } : await readRemote(route)
+        result.drafts.push(inspectUnpublishedDelivery(manifest, draft, response))
       } catch (error) { result.drafts.push({ route, passed: false, error: error.message }) }
     }
     if (label === 'export') {
@@ -205,7 +267,7 @@ export async function auditContentParity({ projectRoot = process.cwd(), exportDi
     } else for (const rule of manifest.redirects) {
       try {
         const response = await fetch(`${baseUrl.replace(/\/$/, '')}${rule.from}`, { redirect: 'manual', signal: AbortSignal.timeout(20_000) })
-        const actual = { status: response.status, destination: response.headers.get('location') ? new URL(response.headers.get('location'), baseUrl).href : null }
+        const actual = { status: response.status, destination: response.headers.get('location') ? new URL(response.headers.get('location'), new URL(rule.from, baseUrl)).href : null }
         const expected = { status: 301, destination: `${origin}${rule.to}` }
         result.redirects.push({ field: rule.from, expected, actual, passed: JSON.stringify(expected) === JSON.stringify(actual) })
         await response.body?.cancel()
@@ -219,7 +281,7 @@ export async function auditContentParity({ projectRoot = process.cwd(), exportDi
     reports.push(result)
   }
   const after = await buildContentManifest({ projectRoot, origin, sourceRef })
-  const sourceStable = JSON.stringify(manifest.sourceRecords.map(record => [record.file, record.sha256])) === JSON.stringify(after.sourceRecords.map(record => [record.file, record.sha256])) && JSON.stringify(manifest.sourceInputs) === JSON.stringify(after.sourceInputs)
+  const sourceStable = JSON.stringify(manifest.sourceRecords.map(record => [record.file, record.sha256])) === JSON.stringify(after.sourceRecords.map(record => [record.file, record.sha256])) && JSON.stringify(manifest.sourceInputs) === JSON.stringify(after.sourceInputs) && JSON.stringify(manifest.pages.map(page => [page.route, page.renderedImageAssets])) === JSON.stringify(after.pages.map(page => [page.route, page.renderedImageAssets]))
   return { schemaVersion: 1, recordedAt: new Date().toISOString(), passed: sourceStable && reports.every(report => report.passed), sourceStable, expectedRobots: { indexable: expectedIndexable, follow: expectedFollow }, manifest, reports, limitations: ['The hosted Tina editor/index is a separate native-account verification; Git JSON is not proof of its current indexed state.', 'This checker reads static HTML DOM and schemas, not screenshot quality, CSS visibility or runtime file processing.', 'Source-ref pins data/registry; the checks enforce Phase 3 display requirements and do not emulate a historical component implementation.', 'Multiple field mismatches from an inserted or reordered block can be cascading evidence, not separate independent product defects.', 'No build/deployment/indexing request or production content mutation is performed.', 'Missing public access and transport errors remain failures; no content/date assertions are waived.'] }
 }
 

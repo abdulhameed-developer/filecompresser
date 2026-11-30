@@ -36,7 +36,7 @@ const addresses = new Set([
   'redirects.rules.from', 'redirects.rules.to',
 ])
 const identifiers = new Set([
-  'post.figure', 'post.author.kind', 'post.body<figure>.figure',
+  'post.figure', 'post.author.kind', 'post.body<figure>.figure', 'post.relatedTools',
   'toolPage.faqMode', 'toolPage.relatedTools', 'homepage.faqMode',
   'managedPage.sections.placement', 'managedPage.sections.icon',
 ])

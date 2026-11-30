@@ -1,5 +1,6 @@
-// @vitest-environment jsdom
-import { describe, expect, it } from 'vitest'
+// @vitest-environment node
+import { createRequire } from 'node:module'
+import { afterAll, describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { BLOG_POSTS } from '@/lib/blog'
 import { postDateLabel, postUpdatedDate } from '@/lib/blog-dates'
@@ -7,6 +8,12 @@ import BlogIndexPage from '@/app/blog/page'
 import BlogPostPage, { generateMetadata } from '@/app/blog/[slug]/page'
 import FeaturedGuides from '@/components/FeaturedGuides'
 import { GET } from '@/app/sitemap.xml/route'
+
+// Parse server HTML without installing browser globals for imported components.
+const { JSDOM } = createRequire(import.meta.url)('jsdom') as { JSDOM: new () => { window: { document: Document; close(): void } } }
+const parser = new JSDOM()
+const document = parser.window.document
+afterAll(() => parser.window.close())
 
 function rendered(html: string): Document {
   const view = document.implementation.createHTMLDocument()

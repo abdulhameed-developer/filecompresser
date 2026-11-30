@@ -1,6 +1,7 @@
-// @vitest-environment jsdom
-import { describe, expect, it } from 'vitest'
+// @vitest-environment node
+import { afterAll, describe, expect, it } from 'vitest'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { createElement } from 'react'
@@ -9,6 +10,12 @@ import BlogContent from '@/components/BlogContent'
 import { BLOG_POSTS, postAuthor, postImage } from '@/lib/blog'
 import { parsePublishedPost, readPublishedPosts } from '@/lib/content'
 import { ORGANIZATION_NAME } from '@/lib/seo'
+
+// Parse server HTML without installing browser globals for imported components.
+const { JSDOM } = createRequire(import.meta.url)('jsdom') as { JSDOM: new () => { window: { document: Document; close(): void } } }
+const parser = new JSDOM()
+const document = parser.window.document
+afterAll(() => parser.window.close())
 
 const fixture = () => ({
   published: true, title: 'A practical guide', description: 'Choose a useful output.',
@@ -91,5 +98,45 @@ describe('blog editorial features', () => {
     expect(view.querySelectorAll('img')).toHaveLength(1)
     expect(view.querySelector('img')?.alt).toBe('Before and after image outputs.')
     expect(view.querySelector('td:last-child')?.textContent).toBe('<img src=x onerror=alert(1)>')
+  })
+
+  it('keeps a wide table caption outside the keyboard scroll region and names its native table', () => {
+    const caption = 'Actual byte counts. Smaller files do not imply equal image quality.'
+    const view = document.createElement('div')
+    view.innerHTML = renderToStaticMarkup(createElement(BlogContent, { blocks: [{
+      type: 'table', caption, columns: ['Generated image', 'Original bytes', 'Lossless bytes', 'Smart bytes', 'Maximum bytes'],
+      rows: [{ cells: ['Screenshot', '3,890,236', '83,020', '44,357', '31,045'] }],
+    }] }))
+    const label = view.querySelector('figcaption')!
+    const region = view.querySelector('[role="region"]')!
+    const table = region.querySelector('table')!
+    expect(label?.textContent).toBe(caption)
+    expect(region.contains(label)).toBe(false)
+    expect(region.getAttribute('tabindex')).toBe('0')
+    expect(region.getAttribute('aria-labelledby')).toBe(label.id)
+    expect(table.getAttribute('aria-labelledby')).toBe(label.id)
+    expect(view.textContent?.split(caption)).toHaveLength(2)
+    expect(table.querySelectorAll('th[scope="col"]')).toHaveLength(5)
+    expect([...table.querySelectorAll('td')].map(cell => cell.textContent)).toEqual(['Screenshot', '3,890,236', '83,020', '44,357', '31,045'])
+  })
+
+  it('keeps separate table labels unique and supplies a readable name without an authored caption', () => {
+    const view = document.createElement('div')
+    view.innerHTML = renderToStaticMarkup(createElement(BlogContent, { blocks: [
+      { type: 'table', caption: 'First comparison', columns: ['Format'], rows: [{ cells: ['PNG'] }] },
+      { type: 'table', caption: 'Second comparison', columns: ['Format'], rows: [{ cells: ['JPEG'] }] },
+      { type: 'table', columns: ['Format', 'Use'], rows: [{ cells: ['PNG', 'Artwork'] }] },
+    ] }))
+    const labels = [...view.querySelectorAll('figcaption')]
+    expect(new Set(labels.map(label => label.id)).size).toBe(2)
+    expect(labels.every(label => label.id)).toBe(true)
+    for (const label of labels) {
+      const figure = label.parentElement!
+      expect(figure.querySelector('table')?.getAttribute('aria-labelledby')).toBe(label.id)
+    }
+    const last = view.querySelectorAll('[role="region"]')[2]
+    expect(last.getAttribute('aria-label')).toBe('Article data table')
+    expect(last.querySelector('table')?.getAttribute('aria-label')).toBe('Article data table')
+    expect(last.querySelector('table')?.hasAttribute('aria-labelledby')).toBe(false)
   })
 })

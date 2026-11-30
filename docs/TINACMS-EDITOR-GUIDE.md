@@ -1,0 +1,182 @@
+# FileCompresser content editor guide
+
+30 November 2026. This guide describes the Phase 4 source implementation. **Rollout status: the branch-switcher migration is live and a real Free-plan review-branch Save has passed; the complete Phase 4 CMS candidate and protected rendered preview are not yet released/accepted.** The live bootstrap is `4a87d96e72d6079aadb48112213f93c2c3613a9d`. Check the final release record before relying on new candidate controls described below.
+
+## Save, review and publication are different steps
+
+The website is built from GitHub content. **Saving in Tina is not the same as publishing to filecompresser.com.** Work on a review branch, preview the change, request owner approval in a GitHub pull request, then verify the successful production build after the approved merge.
+
+The account's Free-plan limits do not provide Tina's paid Editorial Workflow. This project uses ordinary Git branches, pull requests and checked previews instead. The branch switcher is enabled in the editor. No separate Draft/Ready/Approved workflow buttons or approval booleans have been invented.
+
+| Working state | What it means here |
+| --- | --- |
+| Draft article | **Include in approved publication** is off. The file can be saved on the review branch while unfinished. It is absent from normal public pages, links and sitemaps. |
+| Ready for review | The content is complete, the intended inclusion choices are set on the review branch, the preview has been checked and a GitHub pull request is open. This is a real review step, not another CMS checkbox. |
+| Approved | The owner reviews the actual pull request and preview and authorizes/merges the change. A green build alone is not editorial approval. |
+| Published | The approved main commit has a successful matching Cloudflare production deployment and the exact live page has been checked. |
+
+The Phase 4 source candidate adds a helpful editor guard refusing Save on **main** and explaining review branches. That guard is not part of the live branch-switcher-only bootstrap yet. **GitHub main protection is already applied:** strict `check` status from GitHub Actions, one approving review, dismissal of stale approvals, approval of the latest push and resolved conversations; force pushes and branch deletion are disallowed. The existing sole owner retains an explicit admin exception. This is not independent editorial approval; reassess that exception before adding another administrator. Do not use direct main editing to bypass review.
+
+## Verified migration checkpoint
+
+The one-flag branch-switcher commit `4a87d96` passed 13 local gates and 1,330 tests, successful [GitHub CI 46378642563](https://github.com/abdulhameed-developer/filecompresser/actions/runs/46378642563), Cloudflare production deployment `705d7949-8c62-43c2-bc5b-acd09870009f`, and exact live-source checks for 28 served views. This does not release the rest of the Phase 4 working tree.
+
+Root then created **content-review**, selected it in the actual hosted Free-plan editor, changed only `/compress`'s SEO description, Saved, reloaded and reopened the record. Git commit `b337aa59deebbac8dbc2d589a93c41519f2994d8` matches that exact semantic change. Main remained at `4a87d96`; the new description is **saved for review, not live publication**. Evidence: `.qa-results/phase4/bootstrap-live-4a87d96/hosted-review-save-guard.json` and native saved/reloaded/reopened captures.
+
+Hosted media upload is **not passed**: three built-in-browser file-chooser waits timed out, including a visible-browser attempt. No file was selected or backend write observed. This does not establish a Tina upload rejection or media isolation. Source/component and disposable local upload tests are separate evidence. Final candidate release acceptance and hosted media branch readback remain required.
+
+A later ordinary hosted media-manager reload failed **before the application loaded** with `ERR_QUIC_PROTOCOL_ERROR`, after the earlier genuine Save/reload/reopen passes. There were no pending content changes. Keep both outcomes: this failure does not undo the saved Git record, and the earlier pass does not establish reliable repeated reopening. Private receipt: `.qa-results/phase4/resume-2/hosted-reload-failure.json`.
+
+The candidate's custom image button produced a trusted HTML chooser event in local Chrome. Compiled local attempt 6 also verified the global native File System Access invocation and a controlled HTML fallback upload/Save with exact image bytes. The native operating-system selection itself is qualified, not an unqualified picker pass; an HTML chooser-event wait cannot prove native OS selection. These disposable local results do not establish hosted upload or branch isolation.
+
+The earlier compiled attempt 5 completed 22 functional checks but **failed its strict console gate** on invalid/empty native list rows. The supported plain-list replacement then passed compiled local attempt 6: 25 named checks, all six collections' Save/reopen, invalid-row rejection/repair, list controls at 320/390px, and no unexpected console/page exceptions. Safe/unsafe/empty manual list probes produced 0/0/0 warnings, against the retained earlier 0/29/29. Evidence: `.qa-results/phase4/cms/compiled-local-6/`. This is disposable local acceptance, not hosted media proof or a new run of the later schema.
+
+The later optional Related tools field has five separately passing native scenarios in attempt 7's retained first run. That run's aggregate status is **FAIL**: a harness error-message expectation and later rapid fixture-injection/index-sync timeouts prevented full completion. Retakes were stopped; no product runtime failure was confirmed. Do not combine those five checks with attempt 6's 25 as one fresh passing suite. The actual CLI lock contains 130 field contracts; SHA-256 `9d2f275085964b8e9bc6f79af0249de32c957a6f544ea2cd60f442b485e3b072` adds only `post.relatedTools`. Final source/build and fresh route visuals remain pending.
+
+## Start an editing session
+
+1. Open the site's `/admin/` editor and sign in through the normal Tina login. Never put a password or token in a content field or chat.
+2. Use the branch switcher to select the owner-prepared **content-review** branch. Confirm its name before typing or uploading. If it is unavailable or not indexed in TinaCloud, ask the maintainer to prepare/index it; do not switch to main to get around the problem.
+3. Open the correct collection and existing record. Keep article filenames stable once published. Homepage, tools, information pages and settings are fixed records; adding a section does not create a new tool or route.
+4. Make a small, purposeful change. Keep a copy of unsaved text before resetting, reloading or switching branches. Check the selected branch again before Save.
+5. Read any named validation error and repair that field. The editor also checks the current branch's other records and links, so an error can name another page. A rejected Save does not submit the pending content.
+
+## Where content appears
+
+| Collection | Fields / expected result |
+| --- | --- |
+| **Homepage** | **Main introduction**, **How it works**, content heading/introduction/sections, helpful links and FAQs. Keep the introduction short enough to reach the file tools easily. |
+| **Tool pages** | Select the exact tool. Content heading, introduction and sections appear in the guide **below the file workspace**. Related tools appear below content. These fields do not change formats, processing engines, limits, settings or action labels. |
+| **Blog posts** | Create/edit a filename, title, short introduction, dates, reading time, illustration/image, optional attribution/topics/SEO, **Related tools**, article blocks and further-reading links. Unfinished articles can remain excluded drafts. |
+| **Information pages** | About, Contact, Privacy, Terms, Disclaimer and Blog listing. Sections provide paragraphs, bullets and links; About/Contact have suitable card/detail styles. Legal pages should retain readable text. |
+| **Site identity and SEO defaults** | Real publisher/brand, title suffix, default description/sharing image, monitored support mailbox and verified official HTTPS profiles. Do not invent business details or a response-time promise. |
+| **URL redirects** | Owner-reviewed old addresses and final published destinations after a genuine rename/archive. Do not add redirects for addresses that still have published pages. |
+
+## Bullets, numbered steps and links
+
+### Homepage and tool sections
+
+Open **Content sections**, add/open a section, then use **Content — paragraphs, lists, links or safe HTML**. This is a text field, not a rich-text toolbar. Enter one item per line, with blank lines between separate paragraphs/lists:
+
+```text
+Read the [privacy explanation](/privacy) before starting.
+
+- Keep your original file.
+- Check the downloaded result.
+
+1. Choose a file.
+2. Review the settings.
+3. Process and download.
+```
+
+Links use `[descriptive text](/published-page)` or `[descriptive text](https://example.com)`. A `#section-anchor` is also supported; verify that the actual section exists. Use the canonical page address, for example `/wav-compressor`, rather than its `/wav-to-mp3` alias. Encode spaces in a real uploaded filename as `%20`. This is a small supported link syntax, not every Markdown extension; keep labels plain and use a dedicated Link field for a complicated destination.
+
+### Blog articles
+
+Under **Article content → Add**, choose **Bullet list** or **Numbered list**, then add one item per row. The Phase 4 candidate uses named **Add item**, **Move item up/down** and **Remove** controls for plain text lists, with row-level feedback. This supported replacement addresses a reproduced native render loop when empty/unsafe scalar rows open; its compiled local attempt 6 acceptance passed within the scope above. Choose **Section heading (H2)** and **Subheading (H3)** for structure; the article title already supplies the page H1. Paragraphs, list items, table cells and highlighted notes accept the inline links above. The separate **Link** block provides link text and destination fields. A table needs one cell per column in every row.
+
+### Information pages
+
+Use each section's **Paragraphs**, **Bullet list items** and **Section links**. One list item makes one bullet. Paragraphs/bullets support inline links. HTML here is displayed as text; do not paste a full webpage to change the layout.
+
+## Choosing article tool links
+
+In **Blog posts**, find **Related tools** below **Supporting topics**. Select the tools the article actually discusses from the 14 named canonical choices. This controls the **Put this guide into practice** links independently of the cover/fallback illustration. An empty or missing selection preserves the existing suggestions; clearing it does not mean hide every tool link. Unknown tools, aliases and duplicate selections are rejected.
+
+The existing unpublished PNG measurement article now selects **PNG Compressor** in source; its body, dates, other fields and excluded draft state are preserved. This is a local source correction, not publication. Preview the article and request the normal approved release before treating any selection as live.
+
+Article table captions remain visible outside the horizontal data scroller; the native table and keyboard-focusable scroll region share the visible caption as their accessible name. Wide data can scroll without taking its context offscreen. Actual fresh responsive/focus/keyboard visual checks of this candidate are still pending.
+
+## Safe HTML: supported content only
+
+On Homepage/Tool section content, supported HTML fragments can be entered directly. In articles, choose the explicit **Safe HTML** block. An ordinary article Paragraph displays HTML-looking text literally.
+
+```html
+<p>Read our <a href="/privacy">Privacy Policy</a>.</p>
+<ul><li>Keep the original.</li><li>Check the result.</li></ul>
+<ol><li>Choose a file.</li><li>Download the output.</li></ol>
+```
+
+Supported tags are `p`, `br`, `strong`, `em`, `b`, `i`, `code`, `a`, `ul`, `ol`, `li` and `blockquote`. The only supported attribute is a quoted `href` on a link. Close tags in order. Scripts, styles, inline event handlers, forms, embeds/iframes, HTML images and arbitrary attributes are rejected. Use the real image controls for images. This is content formatting, not permission to add page code, tracking, canonical tags or advertisements.
+
+Ordinary content links accept a site path, section anchor or full HTTPS address. **Further reading** has a different rule: a complete HTTP(S) reference address. Unsafe schemes, credentials, malformed escapes and control characters are rejected. A safe-looking link is not proof that an external source is correct or still reachable; open and check it in the preview.
+
+## Images, alternative text and captions
+
+The article **Featured image (optional)** and **Uploaded image** block use the shared image library. Choose **Choose Image** to select existing media or **Upload new image** for one new file. The upload can also accept a single dragged file.
+
+- Use an actual **JPG/JPEG, PNG, WebP, GIF or AVIF** image, non-empty and no larger than **10 MiB (10,485,760 bytes)**. SVG, HTML and other formats are not editorial uploads. Renaming a different file does not make it valid; format/signature checks apply.
+- Confirm the review branch first. Choose a new filename instead of replacing a shared image in place. Media can be referenced by other pages; do not delete it without checking those uses. Selecting a branch is not proof of a separate isolated media library.
+- Add meaningful **Alternative text** describing the information a reader would miss. A filename or keyword list is not an adequate description.
+- Add an optional plain-text **Caption** when it helps explain the image or credit its real source. It appears below the image and does not replace alternative text.
+- To remove an optional featured image, clear its image, alt text and caption together to restore the fallback illustration. An uploaded-image body block needs a valid image and alt text; remove the block if unused.
+- Keep a source/rights record for externally supplied artwork. Do not invent ownership or paste random remote image URLs. The editor accepts the site's managed library and supported same-project Tina image paths; the public build checks the actual local asset.
+
+Upload errors keep the previous selection. Read the message, choose a corrected file and try once more. A file appearing in the media picker is not proof that its page is saved, deployed or visually correct; verify the preview and eventual public page.
+
+## FAQs: choose what visitors should see
+
+**FAQ display** has three deliberate choices:
+
+| Choice | Public behavior after approved publication |
+| --- | --- |
+| **Use existing FAQs** | Built-in fallback questions; custom rows can remain stored without being displayed. |
+| **Use the questions below** | Your completed custom questions and answers. Choose this when you want those edits displayed. |
+| **Hide FAQs** | No visible FAQ list and no matching FAQ structured data. |
+
+Finish both the question and answer, or clear/remove both. A wholly empty row is ignored; a half-filled row is invalid. Answers support ordinary inline links, not arbitrary HTML. After publishing, open the actual question and check the answer; a saved custom row alone does not prove that Custom mode was selected.
+
+## Search fields and truthful attribution
+
+Write an accurate **SEO title** and **SEO description** for the actual page. About 50–60 and 140–160 characters are helpful targets, not rigid minimums or ranking guarantees. Current safety limits are one line, at most 160 and 350 characters respectively. Optional blank overrides use the existing page defaults; Information-page fields marked required must be completed.
+
+Article **Author attribution** is optional. Use the real author/site publisher: complete the name if using attribution, and use a real optional author page. Clear the entire group to use the configured publisher. **Category** and **Supporting topics** are descriptive labels, not keyword meta tags, new category pages or a ranking promise.
+
+The system computes canonicals, robots rules, structured metadata and sitemap entries from the approved site/route configuration. There is no normal editor switch to make a draft indexable. Do not insert duplicate H1s, canonical/meta/JSON-LD tags, keyword lists or claims unsupported by the actual tool. Keep every processing promise accurate: no guaranteed reduction, universal seconds claim, invented benchmark or resizing capability.
+
+Use the real **Original publication date** in `YYYY-MM-DD` for internal search metadata. Visitors see one **Updated** date. Change **Last updated** only for a substantive content change or meaningful editorial review; leaving it empty uses the original date as a truthful fallback. A published/reviewed date cannot be in the future, and Last updated cannot predate publication. The reading-time estimate is editorial; Tina does not calculate it automatically.
+
+The exact owner-supplied prohibited terms are maintained in [the shared vocabulary policy](../lib/editorial-vocabulary.mjs). Treat that file as authoritative rather than copying a list that can drift. Rewrite the reported term in natural language; do not use spelling tricks, markup or invisible characters to evade validation.
+
+## Preview, approve and check the live result
+
+1. **Save on the review branch.** Confirm the normal saved/clean state, reopen the record and verify the actual text. Do not assume a changed form has been saved.
+2. **Open the matching review preview.** The maintainer supplies its exact branch/commit URL. Complete selected drafts can be rendered in an isolated preview copy without changing their original inclusion flag. Unfinished invalid drafts are not filled with fabricated content to make the build pass.
+3. **Protect draft previews.** A remote draft preview requires verified access protection, including anonymous denial and successful owner login. `noindex` alone does not make a URL private. If that protection is unavailable, use a local preview and keep drafts out of public hosting.
+4. **Review the actual page.** Check desktop/mobile, bullets/numbering, links/anchors, images/alt/caption, FAQ mode, metadata and useful next actions. Confirm no unrelated content changed.
+5. **Open a GitHub pull request.** State the real change, page, preview and validation. The owner reviews the work; use an independent authorized GitHub reviewer where available. GitHub does not let the sole author approve their own pull request. A sole-owner administrative release must be recorded as an explicit exception, not represented as an independent approval. For a new article intended to go live, set **Include in approved publication** on in the review branch before final review; this still needs the authorized main merge/deployment.
+6. **Verify production.** After the authorized merge, confirm GitHub checks and Cloudflare's production deployment match that exact commit. Open the real canonical URL and check the affected text/controls. A preview build, Tina Save or successful Git push is not production proof.
+
+Review previews carry noindex/crawl restrictions, a review notice and a non-production marker. They must not be uploaded as the production artifact. The production dispatcher rejects review configuration on main. The editor branch and the site's indexing environment serve different purposes; changing the selected Tina branch must never make a preview indexable.
+
+This GitHub repository is public. Access protects the rendered preview, not draft text, source history or media committed to public branches. Keep confidential material out of this repository and its uploads. “Draft” means excluded from the normal website publication, not confidential storage.
+
+## When a change seems missing or Save fails
+
+| Symptom | Check next |
+| --- | --- |
+| Custom FAQ saved but old questions shown | Confirm **Use the questions below**, then the approved commit and deployment. |
+| A section/link/list is missing | Confirm the right record and branch, completed fields, saved reopen, actual preview, merge and production commit. Tool guide sections appear below the workspace. |
+| Save/Reset disabled | There may be no unsaved change, or a field is invalid. Read the visible error; do not repeatedly click. |
+| Save says main is live | Select the prepared review branch. Do not bypass the safeguard. |
+| A branch/content-read check fails | Keep the text in the form, confirm the branch is indexed/reachable in TinaCloud, and let the maintainer investigate. No partial inventory is approved. |
+| Another page/link is named | The branch-wide check found a missing published destination, duplicate/bad path, alias or related issue. Repair the named reference; a draft is not a published link target. |
+| Build fails after Save | The previous working production release remains. Read the actual named CI/Cloudflare error and repair its cause on the review branch. Do not blindly clear caches or push unrelated patches. |
+| Image rejected | Check file bytes/type/10 MiB limit, allowed managed path and alt text. Library selection and asset existence are different checks. |
+| Archive/rename rejected | Update existing links and add a valid direct redirect to a real published replacement. Do not delete the stored history or introduce loops/chains. |
+
+Content has a **2 MiB per-record** safety limit; oversized material must be shortened or split into meaningful separate articles. The final build also checks inventory/resource bounds, media existence and redirect/link graphs. These checks do not replace owner review, legal accuracy, screen-reader testing or reviewing the downloaded tool output.
+
+See [SEO operations](FILECOMPRESSER-SEO-OPERATIONS-HANDBOOK.md), [formatting details](CMS-CONTENT-FORMATTING.md) and the final Phase 4 release record for actual verification status.
+
+## Maintainer reference: preparing the review preview
+
+This is the engineering setup reference, not an extra step for ordinary content editors. **Remote activation is still pending actual root verification.** The proposed Pages build command is `node scripts/review-publish/cloudflare-build.mjs`. Its main branch dispatch preserves `npm run deploy:check`; other branches run the review gates and isolated preview build. Do not change hosting settings merely by following this example without the owner's authorization and a verified protected preview.
+
+The branch alias replaces non-alphanumeric characters with hyphens and uses lowercase: for example `review/editorial` corresponds to `https://review-editorial.filecompresser.pages.dev`. This is an example, not a claim that this branch/URL has been created. Check the actual build's branch, source commit and URL.
+
+The private local builder is `node scripts/review-publish/build.mjs`. It stages private real copies of installed dependencies, including real package/scope/cache directories; it does not modify shared vendor files or weaken security/notice checks. Earlier package-root-link staging failures are retained as failed harness attempts. Maintainers supply `FILECOMPRESSER_REVIEW_BRANCH`, a loopback `FILECOMPRESSER_REVIEW_ORIGIN`, and a new private `FILECOMPRESSER_REVIEW_OUTPUT` directory. `FILECOMPRESSER_REVIEW_DRAFTS` can explicitly select complete unpublished article filenames as a JSON list; otherwise changed unpublished article records are selected against the fetched main baseline. Only that isolated copy temporarily includes the selected drafts. Source remains unchanged, normal content/build gates still apply, and an existing evidence directory is not overwritten.
+
+For remote review, actual Cloudflare branch/SHA metadata and a clean committed checkout must agree. `FILECOMPRESSER_REVIEW_ACCESS_VERIFIED=true` is **only an operator attestation** after real anonymous-denial and owner-login evidence; it does not configure or enforce Access. Do not set it as a shortcut to make a build pass. The current source implementation has not yet produced a verified remote preview. Native settings currently have preview indexing `false`, preview branches **None**, and no preview `TINA_TOKEN`; preview Access is restricted to the existing owner. Those settings are not a rendered-preview acceptance result. Final hosted instructions must be reconciled with actual anonymous-denial, owner-login and exact rendered branch/commit evidence.
+
+The first remote deployment can use the explicit **published-only bootstrap**: it renders no selected drafts and includes no editor. Use it to verify anonymous denial and the owner's actual login before attesting Access protection. A successful bootstrap build alone does not prove that a protected draft preview works. Keep draft output disabled until those access checks pass.

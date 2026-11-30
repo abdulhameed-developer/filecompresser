@@ -2,7 +2,9 @@
 :root { --content: 1120px; --space-section: 64px; --radius: 12px; --radius-sm: 7px; --shadow: 0 10px 28px #163b3109; }
 :where(.formatsSection,.processingStory,.featuredGuides,.homeFaq,.productPage) { max-width: var(--content); margin-inline: auto; padding-inline: 24px; }
 .sectionLabel { font: 650 11px var(--font-sans); letter-spacing: 1.4px; color: #5b6c61; }
-.sectionHeading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 24px; }
+.sectionHeading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 24px; }
+.sectionHeading > div { min-width: 0; max-width: 100%; }
+.sectionHeading > .tertiaryAction { flex: 0 0 auto; white-space: nowrap; }
 .sectionHeading h2 { margin: 9px 0 0; font-size: clamp(26px,3vw,34px); line-height: 1.2; letter-spacing: -1px; }
 .sectionHeading > p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
 .primaryAction,.secondaryAction,.tertiaryAction { display: inline-flex; align-items: center; justify-content: center; gap: 9px; text-decoration: none; font: 650 14px var(--font-sans); min-height: 44px; border-radius: 8px; cursor: pointer; }
@@ -179,7 +181,6 @@ details[open] > summary > svg { transform: rotate(180deg); }
 }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 .productPage { max-width: var(--content); }
-.featuredGuides .sectionHeading > .tertiaryAction { white-space: nowrap; }
 .nav .navDropTrigger[aria-expanded=true] { background: #eff2ed; color: var(--ink); }
 @media(max-width:760px) {
   .processingStory { padding-inline: 20px; }
@@ -190,7 +191,6 @@ details[open] > summary > svg { transform: rotate(180deg); }
 .toolsCol a { min-height: 44px; }
 .postFooter a { min-height: 44px; text-decoration: none; }
 @media(max-width:760px) { .categoryFilters { display: grid; grid-template-columns: repeat(2, max-content); justify-content: start; overflow: visible; } }
-.toolGuideCompact .sectionHeading > .tertiaryAction { white-space: nowrap; }
 
 /* Navigation items share one 44px control frame. The previous active link
    painted its background on a bare 18px text line, while Tools already had a
@@ -260,10 +260,21 @@ details[open] > summary > svg { transform: rotate(180deg); }
 }
 
 .postTableWrap { margin: 1.5rem 0; border: 1px solid #dce4df; border-radius: 12px; max-width: 100%; }
+.postTableWrap > figcaption { text-align: left; padding: 1rem; font-weight: 600; overflow-wrap: anywhere; border-bottom: 1px solid #dce4df; }
+.postTableScroll {
+  max-width: 100%; overflow-x: auto; border-radius: 0 0 11px 11px;
+  overscroll-behavior-inline: contain; scrollbar-width: thin;
+  /* Local covers hide the edge shadows when no columns remain offscreen. */
+  background:
+    linear-gradient(to right, var(--paper) 50%, #163b3100) left center / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--paper) 50%, #163b3100) right center / 40px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, #163b3130, #163b3100) left center / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, #163b3130, #163b3100) right center / 14px 100% no-repeat scroll;
+}
+.postTableScroll:first-child { border-radius: inherit; }
 .postTableWrap table { border-collapse: collapse; min-width: 100%; font-size: 1rem; }
 .postTableWrap th, .postTableWrap td { text-align: left; padding: .85rem 1rem; border-bottom: 1px solid #dce4df; vertical-align: top; }
 .postTableWrap th { background: #edf3ee; }
-.postTableWrap caption { text-align: left; padding: 1rem; font-weight: 600; }
 .postTags { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; margin: 1.5rem 0; }
 .postTags li { padding: .3rem .7rem; background: #edf3ee; border-radius: 8px; font-size: .9rem; }
 .compressionModeGuide { color: var(--ink); }

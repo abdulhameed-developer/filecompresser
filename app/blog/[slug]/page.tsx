@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { allPostSlugs, getPost, postAuthor, postImage, postsByDate } from '@/lib/blog'
+import { allPostSlugs, getPost, postAuthor, postImage, postRelatedTools, postsByDate } from '@/lib/blog'
 import { postDateLabel, postUpdatedDate } from '@/lib/blog-dates'
 import { ORGANIZATION_NAME, SITE_NAME, SITE_WORDMARK, SITE_INDEXABLE, absoluteUrl, breadcrumbJsonLd, jsonLdScript } from '@/lib/seo'
 import BlogContent from '@/components/BlogContent'
@@ -11,6 +11,7 @@ import BlogImage from '@/components/BlogImage'
 import { BLOG_ART } from '@/lib/blog-art'
 import { getTool } from '@/lib/tools'
 import { stockBlogFigure } from '@/lib/stock-blog-art'
+import ArticleAdvertisingBoundary from '@/components/advertising/ArticleAdvertisingBoundary'
 
 export function generateStaticParams() {
   return allPostSlugs().map((slug) => ({ slug }))
@@ -127,14 +128,10 @@ export default async function BlogPostPage({
         <span aria-current="page">{post.title}</span>
       </nav>
 
-      <div className="sectionLabel">
-        <time dateTime={postUpdatedDate(post)}>Updated {postDateLabel(postUpdatedDate(post))}</time>
-        <span className="postMetaDot" aria-hidden="true">
-          ·
-        </span>
-        {post.readingTime} read
-        <span className="postMetaDot" aria-hidden="true">·</span>
-        <span>By {author.url ? <Link prefetch={false} href={author.url}>{author.name}</Link> : author.name}</span>
+      <div className="sectionLabel postHeaderMeta">
+        <time className="postMetaUnit postMetaDate" dateTime={postUpdatedDate(post)}>Updated {postDateLabel(postUpdatedDate(post))}</time>
+        <span className="postMetaUnit">{post.readingTime} read</span>
+        <span className="postMetaAuthor">By {author.url ? <Link prefetch={false} href={author.url}>{author.name}</Link> : author.name}</span>
       </div>
 
       <h1>{post.title}</h1>
@@ -152,10 +149,11 @@ export default async function BlogPostPage({
       <BlogContent blocks={post.body} />
 
       {post.references && <section className="articleReferences" aria-labelledby="references-heading"><h2 id="references-heading">Further reading</h2><ul>{post.references.map(reference => <li key={reference.url}><a href={reference.url}>{reference.title}</a></li>)}</ul></section>}
+      <ArticleAdvertisingBoundary pathname={`/blog/${post.slug}`} contentState="published" />
       <aside className="articleToolCta" aria-label="Try these tools">
         <h2>Put this guide into practice</h2>
         <p>Choose a tool and process your files on your own device.</p>
-        <div>{BLOG_ART[post.figure].tools.map(slug => <Link prefetch={false} key={slug} href={`/${slug}`}>{getTool(slug)?.title}<Icon name="arrow" /></Link>)}</div>
+        <div>{postRelatedTools(post).map(slug => <Link prefetch={false} key={slug} href={`/${slug}`}>{getTool(slug)?.title}<Icon name="arrow" /></Link>)}</div>
       </aside>
       <nav className="relatedTools postRelated" aria-labelledby="more-posts">
         <h2 id="more-posts">More from the blog</h2>

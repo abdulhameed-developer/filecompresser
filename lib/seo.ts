@@ -2,6 +2,7 @@ import type { FaqEntry, ToolDefinition } from './types'
 import type { Metadata } from 'next'
 import { getSiteSettings, verificationToken } from './site-settings'
 import { safeEditorialHref, splitEditorialLinks } from './editorial-markup'
+import { isIndexableBuild } from './indexing-policy.mjs'
 
 const settings = getSiteSettings()
 export const SITE_NAME = settings.siteName
@@ -23,11 +24,7 @@ function siteOrigin(value: string): string {
 export const SITE_URL = siteOrigin(
   process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000',
 )
-const cloudflarePreview = Boolean(process.env.CF_PAGES_BRANCH) &&
-  process.env.CF_PAGES_BRANCH !== (process.env.NEXT_PUBLIC_TINA_BRANCH || 'main')
-export const SITE_INDEXABLE = process.env.NEXT_PUBLIC_ENABLE_INDEXING === 'true' && Boolean(process.env.NEXT_PUBLIC_SITE_URL) &&
-  new URL(SITE_URL).protocol === 'https:' && !cloudflarePreview &&
-  !['localhost', '127.0.0.1', '[::1]'].includes(new URL(SITE_URL).hostname)
+export const SITE_INDEXABLE = isIndexableBuild(SITE_URL)
 export const SITE_TAGLINE = settings.tagline
 export const DEFAULT_DESCRIPTION = settings.defaultDescription
 

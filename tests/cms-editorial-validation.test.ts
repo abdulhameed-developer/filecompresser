@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { collections } from '../tina/collections.mjs'
 import { editorialFieldPublicationError } from '../tina/editorial-policy.mjs'
 import { editorialCollections } from '../tina/editorial.mjs'
@@ -44,10 +44,15 @@ describe('editor publication dates match the published reader', () => {
   })
 
   it.each(['2026-11-26', '2026-11-27', '2027-01-01'])('accepts equal or later updates without changing publication: %s', updated => {
-    const values = { ...post('<p>Valid.</p>'), updated }
-    expect(publicationDate(values.date, values)).toBeUndefined()
-    expect(updatedDate(updated, values)).toBeUndefined()
-    expect(parsePublishedPost(values, 'guide')).toMatchObject({ date: values.date, updated })
+    // Test date ordering at a clock after every fixture date. Future-publication
+    // rejection has its own explicit clock-bound regression.
+    vi.useFakeTimers(); vi.setSystemTime(new Date('2027-02-01T12:00:00Z'))
+    try {
+      const values = { ...post('<p>Valid.</p>'), updated }
+      expect(publicationDate(values.date, values)).toBeUndefined()
+      expect(updatedDate(updated, values)).toBeUndefined()
+      expect(parsePublishedPost(values, 'guide')).toMatchObject({ date: values.date, updated })
+    } finally { vi.useRealTimers() }
   })
 
   it.each([undefined, null, ''])('preserves a clearable optional update: %s', updated => {
