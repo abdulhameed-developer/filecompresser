@@ -10,6 +10,7 @@ export default defineConfig({
   build: { publicFolder: 'public', outputFolder: 'admin' },
   telemetry: 'disabled',
   cmsCallback: cms => {
+    cms.flags.set('branch-switcher', true)
     cms.fields.add(accessibleTextPlugin(TextFieldPlugin))
     cms.fields.add(accessibleTextPlugin(TextareaFieldPlugin))
     return cms
