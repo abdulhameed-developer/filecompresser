@@ -106,6 +106,19 @@ describe('supported stable scalar string-list field', () => {
     const result = view(['Keep'], extra)
     expect(host.textContent).toBe('Native fallback'); expect(result.onChange).not.toHaveBeenCalled()
   })
+  it('preserves native formatting for non-scalar, options and custom controls', () => {
+    const format = vi.fn((value: unknown) => ({ native: value }))
+    const original = { name: 'list', Component: () => null, format }
+    const plugin = accessibleListPlugin(original)
+    for (const field of [{ type: 'image' }, { type: 'string', options: ['A'] }, { type: 'string', field: { component: 'select', options: ['A'] } }, { type: 'string', field: { component: 'custom-control' } }]) {
+      const value = ['Keep']
+      expect(plugin.format(value, 'items', field)).toEqual({ native: value })
+      expect(format).toHaveBeenLastCalledWith(value, 'items', field)
+    }
+    const native = accessibleListPlugin({ name: 'list', Component: () => null })
+    expect(native.format(undefined, 'images', { type: 'image' })).toBe('')
+    expect(native.format(null, 'images', { type: 'image' })).toBeNull()
+  })
   it('does not silently replace a malformed backend value with an empty list', () => {
     const result = view({ unexpected: 'content' })
     expect(host.querySelector('[role=alert]')!.textContent).toContain('could not be read')

@@ -4,12 +4,14 @@ import { wrapFieldsWithMeta } from 'tinacms'
 const buttonStyle = { minHeight: 36, minWidth: 36, padding: '6px 8px', border: '1px solid #cbd5e1', borderRadius: 6, background: '#fff', color: '#334155', cursor: 'pointer' }
 const controlStyle = disabled => ({ ...buttonStyle, opacity: disabled ? 0.5 : 1, cursor: disabled ? 'not-allowed' : 'pointer' })
 const icon = direction => h('svg', { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }, h('path', { d: direction === 'up' ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6' }))
+const scalarList = field => field.type === 'string' && !field.options && !field.field?.options && [undefined, 'text', 'textarea'].includes(field.field?.component)
 
 /** Supported scalar-list field replacement. Invalid native list rows trigger a
  * metadata/validation render loop in the installed editor. Keep ordinary array
  * updates and existing validators without registering generated child fields.
  */
 export function accessibleListPlugin(plugin) {
+  const emptyList = []
   const EditableList = wrapFieldsWithMeta(function EditableStringList({ input, field, form, meta }) {
     const controls = useRef(new Map()), pendingFocus = useRef(null)
     const validArray = input.value === undefined || input.value === null || Array.isArray(input.value)
@@ -66,8 +68,14 @@ export function accessibleListPlugin(plugin) {
       h('button', { id: items.length === 0 ? input.name : undefined, ref: node => { if (node) controls.current.set('add', node); else controls.current.delete('add') }, type: 'button', style: { ...controlStyle(disabled || !validArray || items.length >= maximum), minHeight: 40 }, disabled: disabled || !validArray || items.length >= maximum, 'aria-label': `Add item to ${label}`, onClick: add }, 'Add item'))
   })
   function Component(props) {
-    const scalar = props.field.type === 'string' && !props.field.options && !props.field.field?.options && [undefined, 'text', 'textarea'].includes(props.field.field?.component)
-    return h(scalar ? EditableList : plugin.Component, props)
+    return h(scalarList(props.field) ? EditableList : plugin.Component, props)
   }
-  return { ...plugin, Component }
+  function format(value, name, field) {
+    // Final Form otherwise presents absent arrays as empty text, and even an
+    // identity formatter presents null as text. Keep legal absence distinct
+    // from malformed stored strings without changing the form's source value.
+    if (scalarList(field)) return value ?? emptyList
+    return plugin.format ? plugin.format(value, name, field) : value === undefined ? '' : value
+  }
+  return { ...plugin, Component, format }
 }
