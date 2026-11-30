@@ -4,7 +4,7 @@ import { managedPageCollection } from './managed-pages.mjs'
 import { siteSettingsCollection } from './site-settings.mjs'
 import { editorialFieldValidator, editorialUrlFieldValidator } from '../lib/editorial-markup.mjs'
 import { withEditorialPolicy } from './editorial-policy.mjs'
-import { editorialImageFieldValidator } from '../lib/editorial-constraints.mjs'
+import { tinaEditorialImageFieldValidator } from './media-paths.mjs'
 
 const htmlValidation = editorialFieldValidator({ htmlOnly: true })
 const paragraphValidation = editorialFieldValidator({ literalHtml: true })
@@ -48,7 +48,7 @@ const seoFields = () => [
   { ...textarea('seoDescription', 'SEO description', false), description: 'Optional. Write a useful search summary, usually around 140–160 characters. Empty uses the existing description.' },
 ]
 const postImageFields = (required = true) => [
-  { type: 'image', name: 'src', label: 'Image', required, ui: { validate: editorialImageFieldValidator({ required }) }, description: 'Choose a raster image uploaded to this site.' },
+  { type: 'image', name: 'src', label: 'Image', required, ui: { validate: tinaEditorialImageFieldValidator({ required }) }, description: 'Choose a raster image uploaded to this site.' },
   { type: 'string', name: 'alt', label: 'Alternative text', required },
   { type: 'string', name: 'caption', label: 'Caption' },
 ]

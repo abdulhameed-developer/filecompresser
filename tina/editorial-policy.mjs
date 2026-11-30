@@ -1,5 +1,6 @@
 import { editorialVocabularyError, NON_EDITORIAL_KEYS } from '../lib/editorial-vocabulary.mjs'
 import { cmsRecordPublicationError } from '../lib/cms-content-limits.mjs'
+import { normalizeTinaImageValues } from './media-paths.mjs'
 
 const decorated = new WeakSet()
 const publicationValidators = new WeakMap()
@@ -161,7 +162,7 @@ function decorate(schema) {
         if (fieldName && args.cms?.dispatch && args.form?.id) args.cms.dispatch({ type: 'forms:set-active-field-name', value: { formId: args.form.id, fieldName } })
         throw new Error(error)
       }
-      return values
+      return normalizeTinaImageValues(result, values)
     } }
   }
   decorated.add(result)
