@@ -4,7 +4,8 @@ import path from 'node:path'
 import type { Metadata } from 'next'
 import type { IconName } from '@/components/Icon'
 import { pageMetadata } from './seo'
-import { safeEditorialHref } from './editorial-markup'
+import { safeEditorialHref, validateEditorialValue } from './editorial-markup'
+import { editorialDate, editorialSeoText } from './editorial-metadata.mjs'
 import { assertEditorialVocabulary } from './editorial-vocabulary.mjs'
 
 export const MANAGED_PAGE_SLUGS = ['about', 'contact', 'privacy', 'terms', 'disclaimer', 'blog'] as const
@@ -70,7 +71,16 @@ function date(value: unknown, location: string): string | undefined {
   if (!source) return undefined
   const parsed = new Date(`${source}T00:00:00Z`)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(source) || !Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== source) return invalid(location, 'use a real YYYY-MM-DD date')
+  try { editorialDate(source, { published: true }) } catch (error) { return invalid(location, error instanceof Error ? error.message : 'Invalid reviewed date') }
   return source
+}
+function inlineText(value: unknown, location: string): string {
+  const result = text(value, location)
+  try { validateEditorialValue(result, { literalHtml: true }) } catch (error) { return invalid(location, error instanceof Error ? error.message : 'Invalid inline link') }
+  return result
+}
+function seoText(value: unknown, location: string, key: string): string {
+  try { return editorialSeoText(value, key, { required: true }) } catch (error) { return invalid(location, error instanceof Error ? error.message : 'Invalid search metadata') }
 }
 export function parseManagedPage(value: unknown, location: string): ManagedPage {
   const item = record(value, location)
@@ -79,8 +89,8 @@ export function parseManagedPage(value: unknown, location: string): ManagedPage 
     title: text(item.title, `${location}.title`),
     introduction: text(item.introduction, `${location}.introduction`, true),
     label: text(item.label, `${location}.label`, true) || undefined,
-    seoTitle: text(item.seoTitle, `${location}.seoTitle`),
-    seoDescription: text(item.seoDescription, `${location}.seoDescription`),
+    seoTitle: seoText(item.seoTitle, `${location}.seoTitle`, 'seoTitle'),
+    seoDescription: seoText(item.seoDescription, `${location}.seoDescription`, 'seoDescription'),
     updated: date(item.updated, `${location}.updated`),
     sections: list(item.sections ?? [], `${location}.sections`).map((entry, i) => {
       const at = `${location}.sections[${i}]`
@@ -92,8 +102,8 @@ export function parseManagedPage(value: unknown, location: string): ManagedPage 
       return {
         heading: text(section.heading, `${at}.heading`),
         placement: placement as ManagedSection['placement'],
-        body: list(section.body ?? [], `${at}.body`).map((paragraph, j) => text(paragraph, `${at}.body[${j}]`)),
-        items: list(section.items ?? [], `${at}.items`).map((entry, j) => text(entry, `${at}.items[${j}]`)),
+        body: list(section.body ?? [], `${at}.body`).map((paragraph, j) => inlineText(paragraph, `${at}.body[${j}]`)),
+        items: list(section.items ?? [], `${at}.items`).map((entry, j) => inlineText(entry, `${at}.items[${j}]`)),
         icon: icon as IconName || undefined,
         label: text(section.label, `${at}.label`, true) || undefined,
         links: list(section.links ?? [], `${at}.links`).map((entry, j) => link(entry, `${at}.links[${j}]`)),

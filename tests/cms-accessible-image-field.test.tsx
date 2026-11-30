@@ -1,0 +1,80 @@
+// @vitest-environment jsdom
+import * as React from 'react'
+import { act } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import { File } from 'node:buffer'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+const state = vi.hoisted(() => ({ cms: { media: { open: vi.fn(), persist: vi.fn(), store: { parse: (item: { src: string }) => item.src } } } }))
+vi.mock('tinacms', () => ({ useCMS: () => state.cms, wrapFieldsWithMeta: (component: unknown) => component }))
+import { accessibleImagePlugin } from '../tina/accessible-image-field.mjs'
+
+let host: HTMLDivElement, root: Root
+const png = () => { const bytes = new Uint8Array(32); bytes.set([137, 80, 78, 71, 13, 10, 26, 10]); bytes.set([73, 72, 68, 82], 12); return bytes }
+function view(value = '/uploads/pipeline.webp') {
+  const input = { name: 'featuredImage.src', value, onChange: vi.fn(), onFocus: vi.fn(), onBlur: vi.fn() }
+  const original = { name: 'image', parse: vi.fn(), validate: vi.fn(), Component: () => null }
+  const plugin = accessibleImagePlugin(original)
+  const Component = plugin.Component as React.ComponentType<Record<string, unknown>>
+  act(() => root.render(<Component input={input} field={{ label: 'Featured image', clearable: true }} form={{ getState: () => ({ values: {} }) }} />))
+  return { input, original, plugin }
+}
+const tick = async () => { await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)) }) }
+async function chooseFile(file: File) {
+  const picker = host.querySelector<HTMLInputElement>('input[type=file]')!
+  Object.defineProperty(picker, 'files', { configurable: true, value: [file] })
+  await act(async () => { picker.dispatchEvent(new Event('change', { bubbles: true })); await new Promise(resolve => setTimeout(resolve, 0)) })
+}
+beforeEach(() => {
+  (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+  host = document.createElement('div'); document.body.append(host); root = createRoot(host)
+  state.cms = { media: { open: vi.fn(), persist: vi.fn().mockResolvedValue([{ src: '/uploads/new-image.png' }]), store: { parse: (item: { src: string }) => item.src } } }
+})
+afterEach(() => { act(() => root.unmount()); host.remove(); vi.unstubAllEnvs() })
+
+describe('supported accessible image-plugin replacement', () => {
+  it('keeps plugin parsing/validation and gives every visible control an accessible name', () => {
+    const { plugin, original } = view()
+    expect(plugin.parse).toBe(original.parse); expect(plugin.validate).toBe(original.validate)
+    for (const button of host.querySelectorAll('button')) expect(button.getAttribute('aria-label') || button.textContent).toBeTruthy()
+    expect(host.querySelector('button[aria-label="Choose Featured image"] img')!.getAttribute('alt')).toBe('')
+    expect(host.querySelector('input[type=file]')!.getAttribute('tabindex')).toBe('-1')
+  })
+  it('uses the normal media-manager selection and clear callback without rewriting existing media', () => {
+    const { input } = view()
+    act(() => (host.querySelector('button[aria-label="Choose Featured image"]') as HTMLButtonElement).click())
+    const options = state.cms.media.open.mock.calls[0][0]
+    expect(options.allowDelete).toBe(true)
+    act(() => options.onSelect({ src: '/uploads/selected.png' }))
+    expect(input.onChange).toHaveBeenCalledWith('/uploads/selected.png')
+    act(() => (host.querySelector('button[aria-label="Remove Featured image"]') as HTMLButtonElement).click())
+    expect(input.onChange).toHaveBeenCalledWith('')
+  })
+  it('uploads through Tina persist, then uses its normal store parser', async () => {
+    const { input } = view('')
+    const file = new File([png()], 'diagram.png', { type: 'image/png' })
+    await chooseFile(file); await tick()
+    expect(state.cms.media.persist).toHaveBeenCalledWith([{ directory: '', file }])
+    expect(input.onChange).toHaveBeenCalledWith('/uploads/new-image.png')
+    expect(host.querySelector('[role=alert]')).toBeNull()
+  })
+  it('blocks unsafe uploads before persist and preserves the existing selection', async () => {
+    const { input } = view()
+    await chooseFile(new File(['<script>bad</script>'], 'script.png', { type: 'image/png' }))
+    expect(state.cms.media.persist).not.toHaveBeenCalled()
+    expect(input.onChange).not.toHaveBeenCalled()
+    expect(host.querySelector('[role=alert]')!.textContent).toContain('expected raster image format')
+  })
+  it('refuses foreign-library selections and hides raw upload errors', async () => {
+    vi.stubEnv('NEXT_PUBLIC_TINA_CLIENT_ID', 'this-project')
+    const { input } = view()
+    act(() => (host.querySelector('button[aria-label="Choose Featured image"]') as HTMLButtonElement).click())
+    act(() => state.cms.media.open.mock.calls[0][0].onSelect({ src: 'https://assets.tina.io/another-project/image.png' }))
+    expect(input.onChange).not.toHaveBeenCalled()
+    expect(host.querySelector('[role=alert]')!.textContent).toContain('/uploads/')
+    state.cms.media.persist.mockRejectedValue(new Error('Private account or token data'))
+    await chooseFile(new File([png()], 'diagram.png', { type: 'image/png' }))
+    expect(host.querySelector('[role=alert]')!.textContent).not.toContain('Private')
+    expect(input.onChange).not.toHaveBeenCalled()
+  })
+})

@@ -5,6 +5,7 @@ import { checkStockBlogArt } from './check-stock-blog-art.mjs'
 import { readPublicRoutes, validateRedirectRules } from './prepare-redirects.mjs'
 import { fileURLToPath } from 'node:url'
 import { checkEditorialSource } from './check-editorial.mjs'
+import { configuredKeyAsset } from './indexnow/config.mjs'
 const root = fileURLToPath(new URL('../', import.meta.url))
 checkEditorialSource(root)
 const allowed = new Set([
@@ -24,6 +25,8 @@ const allowed = new Set([
   'ffmpeg-core',
   'image-worker',
 ])
+const protocolKey = configuredKeyAsset(root)
+if (protocolKey) allowed.add(protocolKey.filename)
 const unexpected = (
   await readdir(new URL('../public/', import.meta.url))
 ).filter((name) => !allowed.has(name))

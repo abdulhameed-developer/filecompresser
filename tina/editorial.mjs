@@ -1,19 +1,14 @@
 import { editorialFieldValidator, editorialUrlFieldValidator } from '../lib/editorial-markup.mjs'
 import { withEditorialPolicy } from './editorial-policy.mjs'
+import { EDITORIAL_TOOL_OPTIONS as toolOptions, editorialRelatedToolSlugs } from '../lib/blog-related-tools.mjs'
 
 const inlineValidation = editorialFieldValidator()
 const sectionValidation = editorialFieldValidator({ allowHtml: true })
 const linkValidation = editorialUrlFieldValidator()
-const toolOptions = [
-  ['compress', 'Compress Any File'], ['image-compressor', 'Image Compressor'],
-  ['jpg-compressor', 'JPG Compressor'], ['jpeg-compressor', 'JPEG Compressor'],
-  ['png-compressor', 'PNG Compressor'], ['webp-compressor', 'WebP Compressor'],
-  ['gif-compressor', 'GIF Compressor'], ['video-compressor', 'Video Compressor'],
-  ['webm-to-mp4', 'WebM to MP4 Converter'],
-  ['mp3-compressor', 'MP3 Compressor'], ['wav-compressor', 'WAV to MP3'],
-  ['pdf-compressor', 'PDF Compressor'], ['zip-compressor', 'ZIP Creator'],
-  ['archive-compressor', 'ZIP Extractor'],
-].map(([value, label]) => ({ value, label }))
+export const relatedToolsField = (description = 'Leave empty to use existing related tools. These links appear below the content.') => ({
+  type: 'string', name: 'relatedTools', label: 'Related tools', list: true, options: toolOptions, description,
+  ui: { validate(value) { try { editorialRelatedToolSlugs(value) } catch (error) { return error.message.replace(/^relatedTools(?:\[\d+\])?: /, '') } } },
+})
 const text = (name, label, multiline = false, required = true) => ({ type: 'string', name, label, required, ...(multiline ? { ui: { component: 'textarea' } } : {}) })
 const formattedText = (name, label, validate = inlineValidation) => ({ ...text(name, label, true), ui: { component: 'textarea', validate } })
 const faqFields = () => [
@@ -51,7 +46,7 @@ export const editorialCollections = [
     ui: { allowedActions: { create: false, delete: false, createNestedFolder: false } },
     fields: [
       ...editorialFields(),
-      { type: 'string', name: 'relatedTools', label: 'Related tools', list: true, options: toolOptions, description: 'Leave empty to use existing related tools. These links appear below the content.' },
+      relatedToolsField(),
     ],
   },
   {

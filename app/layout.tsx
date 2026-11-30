@@ -5,6 +5,7 @@ import './product-system.css'
 import SiteHeader from '@/components/SiteHeader'
 import SiteFooter from '@/components/SiteFooter'
 import ScrollRestoration from './scroll-restoration'
+import ReviewPreviewNotice from '@/components/ReviewPreviewNotice'
 import {
   DEFAULT_DESCRIPTION,
   SITE_TAGLINE,
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to main content
         </a>
         <SiteHeader />
+        {process.env.FILECOMPRESSER_REVIEW_PREVIEW === 'true' && <ReviewPreviewNotice />}
         <main id="main">{children}</main>
         <SiteFooter />
         {/* `useSearchParams` suspends during static generation, so the

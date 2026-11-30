@@ -2,6 +2,7 @@
 import { readPublishedPosts } from './content'
 import { BLOG_ART, articleImage } from './blog-art'
 import { ORGANIZATION_NAME } from './seo'
+import { resolvePostRelatedToolSlugs } from './blog-related-tools.mjs'
 
 export interface EditorialImage { src: string; alt: string; caption?: string }
 export interface PostAuthor { name: string; url?: string; kind?: 'Person' | 'Organization' }
@@ -43,6 +44,7 @@ export interface BlogPost {
   author?: PostAuthor
   category?: string
   tags?: string[]
+  relatedTools?: string[]
 }
 
 export const BLOG_POSTS: BlogPost[] = readPublishedPosts()
@@ -75,4 +77,9 @@ export function postImage(post: BlogPost): EditorialImage {
 /** Never invent a named author for an article without supplied attribution. */
 export function postAuthor(post: BlogPost): PostAuthor {
   return post.author ?? { name: ORGANIZATION_NAME, url: '/', kind: 'Organization' }
+}
+
+/** Editors can match the article's topic without changing its illustration. */
+export function postRelatedTools(post: Pick<BlogPost, 'figure' | 'relatedTools'>): string[] {
+  return resolvePostRelatedToolSlugs(post)
 }

@@ -75,9 +75,8 @@ export default function BlogIndexPage() {
                 <h2>{post.title}</h2>
                 <p>{post.description}</p>
                 <div className="postMeta">
-                  <time dateTime={postUpdatedDate(post)}>Updated {postDateLabel(postUpdatedDate(post))}</time>
-                  <span aria-hidden="true">·</span>
-                  <span>{post.readingTime} read</span>
+                  <time className="postMetaUnit postMetaDate" dateTime={postUpdatedDate(post)}>Updated {postDateLabel(postUpdatedDate(post))}</time>
+                  <span className="postMetaUnit">{post.readingTime} read</span>
                 </div>
               </div>
             </Link>

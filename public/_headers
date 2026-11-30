@@ -41,6 +41,11 @@
   Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: noindex
 
+# Public protocol verification, not a search landing page.
+/ff70fa974909771c11b176b2af63f886.txt
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex
+
 # Uploaded media is limited to verified raster images. Direct image responses
 # cannot load scripts, embed documents or inherit the admin authentication policy.
 /uploads/*

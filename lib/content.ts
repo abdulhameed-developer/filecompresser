@@ -8,7 +8,9 @@ import type { Block, BlogPost, EditorialImage, FigureId } from './blog'
 import { TOOLS, canonicalSlug } from './tools'
 import { parseEditorialHtml, safeEditorialHref, safeReferenceHref, validateEditorialValue } from './editorial-markup'
 import { assertEditorialVocabulary } from './editorial-vocabulary.mjs'
+import { editorialDate, editorialSeoText } from './editorial-metadata.mjs'
 import { safeEditorialImagePath } from './editorial-constraints.mjs'
+import { editorialRelatedToolSlugs } from './blog-related-tools.mjs'
 
 export interface EditorialContent {
   heading: string
@@ -72,6 +74,7 @@ function isoDate(value: unknown, location: string): string {
   if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
     return fail(location, 'date does not exist')
   }
+  try { editorialDate(date, { published: true }) } catch (error) { return fail(location, error instanceof Error ? error.message : 'Invalid date') }
   return date
 }
 
@@ -95,6 +98,16 @@ function editorialText(value: unknown, location: string, optional = false, allow
   try { validateEditorialValue(result, { allowHtml }) }
   catch (error) { return fail(location, error instanceof Error ? error.message : 'Invalid editorial content') }
   return result
+}
+
+function inlineText(value: unknown, location: string): string {
+  const result = text(value, location)
+  try { validateEditorialValue(result, { literalHtml: true }) } catch (error) { return fail(location, error instanceof Error ? error.message : 'Invalid inline link') }
+  return result
+}
+
+function seoText(value: unknown, location: string, key: string): string {
+  try { return editorialSeoText(value, key) } catch (error) { return fail(location, error instanceof Error ? error.message : 'Invalid search metadata') }
 }
 
 function editorialImage(value: unknown, location: string): EditorialImage {
@@ -130,10 +143,13 @@ function block(value: unknown, location: string): Block {
         return { type, text: value }
       }
     case 'ul':
-    case 'ol':
-      return { type, items: list(item.items, `${location}.items`).map((entry, i) => text(entry, `${location}.items[${i}]`)) }
+    case 'ol': {
+      const items = list(item.items, `${location}.items`)
+      if (!items.length) return fail(location, 'lists need at least one item')
+      return { type, items: items.map((entry, i) => inlineText(entry, `${location}.items[${i}]`)) }
+    }
     case 'callout':
-      return { type, title: text(item.title, `${location}.title`), text: text(item.text, `${location}.text`) }
+      return { type, title: text(item.title, `${location}.title`), text: inlineText(item.text, `${location}.text`) }
     case 'figure':
       return { type, figure: figure(item.figure, `${location}.figure`), caption: text(item.caption, `${location}.caption`) }
     case 'link':
@@ -145,7 +161,7 @@ function block(value: unknown, location: string): Block {
       if (!columns.length || columns.length > 12) return fail(location, 'tables need between 1 and 12 column headings')
       const rows = list(item.rows, `${location}.rows`).map((value, rowIndex) => {
         const row = object(value, `${location}.rows[${rowIndex}]`)
-        const cells = list(row.cells, `${location}.rows[${rowIndex}].cells`).map((cell, cellIndex) => text(cell, `${location}.rows[${rowIndex}].cells[${cellIndex}]`))
+        const cells = list(row.cells, `${location}.rows[${rowIndex}].cells`).map((cell, cellIndex) => inlineText(cell, `${location}.rows[${rowIndex}].cells[${cellIndex}]`))
         if (cells.length !== columns.length) return fail(location, 'each table row must match the column count')
         return { cells }
       })
@@ -181,8 +197,8 @@ export function parsePublishedPost(value: unknown, slug: string): BlogPost | und
     post.updated = isoDate(item.updated, `${slug}.updated`)
     if (post.updated < post.date) return fail(slug, 'last updated cannot be earlier than publication date')
   }
-  if (item.seoTitle) post.seoTitle = text(item.seoTitle, `${slug}.seoTitle`)
-  if (item.seoDescription) post.seoDescription = text(item.seoDescription, `${slug}.seoDescription`)
+  if (item.seoTitle) post.seoTitle = seoText(item.seoTitle, `${slug}.seoTitle`, 'seoTitle')
+  if (item.seoDescription) post.seoDescription = seoText(item.seoDescription, `${slug}.seoDescription`, 'seoDescription')
   const featuredImage = optionalObject(item.featuredImage, `${slug}.featuredImage`)
   if (featuredImage) post.featuredImage = editorialImage(featuredImage, `${slug}.featuredImage`)
   const author = optionalObject(item.author, `${slug}.author`)
@@ -196,6 +212,9 @@ export function parsePublishedPost(value: unknown, slug: string): BlogPost | und
   }
   if (item.category) post.category = text(item.category, `${slug}.category`)
   if (item.tags) post.tags = list(item.tags, `${slug}.tags`).map((tag, index) => text(tag, `${slug}.tags[${index}]`))
+  if (item.relatedTools !== undefined && item.relatedTools !== null) {
+    try { post.relatedTools = editorialRelatedToolSlugs(item.relatedTools) } catch (error) { return fail(slug, error instanceof Error ? error.message : 'Choose existing related tools.') }
+  }
   if (item.references) {
     post.references = list(item.references, `${slug}.references`).map((entry, i) => {
       const reference = object(entry, `${slug}.references[${i}]`)
@@ -279,8 +298,8 @@ export function parseEditorialContent(value: unknown, location: string): Editori
       const step = object(entry, `${location}.steps[${i}]`)
       return { title: text(step.title, `${location}.steps[${i}].title`), description: text(step.description, `${location}.steps[${i}].description`) }
     }) } : {}),
-    seoTitle: text(item.seoTitle, `${location}.seoTitle`, true) || undefined,
-    seoDescription: text(item.seoDescription, `${location}.seoDescription`, true) || undefined,
+    seoTitle: seoText(item.seoTitle, `${location}.seoTitle`, 'seoTitle') || undefined,
+    seoDescription: seoText(item.seoDescription, `${location}.seoDescription`, 'seoDescription') || undefined,
   }
 }
 
