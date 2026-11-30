@@ -43,8 +43,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED }}
-      INDEXNOW_STATE_DIRECTORY: ${{ runner.temp }}/indexnow-state-${{ github.run_id }}-${{ github.run_attempt }}
-      INDEXNOW_OUTPUT_DIRECTORY: ${{ runner.temp }}/indexnow-output-${{ github.run_id }}-${{ github.run_attempt }}
+      INDEXNOW_STATE_DIRECTORY: .qa-results/indexnow-state-${{ github.run_id }}-${{ github.run_attempt }}
+      INDEXNOW_OUTPUT_DIRECTORY: .qa-results/indexnow-output-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:

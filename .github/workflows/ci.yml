@@ -22,6 +22,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Validate GitHub Actions workflow syntax and contexts
+        shell: bash
+        run: |
+          set -euo pipefail
+          actionlint_directory="$RUNNER_TEMP/actionlint-1.7.12"
+          mkdir -p "$actionlint_directory"
+          curl --fail --location --silent --show-error \
+            --output "$actionlint_directory/actionlint.tar.gz" \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          printf '%s  %s\n' \
+            '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8' \
+            "$actionlint_directory/actionlint.tar.gz" | sha256sum --check --strict
+          tar -xzf "$actionlint_directory/actionlint.tar.gz" -C "$actionlint_directory" actionlint
+          "$actionlint_directory/actionlint" -color -verbose -shellcheck= -pyflakes=
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '22.22.1'
