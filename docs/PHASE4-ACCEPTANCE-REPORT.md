@@ -1,6 +1,35 @@
 # Phase 4 acceptance and release record
 
-30 November 2026. **IN PROGRESS — the migration prerequisite is live; the larger Phase 4 safeguards are not released.** This record separates implemented safeguards, local tests, authenticated service observations and publication receipts. Historical processing, visual and performance results retain the environments and dates in the [Phase 3 handover](PHASE3-FINAL-HANDOVER.md).
+30 November 2026. **IN PROGRESS — the Phase 4 code release is verified live; follow-up fixes and final hosted operations are in progress.** This record separates implemented safeguards, local tests, authenticated service observations and publication receipts. Historical processing, visual and performance results retain the environments and dates in the [Phase 3 handover](PHASE3-FINAL-HANDOVER.md).
+
+## Latest verified checkpoint — 30 November 2026
+
+**18:00 office-hours stop requested.** The final combined local code is `e8c53e0dc06b42e08da68fafdfacfe74e3239dfb`, 707 files / nine approved changed paths. All 11 local gates PASS at 17:55:55 Pakistan time, including **1,620 tests / 86 files**, CMS/static build, export/packaging, final types, unchanged 707 source pins and unchanged schema lock; 387 exported files are recorded. This includes the real native New File/filename fix and the unsuppressed React 18 image-mock correction. This later code is **not pushed or deployed**. Draft PR 5 remains on earlier e9, with its independently successful CI and protected Cloudflare f40 proof; its checks do not cover e8. The remaining hosted operations and controlled IndexNow actions are preserved in [next-session instructions](PHASE4-NEXT-SESSION.md) for 1 December at 10:00. Ads and analytics remain disabled.
+
+
+**PUBLIC CODE RELEASE VERIFIED; FINAL HOSTED OPERATIONS STILL IN PROGRESS.** [PR 4](https://github.com/abdulhameed-developer/filecompresser/pull/4) merges as `aab353063b2e177c59b4fc192e7f58cf95c14507` with exact tested tree `90758ea651340dd0e366e207f03621c75d3af50d`. All 705 committed files match candidate `329ef8b`. [Main CI 46412659436](https://github.com/abdulhameed-developer/filecompresser/actions/runs/46412659436) succeeds in every step, including exact custom-domain content/revision verification and artifact retention. Cloudflare production `237db350-26a9-4ca6-bc29-eb2ffa274e45` succeeds in 3m 33s. Its retained proof covers 28 served views / 27 canonical URLs, indexability, sitemap and private-PNG absence. This supersedes the earlier migration-only live state. The existing sole-owner admin exception is disclosed; no independent approving review or relaxed protection is claimed.
+
+Protected review `722d7a63-bd06-46ad-9b53-1b6ab2a6b226` at source `52bb2d2234596f340dc01e44d8be44a8cb3a259d` is independently verified: actual owner login, exact marker/commit, six genuine anonymous Access redirects, draft HTTP 200 with noindex header, admin HTTP 404 and robots HTTP 200/Disallow root. Its 36 later viewport images receive actual composed phone/tablet/desktop review, supplemented only where explicitly recorded by the earlier raw phone capture. No meaningful defect or remaining coverage gap is found for that selected article. Keyboard scrolling moves 0→154→0px, caption geometry stays fixed, and its unclipped focus outline is 3px. A native PNG CTA click opens the correct PNG workspace. The original PNG source remains `published:false` and byte-identical.
+
+The earlier 24 native captures remain INCOMPLETE; blank/partial-paint frames, full-page capture failures, rejected dimension checks, sticky-header occlusion and early unsettled keyboard reads are preserved. They are not silently converted into passes. Receipt: `.qa-results/phase4/independent-review/hosted-review-722d7a63-20261130/combined-viewport36-assessment.json`, SHA-256 `586359a557ceee2a35073182b0a82c007a7e33835d1e74f165c96deb397427a7`. Source/HTTP/interaction closure: `publishing/review-preview-722d7a63-20261130/owner-render-attempt-1/protected-review-gate.json` under private Phase 4 evidence.
+
+| Area | Actual result | Remaining gate |
+| --- | --- | --- |
+| Public feature code | PASS: exact merged source, complete CI/Cloudflare and 28-view public parity | Follow-up fixes have their own source/build/publication gates |
+| Hosted record inspection | 29 individual records / six collections; 90 mounted values and clean Save/Reset states match source; no content writes | All collapsed fields are not reread by this check; final native editing/upload/Save/reopen still required |
+| Optional empty lists | FAILED hosted on five posts with absent topics; API confirms the field is absent, not corrupted | Real installed Tina-binding RED/GREEN fix is locally committed; hosted after-fix verification pending |
+| New article creation | FAILED hosted: native Add File crashes on the initial empty filename, before typing or Save; no Git write | Root cause and installed-native regression fix in progress; release blocked |
+| IndexNow | FAILED first dispatch before execution, HTTP 422 for job-level `runner.temp`; zero run/seed/POST; variable remains absent | Corrected workflow, actual branch-parser control, new verified publication and zero-request seed before activation |
+| Follow-up candidate | `e9de9844ecda1c925f892e41ea5b25627287be37`, 706 files / five approved paths. Combined 1,608 tests in 85 files; lint, types, exact workflow syntax/context check, CMS security/build, static export and all 706 source pins pass | New PR/CI/Cloudflare and exact publication |
+| Performance | Official BEFORE homepage all four categories 100 on both profiles, source `4a87d96`; field No Data | AFTER representative-page audits after the final code/content publication |
+| Useful content | Native saved `/compress` description retained on review branch; source b337 change preserved | Final approved publication, one genuine changed-URL notification and live metadata verification |
+| AdSense/privacy | Owner checklist and disabled ads; no RUM, signup, legal declaration, ID or seller placeholder | Owner/account/provider/legal stages remain separate |
+
+The optional-list fix uses Tina's supported formatting contract. A real installed FieldsBuilder/Final Form regression reproduces failures for absent/undefined/null values, then verifies add/edit/reorder/remove, pristine open, focus, bounds and unchanged malformed-data refusal. Its stable empty presentation does not write a value on mount; options/nonstrings/custom controls retain native formatting. The workflow fix replaces unavailable job-level runner expressions with unique ignored run/attempt paths and adds a checksum-pinned native Actions syntax/context validator before dependency installation. Existing permissions, action pins, cold installs, notification checkpoints and no-retry guards are retained. Neither focused success nor the first released feature establishes completion of these follow-up hosted operations.
+
+The first fresh-host `aff546ab` / CI `46398183655` test-setup failures, their six test-only fixes and subsequent actual 1,597-test CI/Cloudflare successes remain retained. The broader local C2/C3 visual scopes, four automated SVG contrast incompletes and separate 51-pair source assessment preserve their limits. Historical all-tool processing evidence remains bound to its original source/assets/environment; no fresh Phase 4 all-tool production run is claimed.
+
+Private current execution checkpoint is `.qa-results/phase4/ACTIVE_SESSION_STATUS.json`. The verified 705-file candidate recovery remains source-only, with archive SHA-256 `22a25673b75add6954a203740c3829a2ebd7a31c85d3004694ccdae296a78985` and private bundle SHA-256 `9eb472de09f0e71a50116882551d726321db0a9c615df080ce8e106540ce81a1`; dependencies and the paired codec release are needed to rebuild. New final production-bound recovery is pending. Earlier sections below retain their original milestone scope and are superseded by this checkpoint where they say a completed gate is still pending.
 
 ## Starting identity and recovery
 
@@ -8,7 +37,7 @@ The clean starting ledger was `cd5e029ca10951b63377218f0d1bf4d0e27af09c`; the in
 
 Raw private evidence is under `.qa-results/phase4/`. Account captures can contain private identifiers; they must not be published indiscriminately. A default Python-client HTTPS request to `/release.json` received HTTP 403 with exact Cloudflare error 1010. Current [Cloudflare Pages documentation](https://developers.cloudflare.com/pages/platform/known-issues/#browser-integrity-check-on-pages) identifies default-library client signatures as a Pages-managed Browser Integrity Check case. A later ordinary-TLS control using an honest FileCompresser application identity returns HTTP 200 for release/robots/sitemap, exact live `4a87d96` and unchanged robots/sitemap bytes. No browser/crawler impersonation or security change occurred. This explains that automated-client 403 only, not Bing scheduling or the separate browser QUIC failure.
 
-## Current quality gates
+## Earlier candidate quality gates
 
 | Area | Actual result | Remaining gate |
 | --- | --- | --- |
