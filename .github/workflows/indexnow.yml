@@ -1,0 +1,98 @@
+name: Controlled IndexNow notifications
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [seed, notify]
+        default: seed
+        required: true
+        description: Seed once from a verified baseline, or notify genuine changes
+      publication_run_id:
+        required: true
+        description: Successful original main CI run that verified the live commit
+      published_commit:
+        required: true
+        description: Full verified live source commit from that CI run
+      baseline_ref:
+        required: false
+        description: Full previous verified production commit; required for first seed only
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: filecompresser-indexnow-production
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: >-
+      github.repository == 'abdulhameed-developer/filecompresser' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (vars.INDEXNOW_ENABLED == 'true' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INDEXNOW_ENABLED: ${{ vars.INDEXNOW_ENABLED }}
+      INDEXNOW_STATE_DIRECTORY: ${{ runner.temp }}/indexnow-state-${{ github.run_id }}-${{ github.run_attempt }}
+      INDEXNOW_OUTPUT_DIRECTORY: ${{ runner.temp }}/indexnow-output-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22.22.1'
+          package-manager-cache: false
+      - run: npm ci
+      - name: Load exact publication proof and the newest trusted receipt
+        id: state
+        run: node scripts/indexnow/workflow-state.mjs
+      - name: Verify live key and prepare only changed canonical URLs
+        id: prepare
+        run: node scripts/indexnow/cli.mjs prepare
+        env:
+          INDEXNOW_OPERATION: ${{ steps.state.outputs.operation }}
+          INDEXNOW_PUBLISHED_COMMIT: ${{ steps.state.outputs.published_commit }}
+          INDEXNOW_PUBLICATION_PROOF: ${{ steps.state.outputs.publication_proof }}
+          INDEXNOW_PRIOR_LEDGER: ${{ steps.state.outputs.prior_ledger }}
+          INDEXNOW_BASELINE_REF: ${{ steps.state.outputs.baseline_ref }}
+      - name: Persist checkpoint before any possible submission
+        id: checkpoint
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: indexnow-ledger-prepared
+          path: ${{ env.INDEXNOW_OUTPUT_DIRECTORY }}/ledger.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Notify once after the checkpoint was retained
+        if: steps.prepare.outputs.has_changes == 'true'
+        run: node scripts/indexnow/cli.mjs dispatch
+        env:
+          INDEXNOW_CHECKPOINT_ARTIFACT_ID: ${{ steps.checkpoint.outputs.artifact-id }}
+      - name: Retain final or uncertain receipt without overwriting the checkpoint
+        if: always() && steps.prepare.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: indexnow-ledger-final
+          path: ${{ env.INDEXNOW_OUTPUT_DIRECTORY }}/ledger.json
+          if-no-files-found: error
+          retention-days: 90
+      - name: Retain notification decisions and failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: indexnow-evidence
+          path: ${{ env.INDEXNOW_OUTPUT_DIRECTORY }}/*.json
+          if-no-files-found: warn
+          retention-days: 90

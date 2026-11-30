@@ -19,13 +19,19 @@ export default function BlogContent({ blocks }: { blocks: Block[] }) {
         <Image src={block.src} alt={block.alt} width={1200} height={800} sizes="(max-width: 860px) 100vw, 860px" style={{ width: '100%', height: 'auto' }} />
         {block.caption && <figcaption>{block.caption}</figcaption>}
       </figure>
-      case 'table': return <div className="postTableWrap" style={{ overflowX: 'auto' }} tabIndex={0} role="region" aria-label={block.caption || 'Article data table'} key={index}>
-        <table>
-          {block.caption && <caption>{block.caption}</caption>}
-          <thead><tr>{block.columns.map((column, i) => <th scope="col" key={i}>{column}</th>)}</tr></thead>
-          <tbody>{block.rows.map((row, i) => <tr key={i}>{row.cells.map((cell, j) => <td key={j}><InlineEditorialText value={cell} /></td>)}</tr>)}</tbody>
-        </table>
-      </div>
+      case 'table': {
+        const captionId = block.caption ? `article-table-${index}-caption` : undefined
+        const fallbackName = block.caption ? undefined : 'Article data table'
+        return <figure className="postTableWrap" key={index}>
+          {block.caption && <figcaption id={captionId}>{block.caption}</figcaption>}
+          <div className="postTableScroll" tabIndex={0} role="region" aria-labelledby={captionId} aria-label={fallbackName}>
+            <table aria-labelledby={captionId} aria-label={fallbackName}>
+              <thead><tr>{block.columns.map((column, i) => <th scope="col" key={i}>{column}</th>)}</tr></thead>
+              <tbody>{block.rows.map((row, i) => <tr key={i}>{row.cells.map((cell, j) => <td key={j}><InlineEditorialText value={cell} /></td>)}</tr>)}</tbody>
+            </table>
+          </div>
+        </figure>
+      }
       case 'callout': return <aside className="postCallout" key={index}><strong>{block.title}</strong><p><InlineEditorialText value={block.text} /></p></aside>
       case 'figure': return <figure className="postFigure" key={index}><BlogFigure figure={block.figure} /><figcaption>{block.caption}</figcaption></figure>
       default: return null

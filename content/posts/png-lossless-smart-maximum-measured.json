@@ -94,5 +94,8 @@
       "_template": "p",
       "text": "Three generated 8-bit PNGs do not represent every photograph, color profile, high-precision image or device. Numerical color-error guards are heuristics, not guarantees of invisible changes. Exact decoded pixels also do not imply identical file bytes or complete metadata preservation. The test ran locally in Chrome 156 on a Linux desktop with an Intel Core i5-2400; it does not establish processing times on phones or production networks. We do not promise universal savings, microsecond processing or the best possible encoding."
     }
+  ],
+  "relatedTools": [
+    "png-compressor"
   ]
 }

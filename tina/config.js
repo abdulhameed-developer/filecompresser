@@ -1,5 +1,8 @@
-import { defineConfig, TextFieldPlugin, TextareaFieldPlugin } from 'tinacms'
+import { defineConfig, TextFieldPlugin, TextareaFieldPlugin, ImageFieldPlugin, ListFieldPlugin } from 'tinacms'
 import { collections } from './collections.mjs'
+import { accessibleImagePlugin } from './accessible-image-field.mjs'
+import { accessibleListPlugin } from './accessible-list-field.mjs'
+import { editorialMediaManager } from './media-policy.mjs'
 import { accessibleTextPlugin } from './accessible-fields.mjs'
 
 // Content is built from Git. Visitors never need a Tina account or API request.
@@ -10,8 +13,12 @@ export default defineConfig({
   build: { publicFolder: 'public', outputFolder: 'admin' },
   telemetry: 'disabled',
   cmsCallback: cms => {
+    cms.media = editorialMediaManager(cms)
+    cms.flags.set('branch-switcher', true)
     cms.fields.add(accessibleTextPlugin(TextFieldPlugin))
     cms.fields.add(accessibleTextPlugin(TextareaFieldPlugin))
+    cms.fields.add(accessibleImagePlugin(ImageFieldPlugin))
+    cms.fields.add(accessibleListPlugin(ListFieldPlugin))
     return cms
   },
   media: {

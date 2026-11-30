@@ -2139,10 +2139,15 @@ h2 em {
   margin-bottom: 9px;
 }
 
-.postMeta {
+.postMeta,
+.postHeaderMeta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px 12px;
+}
+
+.postMeta {
   font: 400 11px var(--font-mono);
   letter-spacing: 0.6px;
   text-transform: uppercase;
@@ -2150,8 +2155,20 @@ h2 em {
   margin-top: 14px;
 }
 
-.postMetaDot {
-  margin: 0 2px;
+.postMetaUnit {
+  flex: 0 0 auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.postMetaAuthor {
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .postMetaDate {
+    flex-basis: 100%;
+  }
 }
 
 /* ── Index cards ── */

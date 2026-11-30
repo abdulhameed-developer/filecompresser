@@ -306,12 +306,12 @@ export function inspectPageHtml(page, html, { origin = 'https://filecompresser.c
     check('featuredImage.alt', page.image.alt, hero?.getAttribute('alt') ?? null, 'images')
     if (page.image.caption) text('featuredImage.caption', '.articleHero figcaption', page.image.caption)
     const article = document.querySelector('.postPage')
-    const elements = article ? [...article.children].filter(element => element.matches('h2[id^="section-"],h3[id^="section-"],p:not(.toolIntro):not(.postFooter),ul:not(.postTags),ol,aside.postCallout,figure.postFigure,div.postTableWrap,div:not([class])')) : []
+    const elements = article ? [...article.children].filter(element => element.matches('h2[id^="section-"],h3[id^="section-"],p:not(.toolIntro):not(.postFooter),ul:not(.postTags),ol,aside.postCallout,figure.postFigure,.postTableWrap,div:not([class])')) : []
     check('body.blockCount', post.body.length, elements.length, 'structure')
     post.body.forEach((block, index) => {
       const type = block._template ?? block.type
       const actual = elements[index]
-      check(`body[${index}].type`, type, actual ? actual.matches('aside') ? 'callout' : actual.matches('figure.postUploadedImage') ? 'image' : actual.matches('figure') ? 'figure' : actual.matches('.postTableWrap') ? 'table' : actual.matches('.postLink') ? 'link' : actual.matches('div') ? 'html' : actual.localName : null)
+      check(`body[${index}].type`, type, actual ? actual.matches('aside') ? 'callout' : actual.matches('.postTableWrap') ? 'table' : actual.matches('figure.postUploadedImage') ? 'image' : actual.matches('figure') ? 'figure' : actual.matches('.postLink') ? 'link' : actual.matches('div') ? 'html' : actual.localName : null)
       if (['p', 'h2', 'h3'].includes(type)) {
         check(`body[${index}].text`, expectedInline(block.text), actual ? { text: normalizeText(domText(actual)), links: linksIn(actual) } : null)
       } else if (['ul', 'ol'].includes(type)) check(`body[${index}].items`, block.items.map(expectedInline), actual ? [...actual.children].map(item => ({ text: normalizeText(domText(item)), links: linksIn(item) })) : null)
@@ -331,10 +331,15 @@ export function inspectPageHtml(page, html, { origin = 'https://filecompresser.c
       } else if (type === 'table') {
         check(`body[${index}].columns`, block.columns.map(normalizeText), actual ? [...actual.querySelectorAll('thead th')].map(element => normalizeText(domText(element))) : null)
         check(`body[${index}].rows`, block.rows.map(row => row.cells.map(expectedInline)), actual ? [...actual.querySelectorAll('tbody tr')].map(row => [...row.children].map(cell => ({ text: normalizeText(domText(cell)), links: linksIn(cell) }))) : null)
-        if (block.caption) check(`body[${index}].caption`, normalizeText(block.caption), actual ? normalizeText(domText(actual.querySelector('caption'))) : null)
+        if (block.caption) {
+          const captions = actual ? [...actual.querySelectorAll(':scope > figcaption, table > caption')] : []
+          check(`body[${index}].captionCount`, 1, captions.length)
+          check(`body[${index}].caption`, normalizeText(block.caption), captions[0] ? normalizeText(domText(captions[0])) : null)
+        }
       }
     })
     if (post.references?.length) link('references', '.articleReferences', post.references.map(reference => ({ text: reference.title, href: reference.url })))
+    if (page.relatedTools) link('relatedTools', '.articleToolCta', page.relatedTools.map(tool => ({ text: tool.title, href: `/${tool.slug}` })))
     if (post.tags?.length) check('tags', post.tags, [...document.querySelectorAll('.postTags li')].map(element => normalizeText(domText(element))))
     const visibleDates = [...document.querySelectorAll('.postPage > .sectionLabel time')]
     check('publicationDate.notDuplicated', 1, visibleDates.length, 'dates')

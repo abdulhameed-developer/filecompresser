@@ -1,9 +1,12 @@
 import { editorialVocabularyError, NON_EDITORIAL_KEYS } from '../lib/editorial-vocabulary.mjs'
 import { cmsRecordPublicationError } from '../lib/cms-content-limits.mjs'
 import { normalizeTinaImageValues } from './media-paths.mjs'
+import { checkCmsSubmission } from './publication-preflight.mjs'
+import { EDITORIAL_SEO_LIMITS, editorialSeoText } from '../lib/editorial-metadata.mjs'
 
 const decorated = new WeakSet()
 const publicationValidators = new WeakMap()
+const publicationCollections = new Map()
 const empty = value => value === undefined || value === null || typeof value === 'string' && !value.trim() || Array.isArray(value) && value.length === 0
 const draft = values => values?.published === false || values?.archived === true
 const object = value => value && typeof value === 'object' && !Array.isArray(value)
@@ -30,6 +33,10 @@ function validateField(field, value, values, at, allowIncomplete = false) {
     if (field.type === 'string' || field.type === 'image') {
       for (let index = 0; index < value.length; index++) {
         if (typeof value[index] !== 'string' || !allowIncomplete && !value[index].trim()) return `${at}[${index}]: enter non-empty text or remove this item.`
+        if (value[index].trim()) {
+          const itemError = field.ui?.field?.validate?.(value[index], values)
+          if (itemError) return `${at}[${index}]: ${itemError}`
+        }
       }
     }
   } else if ((field.type === 'string' || field.type === 'image') && typeof value !== 'string') return `${at}: enter text.`
@@ -123,11 +130,20 @@ function decorate(schema) {
   const result = { ...schema }
   if (schema.fields) result.fields = schema.fields.map(decorate)
   if (schema.templates) result.templates = schema.templates.map(decorate)
+  if (schema.name in EDITORIAL_SEO_LIMITS) {
+    const fallback = schema.required ? 'Complete this field before review.' : 'Leave empty to use the page title or introduction.'
+    result.description = schema.name === 'seoTitle'
+      ? `A specific, readable search title, usually around 50–60 characters. Maximum 160 characters on one line. ${fallback}`
+      : `An accurate search summary, usually around 140–160 characters. Maximum 350 characters on one line. ${fallback} Canonical addresses and indexing rules are managed by the publication system, not this field.`
+  }
   if (schema.type === 'string' && !NON_EDITORIAL_KEYS.has(schema.name) && !schema.options) {
     const validate = schema.ui?.validate
     result.ui = { ...schema.ui, validate(value, values, meta) {
       const error = validate?.(value, values, meta)
       if (error) return error
+      if (schema.name in EDITORIAL_SEO_LIMITS) {
+        try { editorialSeoText(value, schema.name, { required: schema.required === true }) } catch (error) { return error.message }
+      }
       // A custom Tina callback replaces its plugin validator.
       if (schema.required && (!value || empty(value))) return 'Required'
       return editorialVocabularyError(value)
@@ -154,15 +170,25 @@ function decorate(schema) {
   if (schema.path && schema.fields) {
     const beforeSubmit = schema.ui?.beforeSubmit
     result.ui = { ...result.ui, async beforeSubmit(args) {
-      const overridden = await beforeSubmit?.(args)
-      const values = overridden ?? args.values
-      const error = editorialPublicationError(result, values)
-      if (error) {
-        const fieldName = editableObjectPath(result, values, error)
+      let values = args.values
+      try {
+        const overridden = await beforeSubmit?.(args)
+        values = overridden ?? values
+        const error = editorialPublicationError(result, values)
+        if (error) throw new Error(error)
+        const normalized = normalizeTinaImageValues(result, values)
+        await checkCmsSubmission({ ...args, collection: result, values: normalized, schemas: [...publicationCollections.values()], validateRecord: editorialPublicationError })
+        return normalized
+      } catch (error) {
+        const message = error instanceof Error ? error.message : 'The content could not be checked. Your edits remain in this form; reopen the review branch and try again.'
+        const fieldName = editableObjectPath(result, values, message.replace(/^Before Save: /, ''))
         if (fieldName && args.cms?.dispatch && args.form?.id) args.cms.dispatch({ type: 'forms:set-active-field-name', value: { formId: args.form.id, fieldName } })
-        throw new Error(error)
+        // Tina's form submission catches beforeSubmit exceptions as FORM_ERROR
+        // without displaying them. Use its supported alert API as well, so a
+        // blocked Save explains the exact field or other record to repair.
+        args.cms?.alerts?.error?.(message)
+        throw error
       }
-      return normalizeTinaImageValues(result, values)
     } }
   }
   decorated.add(result)
@@ -171,3 +197,9 @@ function decorate(schema) {
 
 /** Preserve native leaf validators, optional groups and authored values. */
 export function withEditorialPolicy(schema) { return decorate(schema) }
+
+/** Register only the actual project inventory, not isolated schema fixtures. */
+export function registerEditorialCollections(collections) {
+  publicationCollections.clear()
+  for (const collection of collections) publicationCollections.set(collection.name, collection)
+}
