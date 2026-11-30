@@ -1,6 +1,7 @@
-// @vitest-environment jsdom
-import { describe, expect, it } from 'vitest'
+// @vitest-environment node
+import { afterAll, describe, expect, it } from 'vitest'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { createElement } from 'react'
@@ -9,6 +10,12 @@ import BlogContent from '@/components/BlogContent'
 import { BLOG_POSTS, postAuthor, postImage } from '@/lib/blog'
 import { parsePublishedPost, readPublishedPosts } from '@/lib/content'
 import { ORGANIZATION_NAME } from '@/lib/seo'
+
+// Parse server HTML without installing browser globals for imported components.
+const { JSDOM } = createRequire(import.meta.url)('jsdom') as { JSDOM: new () => { window: { document: Document; close(): void } } }
+const parser = new JSDOM()
+const document = parser.window.document
+afterAll(() => parser.window.close())
 
 const fixture = () => ({
   published: true, title: 'A practical guide', description: 'Choose a useful output.',

@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
-import { buildSchema, parse, validate } from 'graphql'
+import { buildASTSchema, parse, validate } from 'graphql'
+import { buildSchema as buildTinaSchema } from '@tinacms/graphql'
 import { collections } from '../tina/collections.mjs'
 import { checkCmsSubmission as runSubmission, cmsSaveCapability, cmsSnapshotQuery } from '../tina/publication-preflight.mjs'
 import { editorialPublicationError } from '../tina/editorial-policy.mjs'
@@ -28,8 +29,14 @@ function environment(records = initial) {
 afterEach(() => { vi.unstubAllEnvs(); vi.useRealTimers() })
 
 describe('fresh branch-aware CMS publication preflight', () => {
-  it('validates every generated query against the installed real schema', () => {
-    const graphql = buildSchema(readFileSync('tina/__generated__/schema.gql', 'utf8'))
+  it('validates every generated query against a fresh installed Tina schema for all registered collections', async () => {
+    // Use the CLI's real builder, without relying on its ignored generated-file cache.
+    const { graphQLSchema } = await buildTinaSchema({
+      build: { publicFolder: 'public', outputFolder: 'admin' },
+      schema: { collections },
+    })
+    const graphql = buildASTSchema(graphQLSchema)
+    expect(schemas).toHaveLength(6)
     for (const item of schemas) expect(validate(graphql, parse(cmsSnapshotQuery(item.name)))).toEqual([])
   })
   it('makes pure validation capability explicit and refuses a broken real CMS API', async () => {

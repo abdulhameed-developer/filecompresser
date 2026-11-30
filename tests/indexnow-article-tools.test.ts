@@ -1,12 +1,28 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest'
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import os from 'node:os'
 import path from 'node:path'
 import { buildContentManifest } from '../scripts/content-parity.mjs'
 import { snapshotFromManifest, seedLedger, createChangePlan } from '../scripts/indexnow/core.mjs'
 
-const W = '7d652a293eeae435f15bc35f4dc3e53d346320aa', A = 'a'.repeat(40), B = 'b'.repeat(40)
+const A = 'a'.repeat(40), B = 'b'.repeat(40)
+// Exact legacy source from 7d652a293eeae435f15bc35f4dc3e53d346320aa;
+// the owned fixture must also work when that history is absent from checkout.
+const LEGACY_BLOG_ART_SOURCE = [
+  "import type { FigureId } from './blog'",
+  'export const BLOG_ART: Record<FigureId, { alt: string; category: string; tools: string[] }> = {',
+  "  pipeline: { alt: 'Paper files passing through a small processing machine inside a sculpted browser window.', category: 'Behind the tools', tools: ['compress', 'image-compressor'] },",
+  "  sizebars: { alt: 'A brass scale comparing a paper stack with a compact folded file.', category: 'File size explained', tools: ['image-compressor', 'pdf-compressor'] },",
+  "  qualitycurve: { alt: 'Three botanical image tiles with different levels of detail beside a quality dial.', category: 'Practical guide', tools: ['jpg-compressor', 'webp-compressor'] },",
+  "  dataflow: { alt: 'A file protected by a glass screen inside a laptop-shaped courtyard.', category: 'Privacy', tools: ['compress', 'archive-compressor'] },",
+  "  formattree: { alt: 'Photographic, transparent and compact file sculptures beside a browser doorway.', category: 'Format guide', tools: ['image-compressor', 'video-compressor', 'wav-compressor'] },",
+  '}',
+  "export const articleImage = (id: FigureId, social = false) => `/blog/${id}.${social ? 'jpg' : 'webp'}`",
+  '',
+].join('\n')
+const LEGACY_BLOG_ART_SHA256 = 'd25f4d1a261327d75b468a0e04a8fadcdce6debce02381e549507f42a998fda0'
 const article = 'content/posts/how-browser-compression-works.json', draft = 'content/posts/png-lossless-smart-maximum-measured.json'
 let fixture: string
 let baseline: Awaited<ReturnType<typeof buildContentManifest>>
@@ -66,17 +82,33 @@ describe('effective published article tool notifications', () => {
   }, 30000)
 
   it('loads legacy defaults and a newer resolver from their requested Git revisions, not the current filesystem', async () => {
-    const art = execFileSync('git', ['show', `${W}:lib/blog-art.ts`], { encoding: 'utf8' })
-    writeFileSync(path.join(fixture, 'lib/blog-art.ts'), art); rmSync(path.join(fixture, 'lib/blog-related-tools.mjs'))
+    expect(createHash('sha256').update(LEGACY_BLOG_ART_SOURCE).digest('hex')).toBe(LEGACY_BLOG_ART_SHA256)
+    writeFileSync(path.join(fixture, 'lib/blog-art.ts'), LEGACY_BLOG_ART_SOURCE); rmSync(path.join(fixture, 'lib/blog-related-tools.mjs'))
     const legacy = commit('Owned legacy art-only fallback revision')
     writeFileSync(path.join(fixture, 'lib/blog-art.ts'), originals.get('lib/blog-art.ts')!)
     const helper = originals.get('lib/blog-related-tools.mjs')!.toString('utf8').replace("pipeline: Object.freeze(['compress', 'image-compressor'])", "pipeline: Object.freeze(['png-compressor'])")
     expect(helper).not.toBe(originals.get('lib/blog-related-tools.mjs')!.toString('utf8'))
     writeFileSync(path.join(fixture, 'lib/blog-related-tools.mjs'), helper)
     const newer = commit('Owned changed fallback revision')
+    const currentHelper = helper.replace("pipeline: Object.freeze(['png-compressor'])", "pipeline: Object.freeze(['pdf-compressor'])")
+    expect(currentHelper).not.toBe(helper)
+    writeFileSync(path.join(fixture, 'lib/blog-related-tools.mjs'), currentHelper)
     const oldManifest = await buildContentManifest({ projectRoot: fixture, sourceRef: legacy }), newManifest = await buildContentManifest({ projectRoot: fixture, sourceRef: newer })
+    const legacyDefaults: Record<string, string[]> = {
+      pipeline: ['compress', 'image-compressor'],
+      sizebars: ['image-compressor', 'pdf-compressor'],
+      qualitycurve: ['jpg-compressor', 'webp-compressor'],
+      dataflow: ['compress', 'archive-compressor'],
+      formattree: ['image-compressor', 'video-compressor', 'wav-compressor'],
+    }
+    for (const [figure, expected] of Object.entries(legacyDefaults)) {
+      const page = oldManifest.pages.find((page: { post?: { figure: string } }) => page.post?.figure === figure)
+      expect(page).toBeDefined()
+      expect(page!.relatedTools.map((tool: { slug: string }) => tool.slug)).toEqual(expected)
+    }
     expect(oldManifest.pages.find((page: { route: string }) => page.route === '/blog/how-browser-compression-works')!.relatedTools.map((tool: { slug: string }) => tool.slug)).toEqual(['compress', 'image-compressor'])
     expect(newManifest.pages.find((page: { route: string }) => page.route === '/blog/how-browser-compression-works')!.relatedTools.map((tool: { slug: string }) => tool.slug)).toEqual(['png-compressor'])
+    expect((await manifest()).pages.find((page: { route: string }) => page.route === '/blog/how-browser-compression-works')!.relatedTools.map((tool: { slug: string }) => tool.slug)).toEqual(['pdf-compressor'])
     expect(createChangePlan(seedLedger(snapshotFromManifest(oldManifest, legacy)), snapshotFromManifest(newManifest, newer)).changes.map(item => item.url)).toEqual(['https://filecompresser.com/blog/how-browser-compression-works'])
   }, 30000)
 })

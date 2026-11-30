@@ -1,4 +1,17 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+beforeEach(() => {
+  // Each case supplies its deployment identity independently of the test host.
+  for (const name of [
+    'CF_PAGES',
+    'CF_PAGES_BRANCH',
+    'FILECOMPRESSER_REVIEW_PREVIEW',
+    'NEXT_PUBLIC_TINA_BRANCH',
+    'NEXT_PUBLIC_SITE_URL',
+    'NEXT_PUBLIC_ENABLE_INDEXING',
+    'NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION',
+    'NEXT_PUBLIC_BING_SITE_VERIFICATION',
+  ]) vi.stubEnv(name, undefined)
+})
 afterEach(() => { vi.unstubAllEnvs(); vi.resetModules() })
 async function config(origin: string, indexing = 'false') {
   vi.stubEnv('NEXT_PUBLIC_SITE_URL', origin)

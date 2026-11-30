@@ -1,6 +1,7 @@
-// @vitest-environment jsdom
+// @vitest-environment node
 import { readFileSync } from 'node:fs'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { createRequire } from 'node:module'
+import { afterAll, afterEach, describe, expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { BlogPost } from '@/lib/blog'
 const state = vi.hoisted(() => ({ post: undefined as BlogPost | undefined }))
@@ -16,6 +17,12 @@ import { EDITORIAL_TOOL_OPTIONS, editorialRelatedToolSlugs } from '../lib/blog-r
 import { collections } from '../tina/collections.mjs'
 import { editorialReferences } from '../lib/editorial-graph.mjs'
 
+// Parse server HTML without installing browser globals for imported components.
+const { JSDOM } = createRequire(import.meta.url)('jsdom') as { JSDOM: new () => { window: { document: Document; close(): void } } }
+const parser = new JSDOM()
+const document = parser.window.document
+afterAll(() => parser.window.close())
+
 afterEach(() => { state.post = undefined })
 const fixture = () => ({ published: true, title: 'PNG guide', description: 'Compare actual PNG output.', date: '2026-11-27', readingTime: '5 min', figure: 'qualitycurve', body: [{ _template: 'p', text: 'Keep the source.' }] })
 const submit = (values: Record<string, unknown>) => (collections.find(item => item.name === 'post')! as unknown as { ui: { beforeSubmit(args: { values: Record<string, unknown> }): Promise<unknown> } }).ui.beforeSubmit({ values })
@@ -26,7 +33,7 @@ const oldTools: Record<string, string[]> = {
   'honest-file-size-reporting': ['image-compressor', 'pdf-compressor'],
   'what-privacy-claim-really-means': ['compress', 'archive-compressor'],
 }
-function view(html: string) { const document = globalThis.document.implementation.createHTMLDocument(); document.documentElement.innerHTML = html; return document }
+function view(html: string) { const view = document.implementation.createHTMLDocument(); view.documentElement.innerHTML = html; return view }
 
 describe('topic-based article tool suggestions', () => {
   it('offers exactly the14 existing canonical choices shared with the tool-page editor', () => {
