@@ -1,0 +1,108 @@
+{
+  "recordedAt": "2026-11-30T05:56:55.294848+00:00",
+  "status": "PASS_PLANNED_ONE_OFFICIAL_PAGESPEED_ANALYSIS_BOTH_VIEWS",
+  "reportUrl": "https://pagespeed.web.dev/analysis/https-filecompresser-com/ntts5xo7i6feic45r755us?form_factor=mobile",
+  "displayedReportTime": "Nov30,2026,10:53:37AM GMT+5",
+  "plannedAnalyzeActions": 1,
+  "expectedRelease": "7d652a293eeae435f15bc35f4dc3e53d346320aa",
+  "unchangedOrdinaryHomeSha256": "e60b761c4ec91e98d434643d66a13b7b401156a63b6162734d2c1a551cb5fa75",
+  "identityBracketPassed": true,
+  "before": {
+    "file": ".qa-results/phase3/performance/final-w-psi-20261130-identity-before.json",
+    "sha256": "1a3d8bb847ff49a8be9166e795bff570e6efd8d9e96bc8b5e8b1df46b68aeb76"
+  },
+  "after": {
+    "file": ".qa-results/phase3/performance/final-w-psi-20261130-identity-after.json",
+    "sha256": "3b7e3a816a07dfffec19e213681be32844906321ee07d71fcf2c5bfd3803f767"
+  },
+  "quietWindow": {
+    "recordedAt": "2026-11-30T05:53:23.875599+00:00",
+    "ownedBuildTestProcessingJobs": 0,
+    "cpuSamples": [
+      {
+        "startedAt": "2026-11-30T05:53:17.873914+00:00",
+        "finishedAt": "2026-11-30T05:53:20.874346+00:00",
+        "seconds": 3,
+        "hostBusyPercent": 5.5415617128463435
+      },
+      {
+        "startedAt": "2026-11-30T05:53:20.874494+00:00",
+        "finishedAt": "2026-11-30T05:53:23.875387+00:00",
+        "seconds": 3,
+        "hostBusyPercent": 7.064760302775442
+      }
+    ],
+    "passed": true
+  },
+  "views": {
+    "mobile": {
+      "scores": {
+        "Performance": 100,
+        "Accessibility": 100,
+        "Best Practices": 100,
+        "SEO": 100
+      },
+      "fieldData": "No Data",
+      "calculatorMetricsMsExceptCls": {
+        "FCP": 1004.0,
+        "LCP": 1004.0,
+        "TBT": 4.0,
+        "CLS": 0.0,
+        "SI": 1441.0,
+        "TTI": 1415.0
+      },
+      "calculatorLink": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=1004&LCP=1004&TBT=4&CLS=0&SI=1441&TTI=1415&device=mobile&version=13.6.0",
+      "lighthouseVersion": "13.6.0",
+      "browser": "HeadlessChromium157.0.8103.38",
+      "textEvidence": {
+        "file": ".qa-results/phase3/resume-20261130/official-pagespeed/mobile.txt",
+        "sha256": "035274f86080c3a8e45face30667c10a4b641e3c908b7a49104d89df26742110"
+      }
+    },
+    "desktop": {
+      "scores": {
+        "Performance": 100,
+        "Accessibility": 100,
+        "Best Practices": 100,
+        "SEO": 100
+      },
+      "fieldData": "No Data",
+      "calculatorMetricsMsExceptCls": {
+        "FCP": 255.0,
+        "LCP": 255.0,
+        "TBT": 0.0,
+        "CLS": 0.0,
+        "SI": 409.0,
+        "TTI": 255.0
+      },
+      "calculatorLink": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=255&LCP=255&TBT=0&CLS=0&SI=409&TTI=255&device=desktop&version=13.6.0",
+      "lighthouseVersion": "13.6.0",
+      "browser": "HeadlessChromium157.0.8103.38",
+      "textEvidence": {
+        "file": ".qa-results/phase3/resume-20261130/official-pagespeed/desktop-verified.txt",
+        "sha256": "3e6df86f43f7b0a397c6f5a5492ba9af72386c6ac002f7d88a23729ae4cb7f49"
+      }
+    }
+  },
+  "baselineComparison": "Both earlier official homepage profiles already score100allfour. These final results preserve that result; no causal gain above100 or statistical significance is claimed.",
+  "screenshotQualification": "The first desktop.jpg capture still visually showed Mobile and is excluded as desktop proof. desktop-verified.jpg was reread and visually verified as Desktop. Original raster/text files remain retained.",
+  "earlierUnplannedReportsNotUsedForFinal": [
+    "Nov28earlymobile observation",
+    "Nov30displayed10:08:45AM older report observed before planned Analyze"
+  ],
+  "limits": [
+    "One homepage lab report, not site-wide, field CWV, physical-device, security or complete accessibility certification.",
+    "Ordinary GETs pin W before/after. The Google report does not expose its fetched HTML hash.",
+    "Calculator URL exposes exact lab metrics; displayed UI metrics are rounded."
+  ],
+  "sourceScreenshots": {
+    "mobile": {
+      "file": ".qa-results/phase3/resume-20261130/official-pagespeed/mobile.jpg",
+      "sha256": "225aa466465ff843bfd7366477f54002946d48fa5973f635c9fbad1c2e420ccb"
+    },
+    "desktop": {
+      "file": ".qa-results/phase3/resume-20261130/official-pagespeed/desktop-verified.jpg",
+      "sha256": "8882bdbe15a340acd94570b0c5e2bf4cc287e42f9d5d4cb42d8ff359c800c5dc"
+    }
+  }
+}

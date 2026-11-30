@@ -1,0 +1,53 @@
+{
+  "recordedAt": "2026-11-30T05:02:09.693651+00:00",
+  "status": "REPRODUCED_HOSTED_DEFECT_FIX_IN_LOCAL_VERIFICATION",
+  "releaseObserved": "cbfe1207ef390e03ff566037ad0eca0ef81c0af4",
+  "route": "https://filecompresser.com/admin/#/collections/edit/post/how-browser-compression-works",
+  "observations": [
+    "Saved article image visibly renders, but the image field displays a red local-upload validation error.",
+    "A temporary caption edit shows Unsaved changes while Save remains disabled.",
+    "Native Reset then confirmation restores No unsaved changes; no Save was clicked."
+  ],
+  "cause": "The supported Tina image read transformation projects a repository /uploads path to this project assets.tina.io address in form values; our image validator treated that normal editor representation as invalid.",
+  "publicReaderContractChanged": false,
+  "testContentPublished": false,
+  "nativeEvidence": {
+    ".qa-results/phase3/resume-20261130/cms-image/featured-image.png": {
+      "sha256": "086a56ae9c97a70114bb0d1c2501c8af821ac1e1adb993c7fd374e3f9a07567c",
+      "bytes": 41416
+    },
+    ".qa-results/phase3/resume-20261130/cms-image/featured-image.txt": {
+      "sha256": "5cf3114c3b25ecbeb8f5dc03c9f096a4ef8f7465558f426932b591a4267d7e05",
+      "bytes": 1664
+    },
+    ".qa-results/phase3/resume-20261130/cms-image/reset-clean.png": {
+      "sha256": "714aa6954b681a9ba1b2d2cbca57e8718fa6e8c4549bc0cbd478f085f72a5566",
+      "bytes": 55364
+    },
+    ".qa-results/phase3/resume-20261130/cms-image/reset-clean.txt": {
+      "sha256": "12e42f4ae2f11a7e5ca55e04a7fee7fcdedf6951f35e61939dbba130962eed81",
+      "bytes": 1751
+    },
+    ".qa-results/phase3/resume-20261130/cms-image/restored-clean.png": {
+      "sha256": "adeb9818874bc4f68111474a80ad99c81e494f2ac4a05edee1122bd94305c6b0",
+      "bytes": 51505
+    },
+    ".qa-results/phase3/resume-20261130/cms-image/restored-clean.txt": {
+      "sha256": "5cf3114c3b25ecbeb8f5dc03c9f096a4ef8f7465558f426932b591a4267d7e05",
+      "bytes": 1664
+    },
+    ".qa-results/phase3/resume-20261130/cms-image/restored-unsaved.txt": {
+      "sha256": "e94e818b9e656a36dbc11bc11673b3ac67acfae9babcae4d3e45f6af105d0190",
+      "bytes": 1619
+    },
+    ".qa-results/phase3/resume-20261130/cms-image/temporary-caption-validation.png": {
+      "sha256": "f76c9733fb336dd3a635757c9a8f808a32c3fdcbbc06965d36a08433bc37d18d",
+      "bytes": 50308
+    },
+    ".qa-results/phase3/resume-20261130/cms-image/temporary-caption-validation.txt": {
+      "sha256": "1efba3719a47d78d2c2d36774a2f9504e4d0b8eb94e14e3fae62999cad5589c7",
+      "bytes": 1717
+    }
+  },
+  "afterHostedVerification": "PENDING"
+}

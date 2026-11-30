@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "kind": "FINAL_T_INTERMITTENT_PRE_RESPONSE_TRANSPORT_DIAGNOSTIC",
+  "createdAt": "2026-11-28T16:28:51.691543+00:00",
+  "releaseCommit": "cbfe1207ef390e03ff566037ad0eca0ef81c0af4",
+  "status": "FAILURE_CONFIRMED_CAUSE_UNRESOLVED",
+  "scope": "Independent read-only analysis of four existing fresh-profile observations; no additional requests/browser runs, account actions, protocol/security/cache overrides or app/infrastructure changes by this reviewer. These four observations do not estimate an incidence rate.",
+  "observationReportSha256": "08ea7dc44482abe080edebcd45e8dd636658b9891d4c2fcfccc78eeb76ed3a38",
+  "observationCompletionSha256": "8576a4d54252148bc9ee6fc1cc5995f63fb3c36161566797398e9d3a25cb5e3c",
+  "observationsCompletedNormally": true,
+  "contexts": [
+    {
+      "label": "chrome-direct-png",
+      "kind": "chromium",
+      "url": "https://filecompresser.com/png-compressor",
+      "startedAt": "2026-11-28T16:22:02.456Z",
+      "finishedAt": "2026-11-28T16:22:06.474Z",
+      "browserVersion": "156.0.8078.47",
+      "freshProfile": true,
+      "normalCertificateValidation": true,
+      "closedNormally": true,
+      "documentStatus": 200,
+      "documentBytes": 85833,
+      "documentSha256": "2ccb0e72b89db628f3f4a1140d1581ba9d57b19dfada93b3b85b08e19a0e9655",
+      "bodyMatchesNode85Receipt": true,
+      "rendered": true,
+      "observedNavigationProtocol": [
+        "h3"
+      ],
+      "outcome": "DOCUMENT_RENDERED_BODY_MATCHED_T",
+      "independentNetLogTrace": {
+        "documentRequestSourceId": 93,
+        "controllerSourceId": 95,
+        "quicJobSourceId": 97,
+        "quicPoolSourceId": 79,
+        "quicSessionSourceId": 92,
+        "tcpJobSourceId": 96,
+        "sslConnectJobSourceId": null,
+        "tcpSockets": [],
+        "finalDocumentNetErrors": [],
+        "quicCloseEvents": [
+          {
+            "number": 70,
+            "name": "QUIC_CONNECTION_CANCELLED",
+            "fromPeer": false,
+            "details": "net error"
+          },
+          {
+            "number": 70,
+            "name": "QUIC_CONNECTION_CANCELLED",
+            "fromPeer": false,
+            "details": "net error"
+          }
+        ],
+        "quicPacketReceivedEvents": 247,
+        "quicHandshakeConfirmedEvents": 0,
+        "quicServerCryptoFrameEvents": 5,
+        "documentQuicRequestHeadersSentEvents": 1,
+        "documentResponseHeaderEvents": 1,
+        "documentResponseHeadersSelected": {
+          "content-type": "text/html; charset=utf-8",
+          "cf-cache-status": "DYNAMIC",
+          "cache-control": "public, max-age=0, must-revalidate",
+          "x-content-type-options": "nosniff",
+          "vary": "accept-encoding",
+          "server": "cloudflare",
+          "content-encoding": "br",
+          "alt-svc": "h3=\":443\"; ma=86400"
+        },
+        "dnsHttpsAlpnRequired": true,
+        "httpStreamJobsCreated": 2,
+        "netlogSha256": "a846876a1c7f534a480af8d8801f8d218f6d4d3dc66fbb60a926647349bf3e8f"
+      }
+    },
+    {
+      "label": "chrome-direct-home",
+      "kind": "chromium",
+      "url": "https://filecompresser.com/",
+      "startedAt": "2026-11-28T16:22:06.475Z",
+      "finishedAt": "2026-11-28T16:22:11.622Z",
+      "browserVersion": "156.0.8078.47",
+      "freshProfile": true,
+      "normalCertificateValidation": true,
+      "closedNormally": true,
+      "documentStatus": null,
+      "documentBytes": null,
+      "documentSha256": null,
+      "bodyMatchesNode85Receipt": null,
+      "rendered": false,
+      "observedNavigationProtocol": [],
+      "outcome": "DOCUMENT_FAILED_BEFORE_HTTP_HEADERS",
+      "independentNetLogTrace": {
+        "documentRequestSourceId": 89,
+        "controllerSourceId": 91,
+        "quicJobSourceId": 93,
+        "quicPoolSourceId": 78,
+        "quicSessionSourceId": 102,
+        "tcpJobSourceId": 92,
+        "sslConnectJobSourceId": 103,
+        "tcpSockets": [
+          {
+            "socketSourceId": 104,
+            "remoteAddressFamilies": [
+              "IPv6",
+              null
+            ],
+            "tcpConnectEndErrors": [
+              0
+            ],
+            "tlsHandshakeErrors": [
+              {
+                "number": -101,
+                "name": "ERR_CONNECTION_RESET"
+              }
+            ],
+            "receivedTlsHandshakeMessageEvents": 0
+          },
+          {
+            "socketSourceId": 121,
+            "remoteAddressFamilies": [
+              "IPv6",
+              null
+            ],
+            "tcpConnectEndErrors": [
+              0
+            ],
+            "tlsHandshakeErrors": [
+              {
+                "number": -101,
+                "name": "ERR_CONNECTION_RESET"
+              }
+            ],
+            "receivedTlsHandshakeMessageEvents": 0
+          }
+        ],
+        "finalDocumentNetErrors": [
+          {
+            "number": -356,
+            "name": "ERR_QUIC_PROTOCOL_ERROR"
+          }
+        ],
+        "quicCloseEvents": [
+          {
+            "number": 25,
+            "name": "QUIC_NETWORK_IDLE_TIMEOUT",
+            "fromPeer": false,
+            "details": "No recent network activity after 4001049us. Timeout:4s num_undecryptable_packets: 0 {}"
+          },
+          {
+            "number": 25,
+            "name": "QUIC_NETWORK_IDLE_TIMEOUT",
+            "fromPeer": false,
+            "details": "No recent network activity after 4001049us. Timeout:4s num_undecryptable_packets: 0 {}"
+          }
+        ],
+        "quicPacketReceivedEvents": 1,
+        "quicHandshakeConfirmedEvents": 0,
+        "quicServerCryptoFrameEvents": 0,
+        "documentQuicRequestHeadersSentEvents": 0,
+        "documentResponseHeaderEvents": 0,
+        "documentResponseHeadersSelected": {},
+        "dnsHttpsAlpnRequired": true,
+        "httpStreamJobsCreated": 2,
+        "netlogSha256": "771952b50271af73df4aad5a1cfad8b09a9fcb27d328f0236eea66254f1462aa"
+      }
+    },
+    {
+      "label": "chrome-direct-admin",
+      "kind": "chromium",
+      "url": "https://filecompresser.com/admin/",
+      "startedAt": "2026-11-28T16:22:11.623Z",
+      "finishedAt": "2026-11-28T16:22:16.484Z",
+      "browserVersion": "156.0.8078.47",
+      "freshProfile": true,
+      "normalCertificateValidation": true,
+      "closedNormally": true,
+      "documentStatus": null,
+      "documentBytes": null,
+      "documentSha256": null,
+      "bodyMatchesNode85Receipt": null,
+      "rendered": false,
+      "observedNavigationProtocol": [],
+      "outcome": "DOCUMENT_FAILED_BEFORE_HTTP_HEADERS",
+      "independentNetLogTrace": {
+        "documentRequestSourceId": 92,
+        "controllerSourceId": 94,
+        "quicJobSourceId": 96,
+        "quicPoolSourceId": 78,
+        "quicSessionSourceId": 91,
+        "tcpJobSourceId": 95,
+        "sslConnectJobSourceId": 97,
+        "tcpSockets": [
+          {
+            "socketSourceId": 98,
+            "remoteAddressFamilies": [
+              "IPv6",
+              null
+            ],
+            "tcpConnectEndErrors": [
+              0
+            ],
+            "tlsHandshakeErrors": [
+              {
+                "number": -101,
+                "name": "ERR_CONNECTION_RESET"
+              }
+            ],
+            "receivedTlsHandshakeMessageEvents": 0
+          },
+          {
+            "socketSourceId": 104,
+            "remoteAddressFamilies": [
+              "IPv6",
+              null
+            ],
+            "tcpConnectEndErrors": [
+              0
+            ],
+            "tlsHandshakeErrors": [
+              {
+                "number": -101,
+                "name": "ERR_CONNECTION_RESET"
+              }
+            ],
+            "receivedTlsHandshakeMessageEvents": 0
+          }
+        ],
+        "finalDocumentNetErrors": [
+          {
+            "number": -356,
+            "name": "ERR_QUIC_PROTOCOL_ERROR"
+          }
+        ],
+        "quicCloseEvents": [
+          {
+            "number": 25,
+            "name": "QUIC_NETWORK_IDLE_TIMEOUT",
+            "fromPeer": false,
+            "details": "No recent network activity after 4001983us. Timeout:4s num_undecryptable_packets: 0 {}"
+          },
+          {
+            "number": 25,
+            "name": "QUIC_NETWORK_IDLE_TIMEOUT",
+            "fromPeer": false,
+            "details": "No recent network activity after 4001983us. Timeout:4s num_undecryptable_packets: 0 {}"
+          }
+        ],
+        "quicPacketReceivedEvents": 1,
+        "quicHandshakeConfirmedEvents": 0,
+        "quicServerCryptoFrameEvents": 0,
+        "documentQuicRequestHeadersSentEvents": 0,
+        "documentResponseHeaderEvents": 0,
+        "documentResponseHeadersSelected": {},
+        "dnsHttpsAlpnRequired": true,
+        "httpStreamJobsCreated": 2,
+        "netlogSha256": "1f7dff16374b4c006ce7450604656ce25882f3e206e87f586a18d0a78ffb90ca"
+      }
+    },
+    {
+      "label": "nightly-direct-png",
+      "kind": "firefox",
+      "url": "https://filecompresser.com/png-compressor",
+      "startedAt": "2026-11-28T16:22:16.484Z",
+      "finishedAt": "2026-11-28T16:22:26.528Z",
+      "browserVersion": "163.0a1",
+      "freshProfile": true,
+      "normalCertificateValidation": true,
+      "closedNormally": true,
+      "documentStatus": 200,
+      "documentBytes": 85833,
+      "documentSha256": "2ccb0e72b89db628f3f4a1140d1581ba9d57b19dfada93b3b85b08e19a0e9655",
+      "bodyMatchesNode85Receipt": true,
+      "rendered": true,
+      "observedNavigationProtocol": [
+        "h3"
+      ],
+      "outcome": "DOCUMENT_RENDERED_BODY_MATCHED_T"
+    }
+  ],
+  "sourceAndStaticDeliveryReview": {
+    "currentHeadMatchesRelease": true,
+    "unchangedC1SourcePinsRehashed": 305,
+    "unchangedC1SourceMismatchCount": 0,
+    "actualTOnlyChangedPngSourceSha256": "36c300ee94ef8c63a0b6390ca67033835326ff68e0061f2970adbca927e5e3cc",
+    "reviewedHeadersFileSha256": "3d42ae968b0bbe5d05ce988edbe5e0bf658b4837c893f436096ea3d6f2fa2077",
+    "reviewedNextConfigSha256": "0d087e888050d7ea8a4557bff6e0a8bcb3ed4e361cb62d2ee15efc51cdcc73da",
+    "outputMode": "export",
+    "trackedPhpFiles": [],
+    "trackedFunctionsOrWorkerEntryFiles": [],
+    "cloudBuildConfirmsNoFunctionsDirectory": true,
+    "authoredTransportOrFramingHeadersAbsent": [
+      "Alt-Svc",
+      "Content-Length",
+      "Content-Encoding",
+      "Transfer-Encoding",
+      "Connection",
+      "Upgrade"
+    ],
+    "normalCloudDelivery85ProofSha256": "dae6058c0d9c4ec16e3533cfd654564a6b3d5c96bf94dbbaa363a9b1ab2a3250",
+    "successfulBodyParityScope": "85 resources on each normal Cloudflare host; exact non-HTML and strict committed-marker-only HTML transform. This proves those successful decoded responses, not failing transport framing.",
+    "contactTransform": "Exactly two committed email_off pairs removed (66 bytes); ordinary footer-only pages lose one pair (33 bytes). No other decoded body/script/anchor change is accepted.",
+    "successfulPngHeaderObservation": "Actual CDP/navigation protocol h3. Response has br encoding and no Content-Length, Transfer-Encoding, Connection or Upgrade fields in its captured response headers. NetLog textual status formatting does not redefine the negotiated h3 protocol."
+  },
+  "assessment": {
+    "supported": "Intermittent connection establishment failure before document HTTP headers/body. Two failed Chrome documents have both a locally detected QUIC network-idle timeout and a concurrent TCP/TLS route ending ERR_CONNECTION_RESET. PNG also succeeds over h3 with exact T body in Chrome and Nightly. This is not established as PNG-specific or HTTP/3-only.",
+    "notEstablished": [
+      "Whether the initiating cause is the client/browser, a network/middlebox path or Cloudflare edge",
+      "A malformed application HTML body, authored response header, PHP/origin application failure, image encoder or settings defect causing these pre-response failures",
+      "The known Chrome-only HTTP/3 issue described by Cloudflare as this specific cause",
+      "A successful final seven-scenario attempt or 100% reliable live delivery"
+    ],
+    "localFixAssessment": "No application/source change is supported by these observations. No H3, TLS, DNS, certificate, security, cache or infrastructure change was made or is justified as a proven fix.",
+    "nextBoundedAction": "Retain this failed attempt and existing logs. Parent-owned five remaining live scenarios are separately being prepared; their actual outcome must remain separately attributed. If recurrence persists, provide the private full NetLogs and UTC intervals through an appropriate restricted vendor-support channel; do not publish raw logs."
+  },
+  "finalSmokeQualification": {
+    "attempt1Passed": false,
+    "plannedScenarios": 7,
+    "passedProcessingScenarios": 2,
+    "actualDownloadsFromPassedCases": 2,
+    "firstSupplementalPngNavigationFailedBeforeFaqAssertion": true,
+    "laterFiveScenariosWereNotCompletedInThatAttempt": true,
+    "laterBoundedFollowupAtThisSnapshot": "PREPARING_NOT_CERTIFIED",
+    "lighthouseQuietRunAtThisSnapshot": "HELD_NOT_CERTIFIED"
+  },
+  "primaryReferences": [
+    {
+      "url": "https://developers.cloudflare.com/speed/optimization/protocol/troubleshooting/protocol-troubleshooting/",
+      "supports": "Generic browser error alone does not establish protocol cause; inspect NetLog. The known Chrome-only H3 pattern is conditional, and our observed TCP/TLS resets prevent that attribution."
+    },
+    {
+      "url": "https://www.chromium.org/for-testers/providing-network-details/",
+      "supports": "NetLog contains network-level events/state; the entire private log is useful and raw captures can contain personal data."
+    },
+    {
+      "url": "https://github.com/chromium/chromium/blob/main/net/base/net_error_list.h",
+      "supports": "ERR_QUIC_PROTOCOL_ERROR is -356 and ERR_CONNECTION_RESET is -101. Each actual NetLog constants table independently confirms these mappings."
+    },
+    {
+      "url": "https://quiche.googlesource.com/quiche/+/21adc9f11e1a0617beef90511c8532997359dbf7/quiche/quic/core/quic_error_codes.h",
+      "supports": "QUIC_NETWORK_IDLE_TIMEOUT is code25. The actual NetLogs constants table and close text independently confirm the same observed name."
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc9114.html#section-4.1.2",
+      "supports": "Malformed HTTP fields/body-length frames can cause H3_MESSAGE_ERROR, but these failing documents receive no response headers and do not establish such a defect."
+    },
+    {
+      "url": "https://developers.cloudflare.com/pages/configuration/headers/",
+      "supports": "Pages _headers supplies static asset response headers; no authored transport/framing override is present here."
+    }
+  ],
+  "publicRedaction": "No raw IPs, DNS answers, connection IDs, cookies, tokens, account identity, raw NetLogs, screenshot contents or absolute local paths are included. Private raw evidence stays local."
+}

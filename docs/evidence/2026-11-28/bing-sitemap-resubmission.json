@@ -1,0 +1,80 @@
+{
+  "documentedAtUtc": "2026-11-28T16:10:26.886071+00:00",
+  "status": "EXISTING_SITEMAP_RESUBMISSION_RECORDED_PROCESSING_NOT_RECRAWL_OR_INDEX_PROOF",
+  "sitemapUrl": "https://filecompresser.com/sitemap.xml",
+  "action": {
+    "nativeInterface": "Bing Webmaster Tools Sitemaps",
+    "parentReportedNativeAction": "More \u2192 Re-submit",
+    "reportedActionCount": 1,
+    "scope": "One existing sitemap entry resubmitted; no new sitemap, ownership key, IndexNow API or automated notifier added.",
+    "countQualification": "Single native action is parent-reported; the saved before/after row independently records its result."
+  },
+  "before": {
+    "lastSubmitDisplayed": "11/21/2026",
+    "lastCrawlDisplayed": "11/25/2026",
+    "statusDisplayed": "Success",
+    "knownSitemaps": 1,
+    "urlsDiscovered": 26,
+    "sitemapsWithErrors": 0,
+    "sitemapsWithWarnings": 0
+  },
+  "after": {
+    "lastSubmitDisplayed": "11/28/2026",
+    "lastCrawlDisplayed": "11/25/2026",
+    "statusDisplayed": "Processing",
+    "knownSitemaps": 1,
+    "urlsDiscovered": 26,
+    "sitemapsWithErrors": 0,
+    "sitemapsWithWarnings": 0
+  },
+  "observedTransition": {
+    "lastSubmitChanged": true,
+    "statusChanged": "Success \u2192 Processing",
+    "lastCrawlUnchanged": true,
+    "discoveryCountUnchanged": true,
+    "errorAndWarningCountsUnchanged": true,
+    "sameExistingXmlUrl": true
+  },
+  "evidenceReview": {
+    "beforeAndAfterAxRowsActuallyRead": true,
+    "afterScreenshotActuallyViewed": true,
+    "captureWindowUtc": [
+      "2026-11-28T16:08:12.866470+00:00",
+      "2026-11-28T16:08:41.511254+00:00"
+    ],
+    "captureTimeQualification": "Save timestamps describe the evidence files, not an engine fetch/processing-completion timestamp. Dates and statuses are preserved exactly as displayed.",
+    "privateSources": {
+      "bing-sitemap-before-resubmit.txt": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/bing-sitemap-before-resubmit.txt",
+        "sha256": "fa06c61c4048dabd98e94c41ffda65e6ec37414f57a3fa305f10d42f6ce272c0",
+        "bytes": 5506,
+        "fileSavedAtUtc": "2026-11-28T16:08:12.866470+00:00"
+      },
+      "bing-sitemap-after-resubmit.txt": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/bing-sitemap-after-resubmit.txt",
+        "sha256": "ae7702bab576aeb452f8513a185ec272a20f3da99149bad1bec08fc4386cbb3e",
+        "bytes": 5601,
+        "fileSavedAtUtc": "2026-11-28T16:08:41.321256+00:00"
+      },
+      "bing-sitemap-after-resubmit.png": {
+        "privatePath": ".qa-results/phase3/indexing/after-code/bing-sitemap-after-resubmit.png",
+        "sha256": "a533c282ec8d49f45cf0a1528cf7f08f4d80a3166b7fad6424744617a5807a90",
+        "bytes": 62128,
+        "fileSavedAtUtc": "2026-11-28T16:08:41.511254+00:00"
+      }
+    },
+    "sanitization": "Raw owner-account AX and screenshot remain private. Public proof contains only the public sitemap URL, relevant row/status/counts, private relative paths and SHA-256 hashes; account identifiers, emails, tokens and DOM IDs omitted."
+  },
+  "priorActionProofPreserved": {
+    "file": "post-code-indexing-actions.json",
+    "sha256Unchanged": "f2de78c99947c4302a3d7c1295ec6b80d3276ef9bec7b625688896dbf1286677",
+    "scope": "Earlier Google3/Bing23 receipts remain immutable. This new sitemap action is documented separately."
+  },
+  "limitations": [
+    "Processing is not Success or evidence of a newly completed crawl.",
+    "Last crawl remains11/25/2026 and discovered count26; no new URL discovery or index inclusion is observed.",
+    "No ranking, traffic or metadata-refresh gain is inferred.",
+    "Later code/Tina release identity and its processing/parity checks are separate root-owned evidence.",
+    "This child performed only offline evidence/documentation work: no account/UI, application/source, Git or heavy-job action."
+  ]
+}

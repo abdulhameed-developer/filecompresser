@@ -1,0 +1,74 @@
+{
+  "recordedAt": "2026-11-30T05:40:51.508070+00:00",
+  "status": "PASS_PUBLISHED_V_NATIVE_SAVE_SOURCE_AND_PUBLIC_CONTENT",
+  "sourceCommit": "e0ecdb63de2852c8d603dc4063b885af3f304e40",
+  "parent": "553ae61e319c01be8312116f6182f02e9a900a80",
+  "cloudflare": {
+    "deployment": "2444466f-8601-4a93-9fc3-4fc906e61a5f",
+    "url": "https://2444466f.filecompresser.pages.dev",
+    "status": "success",
+    "duration": "4m 7s",
+    "nativeStatusFile": ".qa-results/phase3/resume-20261130/v-release/cloud-success.txt",
+    "nativeStatusSha256": "f945e6a980d1e7566b5c48fcb06f60ea3138d5bcb921f5ef6f5938cf1974814f",
+    "downloadedCompleteLogSha256": "ce8a33d2513053a2bf21d6febf1827da2a151a0c7e5c2ef55a6983085fe25810",
+    "nativeScreenshotFile": ".qa-results/phase3/resume-20261130/v-release/cloud-success.jpg",
+    "nativeScreenshotSha256": "9705f6c8f3227562dcff30961dcc2fba01e6c4ffa08e4db16736fad816d2f01c"
+  },
+  "ci": {
+    "recordedAt": "2026-11-30T05:30:20.699389+00:00",
+    "runId": 46359421672,
+    "sourceCommit": "e0ecdb63de2852c8d603dc4063b885af3f304e40",
+    "ciConclusion": "success",
+    "jobStartedAt": "2026-11-30T05:24:59Z",
+    "jobCompletedAt": "2026-11-30T05:29:29Z",
+    "allJobStepsSucceeded": true,
+    "publicationPassed": true,
+    "identityBefore": "e0ecdb63de2852c8d603dc4063b885af3f304e40",
+    "identityAfter": "e0ecdb63de2852c8d603dc4063b885af3f304e40",
+    "contentPassed": true,
+    "contentSourceStable": true,
+    "servedContentViewCount": 28,
+    "servedContentViewsAllPassed": true,
+    "draftCheckCount": 1,
+    "sitemapPassed": true,
+    "publicationFinishedAt": "2026-11-30T05:29:23.439Z",
+    "ordinaryNodePublicCheckPassed": true,
+    "ordinaryNodeHomepageBytes": 108595,
+    "ordinaryNodeHomepageSha256": "4cf7d5fc2fb40107fb544e0fc098e0f60924331e300594ccf54b21a0b2acce8a",
+    "ordinaryNodeIdentityBeforeAndAfterV": true,
+    "noProductionMutationByAgent": true
+  },
+  "sourceGuard": {
+    "status": "PASS_EXACT_ONE_CAPTION_SOURCE_CHANGE",
+    "sourceCommit": "e0ecdb63de2852c8d603dc4063b885af3f304e40",
+    "parent": "553ae61e319c01be8312116f6182f02e9a900a80",
+    "changedFiles": [
+      "content/posts/how-browser-compression-works.json"
+    ],
+    "onlySemanticChange": "featuredImage.caption addition",
+    "caption": "Selected tool files stay on your device; processing code loads when needed.",
+    "imagePath": "/uploads/pipeline.webp",
+    "datesUnchanged": true,
+    "noBlankSerializerAdditions": true,
+    "rawSourceSha256": "e11f3336e494d85d270e6302043f7494643a0cda169ca09fa45183effb0eed53"
+  },
+  "tests": {
+    "files": 69,
+    "passed": 1330
+  },
+  "nativeHostedSave": "PASS_ONE_CLICK_DOCUMENT_UPDATED_CLEAN_AND_EXACT_GIT_PERSISTENCE",
+  "nativeHostedReopen": "BLOCKED_QUIC_RELOAD_AND_ONE_FRESH_TAB",
+  "ordinaryNodePublicCheck": {
+    "passed": true,
+    "requests": 3,
+    "httpStatuses": [
+      200,
+      200,
+      200
+    ],
+    "homeBytes": 108595,
+    "homeSha256": "4cf7d5fc2fb40107fb544e0fc098e0f60924331e300594ccf54b21a0b2acce8a",
+    "noRetriesOrProtocolWorkaround": true
+  },
+  "remaining": "Nine-width caption styling follow-up W, final designated performance and final recovery remain separate; no full V processing-matrix claim."
+}

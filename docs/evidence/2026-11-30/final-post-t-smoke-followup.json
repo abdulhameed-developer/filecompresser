@@ -1,0 +1,114 @@
+{
+  "reviewedAt": "2026-11-30T04:58:49.057522+00:00",
+  "status": "BLOCKED_BY_REPEATED_DOCUMENT_TRANSPORT_FAILURE",
+  "passed": false,
+  "expectedCommit": "cbfe1207ef390e03ff566037ad0eca0ef81c0af4",
+  "actualExitCode": 1,
+  "normalBrowserClose": true,
+  "browserVersion": "156.0.8078.47",
+  "firstNativeHomepageNavigation": {
+    "status": "FAILED_BEFORE_CONTENT",
+    "error": "net::ERR_QUIC_PROTOCOL_ERROR",
+    "startedAt": "2026-11-30T04:57:48.568Z",
+    "finishedAt": "2026-11-30T04:57:52.858Z",
+    "nativeToolEntryReached": false,
+    "faqAssertionReached": false
+  },
+  "sourcePins": {
+    "before": 306,
+    "after": 306,
+    "equal": true
+  },
+  "deliveryIdentity": {
+    "customAndImmutableResourcesPerHostBefore": 85,
+    "customAndImmutableResourcesPerHostAfter": 85,
+    "passed": true
+  },
+  "scope": {
+    "originalNov28CanonicalPasses": 2,
+    "originalNov28CanonicalDownloads": 2,
+    "newScenarioAssertionsPassed": 0,
+    "newDownloads": 0,
+    "remainingFiveCompleted": false,
+    "unrunAfterFirstNavigation": [
+      "S2 PNG100KB",
+      "S3 Mobile320 invalid/reopen/recovery",
+      "S6 WebM conversion MP4audio",
+      "S7 Compare390 native gestures/keyboard/focus"
+    ],
+    "setupFailureNotScenarioAttempt": true,
+    "canonicalTwoRepeated": false,
+    "uninterruptedSevenPassClaimed": false,
+    "fullT79Claimed": false,
+    "fullT124Claimed": false
+  },
+  "retainedFailures": [
+    {
+      "file": ".qa-results/phase3/live-final-smoke/after-tina-attempt-1/completion.json",
+      "sha256": "fa8da9cc83c286bd234b30f1f8f7670d87a6f67b97db8a3abbb9f23e177d943a",
+      "bytes": 257375
+    },
+    {
+      "file": ".qa-results/phase3/live-final-smoke/after-tina-attempt-1/supplemental/report.json",
+      "sha256": "acbff11d18285700a066f8e676f01a03193ecf5a36bff0fa3654bda2c814502f",
+      "bytes": 2201
+    },
+    {
+      "file": ".qa-results/phase3/live-final-smoke/resume-20261130-1/completion.json",
+      "sha256": "56e271006453990bb19e18c0d073719f63f2f6460ae681214c4152240d93704c",
+      "bytes": 410852
+    },
+    {
+      "file": ".qa-results/phase3/live-final-smoke/resume-20261130-1/supplemental.log",
+      "sha256": "fe5c944097c70cacfcde5a77e668d8d54394bdfd0676f0d4371410ff5243ea4e",
+      "bytes": 736
+    }
+  ],
+  "evidence": [
+    {
+      "file": ".qa-results/phase3/live-final-smoke/resume-20261130-2/completion.json",
+      "sha256": "948ee7ec2ecdfdbf39aec705d044641945b7614d27fbb167745016d373703927",
+      "bytes": 415835
+    },
+    {
+      "file": ".qa-results/phase3/live-final-smoke/resume-20261130-2/actual-exit.json",
+      "sha256": "93aba3e0e6765f2cf3d6bdadbf2483cec8926e69e8b613381a574271302684a9",
+      "bytes": 78
+    },
+    {
+      "file": ".qa-results/phase3/live-final-smoke/resume-20261130-2/supplemental/report.json",
+      "sha256": "7047a9e83ac25776db3b61371aee81ecb8ba50d48f9403588a8d02314e456a21",
+      "bytes": 2618
+    },
+    {
+      "file": ".qa-results/phase3/live-final-smoke/resume-20261130-2/adapter-review.json",
+      "sha256": "ca806d96cb7b0eb9fab7b9f758f342abb82b71066780adff4cf5ea9d4fa1e728",
+      "bytes": 1081
+    },
+    {
+      "file": ".qa-results/phase3/live-final-smoke/resume-20261130-2/freeze.json",
+      "sha256": "7b791c34f4348db63be23575d38b4f9d39d88c4eb0789867345f161e5446ce01",
+      "bytes": 781
+    },
+    {
+      "file": ".qa-results/phase3/live-final-smoke/resume-20261130-2/fixture-provenance.json",
+      "sha256": "61e0d408f0e0e3866069bb2cc0c149761c2839c524f6bb566e91c04b4db4057f",
+      "bytes": 4853
+    },
+    {
+      "file": ".qa-results/phase3/live-final-smoke/resume-20261130-2/original-two-independent.json",
+      "sha256": "011c97098b25e018f57218301c9cddef1699e1d71dfc0e004ca0099b205ba6c8",
+      "bytes": 4888
+    }
+  ],
+  "ownedJobs": {
+    "driverPids": [
+      15920,
+      19792
+    ],
+    "aliveAfterCompletion": [],
+    "browserClosedNormally": true
+  },
+  "noWorkarounds": "No TLS/QUIC/security/proxy/cache/interception change; no app edits/commits/push/deployment; no second browser attempt after transport failure.",
+  "cause": "UNPROVEN. Current ordinary browser failure is distinct from successful Node two-host decoded resource GETs. Original four transport diagnostics remain separate."
+}

@@ -1,8 +1,12 @@
 # FileCompresser product scorecard — Phase 2
 
-Date: 27 November 2026 (Asia/Karachi). **Published and verified within the recorded scope.** This scorecard separates algorithm measurements, real workflows, public delivery and search outcomes. Historical release `0197d18` / Cloudflare `5ecc7f32` is the before-release baseline/fallback; current production is `5fdf646` / Cloudflare `3f5114e1`.
+Current release, 30 November 2026: W `7d652a293eeae435f15bc35f4dc3e53d346320aa`, Cloudflare `095f696f-eb8d-4a92-b791-8fa5a329e0b9` and CI `46361925063` succeed. The genuine Tina image-caption Save, scoped caption styling, exact public-source/CSS checks and final performance outcomes are recorded in the [current handover](PHASE3-FINAL-HANDOVER.md). The dated inventories and benchmarks below retain their original scope.
 
-Frozen local **I** reference, build `0y43p4TdfUlmfFqlz8TuJ`, passes 877 source tests in 56 files, Chromium 79/79 with 57 verified downloads, 45 three-engine image cases, axe 29/29 and 348 responsive measurements. [Local preview](http://127.0.0.1:3220). These are local results; the four H browser suites remain separately identified. Published source `5fdf646` / Cloudflare `3f5114e1` passes the final live 79/57 workflow, genuine Tina publishing, four ordinary delivery checks and fresh 29-view public accessibility acceptance. Final-source local preview: [127.0.0.1:3221](http://127.0.0.1:3221). I/3220 and the four H suites remain separately identified.
+Historical Phase 2 record: 27 November 2026 (Asia/Karachi). **Published and verified within the recorded Phase 2 scope.** This scorecard separates algorithm measurements, real workflows, public delivery and search outcomes. Its before-release baseline/fallback is `0197d18` / Cloudflare `5ecc7f32`; its verified Phase 2 release is `5fdf646` / Cloudflare `3f5114e1`. Those identifiers and measurements are retained as history, not the current Phase 3 release.
+
+Phase 3 subsequently published Tina release T `cbfe1207ef390e03ff566037ad0eca0ef81c0af4` through Cloudflare `88da830a-18fa-4128-b8f1-b632be24ec6b`, with successful CI and exact-source public content verification. See the [preserved T publication proof](evidence/2026-11-28/final-tina-release-verification.json) and [current Phase 3 handover](PHASE3-FINAL-HANDOVER.md) for its separate functional, performance and recovery status. Nothing below is relabelled as a Phase 3 benchmark or fresh T test.
+
+Frozen local **I** reference, build `0y43p4TdfUlmfFqlz8TuJ`, passes 877 source tests in 56 files, Chromium 79/79 with 57 verified downloads, 45 three-engine image cases, axe 29/29 and 348 responsive measurements. [Historical local preview](http://127.0.0.1:3220) (availability is not asserted). These are local results; the four H browser suites remain separately identified. Published source `5fdf646` / Cloudflare `3f5114e1` passes the final live 79/57 workflow, genuine Tina publishing, four ordinary delivery checks and fresh 29-view public accessibility acceptance. Historical final-source local preview: [127.0.0.1:3221](http://127.0.0.1:3221) (availability is not asserted). I/3220 and the four H suites remain separately identified.
 
 ## Measurement rules
 
@@ -14,7 +18,7 @@ Frozen local **I** reference, build `0y43p4TdfUlmfFqlz8TuJ`, passes 877 source t
 
 ## Primary issues and targets
 
-| Area | Measured starting point | Target / acceptance | Current state |
+| Area | Measured starting point | Target / acceptance | Recorded Phase 2 state |
 | --- | --- | --- | --- |
 | Actual UI starting modes | The prior workspace started JPG/WebP and PNG in Maximum, including mixed queues; direct engine defaults differ | Moderate photo defaults; no automatic PNG color reduction; policy visible before processing | Corrected to Balanced / Lossless with visible policy; source regressions and fresh I Chromium real-output checks pass. H four-browser acceptance is retained separately |
 | Smart PNG CPU cost | Generated 1440×900 screenshot: approximately 11.5–12.9 s in the isolated existing worker harness | Material latency reduction with the same dimensions, exact alpha and retained fidelity checks | Selected bounded search retains fidelity checks; 42 final outputs, native quality metrics and visual review recorded in the competitive report |

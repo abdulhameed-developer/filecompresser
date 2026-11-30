@@ -1,0 +1,129 @@
+{
+  "recordedAt": "2026-11-30T05:14:40.191645+00:00",
+  "kind": "CMS_IMAGE_CANDIDATE_LOCAL_VERIFICATION",
+  "scope": "Local13gates plus isolated compiled editor Save/reopen/foreign-project rejection. Public/hosted release not yet performed by this agent.",
+  "localSourceBase": "cbfe1207ef390e03ff566037ad0eca0ef81c0af4",
+  "changedInputsFromT": {
+    "tests/cms-cloud-images.test.ts": "8f5e361970a54c16d628946b12ed83765e1bbe4935db48da9ff8764d06cdf866",
+    "tina/collections.mjs": "7aa3751fbb62dbe13bb884146fd4066a211499b7a060b1bea94c6f9763129878",
+    "tina/editorial-policy.mjs": "232bc41c63d5bc1891a7e891bb66eba6dadad856018a9f19e4a6bff3f6924e1f",
+    "tina/media-paths.mjs": "392c81746dfc494fbc240315643626484c38b19bd0bad6e6d276f802063cff7b"
+  },
+  "gates": {
+    "count": 13,
+    "allActualCommandExitCodesZero": true,
+    "sourceInputsBeforeAfterStable": true,
+    "sourceInputCount": 308,
+    "completeProofSha256": "948e6c20a3951a89bbbed4b97fa78383f00179e5f9017a8f3229792e842e3266",
+    "driverActualWaitStatus": "Notcaptured;all13nestedcommandstatusesactual0"
+  },
+  "publicBinding": {
+    "all30PublicHtmlIdenticalExceptBuildId": true,
+    "cssByteIdentical": true,
+    "all31EnginesByteIdenticalToC1": true,
+    "allOtherTInputsIdentical": true,
+    "proofSha256": "3a2f1d3f80c620084faf49b2bb93ccdcf77bf381cc4d0d02d145cfeb8ddc9228"
+  },
+  "compiledClientBinding": {
+    "file": "export/admin/assets/index-BvZQhbGG.js",
+    "fileSha256": "45b6cf6c82361a27f1e2d009acc9272870582dbe5c12fd5eb66feb52ed07ec99",
+    "environmentBindingSnippet": "var UM={NEXT_PUBLIC_TINA_CLIENT_ID:\"e80a2716-65ae-4124-a250-85a481310f9a\",NEXT_PUBLIC_TINA_BRANCH:\"main\"}",
+    "helperDefaultArgumentSnippet": "function HJe(e,t=UM.NEXT_PUBLIC_TINA_CLIENT_ID){if(typeof e==\"string\"&&typeof t==\"string\"&&/^[a-zA-Z0-9_-]+$/.test(t)){const n=`https://assets.tina.io/${t}/`;if(e.startsWith(n)){le",
+    "configuredPublicId": "e80a2716-65ae-4124-a250-85a481310f9a",
+    "configuredHelperBindingVerified": true,
+    "scope": "Static compiled candidate helper environment binding. Actual form behavior is separately tested with supported isolatedlocalAPIoverride, hostedformafterdeployment required."
+  },
+  "nativeCompiledLocalEditor": {
+    "actualExitCode": 0,
+    "checks": [
+      {
+        "name": "Actual compiled image control mounts the same own-project CDN thumbnail as the hosted form without a path validation error",
+        "passed": true,
+        "mountedSrc": "https://assets.tina.io/e80a2716-65ae-4124-a250-85a481310f9a/pipeline.webp"
+      },
+      {
+        "name": "Native Save reaches the disposable local backend and writes the edited caption plus local image paths for featured and unopened content images",
+        "passed": true,
+        "featuredImage": {
+          "src": "/uploads/pipeline.webp",
+          "alt": "A file processing diagram.",
+          "caption": "A caption saved through the compiled local editor."
+        },
+        "contentImage": {
+          "src": "/uploads/pipeline.webp",
+          "alt": "A second file processing diagram.",
+          "caption": "Original content image caption.",
+          "_template": "image"
+        },
+        "published": false
+      },
+      {
+        "name": "After reload the saved caption persists, the image remains valid and Save is disabled because the form is clean",
+        "passed": true
+      },
+      {
+        "name": "Mounted foreign-project CDN image remains invalid, disables Save and causes no backend write",
+        "passed": true,
+        "fixtureUnchangedSha256": "d6e68af05d722e72776eba8952489cfde1ec668f6a1d393d7b1eb55a4cebd947",
+        "newMutations": 0
+      }
+    ],
+    "scope": "Actual compiled Tina editor with supported loopback contentApiUrlOverride test configuration; schema/helper/callback source exact candidate, public client ID explicit. Normal controls and disposable local Save/reopen only; neither hosted authentication nor whole candidate admin bundle equivalence.",
+    "compiledAdminSha256": "a01e1db1ae159d9ca43b75de0d9d27fbe5d78043958f07ad862356fd75b883ec",
+    "schemaHelperSourceExact": true,
+    "supportedLocalConfigOverride": {
+      "property": "contentApiUrlOverride",
+      "value": "http://localhost:4014/graphql",
+      "sourceConfigSha256": "ecad42efc918f0fdea5652b0927a250b6ae2fa9f4ba1520c947349dc7b1e2144",
+      "fixtureConfigSha256": "beb7cf4e483aab3b8d1f372d073ad69ac402cd9503743659e2e75d62262e3c63"
+    },
+    "rootSourceUnchanged": true,
+    "compiledAdminUnchanged": true,
+    "browserClosedNormally": true,
+    "pageErrors": [],
+    "consoleMessages": [],
+    "abortedGetCount": 4,
+    "abortedGetValues": [
+      {
+        "url": "https://assets.tina.io/e80a2716-65ae-4124-a250-85a481310f9a/pipeline.webp",
+        "error": {
+          "errorText": "net::ERR_ABORTED"
+        }
+      },
+      {
+        "url": "https://content.tinajs.io/latest-version",
+        "error": {
+          "errorText": "net::ERR_ABORTED"
+        }
+      },
+      {
+        "url": "https://assets.tina.io/e80a2716-65ae-4124-a250-85a481310f9a/pipeline.webp",
+        "error": {
+          "errorText": "net::ERR_ABORTED"
+        }
+      },
+      {
+        "url": "https://content.tinajs.io/latest-version",
+        "error": {
+          "errorText": "net::ERR_ABORTED"
+        }
+      }
+    ],
+    "savedDisposableFixtureSha256": "4729a9ed7d0baca54b82eb4d8b552b602778740dc5936adb7c78ea171516dc2e",
+    "proofSha256": "9e08ee4c4d717e490aeec31f618f7c0cc2889ee8bfb1c05b4fc66fc8ed3db04e"
+  },
+  "retainedFailures": [
+    "Candidategateattempt1abortedatmissingpublicIDpreconditionbeforeCMSbuild;notappsourcefailure",
+    "InitialisolatedAPIcopyomittedresource-limitsdependency;exactcopycorrectiononly",
+    "Wholecandidateadminlocalattemptcloudloginblocked;noauthattempt/noSave",
+    "IsolatedsupportedoverridefirstharnessexacttextlocatorfailedbecauseTinaheaderincludesdescription;correctednativebuttonprefixonly"
+  ],
+  "productionMutationByAgent": false,
+  "localTinaArtifactDeployable": false,
+  "ownedApiAndProxyClosed": true,
+  "publicCopyProvenance": {
+    "source": ".qa-results/phase3/resume-20261130/cms-image-local-verification.json",
+    "sourceSha256": "3c093d464b2231f90b5daf343e626f2c2de0c0ae36090959ab8682554ad258e9",
+    "transformation": "Workstation repository prefixes removed from metadata paths where present; actual outcomes, source/output hashes and retained failures are unchanged."
+  }
+}

@@ -1,0 +1,1129 @@
+{
+  "reviewedAt": "2026-11-30T05:46:52.548849+00:00",
+  "status": "PASS_UNCOMMITTED_V_BASED_CAPTION_CSS_CANDIDATE",
+  "passed": true,
+  "baseCommit": "e0ecdb63de2852c8d603dc4063b885af3f304e40",
+  "identityBoundary": "This artifact was built before the CSS commit. Its authoritative identity is the tested308source map; localrelease.json still names Vbase. It is not pureV or a production deployment. Parent may bind the later exact matching CSS commit separately.",
+  "actualDriverExitCode": 0,
+  "lintAndFiveGateExits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "localPreview": {
+    "pid": 71205,
+    "port": 3393,
+    "base": "http://127.0.0.1:3393",
+    "export": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/attempt-1/export",
+    "keepForUser": true
+  },
+  "buildId": "nGC6YgKB63TZn39ea7dFa",
+  "localHomeSha256": "a156913bc77b182d899893ee9d6d68602546f43e29133ac8a4bb46b6a35ac40c",
+  "deployable": false,
+  "adminMode": "LOCAL_TINA_NOT_HOSTED_PRODUCTION",
+  "sourceCount": 308,
+  "sourceBeforeAfterAndCapturesEqual": true,
+  "onlySourceDifferenceFromV": [
+    "app/globals.css"
+  ],
+  "cssScope": {
+    "checkedAt": "2026-11-30T05:40:56.175Z",
+    "passed": true,
+    "baseCommit": "e0ecdb63de2852c8d603dc4063b885af3f304e40",
+    "file": "app/globals.css",
+    "baselineCssSha256": "06c50da871c590a6a1905f7dea2d35c46e514df81379ea4920e57fd628f208d1",
+    "candidateCssSha256": "e9de52188e963aef94c180d59ec96c2d1f402d90bd88422755e3a052322677dc",
+    "exactExistingBytesAfterRuleRemoval": true,
+    "astScopePassed": true,
+    "selector": ".articleHero figcaption",
+    "declarationCount": 6,
+    "declarations": [
+      {
+        "property": "padding",
+        "value": "12px 16px",
+        "important": false
+      },
+      {
+        "property": "border-top",
+        "value": "1px solid var(--line)",
+        "important": false
+      },
+      {
+        "property": "background",
+        "value": "var(--paper)",
+        "important": false
+      },
+      {
+        "property": "color",
+        "value": "var(--ink-soft)",
+        "important": false
+      },
+      {
+        "property": "font",
+        "value": "400 14px/1.6 var(--font-sans)",
+        "important": false
+      },
+      {
+        "property": "overflow-wrap",
+        "value": "anywhere",
+        "important": false
+      }
+    ],
+    "publishedArticleCount": 5,
+    "captionRecords": [
+      "content/posts/how-browser-compression-works.json"
+    ],
+    "otherPublishedArticlesWithEmptyHeroCaption": [
+      "content/posts/choosing-a-compression-mode.json",
+      "content/posts/compressing-files-for-the-web.json",
+      "content/posts/honest-file-size-reporting.json",
+      "content/posts/what-privacy-claim-really-means.json"
+    ]
+  },
+  "fullExportFileCount": 386,
+  "rscAndTextFileCount": 148,
+  "httpPinsBefore": 186,
+  "httpPinsAfter": 186,
+  "httpPinsBeforeAfterEqual": true,
+  "processingAssetsExactC1AndTCount": 31,
+  "all30HtmlExactExceptBuildIdAndOneCssReference": true,
+  "otherFourArticleHeroCaptions": [
+    {
+      "slug": "choosing-a-compression-mode",
+      "renderedHeroFigcaptionCount": 0
+    },
+    {
+      "slug": "compressing-files-for-the-web",
+      "renderedHeroFigcaptionCount": 0
+    },
+    {
+      "slug": "honest-file-size-reporting",
+      "renderedHeroFigcaptionCount": 0
+    },
+    {
+      "slug": "what-privacy-claim-really-means",
+      "renderedHeroFigcaptionCount": 0
+    }
+  ],
+  "viewportCaptions": [
+    {
+      "width": 320,
+      "height": 568,
+      "caption": "Selected tool files stay on your device; processing code loads when needed.",
+      "contrastRatio": 7.577854059348097,
+      "lineCount": 3,
+      "noDocumentOrCaptionOverflow": true,
+      "geometry": {
+        "width": 320,
+        "documentWidth": 320,
+        "x": 20,
+        "y": 278.78125,
+        "w": 280,
+        "h": 92.171875,
+        "bottom": 370.953125,
+        "visibleHeight": 568,
+        "clientWidth": 280,
+        "scrollWidth": 280,
+        "style": {
+          "paddingTop": "12px",
+          "paddingRight": "16px",
+          "paddingBottom": "12px",
+          "paddingLeft": "16px",
+          "borderTopWidth": "1px",
+          "borderTopStyle": "solid",
+          "borderTopColor": "rgb(223, 230, 223)",
+          "backgroundColor": "rgb(244, 247, 245)",
+          "color": "rgb(44, 87, 74)",
+          "font": "14px / 22.4px Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontFamily": "Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "14px",
+          "lineHeight": "22.4px",
+          "overflowWrap": "anywhere",
+          "boxSizing": "border-box"
+        },
+        "lineBoxes": [
+          {
+            "x": 36,
+            "y": 292.78125,
+            "width": 199.75,
+            "height": 19,
+            "right": 235.75,
+            "bottom": 311.78125
+          },
+          {
+            "x": 36,
+            "y": 315.171875,
+            "width": 234.515625,
+            "height": 19,
+            "right": 270.515625,
+            "bottom": 334.171875
+          },
+          {
+            "x": 36,
+            "y": 337.5625,
+            "width": 53.3125,
+            "height": 19,
+            "right": 89.3125,
+            "bottom": 356.5625
+          }
+        ]
+      },
+      "screenshot": {
+        "file": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/attempt-1/caption-captures/article-caption-320.png",
+        "sha256": "bbacc22b5fc68eaeff96206298bc984b6412c453491aac9f9d193f748ea30254",
+        "bytes": 98560
+      },
+      "visualReview": "VIEWED: padded14px caption is readable, consistently spaced and not clipped."
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "caption": "Selected tool files stay on your device; processing code loads when needed.",
+      "contrastRatio": 7.577854059348097,
+      "lineCount": 2,
+      "noDocumentOrCaptionOverflow": true,
+      "geometry": {
+        "width": 375,
+        "documentWidth": 375,
+        "x": 20,
+        "y": 229.875,
+        "w": 335,
+        "h": 69.78125,
+        "bottom": 299.65625,
+        "visibleHeight": 812,
+        "clientWidth": 335,
+        "scrollWidth": 335,
+        "style": {
+          "paddingTop": "12px",
+          "paddingRight": "16px",
+          "paddingBottom": "12px",
+          "paddingLeft": "16px",
+          "borderTopWidth": "1px",
+          "borderTopStyle": "solid",
+          "borderTopColor": "rgb(223, 230, 223)",
+          "backgroundColor": "rgb(244, 247, 245)",
+          "color": "rgb(44, 87, 74)",
+          "font": "14px / 22.4px Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontFamily": "Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "14px",
+          "lineHeight": "22.4px",
+          "overflowWrap": "anywhere",
+          "boxSizing": "border-box"
+        },
+        "lineBoxes": [
+          {
+            "x": 36,
+            "y": 243.875,
+            "width": 248.703125,
+            "height": 19,
+            "right": 284.703125,
+            "bottom": 262.875
+          },
+          {
+            "x": 36,
+            "y": 266.265625,
+            "width": 242.515625,
+            "height": 19,
+            "right": 278.515625,
+            "bottom": 285.265625
+          }
+        ]
+      },
+      "screenshot": {
+        "file": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/attempt-1/caption-captures/article-caption-375.png",
+        "sha256": "fb128422bdfaef53cc94acb8735f82d981673ed3aca14bb5572b8b59f02ae11f",
+        "bytes": 127341
+      },
+      "visualReview": "VIEWED: padded14px caption is readable, consistently spaced and not clipped."
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "caption": "Selected tool files stay on your device; processing code loads when needed.",
+      "contrastRatio": 7.577854059348097,
+      "lineCount": 2,
+      "noDocumentOrCaptionOverflow": true,
+      "geometry": {
+        "width": 390,
+        "documentWidth": 390,
+        "x": 20,
+        "y": 239.890625,
+        "w": 350,
+        "h": 69.78125,
+        "bottom": 309.671875,
+        "visibleHeight": 844,
+        "clientWidth": 350,
+        "scrollWidth": 350,
+        "style": {
+          "paddingTop": "12px",
+          "paddingRight": "16px",
+          "paddingBottom": "12px",
+          "paddingLeft": "16px",
+          "borderTopWidth": "1px",
+          "borderTopStyle": "solid",
+          "borderTopColor": "rgb(223, 230, 223)",
+          "backgroundColor": "rgb(244, 247, 245)",
+          "color": "rgb(44, 87, 74)",
+          "font": "14px / 22.4px Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontFamily": "Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "14px",
+          "lineHeight": "22.4px",
+          "overflowWrap": "anywhere",
+          "boxSizing": "border-box"
+        },
+        "lineBoxes": [
+          {
+            "x": 36,
+            "y": 253.890625,
+            "width": 248.703125,
+            "height": 19,
+            "right": 284.703125,
+            "bottom": 272.890625
+          },
+          {
+            "x": 36,
+            "y": 276.28125,
+            "width": 242.515625,
+            "height": 19,
+            "right": 278.515625,
+            "bottom": 295.28125
+          }
+        ]
+      },
+      "screenshot": {
+        "file": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/attempt-1/caption-captures/article-caption-390.png",
+        "sha256": "7882ff28ede73ffd9c5e3a287aa0fe0731736437575c2f7cf189c21a09e06c4f",
+        "bytes": 134055
+      },
+      "visualReview": "VIEWED: padded14px caption is readable, consistently spaced and not clipped."
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "caption": "Selected tool files stay on your device; processing code loads when needed.",
+      "contrastRatio": 7.577854059348097,
+      "lineCount": 2,
+      "noDocumentOrCaptionOverflow": true,
+      "geometry": {
+        "width": 430,
+        "documentWidth": 430,
+        "x": 20,
+        "y": 266.578125,
+        "w": 390,
+        "h": 69.78125,
+        "bottom": 336.359375,
+        "visibleHeight": 932,
+        "clientWidth": 390,
+        "scrollWidth": 390,
+        "style": {
+          "paddingTop": "12px",
+          "paddingRight": "16px",
+          "paddingBottom": "12px",
+          "paddingLeft": "16px",
+          "borderTopWidth": "1px",
+          "borderTopStyle": "solid",
+          "borderTopColor": "rgb(223, 230, 223)",
+          "backgroundColor": "rgb(244, 247, 245)",
+          "color": "rgb(44, 87, 74)",
+          "font": "14px / 22.4px Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontFamily": "Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "14px",
+          "lineHeight": "22.4px",
+          "overflowWrap": "anywhere",
+          "boxSizing": "border-box"
+        },
+        "lineBoxes": [
+          {
+            "x": 36,
+            "y": 280.578125,
+            "width": 323.828125,
+            "height": 19,
+            "right": 359.828125,
+            "bottom": 299.578125
+          },
+          {
+            "x": 36,
+            "y": 302.96875,
+            "width": 167.390625,
+            "height": 19,
+            "right": 203.390625,
+            "bottom": 321.96875
+          }
+        ]
+      },
+      "screenshot": {
+        "file": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/attempt-1/caption-captures/article-caption-430.png",
+        "sha256": "cd970485c982d5f9f4e0fd4a57bfcbca33f9b64e5621008b0ca3b90ed81409c9",
+        "bytes": 165032
+      },
+      "visualReview": "VIEWED: padded14px caption is readable, consistently spaced and not clipped."
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "caption": "Selected tool files stay on your device; processing code loads when needed.",
+      "contrastRatio": 7.577854059348097,
+      "lineCount": 1,
+      "noDocumentOrCaptionOverflow": true,
+      "geometry": {
+        "width": 768,
+        "documentWidth": 768,
+        "x": 20,
+        "y": 400.375,
+        "w": 728,
+        "h": 47.390625,
+        "bottom": 447.765625,
+        "visibleHeight": 1024,
+        "clientWidth": 728,
+        "scrollWidth": 728,
+        "style": {
+          "paddingTop": "12px",
+          "paddingRight": "16px",
+          "paddingBottom": "12px",
+          "paddingLeft": "16px",
+          "borderTopWidth": "1px",
+          "borderTopStyle": "solid",
+          "borderTopColor": "rgb(223, 230, 223)",
+          "backgroundColor": "rgb(244, 247, 245)",
+          "color": "rgb(44, 87, 74)",
+          "font": "14px / 22.4px Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontFamily": "Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "14px",
+          "lineHeight": "22.4px",
+          "overflowWrap": "anywhere",
+          "boxSizing": "border-box"
+        },
+        "lineBoxes": [
+          {
+            "x": 36,
+            "y": 414.375,
+            "width": 494.84375,
+            "height": 19,
+            "right": 530.84375,
+            "bottom": 433.375
+          }
+        ]
+      },
+      "screenshot": {
+        "file": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/attempt-1/caption-captures/article-caption-768.png",
+        "sha256": "8d3dcf869575a6831fa562ec0a129b93582c0daf99fdbb6fd255e33caaab37be",
+        "bytes": 321332
+      },
+      "visualReview": "VIEWED: padded14px caption is readable, consistently spaced and not clipped."
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "caption": "Selected tool files stay on your device; processing code loads when needed.",
+      "contrastRatio": 7.577854059348097,
+      "lineCount": 1,
+      "noDocumentOrCaptionOverflow": true,
+      "geometry": {
+        "width": 1024,
+        "documentWidth": 1024,
+        "x": 82,
+        "y": 550.703125,
+        "w": 860,
+        "h": 47.390625,
+        "bottom": 598.09375,
+        "visibleHeight": 768,
+        "clientWidth": 860,
+        "scrollWidth": 860,
+        "style": {
+          "paddingTop": "12px",
+          "paddingRight": "16px",
+          "paddingBottom": "12px",
+          "paddingLeft": "16px",
+          "borderTopWidth": "1px",
+          "borderTopStyle": "solid",
+          "borderTopColor": "rgb(223, 230, 223)",
+          "backgroundColor": "rgb(244, 247, 245)",
+          "color": "rgb(44, 87, 74)",
+          "font": "14px / 22.4px Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontFamily": "Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "14px",
+          "lineHeight": "22.4px",
+          "overflowWrap": "anywhere",
+          "boxSizing": "border-box"
+        },
+        "lineBoxes": [
+          {
+            "x": 98,
+            "y": 564.703125,
+            "width": 494.84375,
+            "height": 19,
+            "right": 592.84375,
+            "bottom": 583.703125
+          }
+        ]
+      },
+      "screenshot": {
+        "file": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/attempt-1/caption-captures/article-caption-1024.png",
+        "sha256": "4a435e1e0cdfdd049e6ea2a0c804fa405920faacaca6535a9818e1fe7141de42",
+        "bytes": 463431
+      },
+      "visualReview": "VIEWED: padded14px caption is readable, consistently spaced and not clipped."
+    },
+    {
+      "width": 1280,
+      "height": 900,
+      "caption": "Selected tool files stay on your device; processing code loads when needed.",
+      "contrastRatio": 7.577854059348097,
+      "lineCount": 1,
+      "noDocumentOrCaptionOverflow": true,
+      "geometry": {
+        "width": 1280,
+        "documentWidth": 1280,
+        "x": 210,
+        "y": 550.703125,
+        "w": 860,
+        "h": 47.390625,
+        "bottom": 598.09375,
+        "visibleHeight": 900,
+        "clientWidth": 860,
+        "scrollWidth": 860,
+        "style": {
+          "paddingTop": "12px",
+          "paddingRight": "16px",
+          "paddingBottom": "12px",
+          "paddingLeft": "16px",
+          "borderTopWidth": "1px",
+          "borderTopStyle": "solid",
+          "borderTopColor": "rgb(223, 230, 223)",
+          "backgroundColor": "rgb(244, 247, 245)",
+          "color": "rgb(44, 87, 74)",
+          "font": "14px / 22.4px Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontFamily": "Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "14px",
+          "lineHeight": "22.4px",
+          "overflowWrap": "anywhere",
+          "boxSizing": "border-box"
+        },
+        "lineBoxes": [
+          {
+            "x": 226,
+            "y": 564.703125,
+            "width": 494.84375,
+            "height": 19,
+            "right": 720.84375,
+            "bottom": 583.703125
+          }
+        ]
+      },
+      "screenshot": {
+        "file": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/attempt-1/caption-captures/article-caption-1280.png",
+        "sha256": "aa53d1d911153aa3ad5b8ce0adef515dd543b274fec9b7999fba3ed7acf0d908",
+        "bytes": 486697
+      },
+      "visualReview": "VIEWED: padded14px caption is readable, consistently spaced and not clipped."
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "caption": "Selected tool files stay on your device; processing code loads when needed.",
+      "contrastRatio": 7.577854059348097,
+      "lineCount": 1,
+      "noDocumentOrCaptionOverflow": true,
+      "geometry": {
+        "width": 1440,
+        "documentWidth": 1440,
+        "x": 290,
+        "y": 550.703125,
+        "w": 860,
+        "h": 47.390625,
+        "bottom": 598.09375,
+        "visibleHeight": 900,
+        "clientWidth": 860,
+        "scrollWidth": 860,
+        "style": {
+          "paddingTop": "12px",
+          "paddingRight": "16px",
+          "paddingBottom": "12px",
+          "paddingLeft": "16px",
+          "borderTopWidth": "1px",
+          "borderTopStyle": "solid",
+          "borderTopColor": "rgb(223, 230, 223)",
+          "backgroundColor": "rgb(244, 247, 245)",
+          "color": "rgb(44, 87, 74)",
+          "font": "14px / 22.4px Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontFamily": "Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "14px",
+          "lineHeight": "22.4px",
+          "overflowWrap": "anywhere",
+          "boxSizing": "border-box"
+        },
+        "lineBoxes": [
+          {
+            "x": 306,
+            "y": 564.703125,
+            "width": 494.84375,
+            "height": 19,
+            "right": 800.84375,
+            "bottom": 583.703125
+          }
+        ]
+      },
+      "screenshot": {
+        "file": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/attempt-1/caption-captures/article-caption-1440.png",
+        "sha256": "be99fa32deedbb003bd1d36604e2f7b88be8dbf39151cd4ee7768a35aa5916c0",
+        "bytes": 492512
+      },
+      "visualReview": "VIEWED: padded14px caption is readable, consistently spaced and not clipped."
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "caption": "Selected tool files stay on your device; processing code loads when needed.",
+      "contrastRatio": 7.577854059348097,
+      "lineCount": 1,
+      "noDocumentOrCaptionOverflow": true,
+      "geometry": {
+        "width": 1920,
+        "documentWidth": 1920,
+        "x": 530,
+        "y": 550.703125,
+        "w": 860,
+        "h": 47.390625,
+        "bottom": 598.09375,
+        "visibleHeight": 1080,
+        "clientWidth": 860,
+        "scrollWidth": 860,
+        "style": {
+          "paddingTop": "12px",
+          "paddingRight": "16px",
+          "paddingBottom": "12px",
+          "paddingLeft": "16px",
+          "borderTopWidth": "1px",
+          "borderTopStyle": "solid",
+          "borderTopColor": "rgb(223, 230, 223)",
+          "backgroundColor": "rgb(244, 247, 245)",
+          "color": "rgb(44, 87, 74)",
+          "font": "14px / 22.4px Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontFamily": "Inter, system-ui, -apple-system, \"Segoe UI\", Arial, sans-serif",
+          "fontWeight": "400",
+          "fontSize": "14px",
+          "lineHeight": "22.4px",
+          "overflowWrap": "anywhere",
+          "boxSizing": "border-box"
+        },
+        "lineBoxes": [
+          {
+            "x": 546,
+            "y": 564.703125,
+            "width": 494.84375,
+            "height": 19,
+            "right": 1040.84375,
+            "bottom": 583.703125
+          }
+        ]
+      },
+      "screenshot": {
+        "file": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/attempt-1/caption-captures/article-caption-1920.png",
+        "sha256": "51c1da09c9fe873bdd8ca20b0070a7bbb8d25f9b360f45475373b7d8af31b138",
+        "bytes": 525565
+      },
+      "visualReview": "VIEWED: padded14px caption is readable, consistently spaced and not clipped."
+    }
+  ],
+  "syntheticLongTextFixture": {
+    "kind": "SYNTHETIC_STANDALONE_LAYOUT_ONLY_NOT_AUTHORED_CONTENT_OR_APP_DOM",
+    "textLength": 3302,
+    "unbrokenPrefixLength": 512,
+    "styleSource": "Actual320px computed caption values, standalone fixture may use font fallback; no article or source mutation.",
+    "geometry": {
+      "viewport": 320,
+      "documentWidth": 320,
+      "clientWidth": 280,
+      "scrollWidth": 280,
+      "width": 280,
+      "height": 2310.4375,
+      "left": 20,
+      "right": 300,
+      "overflowWrap": "anywhere",
+      "lineBoxes": [
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 277.546875
+        },
+        {
+          "left": 36,
+          "right": 268.609375
+        },
+        {
+          "left": 36,
+          "right": 244.375
+        },
+        {
+          "left": 36,
+          "right": 279.078125
+        },
+        {
+          "left": 36,
+          "right": 271.953125
+        },
+        {
+          "left": 36,
+          "right": 232.65625
+        },
+        {
+          "left": 36,
+          "right": 281.9375
+        },
+        {
+          "left": 36,
+          "right": 252.046875
+        },
+        {
+          "left": 36,
+          "right": 254.328125
+        },
+        {
+          "left": 36,
+          "right": 260
+        },
+        {
+          "left": 36,
+          "right": 254.453125
+        },
+        {
+          "left": 36,
+          "right": 261.890625
+        },
+        {
+          "left": 36,
+          "right": 263.765625
+        },
+        {
+          "left": 36,
+          "right": 244.375
+        },
+        {
+          "left": 36,
+          "right": 279.078125
+        },
+        {
+          "left": 36,
+          "right": 271.953125
+        },
+        {
+          "left": 36,
+          "right": 232.65625
+        },
+        {
+          "left": 36,
+          "right": 281.9375
+        },
+        {
+          "left": 36,
+          "right": 252.046875
+        },
+        {
+          "left": 36,
+          "right": 254.328125
+        },
+        {
+          "left": 36,
+          "right": 260
+        },
+        {
+          "left": 36,
+          "right": 254.453125
+        },
+        {
+          "left": 36,
+          "right": 261.890625
+        },
+        {
+          "left": 36,
+          "right": 263.765625
+        },
+        {
+          "left": 36,
+          "right": 244.375
+        },
+        {
+          "left": 36,
+          "right": 279.078125
+        },
+        {
+          "left": 36,
+          "right": 271.953125
+        },
+        {
+          "left": 36,
+          "right": 232.65625
+        },
+        {
+          "left": 36,
+          "right": 281.9375
+        },
+        {
+          "left": 36,
+          "right": 252.046875
+        },
+        {
+          "left": 36,
+          "right": 254.328125
+        },
+        {
+          "left": 36,
+          "right": 260
+        },
+        {
+          "left": 36,
+          "right": 254.453125
+        },
+        {
+          "left": 36,
+          "right": 261.890625
+        },
+        {
+          "left": 36,
+          "right": 263.765625
+        },
+        {
+          "left": 36,
+          "right": 244.375
+        },
+        {
+          "left": 36,
+          "right": 279.078125
+        },
+        {
+          "left": 36,
+          "right": 271.953125
+        },
+        {
+          "left": 36,
+          "right": 232.65625
+        },
+        {
+          "left": 36,
+          "right": 281.9375
+        },
+        {
+          "left": 36,
+          "right": 252.046875
+        },
+        {
+          "left": 36,
+          "right": 254.328125
+        },
+        {
+          "left": 36,
+          "right": 260
+        },
+        {
+          "left": 36,
+          "right": 254.453125
+        },
+        {
+          "left": 36,
+          "right": 261.890625
+        },
+        {
+          "left": 36,
+          "right": 263.765625
+        },
+        {
+          "left": 36,
+          "right": 244.375
+        },
+        {
+          "left": 36,
+          "right": 279.078125
+        },
+        {
+          "left": 36,
+          "right": 271.953125
+        },
+        {
+          "left": 36,
+          "right": 232.65625
+        },
+        {
+          "left": 36,
+          "right": 281.9375
+        },
+        {
+          "left": 36,
+          "right": 252.046875
+        },
+        {
+          "left": 36,
+          "right": 254.328125
+        },
+        {
+          "left": 36,
+          "right": 260
+        },
+        {
+          "left": 36,
+          "right": 254.453125
+        },
+        {
+          "left": 36,
+          "right": 261.890625
+        },
+        {
+          "left": 36,
+          "right": 263.765625
+        },
+        {
+          "left": 36,
+          "right": 244.375
+        },
+        {
+          "left": 36,
+          "right": 279.078125
+        },
+        {
+          "left": 36,
+          "right": 271.953125
+        },
+        {
+          "left": 36,
+          "right": 232.65625
+        },
+        {
+          "left": 36,
+          "right": 281.9375
+        },
+        {
+          "left": 36,
+          "right": 252.046875
+        },
+        {
+          "left": 36,
+          "right": 254.328125
+        },
+        {
+          "left": 36,
+          "right": 260
+        },
+        {
+          "left": 36,
+          "right": 254.453125
+        },
+        {
+          "left": 36,
+          "right": 261.890625
+        },
+        {
+          "left": 36,
+          "right": 263.765625
+        },
+        {
+          "left": 36,
+          "right": 244.375
+        },
+        {
+          "left": 36,
+          "right": 279.078125
+        },
+        {
+          "left": 36,
+          "right": 271.953125
+        },
+        {
+          "left": 36,
+          "right": 232.65625
+        },
+        {
+          "left": 36,
+          "right": 281.9375
+        },
+        {
+          "left": 36,
+          "right": 252.046875
+        },
+        {
+          "left": 36,
+          "right": 254.328125
+        },
+        {
+          "left": 36,
+          "right": 260
+        },
+        {
+          "left": 36,
+          "right": 254.453125
+        },
+        {
+          "left": 36,
+          "right": 261.890625
+        },
+        {
+          "left": 36,
+          "right": 263.765625
+        },
+        {
+          "left": 36,
+          "right": 244.375
+        },
+        {
+          "left": 36,
+          "right": 279.078125
+        },
+        {
+          "left": 36,
+          "right": 271.953125
+        },
+        {
+          "left": 36,
+          "right": 232.65625
+        },
+        {
+          "left": 36,
+          "right": 281.9375
+        },
+        {
+          "left": 36,
+          "right": 134.421875
+        }
+      ]
+    },
+    "passed": true
+  },
+  "visualComparisonBeforeV": {
+    "width390": {
+      "file": ".qa-results/phase3/resume-20261130/final-v-local-preview/attempt-1/caption-captures/article-caption-390.png",
+      "sha256": "98c85195319bdb6382ce72ef84cf23586d0a237fd699be69d4b35b3313d8a085",
+      "bytes": 164026
+    },
+    "width1280": {
+      "file": ".qa-results/phase3/resume-20261130/final-v-local-preview/attempt-1/caption-captures/article-caption-1280.png",
+      "sha256": "7e613a8f32fb4bd9e3c2e1c5272a368d96a6a825a51a059d6e45d26da07830b5",
+      "bytes": 586205
+    },
+    "observedChange": "Before: body-size caption flush against image edge. After:14px readable caption with12px vertical/16px horizontal padding and subtle separation. Viewport scroll positions differ; this is a qualitative comparison, not a pixel-diff claim."
+  },
+  "browser": {
+    "closedNormally": true,
+    "errors": [],
+    "consoleMessages": [],
+    "failedRequests": []
+  },
+  "scopeLimits": "Only actual caption region at nine widths, compiled HTML/CSS binding and synthetic standalone long-word layout fixture. No repeated processing/unit tests or freshall29route/cross-browser audit. Native caption text never changed.",
+  "evidence": [
+    {
+      "file": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/attempt-1/completion.json",
+      "sha256": "00bc320ab85ba063604ca7cddb2ae5f4a1875876c7ef35f47803266cb30f8e46",
+      "bytes": 117168
+    },
+    {
+      "file": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/actual-exit.json",
+      "sha256": "ad734e9a82c0bbb2363e53ea13ce1a508180a1d26fc513a4e73f9736da5bcfdc",
+      "bytes": 78
+    },
+    {
+      "file": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/attempt-1/inputs-before.json",
+      "sha256": "f7bd70aadbae73abef646dbfd22cbeb4e9aae74b0466867e33bc495922578eea",
+      "bytes": 31120
+    },
+    {
+      "file": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/attempt-1/inputs-after.json",
+      "sha256": "f7bd70aadbae73abef646dbfd22cbeb4e9aae74b0466867e33bc495922578eea",
+      "bytes": 31120
+    },
+    {
+      "file": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/attempt-1/export-files.json",
+      "sha256": "b7d4014fb6a58650cbacd669ece37df7d7847e4f70a6d3df07f036e4c8b6cad4",
+      "bytes": 41844
+    },
+    {
+      "file": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/attempt-1/caption-captures/report.json",
+      "sha256": "dd7dab4d1b3ed1bfb83462416c83bbddede451b76fe9962baa5b76b43078e07c",
+      "bytes": 24435
+    },
+    {
+      "file": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/css-scope-proof.json",
+      "sha256": "389a10c2c76dac0b342bd562ce4fd329f7b22ba9b9656b7395091a4eecd56cff",
+      "bytes": 1502
+    }
+  ],
+  "publicCopyProvenance": {
+    "source": ".qa-results/phase3/resume-20261130/final-caption-w-candidate-1/caption-candidate-verification.json",
+    "sourceSha256": "d094b8178b754a09e877f4d73e8507cfbdca868782d8ddcb4394d9d0ceef24a1",
+    "transformation": "Workstation repository prefixes removed from metadata paths where present; actual outcomes, source/output hashes and retained failures are unchanged."
+  }
+}

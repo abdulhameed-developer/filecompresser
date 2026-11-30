@@ -1,0 +1,159 @@
+{
+  "recordedAt": "2026-11-30T05:07:17.450078+00:00",
+  "status": "LOCAL_SOURCE_GATES_AND_PUBLIC_BINDING_PASS",
+  "candidate": "Uncommitted four-file CMS image repair based on T; not a hosted release or deployable local CMS artifact",
+  "baseProductionCommit": "cbfe1207ef390e03ff566037ad0eca0ef81c0af4",
+  "testFiles": 69,
+  "testsPassed": 1330,
+  "sourceInputs": 308,
+  "sourceInputsStable": true,
+  "changedSourceFilesFromT": [
+    "tests/cms-cloud-images.test.ts",
+    "tina/collections.mjs",
+    "tina/editorial-policy.mjs",
+    "tina/media-paths.mjs"
+  ],
+  "commands": [
+    {
+      "arguments": [
+        "node",
+        "scripts/check-codec-release.mjs"
+      ],
+      "actualExitCode": 0,
+      "log": ".qa-results/phase3/resume-20261130/cms-image-candidate-2/01.log",
+      "logSha256": "cbb17c9b7eda5167ea8d6866f3723852734e5a7f156131d1f5fe9fee4182e76c"
+    },
+    {
+      "arguments": [
+        "node",
+        "scripts/check-source-secrets.mjs"
+      ],
+      "actualExitCode": 0,
+      "log": ".qa-results/phase3/resume-20261130/cms-image-candidate-2/02.log",
+      "logSha256": "4517b0765eaf43af45344701b01bbd0ae91d5e1b059415f37d750470185907e6"
+    },
+    {
+      "arguments": [
+        "npm",
+        "run",
+        "audit:dependencies",
+        "--",
+        "--output-dir",
+        ".qa-results/phase3/resume-20261130/cms-image-candidate-2/dependency-audit"
+      ],
+      "actualExitCode": 0,
+      "log": ".qa-results/phase3/resume-20261130/cms-image-candidate-2/03.log",
+      "logSha256": "0c905503599cedbdfd604e57dfc9b81976b07b6fe32c8ef4cdb6b5abf3b8489b"
+    },
+    {
+      "arguments": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "actualExitCode": 0,
+      "log": ".qa-results/phase3/resume-20261130/cms-image-candidate-2/04.log",
+      "logSha256": "55da4ae1ac4a63d94aeed794e4304fde703670f2411805c6e4f7283324bd5de5"
+    },
+    {
+      "arguments": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "actualExitCode": 0,
+      "log": ".qa-results/phase3/resume-20261130/cms-image-candidate-2/05.log",
+      "logSha256": "5ef856e5e8fa3b74918977b955aac415f414b9526fdbb950b9e3cc0773067f06"
+    },
+    {
+      "arguments": [
+        "npm",
+        "test"
+      ],
+      "actualExitCode": 0,
+      "log": ".qa-results/phase3/resume-20261130/cms-image-candidate-2/06.log",
+      "logSha256": "a19cbf4fe06ceddcc28cafb5ee7d5bb2cfd290a425af21c67287ac60c5908ed9"
+    },
+    {
+      "arguments": [
+        "npm",
+        "run",
+        "check:cms-inputs"
+      ],
+      "actualExitCode": 0,
+      "log": ".qa-results/phase3/resume-20261130/cms-image-candidate-2/07.log",
+      "logSha256": "791bd6f26a2934c25a2fb5244214b41c0d59e56d75e8e3877bb4aa616a4587bf"
+    },
+    {
+      "arguments": [
+        "npm",
+        "run",
+        "check:editorial"
+      ],
+      "actualExitCode": 0,
+      "log": ".qa-results/phase3/resume-20261130/cms-image-candidate-2/08.log",
+      "logSha256": "59ff29e4b8413cc918b63162384317ebbdb702b98ef783a53ab850477a95afeb"
+    },
+    {
+      "arguments": [
+        "npm",
+        "run",
+        "build:cms:local"
+      ],
+      "actualExitCode": 0,
+      "log": ".qa-results/phase3/resume-20261130/cms-image-candidate-2/09.log",
+      "logSha256": "27559d8834f9076db3787cfe2452d22f82c2f01f65df470b31bd32b0cd991e86"
+    },
+    {
+      "arguments": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "actualExitCode": 0,
+      "log": ".qa-results/phase3/resume-20261130/cms-image-candidate-2/10.log",
+      "logSha256": "5ef856e5e8fa3b74918977b955aac415f414b9526fdbb950b9e3cc0773067f06"
+    },
+    {
+      "arguments": [
+        "npm",
+        "run",
+        "check:public"
+      ],
+      "actualExitCode": 0,
+      "log": ".qa-results/phase3/resume-20261130/cms-image-candidate-2/11.log",
+      "logSha256": "e30f90302545724c5f0ada6030773ff3af631c07f53a2e95a0e740c954bc1068"
+    },
+    {
+      "arguments": [
+        "npm",
+        "run",
+        "check:export"
+      ],
+      "actualExitCode": 0,
+      "log": ".qa-results/phase3/resume-20261130/cms-image-candidate-2/12.log",
+      "logSha256": "dbec7c22016f14dc28fdb58088ff55262d56dd92a6dd6838e3d85df500ceb421"
+    },
+    {
+      "arguments": [
+        "node",
+        "scripts/package-site.mjs"
+      ],
+      "actualExitCode": 0,
+      "log": ".qa-results/phase3/resume-20261130/cms-image-candidate-2/13.log",
+      "logSha256": "e57839b9aa2c5feb6075b6b6a86a0dae60fec44086bcb52e59f744ce297596dd"
+    }
+  ],
+  "buildId": "SwYh-RckOgqY9THZ6nG4Y",
+  "homepageSha256": "a31a1e84d48e70d6f05bd819df3be6c9e63ba787ecd999cdf41777900d018295",
+  "all30PublicHtmlEqualTExceptBuildId": true,
+  "publicCssByteEqualT": true,
+  "all31ProcessingAssetsEqualC1": true,
+  "privateCompletion": {
+    "file": ".qa-results/phase3/resume-20261130/cms-image-candidate-2/completion.json",
+    "sha256": "948e6c20a3951a89bbbed4b97fa78383f00179e5f9017a8f3229792e842e3266"
+  },
+  "compiledEditorSaveReopen": "PENDING",
+  "hostedVerification": "PENDING",
+  "localTinaDeployable": false
+}

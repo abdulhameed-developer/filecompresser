@@ -1,0 +1,1026 @@
+{
+  "kind": "FINAL_W_SINGLE_BATCH_LIGHTHOUSE_ACTUAL_OUTCOME",
+  "release": "7d652a293eeae435f15bc35f4dc3e53d346320aa",
+  "homeSha256": "e60b761c4ec91e98d434643d66a13b7b401156a63b6162734d2c1a551cb5fa75",
+  "startedAt": "2026-11-30T05:56:13.272257+00:00",
+  "finishedAt": "2026-11-30T05:58:48.238974+00:00",
+  "lighthouseVersion": "13.6.0",
+  "actualChildExitCode": 1,
+  "lighthouseBatchExitCode": 1,
+  "protocolStatus": "FAIL_MEASUREMENT_PROTOCOL",
+  "measurementProtocolPassed": false,
+  "scoreGoalMet": false,
+  "attempts": 10,
+  "validMeasurements": 7,
+  "failedMeasurements": 3,
+  "validOriginalBaselines": 8,
+  "invalidOriginalBaselinesRetained": 2,
+  "pairedValidSingleSampleComparisons": 5,
+  "quietCpuSamples": [
+    {
+      "startedAt": "2026-11-30T05:56:14.194408+00:00",
+      "finishedAt": "2026-11-30T05:56:17.194868+00:00",
+      "seconds": 3,
+      "hostBusyPercent": 10.23017902813299
+    },
+    {
+      "startedAt": "2026-11-30T05:56:17.195042+00:00",
+      "finishedAt": "2026-11-30T05:56:20.195459+00:00",
+      "seconds": 3,
+      "hostBusyPercent": 7.834877843302445
+    }
+  ],
+  "identityBeforeAfterStable": true,
+  "expectedIdentityBeforeAfter": true,
+  "runnerAndBaselinePinsBeforeAfterUnchanged": true,
+  "ownedDriverAndProtocolProcessesAbsent": {
+    "80825": true,
+    "80826": true
+  },
+  "rows": [
+    {
+      "route": "/",
+      "profile": "mobile",
+      "baselineValid": true,
+      "afterValid": true,
+      "baselineScores": {
+        "performance": 90,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "afterScores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "baselineMetrics": {
+        "first-contentful-paint": 1547.643,
+        "largest-contentful-paint": 1547.643,
+        "total-blocking-time": 397,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1976.079916002114
+      },
+      "afterMetrics": {
+        "first-contentful-paint": 1397.2,
+        "largest-contentful-paint": 1397.2,
+        "total-blocking-time": 234.99999999999977,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1722.762555662683
+      },
+      "comparisonStatus": "TWO_SINGLE_LAB_SAMPLES_NOT_CAUSAL_OR_FIELD_PROOF",
+      "scoreDeltas": {
+        "performance": 6,
+        "accessibility": 0,
+        "best-practices": 0,
+        "seo": 0
+      },
+      "metricDeltas": {
+        "first-contentful-paint": -150.44299999999998,
+        "largest-contentful-paint": -150.44299999999998,
+        "total-blocking-time": -162.00000000000023,
+        "cumulative-layout-shift": 0,
+        "speed-index": -253.31736033943093
+      },
+      "runtimeErrorCode": null,
+      "runtimeErrorMessage": null,
+      "rawReportSha256": "6230067365da90c816c7c0bd2332ba4bb5a4bba3f44d3835265ca3701abeca1c",
+      "warnings": [],
+      "robotsAudit": {
+        "score": 1,
+        "explanation": null,
+        "errorMessage": null
+      }
+    },
+    {
+      "route": "/",
+      "profile": "desktop",
+      "baselineValid": true,
+      "afterValid": true,
+      "baselineScores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "afterScores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 92
+      },
+      "baselineMetrics": {
+        "first-contentful-paint": 360.33500000000004,
+        "largest-contentful-paint": 452.33500000000004,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 638.7513083337446
+      },
+      "afterMetrics": {
+        "first-contentful-paint": 401.36299999999994,
+        "largest-contentful-paint": 401.36299999999994,
+        "total-blocking-time": 2.5,
+        "cumulative-layout-shift": 0,
+        "speed-index": 611.6271003130089
+      },
+      "comparisonStatus": "TWO_SINGLE_LAB_SAMPLES_NOT_CAUSAL_OR_FIELD_PROOF",
+      "scoreDeltas": {
+        "performance": 0,
+        "accessibility": 0,
+        "best-practices": 0,
+        "seo": -8
+      },
+      "metricDeltas": {
+        "first-contentful-paint": 41.027999999999906,
+        "largest-contentful-paint": -50.972000000000094,
+        "total-blocking-time": 2.5,
+        "cumulative-layout-shift": 0,
+        "speed-index": -27.12420802073575
+      },
+      "runtimeErrorCode": null,
+      "runtimeErrorMessage": null,
+      "rawReportSha256": "5331befdee174a93e9d92578179a9b0fdc3a675f29d9db941b0fc5d3197a122a",
+      "warnings": [],
+      "robotsAudit": {
+        "score": 0,
+        "explanation": "Fetch of robots.txt failed",
+        "errorMessage": null
+      }
+    },
+    {
+      "route": "/png-compressor",
+      "profile": "mobile",
+      "baselineValid": true,
+      "afterValid": true,
+      "baselineScores": {
+        "performance": 89,
+        "accessibility": 100,
+        "best-practices": 96,
+        "seo": 100
+      },
+      "afterScores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "baselineMetrics": {
+        "first-contentful-paint": 1123.643,
+        "largest-contentful-paint": 1744.643,
+        "total-blocking-time": 419.5,
+        "cumulative-layout-shift": 0,
+        "speed-index": 2667.660891877622
+      },
+      "afterMetrics": {
+        "first-contentful-paint": 1088.48,
+        "largest-contentful-paint": 1088.48,
+        "total-blocking-time": 204,
+        "cumulative-layout-shift": 0,
+        "speed-index": 2503.7142240032417
+      },
+      "comparisonStatus": "TWO_SINGLE_LAB_SAMPLES_NOT_CAUSAL_OR_FIELD_PROOF",
+      "scoreDeltas": {
+        "performance": 7,
+        "accessibility": 0,
+        "best-practices": 4,
+        "seo": 0
+      },
+      "metricDeltas": {
+        "first-contentful-paint": -35.16300000000001,
+        "largest-contentful-paint": -656.163,
+        "total-blocking-time": -215.5,
+        "cumulative-layout-shift": 0,
+        "speed-index": -163.94666787438018
+      },
+      "runtimeErrorCode": null,
+      "runtimeErrorMessage": null,
+      "rawReportSha256": "dd30e4505ce5d9f1441610b59252407622b667af83f6909aab84a539dc878150",
+      "warnings": [],
+      "robotsAudit": {
+        "score": 1,
+        "explanation": null,
+        "errorMessage": null
+      }
+    },
+    {
+      "route": "/png-compressor",
+      "profile": "desktop",
+      "baselineValid": true,
+      "afterValid": false,
+      "baselineScores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "afterScores": null,
+      "baselineMetrics": {
+        "first-contentful-paint": 311.002,
+        "largest-contentful-paint": 311.002,
+        "total-blocking-time": 6,
+        "cumulative-layout-shift": 0,
+        "speed-index": 556.5710333334532
+      },
+      "afterMetrics": null,
+      "comparisonStatus": "AFTER_MEASUREMENT_FAILED",
+      "scoreDeltas": null,
+      "metricDeltas": null,
+      "runtimeErrorCode": "CHROME_INTERSTITIAL_ERROR",
+      "runtimeErrorMessage": "Chrome prevented page load with an interstitial. Make sure you are testing the correct URL and that the server is properly responding to all requests.",
+      "rawReportSha256": "fb250cd761191c6822992ac18de557c6f362099673731052705857b0931a501f",
+      "warnings": [
+        "The page may not be loading as expected because your test URL (https://filecompresser.com/png-compressor) was redirected to chrome-error://chromewebdata/. Try testing the second URL directly.",
+        "Chrome prevented page load with an interstitial. Make sure you are testing the correct URL and that the server is properly responding to all requests."
+      ]
+    },
+    {
+      "route": "/webm-to-mp4",
+      "profile": "mobile",
+      "baselineValid": false,
+      "afterValid": true,
+      "baselineScores": null,
+      "afterScores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "baselineMetrics": null,
+      "afterMetrics": {
+        "first-contentful-paint": 1031.019,
+        "largest-contentful-paint": 1031.019,
+        "total-blocking-time": 170,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1873.2746679996571
+      },
+      "comparisonStatus": "NO_VALID_BASELINE_DELTA",
+      "scoreDeltas": null,
+      "metricDeltas": null,
+      "runtimeErrorCode": null,
+      "runtimeErrorMessage": null,
+      "rawReportSha256": "3740ce7ff820db945cfe6a66ae57db012cc0b214f5e1c73dad41243f553e13d0",
+      "warnings": [],
+      "robotsAudit": {
+        "score": 1,
+        "explanation": null,
+        "errorMessage": null
+      }
+    },
+    {
+      "route": "/webm-to-mp4",
+      "profile": "desktop",
+      "baselineValid": true,
+      "afterValid": true,
+      "baselineScores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "afterScores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "baselineMetrics": {
+        "first-contentful-paint": 330.592,
+        "largest-contentful-paint": 330.592,
+        "total-blocking-time": 12,
+        "cumulative-layout-shift": 0,
+        "speed-index": 586.6864988098228
+      },
+      "afterMetrics": {
+        "first-contentful-paint": 397.124,
+        "largest-contentful-paint": 397.124,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0,
+        "speed-index": 966.4136055828748
+      },
+      "comparisonStatus": "TWO_SINGLE_LAB_SAMPLES_NOT_CAUSAL_OR_FIELD_PROOF",
+      "scoreDeltas": {
+        "performance": 0,
+        "accessibility": 0,
+        "best-practices": 0,
+        "seo": 0
+      },
+      "metricDeltas": {
+        "first-contentful-paint": 66.53200000000004,
+        "largest-contentful-paint": 66.53200000000004,
+        "total-blocking-time": -12,
+        "cumulative-layout-shift": 0,
+        "speed-index": 379.727106773052
+      },
+      "runtimeErrorCode": null,
+      "runtimeErrorMessage": null,
+      "rawReportSha256": "25aee6f3ada67d8d911be34f6bcbd4bd61bb11b695be64f6f83c07326accfc9a",
+      "warnings": [],
+      "robotsAudit": {
+        "score": 1,
+        "explanation": null,
+        "errorMessage": null
+      }
+    },
+    {
+      "route": "/pdf-compressor",
+      "profile": "mobile",
+      "baselineValid": true,
+      "afterValid": true,
+      "baselineScores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "afterScores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "baselineMetrics": {
+        "first-contentful-paint": 1106.417,
+        "largest-contentful-paint": 1106.417,
+        "total-blocking-time": 170,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1366.7025995025035
+      },
+      "afterMetrics": {
+        "first-contentful-paint": 1036.868,
+        "largest-contentful-paint": 1036.868,
+        "total-blocking-time": 144,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1739.9208599997708
+      },
+      "comparisonStatus": "TWO_SINGLE_LAB_SAMPLES_NOT_CAUSAL_OR_FIELD_PROOF",
+      "scoreDeltas": {
+        "performance": 1,
+        "accessibility": 0,
+        "best-practices": 0,
+        "seo": 0
+      },
+      "metricDeltas": {
+        "first-contentful-paint": -69.54899999999998,
+        "largest-contentful-paint": -69.54899999999998,
+        "total-blocking-time": -26,
+        "cumulative-layout-shift": 0,
+        "speed-index": 373.21826049726724
+      },
+      "runtimeErrorCode": null,
+      "runtimeErrorMessage": null,
+      "rawReportSha256": "794ea16f8a8a5ed82f8366eeed8c58cce122e5a643b02b75b1e60e2cc1c8873a",
+      "warnings": [],
+      "robotsAudit": {
+        "score": 1,
+        "explanation": null,
+        "errorMessage": null
+      }
+    },
+    {
+      "route": "/pdf-compressor",
+      "profile": "desktop",
+      "baselineValid": false,
+      "afterValid": true,
+      "baselineScores": null,
+      "afterScores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "baselineMetrics": null,
+      "afterMetrics": {
+        "first-contentful-paint": 314.32099999999997,
+        "largest-contentful-paint": 474.32099999999997,
+        "total-blocking-time": 6,
+        "cumulative-layout-shift": 0,
+        "speed-index": 581.6188083333718
+      },
+      "comparisonStatus": "NO_VALID_BASELINE_DELTA",
+      "scoreDeltas": null,
+      "metricDeltas": null,
+      "runtimeErrorCode": null,
+      "runtimeErrorMessage": null,
+      "rawReportSha256": "5d1c26c5672b72ce16d8103728921b30c2625b5e1448fa241e73d224e1f3f73f",
+      "warnings": [],
+      "robotsAudit": {
+        "score": 1,
+        "explanation": null,
+        "errorMessage": null
+      }
+    },
+    {
+      "route": "/blog/how-browser-compression-works",
+      "profile": "mobile",
+      "baselineValid": true,
+      "afterValid": false,
+      "baselineScores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "afterScores": null,
+      "baselineMetrics": {
+        "first-contentful-paint": 1089.701,
+        "largest-contentful-paint": 2019.701,
+        "total-blocking-time": 131.5,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1299.8714745150912
+      },
+      "afterMetrics": null,
+      "comparisonStatus": "AFTER_MEASUREMENT_FAILED",
+      "scoreDeltas": null,
+      "metricDeltas": null,
+      "runtimeErrorCode": "NO_NAVSTART",
+      "runtimeErrorMessage": "Something went wrong with recording the trace over your page load. Please run Lighthouse again. (NO_NAVSTART)",
+      "rawReportSha256": "07990a9dc59e01e5dab33ba363397985fce6118c9e27b0e17d2754a3d4489634",
+      "warnings": [],
+      "documentNetworkObservation": [
+        {
+          "url": "https://filecompresser.com/blog/how-browser-compression-works",
+          "protocol": "h3",
+          "statusCode": 200,
+          "finished": true,
+          "resourceSize": 59451
+        }
+      ]
+    },
+    {
+      "route": "/blog/how-browser-compression-works",
+      "profile": "desktop",
+      "baselineValid": true,
+      "afterValid": false,
+      "baselineScores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "afterScores": null,
+      "baselineMetrics": {
+        "first-contentful-paint": 325.185,
+        "largest-contentful-paint": 511.185,
+        "total-blocking-time": 27.49999999999997,
+        "cumulative-layout-shift": 0,
+        "speed-index": 711.4133953335335
+      },
+      "afterMetrics": null,
+      "comparisonStatus": "AFTER_MEASUREMENT_FAILED",
+      "scoreDeltas": null,
+      "metricDeltas": null,
+      "runtimeErrorCode": "CHROME_INTERSTITIAL_ERROR",
+      "runtimeErrorMessage": "Chrome prevented page load with an interstitial. Make sure you are testing the correct URL and that the server is properly responding to all requests.",
+      "rawReportSha256": "05efa3cfabb8522adbd56bb72f7d3499e401fa895ff58bd0d64c02d97247d8e8",
+      "warnings": [
+        "Chrome prevented page load with an interstitial. Make sure you are testing the correct URL and that the server is properly responding to all requests."
+      ]
+    }
+  ],
+  "leadingMobileAudits": [
+    {
+      "route": "/",
+      "profile": "mobile",
+      "performance": 96,
+      "metrics": {
+        "first-contentful-paint": 1397.2,
+        "largest-contentful-paint": 1397.2,
+        "total-blocking-time": 234.99999999999977,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1722.762555662683
+      },
+      "mainthread-work-breakdown": {
+        "score": 1,
+        "numericValue": 1616.4080000000024,
+        "displayValue": "1.6\u00a0s",
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null,
+        "items": [
+          {
+            "group": "styleLayout",
+            "groupLabel": "Style & Layout",
+            "duration": 589.756
+          },
+          {
+            "group": "scriptEvaluation",
+            "groupLabel": "Script Evaluation",
+            "duration": 532.5720000000016
+          },
+          {
+            "group": "other",
+            "groupLabel": "Other",
+            "duration": 286.96400000000045
+          },
+          {
+            "group": "scriptParseCompile",
+            "groupLabel": "Script Parsing & Compilation",
+            "duration": 98.856
+          },
+          {
+            "group": "parseHTML",
+            "groupLabel": "Parse HTML & CSS",
+            "duration": 50.111999999999995
+          },
+          {
+            "group": "paintCompositeRender",
+            "groupLabel": "Rendering",
+            "duration": 41.488000000000014
+          },
+          {
+            "group": "garbageCollection",
+            "groupLabel": "Garbage Collection",
+            "duration": 16.65999999999999
+          }
+        ]
+      },
+      "bootup-time": {
+        "score": 1,
+        "numericValue": 524.0080000000013,
+        "displayValue": "0.5\u00a0s",
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null
+      },
+      "long-tasks": {
+        "score": 1,
+        "numericValue": null,
+        "displayValue": "4 long tasks found",
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null,
+        "items": [
+          {
+            "url": "https://filecompresser.com/",
+            "duration": 317,
+            "startTime": 1154.2
+          },
+          {
+            "url": "https://filecompresser.com/_next/static/chunks/794-a07363c91e88b990.js",
+            "duration": 220.99999999999977,
+            "startTime": 2036.2
+          },
+          {
+            "url": "https://filecompresser.com/_next/static/chunks/794-a07363c91e88b990.js",
+            "duration": 90,
+            "startTime": 1946.2
+          },
+          {
+            "url": "Unattributable",
+            "duration": 74,
+            "startTime": 1046.2
+          }
+        ]
+      },
+      "unused-javascript": {
+        "score": 0.5,
+        "numericValue": 0,
+        "displayValue": "Est savings of 54\u00a0KiB",
+        "overallSavingsBytes": 55635,
+        "overallSavingsMs": 0
+      },
+      "unused-css-rules": {
+        "score": 0.5,
+        "numericValue": 0,
+        "displayValue": "Est savings of 10\u00a0KiB",
+        "overallSavingsBytes": 10429,
+        "overallSavingsMs": 0
+      },
+      "forced-reflow-insight": {
+        "score": 0,
+        "numericValue": null,
+        "displayValue": null,
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null
+      },
+      "render-blocking-insight": {
+        "score": 0.5,
+        "numericValue": 0,
+        "displayValue": null,
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null
+      },
+      "image-delivery-insight": {
+        "score": 1,
+        "numericValue": 0,
+        "displayValue": null,
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null
+      }
+    },
+    {
+      "route": "/png-compressor",
+      "profile": "mobile",
+      "performance": 96,
+      "metrics": {
+        "first-contentful-paint": 1088.48,
+        "largest-contentful-paint": 1088.48,
+        "total-blocking-time": 204,
+        "cumulative-layout-shift": 0,
+        "speed-index": 2503.7142240032417
+      },
+      "mainthread-work-breakdown": {
+        "score": 1,
+        "numericValue": 1402.0800000000015,
+        "displayValue": "1.4\u00a0s",
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null,
+        "items": [
+          {
+            "group": "styleLayout",
+            "groupLabel": "Style & Layout",
+            "duration": 584.328
+          },
+          {
+            "group": "scriptEvaluation",
+            "groupLabel": "Script Evaluation",
+            "duration": 430.4640000000012
+          },
+          {
+            "group": "other",
+            "groupLabel": "Other",
+            "duration": 221.94000000000017
+          },
+          {
+            "group": "scriptParseCompile",
+            "groupLabel": "Script Parsing & Compilation",
+            "duration": 81.95199999999998
+          },
+          {
+            "group": "parseHTML",
+            "groupLabel": "Parse HTML & CSS",
+            "duration": 29.400000000000002
+          },
+          {
+            "group": "paintCompositeRender",
+            "groupLabel": "Rendering",
+            "duration": 28.287999999999997
+          },
+          {
+            "group": "garbageCollection",
+            "groupLabel": "Garbage Collection",
+            "duration": 25.708000000000002
+          }
+        ]
+      },
+      "bootup-time": {
+        "score": 1,
+        "numericValue": 468.1000000000012,
+        "displayValue": "0.5\u00a0s",
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null
+      },
+      "long-tasks": {
+        "score": 1,
+        "numericValue": null,
+        "displayValue": "4 long tasks found",
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null,
+        "items": [
+          {
+            "url": "https://filecompresser.com/_next/static/chunks/794-a07363c91e88b990.js",
+            "duration": 233,
+            "startTime": 1670.48
+          },
+          {
+            "url": "https://filecompresser.com/png-compressor",
+            "duration": 222,
+            "startTime": 937.48
+          },
+          {
+            "url": "https://filecompresser.com/png-compressor",
+            "duration": 80,
+            "startTime": 857.48
+          },
+          {
+            "url": "Unattributable",
+            "duration": 71,
+            "startTime": 770.48
+          }
+        ]
+      },
+      "unused-javascript": {
+        "score": 0.5,
+        "numericValue": 0,
+        "displayValue": "Est savings of 54\u00a0KiB",
+        "overallSavingsBytes": 55283,
+        "overallSavingsMs": 0
+      },
+      "unused-css-rules": {
+        "score": 0.5,
+        "numericValue": 0,
+        "displayValue": "Est savings of 11\u00a0KiB",
+        "overallSavingsBytes": 11520,
+        "overallSavingsMs": 0
+      },
+      "forced-reflow-insight": {
+        "score": 0,
+        "numericValue": null,
+        "displayValue": null,
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null
+      },
+      "render-blocking-insight": {
+        "score": 0.5,
+        "numericValue": 0,
+        "displayValue": null,
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null
+      },
+      "image-delivery-insight": {
+        "score": 1,
+        "numericValue": 0,
+        "displayValue": null,
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null
+      }
+    },
+    {
+      "route": "/webm-to-mp4",
+      "profile": "mobile",
+      "performance": 98,
+      "metrics": {
+        "first-contentful-paint": 1031.019,
+        "largest-contentful-paint": 1031.019,
+        "total-blocking-time": 170,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1873.2746679996571
+      },
+      "mainthread-work-breakdown": {
+        "score": 1,
+        "numericValue": 1292.572000000001,
+        "displayValue": "1.3\u00a0s",
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null,
+        "items": [
+          {
+            "group": "styleLayout",
+            "groupLabel": "Style & Layout",
+            "duration": 454.108
+          },
+          {
+            "group": "scriptEvaluation",
+            "groupLabel": "Script Evaluation",
+            "duration": 424.1400000000008
+          },
+          {
+            "group": "other",
+            "groupLabel": "Other",
+            "duration": 269.8040000000003
+          },
+          {
+            "group": "scriptParseCompile",
+            "groupLabel": "Script Parsing & Compilation",
+            "duration": 78.72399999999999
+          },
+          {
+            "group": "parseHTML",
+            "groupLabel": "Parse HTML & CSS",
+            "duration": 37.760000000000005
+          },
+          {
+            "group": "paintCompositeRender",
+            "groupLabel": "Rendering",
+            "duration": 22.539999999999996
+          },
+          {
+            "group": "garbageCollection",
+            "groupLabel": "Garbage Collection",
+            "duration": 5.4959999999999996
+          }
+        ]
+      },
+      "bootup-time": {
+        "score": 1,
+        "numericValue": 440.17200000000014,
+        "displayValue": "0.4\u00a0s",
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null
+      },
+      "long-tasks": {
+        "score": 1,
+        "numericValue": null,
+        "displayValue": "3 long tasks found",
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null,
+        "items": [
+          {
+            "url": "https://filecompresser.com/webm-to-mp4",
+            "duration": 231,
+            "startTime": 888.019
+          },
+          {
+            "url": "https://filecompresser.com/_next/static/chunks/main-app-07af05715322fcb6.js",
+            "duration": 182,
+            "startTime": 1675.019
+          },
+          {
+            "url": "Unattributable",
+            "duration": 88,
+            "startTime": 775.019
+          }
+        ]
+      },
+      "unused-javascript": {
+        "score": 0.5,
+        "numericValue": 0,
+        "displayValue": "Est savings of 54\u00a0KiB",
+        "overallSavingsBytes": 55281,
+        "overallSavingsMs": 0
+      },
+      "unused-css-rules": {
+        "score": 0.5,
+        "numericValue": 0,
+        "displayValue": "Est savings of 11\u00a0KiB",
+        "overallSavingsBytes": 11569,
+        "overallSavingsMs": 0
+      },
+      "forced-reflow-insight": {
+        "score": 0,
+        "numericValue": null,
+        "displayValue": null,
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null
+      },
+      "render-blocking-insight": {
+        "score": 0.5,
+        "numericValue": 0,
+        "displayValue": null,
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null
+      },
+      "image-delivery-insight": {
+        "score": 1,
+        "numericValue": 0,
+        "displayValue": null,
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null
+      }
+    },
+    {
+      "route": "/pdf-compressor",
+      "profile": "mobile",
+      "performance": 99,
+      "metrics": {
+        "first-contentful-paint": 1036.868,
+        "largest-contentful-paint": 1036.868,
+        "total-blocking-time": 144,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1739.9208599997708
+      },
+      "mainthread-work-breakdown": {
+        "score": 1,
+        "numericValue": 1275.2080000000014,
+        "displayValue": "1.3\u00a0s",
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null,
+        "items": [
+          {
+            "group": "styleLayout",
+            "groupLabel": "Style & Layout",
+            "duration": 465.5960000000001
+          },
+          {
+            "group": "scriptEvaluation",
+            "groupLabel": "Script Evaluation",
+            "duration": 429.86000000000115
+          },
+          {
+            "group": "other",
+            "groupLabel": "Other",
+            "duration": 209.7960000000003
+          },
+          {
+            "group": "scriptParseCompile",
+            "groupLabel": "Script Parsing & Compilation",
+            "duration": 82.61200000000001
+          },
+          {
+            "group": "parseHTML",
+            "groupLabel": "Parse HTML & CSS",
+            "duration": 36.96399999999999
+          },
+          {
+            "group": "paintCompositeRender",
+            "groupLabel": "Rendering",
+            "duration": 28.82
+          },
+          {
+            "group": "garbageCollection",
+            "groupLabel": "Garbage Collection",
+            "duration": 21.559999999999988
+          }
+        ]
+      },
+      "bootup-time": {
+        "score": 1,
+        "numericValue": 451.70000000000016,
+        "displayValue": "0.5\u00a0s",
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null
+      },
+      "long-tasks": {
+        "score": 1,
+        "numericValue": null,
+        "displayValue": "3 long tasks found",
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null,
+        "items": [
+          {
+            "url": "https://filecompresser.com/pdf-compressor",
+            "duration": 242,
+            "startTime": 851.8679999999999
+          },
+          {
+            "url": "https://filecompresser.com/_next/static/chunks/main-app-07af05715322fcb6.js",
+            "duration": 187,
+            "startTime": 1675.868
+          },
+          {
+            "url": "Unattributable",
+            "duration": 57,
+            "startTime": 775.8679999999999
+          }
+        ]
+      },
+      "unused-javascript": {
+        "score": 0.5,
+        "numericValue": 0,
+        "displayValue": "Est savings of 54\u00a0KiB",
+        "overallSavingsBytes": 55280,
+        "overallSavingsMs": 0
+      },
+      "unused-css-rules": {
+        "score": 0.5,
+        "numericValue": 0,
+        "displayValue": "Est savings of 11\u00a0KiB",
+        "overallSavingsBytes": 11520,
+        "overallSavingsMs": 0
+      },
+      "forced-reflow-insight": {
+        "score": 0,
+        "numericValue": null,
+        "displayValue": null,
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null
+      },
+      "render-blocking-insight": {
+        "score": 0.5,
+        "numericValue": 0,
+        "displayValue": null,
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null
+      },
+      "image-delivery-insight": {
+        "score": 1,
+        "numericValue": 0,
+        "displayValue": null,
+        "overallSavingsBytes": null,
+        "overallSavingsMs": null
+      }
+    }
+  ],
+  "diagnosticDispositions": [
+    "Home desktop SEO92 is retained. robots-txt audit reports Fetch of robots.txt failed, not malformed directives. The raw network audit does not expose that robots request or a transport error/protocol; no exact cause is inferred.",
+    "PNG desktop and article desktop have CHROME_INTERSTITIAL_ERROR; article mobile has NO_NAVSTART even though its captured document returned200/h3. Do not classify all three as the same transport failure.",
+    "Mobile performance96,96,98,99 retains actual TBT235,204,170,144ms. Shared script evaluation/style-layout and unused framework/client JS/CSS are measured opportunities; unattributed forced reflow is not mapped to a product handler without source trace.",
+    "No reruns, score selection, protocol/TLS/WAF override, new package or application change was performed. All failed raw reports remain."
+  ],
+  "limits": [
+    "No field Core Web Vitals, physical-device, processing-speed, complete accessibility/security or ranking guarantee.",
+    "One run per route/profile; no repeated-run significance or causality claim. Every raw failure and diagnostic is retained.",
+    "Identity brackets describe ordinary GET observations; Lighthouse does not expose the exact fetched HTML body hash in these reports.",
+    "The separately operated official PSI homepage report is not interchangeable with this local CLI batch."
+  ],
+  "evidenceHashes": {
+    "completion.json": "d15f297751c5416afea4fa63210f5c2f71aab73ff24c6348bc97aba3e6c878ba",
+    "identity-before.json": "112cf55def558bb2b494b338eff50b1a34e284fbaf8e21619b29638c0c39da39",
+    "identity-after.json": "ff29aa00fc3e626a0ad50dea18a0d7e33b69fa4129916e9fe2d286c011945daa",
+    "lighthouse-batch.log": "fe33901e780299a6d646d5a39b8cf2593107bf89c34a2a80f79177d92270cf28",
+    "audits/summary.json": "8e6e915e3bd421f3d60be5589adbf62edfe8e84971a7ec5a271d510a52d8093b",
+    "audits/blog--how-browser-compression-works-desktop.report.json": "05efa3cfabb8522adbd56bb72f7d3499e401fa895ff58bd0d64c02d97247d8e8",
+    "audits/blog--how-browser-compression-works-mobile.report.json": "07990a9dc59e01e5dab33ba363397985fce6118c9e27b0e17d2754a3d4489634",
+    "audits/home-desktop.report.json": "5331befdee174a93e9d92578179a9b0fdc3a675f29d9db941b0fc5d3197a122a",
+    "audits/home-mobile.report.json": "6230067365da90c816c7c0bd2332ba4bb5a4bba3f44d3835265ca3701abeca1c",
+    "audits/pdf-compressor-desktop.report.json": "5d1c26c5672b72ce16d8103728921b30c2625b5e1448fa241e73d224e1f3f73f",
+    "audits/pdf-compressor-mobile.report.json": "794ea16f8a8a5ed82f8366eeed8c58cce122e5a643b02b75b1e60e2cc1c8873a",
+    "audits/png-compressor-desktop.report.json": "fb250cd761191c6822992ac18de557c6f362099673731052705857b0931a501f",
+    "audits/png-compressor-mobile.report.json": "dd30e4505ce5d9f1441610b59252407622b667af83f6909aab84a539dc878150",
+    "audits/webm-to-mp4-desktop.report.json": "25aee6f3ada67d8d911be34f6bcbd4bd61bb11b695be64f6f83c07326accfc9a",
+    "audits/webm-to-mp4-mobile.report.json": "3740ce7ff820db945cfe6a66ae57db012cc0b214f5e1c73dad41243f553e13d0",
+    "audits/blog--how-browser-compression-works-desktop.report.html": "a1e56de67cd96cb72d2bb2fa5af5e0e23f0d0cb258bcb6c4ec216d14e9de9862",
+    "audits/blog--how-browser-compression-works-mobile.report.html": "52e014532eba2cc1132ae2fb1f111500d9e89bc17d8e1b872120e780d061bb36",
+    "audits/home-desktop.report.html": "89e145f513ec273e0ab4a1e24f4311bfd67ff15ddee30b411989e8ee74f895a4",
+    "audits/home-mobile.report.html": "16e65d93fa9ba1d831cc46571d6be162649045714488fac3be49a020cbe2a3d3",
+    "audits/pdf-compressor-desktop.report.html": "2e106389a3db2fde0bf4ac82729a24f0710a9a3e7a3e1fbbb8bd80d8a2c685f8",
+    "audits/pdf-compressor-mobile.report.html": "44885cd6997d15cb159efe9fa3b3c6ea335cb173230e0ddf18ed103a88518c7d",
+    "audits/png-compressor-desktop.report.html": "9d1079edcdcd6f5eaf853fa364e3bf19b7c3c1157efb9d3ca11a1cc5f457cead",
+    "audits/png-compressor-mobile.report.html": "cda111001f59ddfb785b1108c2f17d2ea2db56a8e2f7f10d96c6048a33921aa4",
+    "audits/webm-to-mp4-desktop.report.html": "12b2e303028144770626f3a716138c5ae707461c1cf23a7ffc4df7168e68c339",
+    "audits/webm-to-mp4-mobile.report.html": "3ffcdce046e587a331f1928eb3d8f8dda34b429efdb013d906253ffb75882fa5"
+  },
+  "outerDriverCompletionSha256": "3cc8b55d30908bdaa34e7d3cdf750e969b43bacb515da2ade4611da5ad890e0d",
+  "publicCopyProvenance": {
+    "source": ".qa-results/phase3/performance/live-after-lighthouse-w-20261130-attempt-1/actual-summary.json",
+    "sourceSha256": "3a46f66bbcd908045d0aaa611afd5ebf0b2784d944a50a1bf0c4110799ebcdab",
+    "transformation": "Repository-root prefixes removed from metadata paths only."
+  }
+}

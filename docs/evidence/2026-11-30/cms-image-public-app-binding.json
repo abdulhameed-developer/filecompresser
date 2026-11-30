@@ -1,0 +1,426 @@
+{
+  "checkedAt": "2026-11-30T05:06:10.712378+00:00",
+  "candidate": "cms-image-candidate-2",
+  "sourceCount": 308,
+  "sourceBeforeAfterMatch": true,
+  "sourceDifferencesFromT": [
+    "tests/cms-cloud-images.test.ts",
+    "tina/collections.mjs",
+    "tina/editorial-policy.mjs",
+    "tina/media-paths.mjs"
+  ],
+  "allOtherTInputsMatch": true,
+  "baselineBuildId": "IfC5GMoJJG7nmFTEV5VQV",
+  "candidateBuildId": "SwYh-RckOgqY9THZ6nG4Y",
+  "publicHtmlCount": 30,
+  "publicHtml": [
+    {
+      "file": "404.html",
+      "beforeSha256": "2d8d289bf416ef0d2e03a7b5216ea00150d15ea454ca7d34915ff8a5b15db6f8",
+      "afterSha256": "fce609cd3675d1b2616d5b54654bbd857ffd4d54942b595001d3ba3b1ec09984",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "_not-found.html",
+      "beforeSha256": "2d8d289bf416ef0d2e03a7b5216ea00150d15ea454ca7d34915ff8a5b15db6f8",
+      "afterSha256": "fce609cd3675d1b2616d5b54654bbd857ffd4d54942b595001d3ba3b1ec09984",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "about.html",
+      "beforeSha256": "2aa928ee44e08afa16a7f6590dc8174d62caf66be57cc9edf380a3465dee24cf",
+      "afterSha256": "f385a4a767416cf046b665146d17bd811ad863e036b766d36cb789e2bfda1530",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "archive-compressor.html",
+      "beforeSha256": "8a2fa838fb0f106b546af88f13498a4d9f51e70c83f971057cab5ebfb54f9c8b",
+      "afterSha256": "ab5dcd15deea4e78be23606fe124f753a0e6815e9ad4b28df2d13eb62e834172",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "blog.html",
+      "beforeSha256": "2a08b5b5e6ad36926c2deb4cecd46ee25a9bd4c16686785043e86d5ee94ee288",
+      "afterSha256": "a81147bafebb9c625953adb31d27ff4d3111d09ec77301d5549418907e23aad0",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "blog/choosing-a-compression-mode.html",
+      "beforeSha256": "411a7a136fc0207a1712a78c4605d131a88ed1cfc180a5cc6490300fcf6fe168",
+      "afterSha256": "c953c3ecc33db7cd15fd8343f8b847306dc1bcc007d19b0673beb74ee0bf4f8f",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "blog/compressing-files-for-the-web.html",
+      "beforeSha256": "5f24161b85a3a93abbef0edba7ad2ca11fbca730edd769871f8d43775d568b3b",
+      "afterSha256": "3062080d214caeeda514c80f37c3af7d9acdf50579567cd8cb0bc73f0b063b54",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "blog/honest-file-size-reporting.html",
+      "beforeSha256": "023a8fab957f213e4e84bc93cf6d03898253861b30a5c7b699bd488c1b2f1ba5",
+      "afterSha256": "834efe609cf1011871af1727bdce9c03c46fc4eee9de694e6e08fd0af10b248e",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "blog/how-browser-compression-works.html",
+      "beforeSha256": "752c62d2acae0369d75ee8952a3cf8e2b27f61ffd5db55a18a88c7e4f671787b",
+      "afterSha256": "51b4b8bd1be2d430faa5f5ab860f9fef08bac1c172cafe9a4d7ec7cb3ba8247d",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "blog/what-privacy-claim-really-means.html",
+      "beforeSha256": "13052099ce6e68ebed8963377252c1a8b2d3b7c63abe6fbcc8067762b76413d2",
+      "afterSha256": "99cfcefa65fd26435e81fe6bdd3cb4b7a0577fbc496babe56d2edfd5215531af",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "compress.html",
+      "beforeSha256": "aa1dc42599aea38c872cca61b96409ff3befc230bafb6bc4693bdf7e7ac58f0c",
+      "afterSha256": "277aa838f2139defa8c9100758608f2a65e627dd6ff4cd1c0b2a19f59e226bbd",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "contact.html",
+      "beforeSha256": "40e73ac8f1dccda1f562b106aff122298a8e445e3434aa1bc608864126670b29",
+      "afterSha256": "30357ee4ee380692a2f134ab3efc0ccd839203e7f7aace6c87a348f26e885f07",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "disclaimer.html",
+      "beforeSha256": "9a93694c608a49498f7629316f357d3b585edbb0a0387ab7d49abadab9e26c15",
+      "afterSha256": "91ec79e316224338c60044e430fcfe095de77fb705fc1d817b64e2d198617830",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "gif-compressor.html",
+      "beforeSha256": "39b2f001d1e4a66868dd991379dd724f6f0c8346f48ff6d5cb9fba90a5ddcde2",
+      "afterSha256": "e665f28163b1e673cf0226e9bfd45198dd525c845a13026818c6aebad1ff9db8",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "image-compressor.html",
+      "beforeSha256": "e12ecfe578c1febfe7f7057ffb39d62d1544b3164a7d2828e2d8ad50b1f43eb9",
+      "afterSha256": "7ccbc9e3b289c1da818669d0849940e7d2428371b36548b841b12918150e310e",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "index.html",
+      "beforeSha256": "4fbfba1ac1701228349ba202a22d14afc91cfbd2ce03ee2e5035d16939c76acc",
+      "afterSha256": "a31a1e84d48e70d6f05bd819df3be6c9e63ba787ecd999cdf41777900d018295",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "jpeg-compressor.html",
+      "beforeSha256": "19ef0c9fcd8083f76513cb04b6ea80595114c089e97edf813baa7cb163a9d21f",
+      "afterSha256": "eb3b1a8218a289f7bed8140920593655420805ce0e7edfd058a72e735bc7bd22",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "jpg-compressor.html",
+      "beforeSha256": "aca773db479dff8156683366a9af1b207a798ba32d06e197947995e5d0c1f286",
+      "afterSha256": "d086c742eeaf2c023e4701a032d50478f4a80c65219bb665ddfe2923375d89b2",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "mp3-compressor.html",
+      "beforeSha256": "cc341b5323b44af27d27691913586453fa9e3f0b85c907c94b687fba8567580d",
+      "afterSha256": "3d0fad3dcbe4a7c18748a99763f77dd1d7bcc84f11d75bc73024af529ffbadde",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "pdf-compressor.html",
+      "beforeSha256": "aab144083b35135b7a942e6f86829adcd25d2ea0ae6550f06ad6193814c93fc8",
+      "afterSha256": "7b1a54ca242482113c3fa222cd34ce52b834fe276a7389d9b9f008806bc59592",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "png-compressor.html",
+      "beforeSha256": "2628b7968f912c0c27503fc8d7091a813c280ab3ecfa6b300a355e828ac42f1c",
+      "afterSha256": "3ad90e1ceee6a27804411bd52bd5a96abaa7024546f827804c750b819366e883",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "privacy.html",
+      "beforeSha256": "15db8e9664214a951ee001ad376257c2921ee686a425ec765ed57c58791f4f85",
+      "afterSha256": "d8810718bbb550511e20554a6d24ad9b7f42f769236e33625703e599a480a53c",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "sitemap.html",
+      "beforeSha256": "aa45aa195237984b8e0dc2de138aea2611f69564ac43889d355dbab082fca276",
+      "afterSha256": "7708bb3cf3edb7f9da47cfec351a2b5d834d1bacbd7c400ea491cef91c173739",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "terms.html",
+      "beforeSha256": "56c4e3558f9597256810657ca9312f7929f3f5455613560e208a9fec58fe4757",
+      "afterSha256": "4c70bf37cc7cc5960eb0ac6cf53e1e8e7beac6b6da326b5cc3684ad0c03d8789",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "video-compressor.html",
+      "beforeSha256": "90d0409f11044a38a1cdd505acfd3677494ddca67882518719ba5ac3375b0fdf",
+      "afterSha256": "23f190a8c0f3f536578a19e97e7da66a41e7c01b717dc7e6656e29f9338fac04",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "wav-compressor.html",
+      "beforeSha256": "3283b739652ac9f2b4a70bd061cabd4c2c04627b839fb5fb6598e96ff550362f",
+      "afterSha256": "e038389e6bdea614e453526292aeeb6c4337e82e58cfa051c2025fafee501043",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "wav-to-mp3.html",
+      "beforeSha256": "50a2473a2bfe21f14f1d068adfbf6d686df67201c4ebb1f36e190a3dff940f43",
+      "afterSha256": "973d4f8f60940e4356dab6452dcf953a234223dde93785aef83ac7c8689d8963",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "webm-to-mp4.html",
+      "beforeSha256": "12e5ff326278f0542dafcf5438f5e1493ca25034b472d5e66b8461d8570d968b",
+      "afterSha256": "8bd1d4fbbd262b8ada90869eda703822834fc45c87dfd8b1fd79804969badfef",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "webp-compressor.html",
+      "beforeSha256": "0dbbd83a50de1eed76840f4bc919a45e6db01096916f0621a46cfd6e8477f216",
+      "afterSha256": "b3998d14b04e66ba9ad947dca81887c063104a5a493222f781feeac395eeb0d9",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    },
+    {
+      "file": "zip-compressor.html",
+      "beforeSha256": "9fecde32f697cf02031c46f453ddf1e0dbd697b0883ad6792b36b4e7c491bf1a",
+      "afterSha256": "ffadabbd327c261069eec12b2c78b3e4709a118c5b412c8e03038c8fcf699e9a",
+      "exactMatch": false,
+      "matchExceptBuildId": true
+    }
+  ],
+  "allPublicHtmlMatchExceptExplicitBuildId": true,
+  "cssByteMapMatch": true,
+  "cssMap": {
+    "_next/static/css/c99e57961448dba8.css": "6e82255ac4dea65a0dd94e264449a3e0bc52d46d08ee309821907ee81df97a43",
+    "_next/static/css/f2b5c857e32f3162.css": "550052f4aff84e08a9e1b32e17e3279202fdb3a916a55910c04004152ce2a28a"
+  },
+  "processingAssets": [
+    {
+      "file": "ffmpeg-core/NOTICE.txt",
+      "expected": "f6b39bab516f520c2c2f34f1465858ff01e52b9ae27396c4c4078e611ffe678e",
+      "actual": "f6b39bab516f520c2c2f34f1465858ff01e52b9ae27396c4c4078e611ffe678e",
+      "match": true
+    },
+    {
+      "file": "ffmpeg-core/const.js",
+      "expected": "9e3bc9dd84781c81daf459e2c46eeec815edac35089832681d9a9a0f383060d0",
+      "actual": "9e3bc9dd84781c81daf459e2c46eeec815edac35089832681d9a9a0f383060d0",
+      "match": true
+    },
+    {
+      "file": "ffmpeg-core/errors.js",
+      "expected": "619310d7ef5fe5fefa0a31927db862b7c291713cfef4d71753fa8aafd18f4db6",
+      "actual": "619310d7ef5fe5fefa0a31927db862b7c291713cfef4d71753fa8aafd18f4db6",
+      "match": true
+    },
+    {
+      "file": "ffmpeg-core/ffmpeg-core-c08cca1c5f4ac9ea87d150c8919d38605820e3e2782ccb0a1ec43b7f6c52c6f4.part.wasm",
+      "expected": "c08cca1c5f4ac9ea87d150c8919d38605820e3e2782ccb0a1ec43b7f6c52c6f4",
+      "actual": "c08cca1c5f4ac9ea87d150c8919d38605820e3e2782ccb0a1ec43b7f6c52c6f4",
+      "match": true
+    },
+    {
+      "file": "ffmpeg-core/ffmpeg-core-d241b00c61e2dd8308d2da1f006b375a2cfb139c5d17fb7d1cef576a87d5ce47.part.wasm",
+      "expected": "d241b00c61e2dd8308d2da1f006b375a2cfb139c5d17fb7d1cef576a87d5ce47",
+      "actual": "d241b00c61e2dd8308d2da1f006b375a2cfb139c5d17fb7d1cef576a87d5ce47",
+      "match": true
+    },
+    {
+      "file": "ffmpeg-core/ffmpeg-core.js",
+      "expected": "cea5a18a8ef99258fa2299b8feb57ca641c0222e88de077fd0562b4eeef7bfed",
+      "actual": "cea5a18a8ef99258fa2299b8feb57ca641c0222e88de077fd0562b4eeef7bfed",
+      "match": true
+    },
+    {
+      "file": "ffmpeg-core/types.js",
+      "expected": "72f80e6fd44fcd18b55c9a0deb3bc70b9bb37480cf969045ca4521f5a11300f5",
+      "actual": "72f80e6fd44fcd18b55c9a0deb3bc70b9bb37480cf969045ca4521f5a11300f5",
+      "match": true
+    },
+    {
+      "file": "ffmpeg-core/utils.js",
+      "expected": "8c2e0e16445f8d3a0acbb812f2c60541a92c88ed0bf9ffe96c52e7fb6c8b1d72",
+      "actual": "8c2e0e16445f8d3a0acbb812f2c60541a92c88ed0bf9ffe96c52e7fb6c8b1d72",
+      "match": true
+    },
+    {
+      "file": "ffmpeg-core/wasm-manifest.json",
+      "expected": "9612006d08b9c847e994dd392bdae855db2ecb3f353b33e9c6e95c0d4ee520e4",
+      "actual": "9612006d08b9c847e994dd392bdae855db2ecb3f353b33e9c6e95c0d4ee520e4",
+      "match": true
+    },
+    {
+      "file": "ffmpeg-core/worker.js",
+      "expected": "feff0ac937ea225e997e1fae997a74f8b8d572423a526da59eb56624b1f3cde7",
+      "actual": "feff0ac937ea225e997e1fae997a74f8b8d572423a526da59eb56624b1f3cde7",
+      "match": true
+    },
+    {
+      "file": "image-worker/codec-manifest.json",
+      "expected": "13c838e502c80a6fa3b466ceb846939662d5a9a95f16414449653cfce33f9275",
+      "actual": "13c838e502c80a6fa3b466ceb846939662d5a9a95f16414449653cfce33f9275",
+      "match": true
+    },
+    {
+      "file": "image-worker/codecs/jpeg/LICENSE",
+      "expected": "8c3690b09c168f196446cf5904332023bbc15eb92b6a7cee470ac829e6a65d20",
+      "actual": "8c3690b09c168f196446cf5904332023bbc15eb92b6a7cee470ac829e6a65d20",
+      "match": true
+    },
+    {
+      "file": "image-worker/codecs/jpeg/codec/LICENSE.codec.md",
+      "expected": "8213556ea36ce3a0f2883db06238463e2452fdad68e3d2e2e4ace2189477a37e",
+      "actual": "8213556ea36ce3a0f2883db06238463e2452fdad68e3d2e2e4ace2189477a37e",
+      "match": true
+    },
+    {
+      "file": "image-worker/codecs/jpeg/codec/enc/mozjpeg_enc.js",
+      "expected": "93d3b28a4c9d3278acbbe0e23ff244ec3a6bfb13e51647b87eea311a8d747694",
+      "actual": "93d3b28a4c9d3278acbbe0e23ff244ec3a6bfb13e51647b87eea311a8d747694",
+      "match": true
+    },
+    {
+      "file": "image-worker/codecs/jpeg/codec/enc/mozjpeg_enc.wasm",
+      "expected": "24d4177f1c4963e2058b107189249651c61fdef125570e79b1dfb63c8bb49326",
+      "actual": "24d4177f1c4963e2058b107189249651c61fdef125570e79b1dfb63c8bb49326",
+      "match": true
+    },
+    {
+      "file": "image-worker/codecs/jpeg/encode.js",
+      "expected": "14dd2fd61c1ce1f1552d217b3bb353faa1c593ff9ad73f4a8ff3830c03ebc4fa",
+      "actual": "14dd2fd61c1ce1f1552d217b3bb353faa1c593ff9ad73f4a8ff3830c03ebc4fa",
+      "match": true
+    },
+    {
+      "file": "image-worker/codecs/jpeg/meta.js",
+      "expected": "f1c1f3cd95d3a03de8e87b59e12aaf4f2d9a16a0b20531373d9164c26ca84fce",
+      "actual": "f1c1f3cd95d3a03de8e87b59e12aaf4f2d9a16a0b20531373d9164c26ca84fce",
+      "match": true
+    },
+    {
+      "file": "image-worker/codecs/jpeg/utils.js",
+      "expected": "e71535eeee820d68b68ece7c8af761c39f3ddec93d3d957d2f83b19191339e0d",
+      "actual": "e71535eeee820d68b68ece7c8af761c39f3ddec93d3d957d2f83b19191339e0d",
+      "match": true
+    },
+    {
+      "file": "image-worker/codecs/oxipng/LICENSE",
+      "expected": "8c3690b09c168f196446cf5904332023bbc15eb92b6a7cee470ac829e6a65d20",
+      "actual": "8c3690b09c168f196446cf5904332023bbc15eb92b6a7cee470ac829e6a65d20",
+      "match": true
+    },
+    {
+      "file": "image-worker/codecs/oxipng/codec/LICENSE.codec.md",
+      "expected": "fbd251bd50b001db93e2cb942e71a85a3befe6ddef659709e09d762d4e2c2a5a",
+      "actual": "fbd251bd50b001db93e2cb942e71a85a3befe6ddef659709e09d762d4e2c2a5a",
+      "match": true
+    },
+    {
+      "file": "image-worker/codecs/oxipng/codec/pkg/squoosh_oxipng.js",
+      "expected": "ac29a688c0311c09a809e33d06c9702e84c9242169f81a04589d69a8ad6a782b",
+      "actual": "ac29a688c0311c09a809e33d06c9702e84c9242169f81a04589d69a8ad6a782b",
+      "match": true
+    },
+    {
+      "file": "image-worker/codecs/oxipng/codec/pkg/squoosh_oxipng_bg.wasm",
+      "expected": "5ea3e53c0b4fc1b4e8d1511d35b89329d9376bec75a9c4d3c054774487e5f9a3",
+      "actual": "5ea3e53c0b4fc1b4e8d1511d35b89329d9376bec75a9c4d3c054774487e5f9a3",
+      "match": true
+    },
+    {
+      "file": "image-worker/codecs/upng/LICENSE",
+      "expected": "c1fb8861eca211bf5aea574358aba7039396c0c1824c2a1477cc126d398efd89",
+      "actual": "c1fb8861eca211bf5aea574358aba7039396c0c1824c2a1477cc126d398efd89",
+      "match": true
+    },
+    {
+      "file": "image-worker/codecs/upng/UPNG.js",
+      "expected": "911872ae298adadf47d9ae29f21441e6a5c823f6e550445da5bb2a03840239c2",
+      "actual": "911872ae298adadf47d9ae29f21441e6a5c823f6e550445da5bb2a03840239c2",
+      "match": true
+    },
+    {
+      "file": "image-worker/codecs/upng/pako.LICENSE",
+      "expected": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
+      "actual": "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539",
+      "match": true
+    },
+    {
+      "file": "image-worker/codecs/upng/pako.ZLIB.LICENSE",
+      "expected": "d8b499598e43d755ea8918448128259ff01820c50d94d5a48c8883d0a594ddb1",
+      "actual": "d8b499598e43d755ea8918448128259ff01820c50d94d5a48c8883d0a594ddb1",
+      "match": true
+    },
+    {
+      "file": "image-worker/image-canvas.mjs",
+      "expected": "96e366066cc5720a4a9267c878d05af80b591cc5e69bde773f71b8f5adbc4173",
+      "actual": "96e366066cc5720a4a9267c878d05af80b591cc5e69bde773f71b8f5adbc4173",
+      "match": true
+    },
+    {
+      "file": "image-worker/image-engine.mjs",
+      "expected": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a",
+      "actual": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a",
+      "match": true
+    },
+    {
+      "file": "image-worker/image-metadata.mjs",
+      "expected": "a584b568d2735f3fb1f345157c2c118a3ab63e9e1cb3377684c03caff09b3ec9",
+      "actual": "a584b568d2735f3fb1f345157c2c118a3ab63e9e1cb3377684c03caff09b3ec9",
+      "match": true
+    },
+    {
+      "file": "image-worker/image-pipeline.mjs",
+      "expected": "770e69f8d76d5f682fda6183d5e2405d1c0c0e197205471c6220c98ea4522b8a",
+      "actual": "770e69f8d76d5f682fda6183d5e2405d1c0c0e197205471c6220c98ea4522b8a",
+      "match": true
+    },
+    {
+      "file": "image-worker/image-png.mjs",
+      "expected": "d4beabe725a453099f39a337cf63f54fc0d2d5983753e820f9c810e057680a1f",
+      "actual": "d4beabe725a453099f39a337cf63f54fc0d2d5983753e820f9c810e057680a1f",
+      "match": true
+    }
+  ],
+  "processingAssetCount": 31,
+  "all31EngineAssetsMatchC1": true,
+  "localTinaNotDeployable": true,
+  "passed": true
+}

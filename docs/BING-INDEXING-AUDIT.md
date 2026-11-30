@@ -1,6 +1,17 @@
 # Bing indexing and IndexNow audit
 
+## 30 November follow-up — read only
+
+The existing sitemap now displays **Success / 27 discovered URLs**, Last submit **11/28/2026** and Last crawl **11/27/2026**. The crawl date precedes the displayed resubmission date; this is not attributed to that action. The aggregate shows two known sitemaps, 54 discovered URLs and zero errors/warnings, while only one row is visible. It is not treated as 54 distinct canonical pages. No new submission was made. Discovery does not establish indexing or traffic. [Dated observation](evidence/2026-11-30/bing-sitemap-observation.json).
+
+
 28 November 2026 (Asia/Karachi). Native Bing URL status, public technical eligibility, a submission receipt and actual index inclusion are recorded as separate events. A later post-code addendum records one accepted 23-URL native submission. No public verification key or IndexNow integration was created.
+
+## Existing XML sitemap resubmitted — Processing
+
+The existing [XML sitemap](https://filecompresser.com/sitemap.xml) was resubmitted once through the native **More → Re-submit** action. The saved row changes Last submit **11/21/2026→11/28/2026** and Status **Success→Processing**. Last crawl remains **11/25/2026**; one known sitemap, **26 discovered URLs, zero errors and zero warnings** remain unchanged. The after screenshot was actually inspected, and its saved capture time is 28 November 2026 at 16:08:41 UTC.
+
+This records resubmission and pending processing, not a fresh crawl, additional discovery or index/ranking gain. The earlier Success snapshot and Google 3/Bing 23 action proof remain unchanged historical evidence. [Separate sanitized sitemap proof](evidence/2026-11-28/bing-sitemap-resubmission.json) pins the three private before/after files without account identifiers.
 
 ## Post-code action: exact 23-URL native batch accepted
 

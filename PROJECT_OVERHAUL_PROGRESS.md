@@ -1,6 +1,30 @@
 # FileCompresser product overhaul — engineering progress
 
-## Phase 3 — active engineering and publishing audit (28 November 2026)
+## Current work — resumed 30 November 2026
+
+W `7d652a293eeae435f15bc35f4dc3e53d346320aa` is the final verified live source. Cloudflare `095f696f-eb8d-4a92-b791-8fa5a329e0b9` succeeds in 4m 8s; CI `46361925063` passes all steps and 69 files / 1,330 tests. Exact public parity passes 28 views, draft exclusion and sitemap, with W before/after. Both actual public CSS files match the tested W candidate. Earlier milestones below retain their original artifact/date; their pending/running labels are historical. [Current handover](docs/PHASE3-FINAL-HANDOVER.md).
+
+| Area | Actual current state |
+| --- | --- |
+| Hosted image Save blocker | **Fixed, published and genuinely exercised.** Strict own-project Tina image mapping; 34 added source regressions. Native Save adds one useful caption, retains the local image path, all article text/dates and all other content. Exact V Git guard passes; no blank serializer additions. |
+| Hosted reopen | **Blocked by connection error.** Save succeeds/Document updated/clean state; subsequent reload and one fresh canonical tab fail with QUIC error. Local compiled Save/reopen passes separately. |
+| Additional caption polish | **W locally and publicly verified.** `7d652a293eeae435f15bc35f4dc3e53d346320aa` adds only eight CSS lines/six scoped caption declarations. Lint and five build gates pass; all nine screenshots are personally reviewed, contrast 7.58:1, wrapping/geometry correct. All 308 tested inputs match the committed W source. CI 46361925063 and Cloudflare 095f696f succeed; exact public CSS bytes match. |
+| Final five live scenarios | **Blocked before assertions.** One resumed browser attempt fails on ordinary homepage navigation. Original failed smoke and earlier successful two downloads remain. No protocol/security workaround or fabricated public 7/7. |
+| Local five scenarios | **PASS 5/5**, four independently decoded/probed downloads, exact PNG limit, mobile recovery, H.264/AAC and actual conversion labels, Compare at 390px trusted touch/keyboard/focus. Three earlier harness failures are retained. |
+| Current local preview | **PASS** [3393](http://127.0.0.1:3393), tested W candidate build `nGC6YgKB63TZn39ea7dFa`, all 308 sources bind W, 386 files/186 HTTP pins/31 engines verified. Local release marker remains precommit V base; no metadata relabel. Local Tina is never deployable; old previews stopped. |
+| Bing sitemap | **Read only:** Success, 27 discovered; Last submit 11/28 and Last crawl 11/27. No repeated submission, indexing or ranking gain claim. |
+| Final performance/recovery | Official homepage: 100 in all four categories on both profiles. CLI: 7 valid / 3 failed; performance 96–100 and home desktop SEO 92 retained. Independent PNG: all 100s on both; article: 99 performance on mobile, all 100s on desktop. These supplement the missing profiles. Stable W identity; no field data. Final ledger/recovery outcome is bound by its independent manifest. |
+
+### Historical Phase 3 milestones — 28 November
+
+### Historical final smoke — attempt 1 failed; transport investigation open
+
+On T `cbfe1207ef390e03ff566037ad0eca0ef81c0af4`, final seven-case attempt 1 ends with normal failed exit 1 at 16:18:45 UTC. The canonical WebP/JPEG cases pass and save two downloads. The first supplemental fresh direct PNG navigation fails with `net::ERR_QUIC_PROTOCOL_ERROR` before FAQ; its S1 failed-initialization row and full failed completion remain unchanged. All five supplemental scenario checks remain unverified/not run to assertions (the later four never start). No 7/7 or completed final-smoke claim. Private proof: `.qa-results/phase3/live-final-smoke/after-tina-attempt-1/{completion.json,supplemental/report.json}`.
+
+A fresh IAB direct PNG request repeats the error; normal home→PNG navigation displays the intended T FAQ. Four bounded normal Chrome/Nightly netlog diagnostics are active; later five-scenario follow-up is prepared, not run. Cause is unresolved: no external/browser/CDN cause or application regression is declared. No source or transport/security flag change is introduced. T's successful Cloud/CI/public-parity snapshots, raw 85-resource binding and C1 coverage retain their bounded results; local 3380 preview passes.
+
+An unplanned official mobile PageSpeed observation after URL entry, before intentional Analyze and while the job was active, shows 100/100/100/100 with No Data at 16:17:45 UTC (display 21:17:45 GMT+5). Raw evidence remains in `.qa-results/phase3/performance/official-ui-early-observed/`; it is not a planned quiet final measurement. Final PSI/Lighthouse and recovery/sign-off remain open. This current failed gate supersedes earlier running/pending labels below.
+
 
 ### Live code checkpoint — f5a8cd7, 28 November 2026
 
@@ -24,7 +48,11 @@ Google Search Console now shows **Indexing requested** for the changed PNG, JPG 
 
 [Sanitized action evidence](docs/evidence/2026-11-28/post-code-indexing-actions.json) pins all 15 raw private files by SHA-256 and records exact URLs/counts without account identifiers. The original `submitted:false` preparation remains unchanged; a separate post-action record proves later native acceptance. Subsequent crawling, refreshed indexed content, rankings and traffic remain unobserved external outcomes. This update changes documentation only, not account/release/CMS state.
 
-### Current release candidate — O: local acceptance passed; publication pending
+### Existing Bing XML sitemap — resubmitted once, Processing
+
+The native **More → Re-submit** action on the existing XML sitemap changes Last submit **11/21→11/28/2026** and **Success→Processing**. Last crawl stays **11/25/2026**, with one sitemap, **26 discovered URLs / 0 errors / 0 warnings** unchanged. [Sanitized separate receipt](docs/evidence/2026-11-28/bing-sitemap-resubmission.json) hashes the three private before/after artifacts; the earlier Google/Bing action proof is unchanged. Processing establishes no new crawl, indexed URL, ranking or traffic gain.
+
+### Historical local candidate O — acceptance passed before publication
 
 O passes all thirteen source/build gates: **68 files / 1,296 tests**, with all **306 measured input hashes unchanged**. Build `q-W8wx9X8xjVGEkhWRSyU`; immutable preview **http://127.0.0.1:3370**; homepage SHA `4bba3c3c5b3dab637959431221a5491f02e6f199ad302bdb9a71852c81144ff6`. The byte-verified O source recovery archive is retained. Only numeric-control CSS differs from N; the other305 inputs and all31 published processing assets are identical.
 
@@ -36,7 +64,7 @@ N's complete real processing workflow independently finishes **79/79 PASS /56 do
 
 **Next required gates:** restage/review the exact accepted source and evidence; commit and push through the existing workflow; prove actual CI/Cloudflare/custom-domain content; audit all29 hosted Tina records and perform the genuine PNG FAQ Save; then final production workflows/target124, indexing actions, performance measurements and final recovery. No Phase3 live release or100%completion is claimed at this local checkpoint.
 
-### Latest execution checkpoint — N, 28 November 14:30 UTC
+### Historical execution checkpoint N — 28 November 14:30 UTC
 
 N passes all thirteen source/build gates: **68 test files / 1,296 tests**, with all **306 input hashes unchanged**. Build `_OLXuFVNj0ZFzjWSPX7jU`; immutable preview **http://127.0.0.1:3360**; home SHA `99eb848f8c7677392ba8314c5937521b17c63fdf48dc70e94e46e02a6b82b959`. A byte-verified source recovery archive is preserved. Only dialog resize/focus handling and its regression tests differ from M; all processing sources and all 31 published worker/media assets are identical.
 
@@ -91,29 +119,29 @@ K visual checks pass 348 measurements, 87 screenshots, 29 axe views and five sha
 
 **L is building with public settings.** A separate deterministic WebKit trace found automatic authored-link prefetch rejecting after an intentional navigation. Three supported `prefetch={false}` props now align those links with the existing navigation policy, preserving URLs, labels and click navigation. L also incorporates the two reviewed QA input/promise corrections. K application/content/export evidence is retained; final L verification and production release remain pending.
 
-### Phase 3 per-tool verification register
+### Phase 3 per-tool verification register — current evidence scope
 
-The earlier Phase2 tool register below remains historical evidence. Every route below was individually exercised by the fresh M79-case workflow in each of four browser/viewport contexts, with actual downloaded bytes independently inspected. Firefox means the official163.0a1 prerelease; stock161 and physical devices are not certified. The separate N settings-resize fix and live reruns remain pending.
+Every row received real-input UI/output verification in C1's live Chromium79 workflow. M has four separately identified browser/input contexts; N has a fresh Chromium79 run; O has numeric/control/CSS checks. T changes one PNG FAQ answer; U repairs Tina validation, V adds one guarded article caption, and W adds scoped caption CSS. All retain the 31 processing assets; this is an exact source/artifact binding, **not a fresh W79 run**. The post-T supplemental live checks remain blocked before their assertions. Firefox means official163 Nightly; stable161 and physical devices remain qualified/untested.
 
-| Route | Phase 3 candidate processing | Phase 3 live processing |
+| Route | Local candidate evidence | Actual production evidence |
 | --- | --- | --- |
-| `/compress` | M PASS — Chrome / WebKit / Chrome touch / Firefox163 Nightly; N pending | PENDING |
-| `/image-compressor` | M PASS — Chrome / WebKit / Chrome touch / Firefox163 Nightly; N pending | PENDING |
-| `/jpg-compressor` | M PASS — Chrome / WebKit / Chrome touch / Firefox163 Nightly; N pending | PENDING |
-| `/jpeg-compressor` | M PASS — Chrome / WebKit / Chrome touch / Firefox163 Nightly; N pending | PENDING |
-| `/png-compressor` | M PASS — Chrome / WebKit / Chrome touch / Firefox163 Nightly; N pending | PENDING |
-| `/webp-compressor` | M PASS — Chrome / WebKit / Chrome touch / Firefox163 Nightly; N pending | PENDING |
-| `/gif-compressor` | M PASS — Chrome / WebKit / Chrome touch / Firefox163 Nightly; N pending | PENDING |
-| `/video-compressor` | M PASS — Chrome / WebKit / Chrome touch / Firefox163 Nightly; N pending | PENDING |
-| `/webm-to-mp4` | M PASS — Chrome / WebKit / Chrome touch / Firefox163 Nightly; N pending | PENDING |
-| `/mp3-compressor` | M PASS — Chrome / WebKit / Chrome touch / Firefox163 Nightly; N pending | PENDING |
-| `/wav-compressor` | M PASS — Chrome / WebKit / Chrome touch / Firefox163 Nightly; N pending | PENDING |
-| `/pdf-compressor` | M PASS — Chrome / WebKit / Chrome touch / Firefox163 Nightly; N pending | PENDING |
-| `/zip-compressor` | M PASS — Chrome / WebKit / Chrome touch / Firefox163 Nightly; N pending | PENDING |
-| `/archive-compressor` | M PASS — Chrome / WebKit / Chrome touch / Firefox163 Nightly; N pending | PENDING |
-| `/wav-to-mp3` alias | M PASS — Chrome / WebKit / Chrome touch / Firefox163 Nightly; N pending | PENDING |
+| `/compress` | M four contexts PASS; N Chromium PASS; O scoped control checks | C1 live Chromium PASS; W unchanged processing binding |
+| `/image-compressor` | M four contexts PASS; N Chromium PASS; O scoped control checks | C1 live Chromium PASS; W unchanged processing binding |
+| `/jpg-compressor` | M four contexts PASS; N Chromium PASS; O scoped control checks | C1 live Chromium PASS; W unchanged processing binding |
+| `/jpeg-compressor` | M four contexts PASS; N Chromium PASS; O scoped control checks | C1 live Chromium PASS; W unchanged processing binding |
+| `/png-compressor` | M four contexts PASS; N Chromium PASS; O scoped control checks | C1 live Chromium PASS; W unchanged processing binding |
+| `/webp-compressor` | M four contexts PASS; N Chromium PASS; O scoped control checks | C1 live Chromium PASS; W unchanged processing binding |
+| `/gif-compressor` | M four contexts PASS; N Chromium PASS; O scoped control checks | C1 live Chromium PASS; W unchanged processing binding |
+| `/video-compressor` | M four contexts PASS; N Chromium PASS; O scoped control checks | C1 live Chromium PASS; W unchanged processing binding |
+| `/webm-to-mp4` | M four contexts PASS; N Chromium PASS; O scoped control checks | C1 live Chromium PASS; W unchanged processing binding |
+| `/mp3-compressor` | M four contexts PASS; N Chromium PASS; O scoped control checks | C1 live Chromium PASS; W unchanged processing binding |
+| `/wav-compressor` | M four contexts PASS; N Chromium PASS; O scoped control checks | C1 live Chromium PASS; W unchanged processing binding |
+| `/pdf-compressor` | M four contexts PASS; N Chromium PASS; O scoped control checks | C1 live Chromium PASS; W unchanged processing binding |
+| `/zip-compressor` | M four contexts PASS; N Chromium PASS; O scoped control checks | C1 live Chromium PASS; W unchanged processing binding |
+| `/archive-compressor` | M four contexts PASS; N Chromium PASS; O scoped control checks | C1 live Chromium PASS; W unchanged processing binding |
+| `/wav-to-mp3` alias | M four contexts PASS; N Chromium PASS; O scoped control checks | C1 live Chromium PASS; W unchanged processing binding |
 
-Final N interaction/browser acceptance, final performance checks, full CMS-to-live parity, hosted Save, exact deployment identity and rollback verification remain pending. M processing and default-view evidence above keep their actual candidate/scope. The master record is `docs/PHASE3-ACCEPTANCE-REPORT.md`. Automatic analytics remains off; no image resizing or visitor upload endpoint is introduced.
+Broad C1 processing/target coverage, the genuine T/V Saves, W publication and all 29-view visual scopes remain individually labelled. The five post-T live checks remain unverified; their separate local checks pass. The image validation repair is published and exercised. Final performance outcomes and the post-commit recovery record location are in the current handover. Automatic analytics stays off; no still-image resizing or visitor-file upload endpoint is introduced.
 
 ## Phase 2 — competitive product work (27 November 2026)
 
@@ -328,7 +356,7 @@ Historical Phase 1 record — 2026-11-26 (Asia/Karachi). Local verification, aut
 
 | Item | Verified state |
 | --- | --- |
-| Working repository | `/home/admin/Documents/Codex/2026-11-04/filecompresser-continuation/latest` |
+| Working repository | Repository root of this checkout |
 | Remote | `https://github.com/abdulhameed-developer/filecompresser.git` |
 | Local branch at start | `main`, clean, `b58da3cb150f7a4d0a1aaa1ead99d529e39be831` |
 | Remote main at start | `241534f4173d1293c05dd76244b38b8438e3c63a` (read with `git ls-remote`, 2026-11-26) |
@@ -614,3 +642,24 @@ Home mobile still has real main-thread work (about 4993 ms in that run; unused-J
 ## Resume point
 
 Release and live acceptance are finished within their stated scopes. No Git-authentication or Tina-publishing blocker remains. Further engineering work is the measured mobile-home main-thread cost and supported/upstream Tina admin-label repair, each needing dedicated regression QA. A desktop WebM Lighthouse score remains externally blocked by repeated browser document-transport failures; actual live conversion passed. Physical-device/assistive-technology and exhaustive-file limits remain as recorded. Preserve the exact release, failed attempts, source bundles and both lab/live measurement sets for any continuation.
+
+
+## Paused at user request — 2026-11-28T16:29:56.754984+00:00
+
+Office closed; all work stopped for Monday. Current T release is `cbfe1207ef390e03ff566037ad0eca0ef81c0af4`. Tests/previews stopped; evidence and uncommitted documentation preserved. Final smoke still failed at pre-HTTP transport; remaining-five followup, final performance, final recovery and documentation sign-off are pending. Read [MONDAY_RESUME.md](MONDAY_RESUME.md) before continuing. No shutdown commit/push/deployment.
+
+## Historical push-time checkpoint — U CMS image validation repair, 30 November
+
+Normal commit and push succeeded: `553ae61e319c01be8312116f6182f02e9a900a80`, four tested Tina/test files,151 additions/3 deletions. Local tag `checkpoint/2026-11-30-before-cms-image-cbfe120` preserves prior T. All308 tested source hashes match immediately before commit. No content, public app, CSS, processing engine or dependency changed. Native hosted proof and the normal Cloudflare/CI result remain required; no deployment-success claim is made at push time.
+
+Owner reports filecompresser.com opens reliably on phone mobile data. This is a user report, not physical-device certification or an isolated transport diagnosis. Earlier browser connection failures and all successful resource checks remain retained.
+
+## Historical push-time visual checkpoint — W, 30 November 2026
+
+`7d652a293eeae435f15bc35f4dc3e53d346320aa` commits/pushes only the eight-line article hero caption rule after actual local verification. All nine requested widths (320,375,390,430,768,1024,1280,1440,1920) are reviewed. Measured caption contrast7.57785:1;14px sans/12×16px insets; long words wrap. All prior CSS rules and307 other source inputs are unchanged. All30 public HTML retain their semantics except build ID/new CSS reference;31 processing assets are unchanged. Local candidate [3393](http://127.0.0.1:3393) was built before commit; its308-source manifest exactly binds W, while its local release marker retains V as the base. Local Tina is not deployable. Normal Cloudflare/CI, final quiet performance and recovery remain pending.
+
+## Final performance evidence — 30 November
+
+One planned official homepage analysis scores 100 in all four categories on both profiles; No Data. The separate final five-route CLI batch exits 1 with seven valid reports and three failures, not 10/10 PASS. Actual valid performance is 96–100, A/BP 100, with one SEO 92 failed robots fetch. An ordinary robots GET returns 200 and the exact tested 138 bytes. Two interstitials and one NO_NAVSTART trace error remain separately classified. Only five baseline/final pairs have valid deltas; no causal gain is asserted.
+
+One Google-hosted PNG supplement scores 100 in all four categories on both profiles; one article supplement scores 99/100/100/100 mobile and all 100s desktop. All five representative routes have scored mobile and desktop coverage across different environments, not a replacement CLI pass. Article mobile 99 is retained without retake. [Full performance record](docs/PHASE3-PERFORMANCE-FINAL.md). Final code remains W; no further application edits or performance retries.

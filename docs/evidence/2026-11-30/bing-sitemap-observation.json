@@ -1,0 +1,43 @@
+{
+  "recordedAt": "2026-11-30T04:55:22.981711+00:00",
+  "status": "OBSERVED_READ_ONLY",
+  "surface": "Bing Webmaster Tools, filecompresser.com, existing Sitemaps view refreshed once",
+  "existingXmlSitemap": {
+    "url": "https://filecompresser.com/sitemap.xml",
+    "lastSubmittedDisplayed": "11/28/2026",
+    "lastCrawledDisplayed": "11/27/2026",
+    "status": "Success",
+    "discoveredUrls": 27
+  },
+  "aggregateDisplay": {
+    "knownSitemaps": 2,
+    "errors": 0,
+    "warnings": 0,
+    "totalUrlsDiscovered": 54
+  },
+  "limits": [
+    "Only one sitemap row is visible in the captured table. The aggregate 54 is not treated as 54 unique canonical pages.",
+    "The crawl date predates the saved resubmission date. No causal attribution or subsequent recrawl is inferred.",
+    "Discovered URLs are not indexed URLs. No ranking, traffic or inclusion gain is established."
+  ],
+  "newSubmissionsOrAccountChanges": 0,
+  "privateEvidence": {
+    ".qa-results/phase3/resume-20261130/bing/sitemaps-loaded.png": {
+      "sha256": "251d35962ee77c02262ff3fdfcbeff7118350e2fa0905123841691d7faba4ba2",
+      "bytes": 59944
+    },
+    ".qa-results/phase3/resume-20261130/bing/sitemaps-loaded.txt": {
+      "sha256": "d0c7ff87110befa766522f799300d9aa3298e29bac3fbdf936facffe96dea85c",
+      "bytes": 5552
+    },
+    ".qa-results/phase3/resume-20261130/bing/sitemaps.png": {
+      "sha256": "f7ae34d7ad91be6aad4e6bb9948142ec737441c825325168d51f703c42f6c529",
+      "bytes": 11033
+    },
+    ".qa-results/phase3/resume-20261130/bing/sitemaps.txt": {
+      "sha256": "0741f66fed1a98fd928857485d1d093ba3acdee753bd80e43be04ae43b835072",
+      "bytes": 3983
+    }
+  },
+  "earlierReceipt": "docs/evidence/2026-11-28/bing-sitemap-resubmission.json"
+}

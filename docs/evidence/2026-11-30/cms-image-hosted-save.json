@@ -1,0 +1,84 @@
+{
+  "recordedAt": "2026-11-30T05:26:41.250837+00:00",
+  "status": "PASS_NATIVE_SAVE_AND_EXACT_GIT_PERSISTENCE_REOPEN_BLOCKED",
+  "nativeSaveCalls": 1,
+  "sourceGuard": {
+    "status": "PASS_EXACT_ONE_CAPTION_SOURCE_CHANGE",
+    "sourceCommit": "e0ecdb63de2852c8d603dc4063b885af3f304e40",
+    "parent": "553ae61e319c01be8312116f6182f02e9a900a80",
+    "changedFiles": [
+      "content/posts/how-browser-compression-works.json"
+    ],
+    "onlySemanticChange": "featuredImage.caption addition",
+    "caption": "Selected tool files stay on your device; processing code loads when needed.",
+    "imagePath": "/uploads/pipeline.webp",
+    "datesUnchanged": true,
+    "noBlankSerializerAdditions": true,
+    "rawSourceSha256": "e11f3336e494d85d270e6302043f7494643a0cda169ca09fa45183effb0eed53"
+  },
+  "before": "Existing own-project image now has no invalid-path error.",
+  "afterCaptionEdit": "Save is enabled.",
+  "afterSave": "Document updated; No unsaved changes; Save disabled.",
+  "hostedReopen": "BLOCKED_BY_ERR_QUIC_PROTOCOL_ERROR_ON_RELOAD_AND_ONE_FRESH_CANONICAL_TAB",
+  "localCompiledReopen": "PASS_SEPARATE_DISPOSABLE_FIXTURE",
+  "testTextPublished": false,
+  "publicationStatus": "V_CLOUDFLARE_CI_IN_PROGRESS",
+  "evidence": {
+    ".qa-results/phase3/resume-20261130/v-native-save/after-save.png": {
+      "sha256": "a1b6a6424e28d5ee28db3e04893a7a770b0ff28d2630cd44916bafab82010995",
+      "bytes": 60442
+    },
+    ".qa-results/phase3/resume-20261130/v-native-save/after-save.txt": {
+      "sha256": "d0a0bd7880896f4ca5037949392c7e54d85a1c97cd3a284022a8d4a0d4c43130",
+      "bytes": 1676
+    },
+    ".qa-results/phase3/resume-20261130/v-native-save/before.png": {
+      "sha256": "d68cd028a8d237d3da46aca7546d1dfcf6cd4629780af50dee56d136fcbf6b1f",
+      "bytes": 53925
+    },
+    ".qa-results/phase3/resume-20261130/v-native-save/before.txt": {
+      "sha256": "3c540bbc0db92815a5f93ce00986baf8072e10bdc1b0e202701344ddc609a600",
+      "bytes": 1606
+    },
+    ".qa-results/phase3/resume-20261130/v-native-save/edited-before-save.png": {
+      "sha256": "84cf2800d5ce6063c9545660ae08d3fc87dd593c3c0d39719e0e6e3c24f598db",
+      "bytes": 53019
+    },
+    ".qa-results/phase3/resume-20261130/v-native-save/edited-before-save.txt": {
+      "sha256": "5c2cb794f948b50ef10c4fde4a5fd0f0abc1f86423d5aa2f0b0242a10e8bf755",
+      "bytes": 1718
+    },
+    ".qa-results/phase3/resume-20261130/v-native-save/expected-semantic-source.json": {
+      "sha256": "4dc94d11818001658ad1b88fae436be97b30250823730200f84589c9d235fadc",
+      "bytes": 4865
+    },
+    ".qa-results/phase3/resume-20261130/v-native-save/intent.json": {
+      "sha256": "ad173b65df6bfa8566dfb92c1f4bc2b38b3b5e2904fd7642b3f4a158ab5c26b9",
+      "bytes": 475
+    },
+    ".qa-results/phase3/resume-20261130/v-native-save/reopen-first-failure.json": {
+      "sha256": "675310495220b784061aa045f804e30d334a747340568a1aed717fae878871b3",
+      "bytes": 188
+    },
+    ".qa-results/phase3/resume-20261130/v-native-save/saved-clean.png": {
+      "sha256": "461e35f848886785b12ad0f7f73cfcca9c9245622c8c33f667bd795b53d48794",
+      "bytes": 57509
+    },
+    ".qa-results/phase3/resume-20261130/v-native-save/saved-clean.txt": {
+      "sha256": "7c01249a47ee415db2a4cd169b66f8b2d67d3cdad84e56cea9ce274355518d9f",
+      "bytes": 1777
+    },
+    ".qa-results/phase3/resume-20261130/v-native-save/source-after.json": {
+      "sha256": "e11f3336e494d85d270e6302043f7494643a0cda169ca09fa45183effb0eed53",
+      "bytes": 4855
+    },
+    ".qa-results/phase3/resume-20261130/v-native-save/source-before.json": {
+      "sha256": "30b15d4c15f343eb3cdcab2e534e749468cd7fb7693e0290e3623cc4992df391",
+      "bytes": 4762
+    },
+    ".qa-results/phase3/resume-20261130/v-native-save/source-guard.json": {
+      "sha256": "5e5344cf419e840df5d9ca7f32164210173f37d1f313b27b2fc34174032f9724",
+      "bytes": 597
+    }
+  }
+}

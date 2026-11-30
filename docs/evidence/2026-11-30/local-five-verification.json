@@ -1,0 +1,422 @@
+{
+  "reviewedAt": "2026-11-30T05:18:11.706675+00:00",
+  "status": "PASS_FIVE_LOCAL_SCENARIOS_ONLY_WITH_RETAINED_FAILURES",
+  "passed": true,
+  "actualExitCode": 0,
+  "scope": "CMS-image-candidate2 uncommitted four-file Tina/test patch at measurement time; authoritative308source map and compiledexport. Local release.json Tbase is not pureT/liveU identity. No live acceptance substituted.",
+  "base": "http://127.0.0.1:3391",
+  "buildId": "SwYh-RckOgqY9THZ6nG4Y",
+  "homeSha256": "a31a1e84d48e70d6f05bd819df3be6c9e63ba787ecd999cdf41777900d018295",
+  "sourceCountBefore": 308,
+  "sourceCountAfter": 308,
+  "sourceBeforeAfterEqual": true,
+  "compiledFileCountBefore": 386,
+  "compiledFileCountAfter": 386,
+  "compiledBeforeAfterEqual": true,
+  "processingAssetsBefore": 31,
+  "processingAssetsAfter": 31,
+  "processingAssetsExactT": true,
+  "processingAssetsBeforeAfterEqual": true,
+  "afterIdentityPassed": true,
+  "scenarios": [
+    {
+      "name": "S1 Exact final published PNG FAQ answer",
+      "passed": true
+    },
+    {
+      "name": "S2 PNG preset100KB produces a valid within-limit download",
+      "passed": true
+    },
+    {
+      "name": "S3 Mobile320 invalid fractional-byte draft is retained then recovers to a true100KB result",
+      "passed": true
+    },
+    {
+      "name": "S6 Specific WebM converter uses conversion labels and downloads realH264/AAC MP4",
+      "passed": true
+    },
+    {
+      "name": "S7 Strict390x844 Compare native gestures/200percent keyboard sync/focus return",
+      "passed": true
+    }
+  ],
+  "actualDownloads": [
+    {
+      "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/supplemental/png-100kb.png",
+      "bytes": 80966,
+      "sha256": "630c2b037936868bbc3dd74edd37bd95cca222d9bd7a13cb601bdd9d7fe70fc7",
+      "attribution": "New local supplemental",
+      "fullDecodePassed": true,
+      "format": "png_pipe",
+      "duration": null,
+      "streams": [
+        {
+          "codec_name": "png",
+          "codec_type": "video",
+          "width": 1440,
+          "height": 900,
+          "pix_fmt": "rgb24",
+          "sample_rate": null,
+          "channels": null,
+          "duration": null,
+          "nb_read_frames": "1"
+        }
+      ],
+      "decodedRgbaSha256": "0ea5d4de0eb32ac8961d07fd9b9218256141c0f98d304372d69de9ea8b31328f",
+      "decodedPixelsMatchSource": true
+    },
+    {
+      "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/supplemental/png-invalid-recovered.png",
+      "bytes": 80966,
+      "sha256": "630c2b037936868bbc3dd74edd37bd95cca222d9bd7a13cb601bdd9d7fe70fc7",
+      "attribution": "New local supplemental",
+      "fullDecodePassed": true,
+      "format": "png_pipe",
+      "duration": null,
+      "streams": [
+        {
+          "codec_name": "png",
+          "codec_type": "video",
+          "width": 1440,
+          "height": 900,
+          "pix_fmt": "rgb24",
+          "sample_rate": null,
+          "channels": null,
+          "duration": null,
+          "nb_read_frames": "1"
+        }
+      ],
+      "decodedRgbaSha256": "0ea5d4de0eb32ac8961d07fd9b9218256141c0f98d304372d69de9ea8b31328f",
+      "decodedPixelsMatchSource": true
+    },
+    {
+      "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/supplemental/converted.webm-to-mp4.mp4",
+      "bytes": 37369,
+      "sha256": "6dbdffe343bc736bca3e0f672188c471b9d3059449d4ad28f2162cb4481025be",
+      "attribution": "New local supplemental",
+      "fullDecodePassed": true,
+      "format": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "1.030000",
+      "streams": [
+        {
+          "codec_name": "h264",
+          "codec_type": "video",
+          "width": 320,
+          "height": 240,
+          "pix_fmt": "yuv420p",
+          "sample_rate": null,
+          "channels": null,
+          "duration": "1.000000",
+          "nb_read_frames": "10"
+        },
+        {
+          "codec_name": "aac",
+          "codec_type": "audio",
+          "width": null,
+          "height": null,
+          "pix_fmt": null,
+          "sample_rate": "48000",
+          "channels": 1,
+          "duration": "1.029000",
+          "nb_read_frames": "49"
+        }
+      ]
+    },
+    {
+      "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/compare-390/actual-output.png",
+      "bytes": 83020,
+      "sha256": "67181c1d03a5e42876abcf23d312ac169442bfb0c4af29261142a0d601143e7e",
+      "attribution": "New local Compare390",
+      "fullDecodePassed": true,
+      "format": "png_pipe",
+      "duration": null,
+      "streams": [
+        {
+          "codec_name": "png",
+          "codec_type": "video",
+          "width": 1440,
+          "height": 900,
+          "pix_fmt": "rgb24",
+          "sample_rate": null,
+          "channels": null,
+          "duration": null,
+          "nb_read_frames": "1"
+        }
+      ],
+      "decodedRgbaSha256": "0ea5d4de0eb32ac8961d07fd9b9218256141c0f98d304372d69de9ea8b31328f",
+      "decodedPixelsMatchSource": true
+    }
+  ],
+  "downloadCounts": {
+    "actual": 4,
+    "uniqueBytes": 3,
+    "duplicates": 1
+  },
+  "originalPngDecodedRgbaSha256": "0ea5d4de0eb32ac8961d07fd9b9218256141c0f98d304372d69de9ea8b31328f",
+  "targetDetails": [
+    {
+      "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/supplemental/png-100kb.png",
+      "wasOpen": false,
+      "openedVia": "conditional native Details summary click",
+      "nowOpen": true,
+      "targetText": "Within your limit. Maximum 100,000 bytes; result 80,966 bytes."
+    },
+    {
+      "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/supplemental/png-invalid-recovered.png",
+      "wasOpen": false,
+      "openedVia": "conditional native Details summary click",
+      "nowOpen": true,
+      "targetText": "Within your limit. Maximum 100,000 bytes; result 80,966 bytes."
+    }
+  ],
+  "actualWebmConversionLabels": [
+    "Starting\u2026",
+    "Loading the video engine\u2026",
+    "Inspecting video streams and dimensions\u2026",
+    "Converting WebM to MP4\u2026",
+    "Finishing\u2026",
+    "Done"
+  ],
+  "webmAudiblePcmAssertionPassed": true,
+  "comparison": {
+    "gestures": [
+      {
+        "name": "original",
+        "input": "native Chromium touchStart/move/end input",
+        "passed": true
+      },
+      {
+        "name": "output",
+        "input": "native Chromium touchStart/move/end input",
+        "passed": true
+      },
+      {
+        "name": "background",
+        "input": "native Chromium touchStart/move/end input",
+        "passed": true
+      },
+      {
+        "name": "dialog-background",
+        "input": "native Chromium touchStart/move/end input",
+        "passed": true
+      }
+    ],
+    "zoomKeyboard": true,
+    "zoomBoundary": true,
+    "focusRestored": true,
+    "scrollRestored": true,
+    "physicalDevices": "NOT_TESTED"
+  },
+  "visualReview": {
+    "files": [
+      {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/compare-390/background-after.png",
+        "bytes": 81793,
+        "sha256": "7134a5d7e8332f2f783ccf462551629dd6bf40465c474b646d5559a433bf96fb",
+        "visualReview": "VIEWED",
+        "disposition": "PASS within pictured local state; no physical-device or full-route claim."
+      },
+      {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/compare-390/background-before.png",
+        "bytes": 77563,
+        "sha256": "9de6eda5c833b9cfb702777a83c1bb04d3953b8494a2dbcdf969df299ea4ce15",
+        "visualReview": "VIEWED",
+        "disposition": "PASS within pictured local state; no physical-device or full-route claim."
+      },
+      {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/compare-390/dialog-background-after.png",
+        "bytes": 84347,
+        "sha256": "da52d6509a82b7372c5916d6b29689199d65845ed2cb2b2114e21482bb236552",
+        "visualReview": "VIEWED",
+        "disposition": "PASS within pictured local state; no physical-device or full-route claim."
+      },
+      {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/compare-390/dialog-background-before.png",
+        "bytes": 77563,
+        "sha256": "9de6eda5c833b9cfb702777a83c1bb04d3953b8494a2dbcdf969df299ea4ce15",
+        "visualReview": "VIEWED",
+        "disposition": "PASS within pictured local state; no physical-device or full-route claim."
+      },
+      {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/compare-390/original-after.png",
+        "bytes": 81078,
+        "sha256": "c3623a34d19845891ea43b13fe82f80295bbd04570623eccb3565964b50237ee",
+        "visualReview": "VIEWED",
+        "disposition": "PASS within pictured local state; no physical-device or full-route claim."
+      },
+      {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/compare-390/original-before.png",
+        "bytes": 77563,
+        "sha256": "9de6eda5c833b9cfb702777a83c1bb04d3953b8494a2dbcdf969df299ea4ce15",
+        "visualReview": "VIEWED",
+        "disposition": "PASS within pictured local state; no physical-device or full-route claim."
+      },
+      {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/compare-390/output-after.png",
+        "bytes": 77563,
+        "sha256": "9de6eda5c833b9cfb702777a83c1bb04d3953b8494a2dbcdf969df299ea4ce15",
+        "visualReview": "VIEWED",
+        "disposition": "PASS within pictured local state; no physical-device or full-route claim."
+      },
+      {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/compare-390/output-before.png",
+        "bytes": 81078,
+        "sha256": "c3623a34d19845891ea43b13fe82f80295bbd04570623eccb3565964b50237ee",
+        "visualReview": "VIEWED",
+        "disposition": "PASS within pictured local state; no physical-device or full-route claim."
+      },
+      {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/compare-390/zoom-boundary-after.png",
+        "bytes": 41417,
+        "sha256": "7c521109f5f2267a6f2a4b7e7bd7bbca817ab890ade90ae21fdbb93d5b91b6c3",
+        "visualReview": "VIEWED",
+        "disposition": "PASS within pictured local state; no physical-device or full-route claim."
+      },
+      {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/compare-390/zoom-keyboard-pan.png",
+        "bytes": 65088,
+        "sha256": "60a1d62fbb1aa5f6faf9c4656e23de4fa960137aa820b38c23c30eb05fbf6383",
+        "visualReview": "VIEWED",
+        "disposition": "PASS within pictured local state; no physical-device or full-route claim."
+      },
+      {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/supplemental/mobile-png-recovered-settings.png",
+        "bytes": 41665,
+        "sha256": "cd6c3f9ffcf88dd96a74aa5a2b5aed9bb3d4d087dbd5166a8bf25e00aa293f8b",
+        "visualReview": "VIEWED",
+        "disposition": "PASS within pictured local state; no physical-device or full-route claim."
+      },
+      {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/supplemental/png-100kb.png-visible-target-details.png",
+        "bytes": 51644,
+        "sha256": "77c0d9535b1d2b849013962b36db1da7bd28f319d5e66886cbde8768c0986908",
+        "visualReview": "VIEWED",
+        "disposition": "PASS within pictured local state; no physical-device or full-route claim."
+      },
+      {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/supplemental/png-final-faq-detail.png",
+        "bytes": 28342,
+        "sha256": "483df334f123598f43083700760fdc9d052e20c8a5e2ec59f1de1c21a22d17eb",
+        "visualReview": "VIEWED",
+        "disposition": "PASS within pictured local state; no physical-device or full-route claim."
+      },
+      {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/supplemental/png-final-faq.png",
+        "bytes": 74591,
+        "sha256": "5b8b88ac5a0f0a4e5042456a2d631d14bda0ee84c34b0c2832e84d80129b7017",
+        "visualReview": "VIEWED",
+        "disposition": "PASS within pictured local state; no physical-device or full-route claim."
+      },
+      {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/supplemental/png-invalid-recovered.png-visible-target-details.png",
+        "bytes": 41587,
+        "sha256": "43044ab1b5c1def4480efc97d4a712375c5522153476b2ae20f3fa4edb890baf",
+        "visualReview": "VIEWED",
+        "disposition": "PASS within pictured local state; no physical-device or full-route claim."
+      }
+    ],
+    "count": 15,
+    "uniqueBytes": 11,
+    "notes": [
+      "The 320px numeric input is focused and readable inside the bounded modal; Done and its footer remain visible.",
+      "PNG target details were opened through the native Details summary. The 100,000-byte limit, 80,966-byte result and preserved dimensions are readable in desktop and mobile captures.",
+      "The full-page FAQ capture displays the exact answer. Its detail image is byte-identical to the previously viewed settled-probe screenshot.",
+      "All 390px comparison gesture, keyboard-pan and boundary captures were viewed. Identical captures are counted as separate captured states, not as unique visuals."
+    ]
+  },
+  "retainedLocalFailures": [
+    {
+      "label": "local1wrongHTMLresponsewait",
+      "status": "FAIL_LOCAL",
+      "actualExitCode": 1,
+      "completion": {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-1/results/completion.json",
+        "bytes": 235601,
+        "sha256": "1ee5c9d9bd834d59b5a0dd48fecc4ee49445df1c2d44968ef8123174f3eb4df3"
+      },
+      "notRelabeledPassed": true
+    },
+    {
+      "label": "local2immediateFAQblank",
+      "status": "FAIL_LOCAL",
+      "actualExitCode": 1,
+      "completion": {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-2/results/completion.json",
+        "bytes": 235625,
+        "sha256": "f0f33a431d02e288f3a236c7297c813e4ce20f20706f487f8096c1c6edcaade7"
+      },
+      "notRelabeledPassed": true
+    },
+    {
+      "label": "local3collapsedTargetread",
+      "status": "FAIL_LOCAL",
+      "actualExitCode": 1,
+      "completion": {
+        "file": ".qa-results/phase3/resume-20261130/local-five-attempt-3/results/completion.json",
+        "bytes": 235824,
+        "sha256": "3f00691f05d9139938bf2d9f51ce6277cc69aec83fe37aa0323b87d7b2f902a9"
+      },
+      "notRelabeledPassed": true
+    }
+  ],
+  "faqProbe": {
+    "report": {
+      "file": ".qa-results/phase3/resume-20261130/faq-readiness-probe-1/report.json",
+      "bytes": 124984,
+      "sha256": "8b53e3d10ad91baba21e874e6100698b49ccc3c1f9ccf93f54dceb1b33797300"
+    },
+    "disposition": "Native transition and settled exact answer passed. The original immediate blank was not directly reproduced, so its cause remains unproven."
+  },
+  "retainedPublicFailure": {
+    "file": ".qa-results/phase3/live-final-smoke/resume-20261130-2/followup-adjudication.json",
+    "bytes": 4205,
+    "sha256": "706e02ab900293e56e5bd60b556be468f893d154b3d8ddd6dde96f92c09e3d59"
+  },
+  "publicFinalSmokeStillFailed": true,
+  "public2PlusLocal5NotClaimedAsPublic7": true,
+  "browserContexts": {
+    "supplementalClosedNormally": true,
+    "comparisonClosedNormally": true,
+    "errors": [],
+    "failedRequests": [],
+    "consoleMessages": [],
+    "ownedDriversStillAlive": []
+  },
+  "evidence": [
+    {
+      "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/completion.json",
+      "bytes": 246742,
+      "sha256": "861f825004c56c7094061ad87af45ea0711f72142e49e5a87dc6dd4cc5de226d"
+    },
+    {
+      "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/supplemental/report.json",
+      "bytes": 7320,
+      "sha256": "63a8ca314b0d2ee6b10c1a539c8399ed5320bea03da66fb520ef413983dc5255"
+    },
+    {
+      "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/results/compare-390/result.json",
+      "bytes": 11887,
+      "sha256": "46048ab1ece937fa0778daf0dcfec35cef9e474f1f3bc4efe464df9bdc8008bc"
+    },
+    {
+      "file": ".qa-results/phase3/resume-20261130/local-five-attempt-4/actual-exit.json",
+      "bytes": 78,
+      "sha256": "219eacdc67a7c660782c11517b3c10d55fca1d014183ddf791c05c3800a05114"
+    },
+    {
+      "file": ".qa-results/phase3/resume-20261130/local-five-prepared-v4/remaining-actions-review.json",
+      "bytes": 3238,
+      "sha256": "9bf3299cc9968433859299035742f011f754b2b860a2f66b291b7ad3e19d148e"
+    },
+    {
+      "file": ".qa-results/phase3/resume-20261130/local-five-prepared-v4/native-details-only.diff",
+      "bytes": 3374,
+      "sha256": "84b073c072e38be3456bf3e08968525b63fc4aadd04efbc540476ab2d0ef5457"
+    }
+  ],
+  "publicCopyProvenance": {
+    "source": ".qa-results/phase3/resume-20261130/local-five-attempt-4/local-five-verification.json",
+    "sourceSha256": "9439e92ddefe9bb60f287a01119f8305b4f565cc7556771bb0405c59279a6bb5",
+    "transformation": "Workstation repository prefixes removed from metadata paths where present; actual outcomes, source/output hashes and retained failures are unchanged."
+  }
+}

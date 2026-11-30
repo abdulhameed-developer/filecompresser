@@ -1,0 +1,61 @@
+{
+  "recordedAt": "2026-11-30T06:06:35.195360+00:00",
+  "status": "PASS_INDEPENDENT_PNG_SUPPLEMENT_BOTH_PROFILES",
+  "target": "https://filecompresser.com/png-compressor",
+  "reportUrl": "https://pagespeed.web.dev/analysis/https-filecompresser-com-png-compressor/xf61doe3m70t3ux6fke0g6?form_factor=mobile",
+  "displayedReportTime": "Nov30,2026,11:03:02AM GMT+5",
+  "analyzeActions": 1,
+  "release": "7d652a293eeae435f15bc35f4dc3e53d346320aa",
+  "identityBracketPassed": true,
+  "beforeSha256": "d5e5f8ca5bcb0347bbb98a8cfdfbe3a09c07a77349036db9ab9f8a4eb8c64bfb",
+  "afterSha256": "3533ce6e3a2cd410d5731e0ae132ec446bb39e7aaf8f80cb055623698dd708bf",
+  "views": {
+    "mobile": {
+      "scores": {
+        "Performance": 100,
+        "Accessibility": 100,
+        "Best Practices": 100,
+        "SEO": 100
+      },
+      "metricsMsExceptCls": {
+        "FCP": 902.0,
+        "LCP": 902.0,
+        "TBT": 0.0,
+        "CLS": 0.0,
+        "SI": 902.0,
+        "TTI": 902.0
+      },
+      "calculatorLink": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=902&LCP=902&TBT=0&CLS=0&SI=902&TTI=902&device=mobile&version=13.6.0",
+      "fieldData": "No Data",
+      "textSha256": "921362f9efdefe9081ffa68940e4d591bce3ce679ba95bbb4f7614b2b0849499",
+      "screenshotSha256": "7bbe085a723cc1ab8e2320f083c8807006cc9b0a9a717482191dbde03901ca99"
+    },
+    "desktop": {
+      "scores": {
+        "Performance": 100,
+        "Accessibility": 100,
+        "Best Practices": 100,
+        "SEO": 100
+      },
+      "metricsMsExceptCls": {
+        "FCP": 241.0,
+        "LCP": 461.0,
+        "TBT": 10.0,
+        "CLS": 0.0,
+        "SI": 278.0,
+        "TTI": 461.0
+      },
+      "calculatorLink": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=241&LCP=461&TBT=10&CLS=0&SI=278&TTI=461&device=desktop&version=13.6.0",
+      "fieldData": "No Data",
+      "textSha256": "6b6e512e9fa90f1d9ab645861171be4966d806c09c506891375272a5b88d8d6a",
+      "screenshotSha256": "9f8d29980bc637a23c461289ca54b103471865c83983124b057e7a3d03d27203"
+    }
+  },
+  "scope": "One Google-hosted independent supplement for missing local CLI desktop measurement. Both profiles automatically measured; valid CLI mobile96/failuredesktop remain unchanged, not replaced. No CLI rerun or source/security/protocol change.",
+  "limits": [
+    "Different measurement platform from local CLI; no interchangeable score deltas.",
+    "Ordinary W/home identity brackets; Google fetched-page hash is not exposed.",
+    "Synthetic lab only; No Data for field CWV."
+  ],
+  "unchangedOrdinaryHomeSha256": "e60b761c4ec91e98d434643d66a13b7b401156a63b6162734d2c1a551cb5fa75"
+}

@@ -1,0 +1,253 @@
+{
+  "recordedAtUtc": "2026-11-28T16:19:18.812158+00:00",
+  "kind": "FINAL_TINA_RELEASE_T_VERIFICATION_SNAPSHOT",
+  "sourceCommit": "cbfe1207ef390e03ff566037ad0eca0ef81c0af4",
+  "sourceParentCommit": "b63b0def8e9c701a2839ba51b1d8fd19c48f40c4",
+  "origin": "https://filecompresser.com",
+  "scope": "Actual normal Cloud/GitHub release and one native hosted Tina PNG FAQ Save, plus a faithful full local public-app preview. C1 processing measurements stay attributed to C1. The final seven-case smoke, new public performance audit and recovery finalization remain separately pending at this snapshot.",
+  "status": "T_PUBLISHED_SOURCE_CONTENT_AND_DELIVERY_VERIFIED_FINAL_GATES_PENDING",
+  "nativeTinaSave": {
+    "contentFile": "content/tools/png-compressor.json",
+    "field": "faq[3].a",
+    "saveClicksObserved": 1,
+    "savedStateObserved": true,
+    "reopenedPersistenceObserved": true,
+    "sourceReviewStatus": "MATCH_EXACT_ONE_ANSWER_CHANGE",
+    "question": "Can I reduce PNG to 100KB?",
+    "beforeAnswer": "You can use Target Size to attempt a maximum of 100 KB. Whether this is achievable depends on the image and selected processing options.",
+    "afterAnswer": "Choose a 100 KB maximum (100,000 bytes). Target mode may visibly reduce colors. A successful result stays at or below the limit. If the tested PNG settings cannot fit while preserving display dimensions, transparency and protected 16-bit samples, the attempt fails without a new output. Your original is retained.",
+    "optionalBlankAdditions": [],
+    "unintendedDifferences": [],
+    "branchQualification": "Project configuration and actual Git main commit; editor does not expose a selected branch label.",
+    "mainBranchBasis": "Project configuration and actual Git main commit; a visible selected editor branch was not observed.",
+    "beforeRawPngSha256": "b5241e863d8625dc6261f2c0fda46916c64dd19b215f78ee49cc488b53a40761",
+    "afterRawPngSha256": "36c300ee94ef8c63a0b6390ca67033835326ff68e0061f2970adbca927e5e3cc",
+    "intentSha256": "5aaf1016ae032851988f77384b761462d6071845c4614cdf879dd0aeaabe8960"
+  },
+  "sourceBinding": {
+    "acceptedInputCount": 306,
+    "unchangedSourceInputsFromC1AndO": 305,
+    "onlyChangedInput": "content/tools/png-compressor.json",
+    "onlySemanticChange": "Exactly the approved faq[3].a answer; question and every other JSON value unchanged.",
+    "sourcePinsStableBeforeAfterTDelivery": true,
+    "processingAssetCount": 31,
+    "processingAssetBytesIdenticalToC1": true,
+    "reassembledMediaCore": {
+      "bytes": 20752732,
+      "sha256": "584febef0d37a76379d5c2c53539250e78c250e2c5f2710493301ea55198d5ab"
+    }
+  },
+  "normalCloudflare": {
+    "deploymentId": "88da830a-18fa-4128-b8f1-b632be24ec6b",
+    "immutableOrigin": "https://88da830a.filecompresser.pages.dev",
+    "sourceCommit": "cbfe1207ef390e03ff566037ad0eca0ef81c0af4",
+    "buildStatus": "success",
+    "observedDuration": "3m 10s",
+    "mode": "Existing normal Cloud build; not the local Tina preview or downloaded subset deployed."
+  },
+  "githubCi": {
+    "runId": 46163286116,
+    "url": "https://github.com/abdulhameed-developer/filecompresser/actions/runs/46163286116",
+    "headSha": "cbfe1207ef390e03ff566037ad0eca0ef81c0af4",
+    "status": "completed",
+    "conclusion": "success",
+    "jobDurationSeconds": 217,
+    "observedDuration": "3m 37s",
+    "testFilesPassed": 68,
+    "testsPassed": 1296
+  },
+  "canonicalPublication": {
+    "expectedCommitBeforeAfter": "cbfe1207ef390e03ff566037ad0eca0ef81c0af4",
+    "passed": true,
+    "committedSourceRecords": 29,
+    "servedPublicPages": 28,
+    "sourceStable": true,
+    "allCommittedContentMatched": true,
+    "sitemapPassed": true,
+    "existingUnpublishedArticleStayed404": true,
+    "normalGetWaitObservedC1BeforeTArrived": true,
+    "finalExactTNormalGetObserved": true
+  },
+  "strictPublicDelivery": {
+    "passed": true,
+    "resources": 85,
+    "publicHtmlRoutes": 28,
+    "existingDraft404": true,
+    "primaryArtifact": "Actual custom-domain response bytes, with immutable-host bytes retained separately",
+    "eachHostRawBodyHashesPinned": true,
+    "nonHtmlPolicy": "Exact raw equality; all 31 processing assets match the accepted C1 release.",
+    "htmlPolicy": "Exact equality or only the unchanged legacy 33-byte footer-comment removal; Contact alone permits the exact source-bound additional support pair for 66 bytes total. Anchor/section/wrapper/count/order/source hashes and all remaining body/script bytes must remain unchanged. No general HTML, DOM, comment, whitespace or regex normalization."
+  },
+  "nativeHostedAudit": {
+    "evidence": "hosted-native-29-audit.json",
+    "sha256": "1403602a9bea3dc09920aaa8caf4dcb25d8424cf36d358e4a96be4a96c767e8c",
+    "sourceCommit": "f5a8cd7d80c0accf204d1b3cad3bebfce7695d08",
+    "recordCount": 29,
+    "viewCount": 551,
+    "allPlannedViewIdentitiesCaptured": true,
+    "allCapturedCleanAndSaveDisabled": true,
+    "machineMatched": 1236,
+    "machineNotObserved": 1,
+    "machineMismatches": 1,
+    "strictMachineParityComplete": false,
+    "qualifications": [
+      "featuredImage.src for how-browser-compression-works was not observed as a native visible control value; not inferred from code or thumbnail.",
+      "Support email was masked as <redacted> by serialized observation. A separate privacy-reviewed native visual match is documented, without rewriting the original machine mismatch.",
+      "Editor did not expose a visibly selected branch; configured main and actual Git commits are the separate branch evidence.",
+      "The 551-view audit belongs to C1; T changes exactly the one separately observed/saved/reopened FAQ answer. It is not a second fresh 551-view T audit."
+    ]
+  },
+  "localFullPublicPreview": {
+    "scope": "Local-only full static public app including RSC/navigation files; generated local Tina admin is NOT DEPLOYABLE and is not hosted-admin proof.",
+    "sourceCommit": "cbfe1207ef390e03ff566037ad0eca0ef81c0af4",
+    "buildCommands": [
+      {
+        "arguments": [
+          "npm",
+          "run",
+          "build:cms:local"
+        ],
+        "exitCode": 0
+      },
+      {
+        "arguments": [
+          "npm",
+          "run",
+          "typecheck"
+        ],
+        "exitCode": 0
+      },
+      {
+        "arguments": [
+          "npm",
+          "run",
+          "check:public"
+        ],
+        "exitCode": 0
+      },
+      {
+        "arguments": [
+          "npm",
+          "run",
+          "check:export"
+        ],
+        "exitCode": 0
+      },
+      {
+        "arguments": [
+          "node",
+          "scripts/package-site.mjs"
+        ],
+        "exitCode": 0
+      }
+    ],
+    "actualBuildTypePublicExportPackageChecksPassed": true,
+    "firstWrapperOverallStatus": "FAILED_QA_HANDOFF_RETAINED",
+    "firstFailure": "A QA path resolver treated the clean-URL RSC directory as a file instead of selecting the adjacent .html. The actual static build/server asset was valid.",
+    "correction": "Private QA file check only; same immutable export reused, no rebuild or app source change.",
+    "successfulHandoffStatus": "PASS",
+    "successfulHandoffProcessExitVerified": true,
+    "fullExportFiles": 386,
+    "fullExportMapSha256": "2e075c4bd4865eea5a535287b57c55075a46629c1b1ae5ded7006727049c73f6",
+    "buildId": "IfC5GMoJJG7nmFTEV5VQV",
+    "homepageSha256": "4fbfba1ac1701228349ba202a22d14afc91cfbd2ce03ee2e5035d16939c76acc",
+    "processingAssetsMatchC1": 31,
+    "sourceInputsStable": 306,
+    "httpPinsBeforeAfter": 47,
+    "rscFilesHttpChecked": 10,
+    "base": "http://127.0.0.1:3380",
+    "deployable": false
+  },
+  "c1ProcessingEvidenceNotRelabelled": {
+    "sourceCommit": "f5a8cd7d80c0accf204d1b3cad3bebfce7695d08",
+    "actualLiveChromiumCoreWorkflowCasesPassed": 79,
+    "actualCoreDownloadsIndependentlyChecked": 56,
+    "targetCoverageEvidence": "code-release-c1-target-coverage.json",
+    "targetCoverageSha256": "2522f11e1c1dfe9b3310dbc3986cfa4ec168346ae55cf1fdad28df59c04de472",
+    "actualTargetAttempts": 125,
+    "uniqueTargetCaseIdentitiesWithSuccessfulAssertions": 124,
+    "retainedOriginalTargetRun": "111/112 FAIL with five pre-processing connection resets and ten diagnostics; exact case and two original six-case supplements passed later.",
+    "uninterrupted124RunPassed": false,
+    "actualTargetDownloadsIndependentlyChecked": 102,
+    "noTinaOrLaterCommitTimingClaim": true
+  },
+  "buildWarningQualification": {
+    "sourceEslint": "Clean, no source ESLint warnings in this normal T build.",
+    "zeroAllWarningsClaim": false,
+    "recordedUpstreamMaintenanceWarnings": [
+      "whatwg-encoding@3.1.1 deprecation",
+      "prebuild-install@7.1.3 maintenance notice",
+      "eslint@9.39.5 maintenance notice",
+      "Next.js 16 React 18 support deprecation notice"
+    ],
+    "recordedTestSsrWarnings": [
+      "React test/server rendering reports fetchPriority handling",
+      "Server-render tests report useLayoutEffect does not run on the server"
+    ],
+    "disposition": "Retained in the original normal build/test logs; not hidden or represented as zero overall warnings. These are separate from actual production-browser diagnostic results. No dependency/runtime upgrade is claimed here.",
+    "cloudBuildLogSha256": "2c286f6279a2a9808db49926b55d43409733a763398b42823c19e672b1478db6"
+  },
+  "remainingAtSnapshot": {
+    "finalSevenCaseSmoke": {
+      "status": "RUNNING_NOT_CERTIFIED",
+      "passed": null,
+      "qualification": "Root-owned actual T smoke result will be published separately after normal completion."
+    },
+    "newFinalPublicPerformanceAudit": {
+      "status": "NOT_RUN_AT_THIS_SNAPSHOT",
+      "scores": null
+    },
+    "recoveryCheckpointFinalization": {
+      "status": "PENDING"
+    }
+  },
+  "rawEvidenceReferences": [
+    {
+      "file": ".qa-results/phase3/live-final/native-cloud-proof.json",
+      "sha256": "f7ce74887732a9d3a4565cf1c6806e53d96eab9099be72289ec8ab498d5d2af6",
+      "availability": "Private raw evidence retained locally; owner/account UI data is not copied into this public proof."
+    },
+    {
+      "file": ".qa-results/phase3/live-final/native-tina-proof.json",
+      "sha256": "add870e06330b39b52f6b9e8bf714bc909d09670ce0651326fb9e51dc42c2c99",
+      "availability": "Private raw evidence retained locally; owner/account UI data is not copied into this public proof."
+    },
+    {
+      "file": ".qa-results/phase3/live-final/ci-run.json",
+      "sha256": "01b9151e1204051fbf8c0a33c2a522cbdf62b5de39ee5d2350512377f3ffe8f4",
+      "availability": "Private raw evidence retained locally; owner/account UI data is not copied into this public proof."
+    },
+    {
+      "file": ".qa-results/phase3/live-final/publication-verification.json",
+      "sha256": "f5484a006de2ea251e99e68b716c44fe73cc8c6a99887136dc76049d1100cdd8",
+      "availability": "Private raw evidence retained locally; owner/account UI data is not copied into this public proof."
+    },
+    {
+      "file": ".qa-results/phase3/live-final/after-tina-delivery-attempt-1/delivery-proof.json",
+      "sha256": "dae6058c0d9c4ec16e3533cfd654564a6b3d5c96bf94dbbaa363a9b1ab2a3250",
+      "availability": "Private raw evidence retained locally; owner/account UI data is not copied into this public proof."
+    },
+    {
+      "file": ".qa-results/phase3/final-local-preview/after-tina-attempt-1/completion.json",
+      "sha256": "5f19dbe91b666648ab73bf5520642500d952e0f3ddc42c3b537d79a33f811b3e",
+      "availability": "Private raw evidence retained locally; owner/account UI data is not copied into this public proof."
+    },
+    {
+      "file": ".qa-results/phase3/final-local-preview/after-tina-handoff-attempt-2/completion.json",
+      "sha256": "4d33ff990e3c50c95aa30f8ec9f2b25bffdc5b612ac0c5e70b878effff4afc2d",
+      "availability": "Private raw evidence retained locally; owner/account UI data is not copied into this public proof."
+    }
+  ],
+  "sanitization": {
+    "noRawOwnerOrAccountState": true,
+    "noScreenshotsCopied": true,
+    "noAbsoluteHomeOrTemporaryFixturePaths": true,
+    "noTokensCredentialsOrPrivateHeadersCopied": true
+  },
+  "limitations": [
+    "This snapshot does not certify the running final smoke or performance results before their actual completion.",
+    "C1 test timings/results remain attributed to their actual source and cache conditions; they are not relabeled as T runs.",
+    "The qualified hosted audit is not a 100% native-field machine parity claim.",
+    "No physical-device, every-input/codec, unconditional network availability or perfect-security certification is implied."
+  ]
+}

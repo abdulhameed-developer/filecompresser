@@ -1,0 +1,61 @@
+{
+  "recordedAt": "2026-11-30T06:09:05.737430+00:00",
+  "status": "PASS_SCORED_INDEPENDENT_ARTICLE_SUPPLEMENT_BOTH_PROFILES",
+  "target": "https://filecompresser.com/blog/how-browser-compression-works",
+  "reportUrl": "https://pagespeed.web.dev/analysis/https-filecompresser-com-blog-how-browser-compression-works/1uffzjufmc2ua6bwrqyzwd?form_factor=mobile",
+  "displayedReportTime": "Nov30,2026,11:05:27AM GMT+5",
+  "analyzeActions": 1,
+  "release": "7d652a293eeae435f15bc35f4dc3e53d346320aa",
+  "identityBracketPassed": true,
+  "beforeSha256": "13c1478961140930cf8db87f461ef07e08df244a3e6f2be3442afcefb1da05c9",
+  "afterSha256": "60d80847a61596521b1cb72609a68ced70c6bb1739e0a0c77a122c7f186ada11",
+  "views": {
+    "mobile": {
+      "scores": {
+        "Performance": 99,
+        "Accessibility": 100,
+        "Best Practices": 100,
+        "SEO": 100
+      },
+      "metricsMsExceptCls": {
+        "FCP": 903.0,
+        "LCP": 2103.0,
+        "TBT": 10.0,
+        "CLS": 0.0,
+        "SI": 903.0,
+        "TTI": 2103.0
+      },
+      "calculatorLink": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=903&LCP=2103&TBT=10&CLS=0&SI=903&TTI=2103&device=mobile&version=13.6.0",
+      "fieldData": "No Data",
+      "textSha256": "40cfc47df4c2e3832a164bd7c3d565e05676f7bc1abb7c3c1909923740b7cc07",
+      "screenshotSha256": "7a48809a4eb9ae1e322cd81991b9dd6381cf725ccd20deea2dba4d6079b618b3"
+    },
+    "desktop": {
+      "scores": {
+        "Performance": 100,
+        "Accessibility": 100,
+        "Best Practices": 100,
+        "SEO": 100
+      },
+      "metricsMsExceptCls": {
+        "FCP": 241.0,
+        "LCP": 479.0,
+        "TBT": 0.0,
+        "CLS": 0.0,
+        "SI": 293.0,
+        "TTI": 479.0
+      },
+      "calculatorLink": "https://googlechrome.github.io/lighthouse/scorecalc/#FCP=241&LCP=479&TBT=0&CLS=0&SI=293&TTI=479&device=desktop&version=13.6.0",
+      "fieldData": "No Data",
+      "textSha256": "6410af1d860cd4508a9277fdefe735ba82910bd19e886631f112604aa83907ee",
+      "screenshotSha256": "f820d8e97b32e7724987464fa769362051e432bc54eac3ad60c63dbfa04aec06"
+    }
+  },
+  "scope": "One Google-hosted independent supplement for local CLI trace/mobile and interstitial/desktop measurement failures. Mobile99 retained without retake. No CLI failure or valid low score replaced. No source/security/protocol change.",
+  "limits": [
+    "Different platform from CLI; no interchangeable score deltas.",
+    "Ordinary W/home identity brackets; Google fetched-page hash is not exposed.",
+    "Synthetic lab only; No Data for field CWV."
+  ],
+  "unchangedOrdinaryHomeSha256": "e60b761c4ec91e98d434643d66a13b7b401156a63b6162734d2c1a551cb5fa75"
+}

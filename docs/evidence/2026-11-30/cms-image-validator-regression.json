@@ -1,0 +1,76 @@
+{
+  "kind": "HOSTED_TINA_IMAGE_REPRESENTATION_REGRESSION_FIX",
+  "scope": "Actual schema mounted validator/beforeSubmit reproduction and source-focused tests only; native compiled fixture and later build/live checks are separate.",
+  "cause": "Hosted repo media is projected to the same Tina project CDN URL in editor form state; the previous CMS callback passed that state directly to the strict local-only public reader validator, blocking unrelated edits. The installed resolver maps repo media to CDN on read and back to mediaRoot on write.",
+  "changedFiles": {
+    "tina/media-paths.mjs": "392c81746dfc494fbc240315643626484c38b19bd0bad6e6d276f802063cff7b",
+    "tina/collections.mjs": "7aa3751fbb62dbe13bb884146fd4066a211499b7a060b1bea94c6f9763129878",
+    "tina/editorial-policy.mjs": "232bc41c63d5bc1891a7e891bb66eba6dadad856018a9f19e4a6bff3f6924e1f",
+    "tests/cms-cloud-images.test.ts": "8f5e361970a54c16d628946b12ed83765e1bbe4935db48da9ff8764d06cdf866"
+  },
+  "strictReaderUnchangedFromHead": {
+    "lib/editorial-constraints.mjs": true,
+    "lib/editorial-constraints.d.mts": true,
+    "lib/content.ts": true
+  },
+  "red": {
+    "file": "red.log",
+    "exitCode": 1,
+    "failed": 2,
+    "passed": 22,
+    "proof": "Legitimate same-project CDN value fails actual mounted validator and actual beforeSubmit;22 local/unsafe boundaries already pass."
+  },
+  "green": {
+    "file": "green-final.log",
+    "exitCode": 0,
+    "testFilesPassed": 5,
+    "testsPassed": 283,
+    "newCloudImageTests": 34
+  },
+  "targetedEslint": {
+    "file": "lint.log",
+    "exitCode": 0,
+    "warnings": 0
+  },
+  "safety": "Only the exact HTTPS assets.tina.io origin plus configured public project client ID can become a repo path. Strict image syntax/extension remains required. No arbitrary remote host/project or raw query allowed. Known schema image fields alone normalize through supported beforeSubmit after validation. Local values and form objects are not mutated; public reader still rejects CDN URLs.",
+  "primaryReferences": [
+    {
+      "url": "https://tina.io/docs/reference/types/image",
+      "support": "Image fields store URL/path values and support custom formatting."
+    },
+    {
+      "url": "https://tina.io/docs/reference/media/repo-based",
+      "support": "Repo media uses configured mediaRoot and cloud-synced assets; editorial workflow can project staged branch URLs."
+    },
+    {
+      "url": "https://tina.io/docs/extending-tina/before-submit",
+      "support": "Supported hook may validate/modify submitted values before backend submission."
+    }
+  ],
+  "installedPrimarySource": {
+    "package": "@tinacms/graphql",
+    "functionNames": [
+      "resolveMediaCloudToRelative",
+      "resolveMediaRelativeToCloud",
+      "stripStagingPrefix"
+    ],
+    "file": "node_modules/@tinacms/graphql/dist/index.js",
+    "lines": [
+      4962,
+      5032
+    ],
+    "fileSha256": "7c9a40bf913e3e0c5e00073ed9b25366b92ca0d9d2e430c352f83e4b1618f19f",
+    "excerpt": "installed-graphql-media-contract.txt",
+    "excerptSha256": "d69d8769bce1ebf23147f6ed0341c05d364d992c098c25e04aa0e48e07e3c594"
+  },
+  "noContentEdits": true,
+  "noDependencyEdits": true,
+  "noLiveSave": true,
+  "nativeFixtureStatus": "NOT_RUN_BY_THIS_AGENT",
+  "buildStatus": "PARENT_AGENT_OWNED",
+  "publicCopyProvenance": {
+    "source": ".qa-results/phase3/resume-20261130/cms-image-fix/source-proof.json",
+    "sourceSha256": "f409c7069501b9a1921dbdc5b0cc7a3068c037d9ff201a30fc1fdd1d6ed7d743",
+    "transformation": "Workstation repository prefixes removed from metadata paths where present; actual outcomes, source/output hashes and retained failures are unchanged."
+  }
+}
