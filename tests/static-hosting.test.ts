@@ -50,6 +50,23 @@ describe('static media engine loading', () => {
     expect(headers).toContain('Cross-Origin-Opener-Policy: same-origin-allow-popups')
     expect(headers).toContain('X-Robots-Tag: noindex, nofollow')
   })
+  it('allows uploads only to this Tina project path in the two admin connect policies', async () => {
+    const headers = await readFile('public/_headers', 'utf8')
+    const uploadPrefix = 'https://s3.us-east-1.amazonaws.com/assets.tina.io/originals/e80a2716-65ae-4124-a250-85a481310f9a/'
+    const blocks = headers.trim().split(/\n\s*\n/)
+    const uploadBlocks = blocks.filter(block => block.includes('s3.us-east-1.amazonaws.com'))
+    expect(uploadBlocks.map(block => block.split('\n')[0])).toEqual(['/admin', '/admin/*'])
+    for (const block of uploadBlocks) {
+      const policy = block.split('\n').find(line => line.trim().startsWith('Content-Security-Policy:'))!
+      const directives = policy.split(';').map(value => value.trim())
+      const connect = directives.find(value => value.startsWith('connect-src '))!
+      const storageSources = connect.split(/\s+/).filter(value => value.includes('amazonaws.com/assets.tina.io') || value.includes('s3.'))
+      expect(storageSources).toEqual([uploadPrefix])
+      expect(directives.filter(value => value.includes(uploadPrefix))).toEqual([connect])
+      expect(policy).not.toContain('https://*.amazonaws.com')
+      expect(block).toContain('X-Robots-Tag: noindex, nofollow')
+    }
+  })
 })
 
 describe('exported-site preview', () => {

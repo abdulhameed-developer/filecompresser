@@ -2,6 +2,8 @@
 import * as React from 'react'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
+import { readFileSync, readdirSync } from 'node:fs'
+import path from 'node:path'
 import * as Tina from 'tinacms'
 import { addNamespaceToSchema, TinaSchema } from '@tinacms/schema-tools'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -39,13 +41,19 @@ class Boundary extends React.Component<{ children: React.ReactNode }, { error?: 
   static getDerivedStateFromError(error: Error) { return { error } }
   render() { return this.state.error ? <p role="alert">{this.state.error.message}</p> : this.props.children }
 }
-async function view(prefilled = false) {
+async function view(prefilled = false, allowSave = false) {
   const errors = vi.spyOn(console, 'error'), warnings = vi.spyOn(console, 'warn')
   const schema = new TinaSchema(addNamespaceToSchema({ collections }) as ConstructorParameters<typeof TinaSchema>[0])
   const collection = schema.getCollection('post')
   const cms = new Tina.TinaCMS({ enabled: true, sidebar: false, isLocalClient: true })
-  const request = vi.fn(() => { throw new Error('This create-binding fixture must not write or request content.') })
-  cms.registerApi('tina', { schema, request, isLocalMode: true, usingProtectedBranch: () => false, getAnnouncements: async () => [] })
+  const request = vi.fn(async (query: string, _options?: { variables: Record<string, unknown> }) => {
+    if (!allowSave) throw new Error('This create-binding fixture must not write or request content.')
+    if (query.includes('mutation')) return { createDocument: {} }
+    const name = query.match(/(\w+)Connection\(/)?.[1]
+    const definition = collections.find(item => item.name === name)!
+    return { [`${name}Connection`]: { pageInfo: { hasNextPage: false, endCursor: '' }, edges: readdirSync(definition.path).filter(file => file.endsWith('.json')).map(file => ({ node: { _sys: { path: `${definition.path}/${file}`, relativePath: file }, _values: JSON.parse(readFileSync(path.join(definition.path, file), 'utf8')) } })) } }
+  })
+  cms.registerApi('tina', { schema, request, isLocalMode: true, getBranch: () => 'content-review', branchExists: async () => true, usingProtectedBranch: () => false, authProvider: { isAuthenticated: async () => true }, getAnnouncements: async () => [] })
   cms.fields.add(accessibleListPlugin(Tina.ListFieldPlugin))
   function Form() {
     const live = Tina.useCMS()
@@ -64,6 +72,19 @@ async function edit(name: string, value: string) {
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, value)
     input.dispatchEvent(new Event('input', { bubbles: true }))
   })
+}
+async function typeFilename(value: string) {
+  await edit('filename', '')
+  for (const character of value) {
+    await act(async () => {
+      const input = field('filename')
+      input.focus()
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: character, bubbles: true }))
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, input.value + character)
+      input.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText', data: character }))
+      input.dispatchEvent(new KeyboardEvent('keyup', { key: character, bubbles: true }))
+    })
+  }
 }
 function assertNoCrash() {
   expect(host.textContent).not.toContain('Unable to find collection')
@@ -96,6 +117,28 @@ describe('installed Tina native new-post filename lifecycle', () => {
     await edit('title', ''); assertNoCrash(); expect(field('filename').value).toBe('')
     await edit('title', 'A useful NEW guide'); assertNoCrash(); expect(field('filename').value).toBe('a-useful-new-guide'); expect(save().disabled).toBe(false)
     expect(request).not.toHaveBeenCalled(); expect(errors).not.toHaveBeenCalled(); expect(warnings).not.toHaveBeenCalled()
+  })
+  it.each([['owned-hyphen-keyboard-guide', 'owned-hyphen-keyboard-guide'], ['Owned Space Keyboard Guide', 'owned-space-keyboard-guide']])('keeps separators during real per-character filename edits and submits the canonical path: %s', async (typed, expected) => {
+    const { request, errors, warnings } = await view(true, true)
+    await typeFilename(typed)
+    assertNoCrash(); expect(field('filename').value).toBe(expected)
+    await edit('title', 'A changed title after manual typing')
+    expect(field('filename').value).toBe(expected)
+    await act(async () => { save().click(); await new Promise(resolve => setTimeout(resolve, 30)) })
+    const mutations = request.mock.calls.filter(([query]) => query.includes('mutation'))
+    expect(mutations).toHaveLength(1)
+    expect(mutations[0][1]?.variables).toMatchObject({ collection: 'post', relativePath: `/${expected}.json` })
+    expect(errors).not.toHaveBeenCalled(); expect(warnings).not.toHaveBeenCalled()
+  })
+  it('preserves one trailing separator while editing but keeps the existing preflight Save refusal', async () => {
+    const { cms, schema, request } = await view(true, true)
+    await typeFilename('owned ')
+    expect(field('filename').value).toBe('owned-')
+    const form = cms.state.forms.find(item => item.tinaForm.crudType === 'create')!.tinaForm
+    expect(form.path).toBe('content/posts/owned-.json')
+    const collection = schema.getCollection('post')
+    await expect(collection.ui!.beforeSubmit!({ cms, form, values: form.values })).rejects.toThrow(/filename/)
+    expect(request.mock.calls.filter(([query]) => query.includes('mutation'))).toHaveLength(0)
   })
   it('repairs a manually cleared filename and preserves it when the title later changes', async () => {
     const { request, errors, warnings } = await view(true)
