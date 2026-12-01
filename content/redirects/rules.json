@@ -1,8 +1,3 @@
 {
-  "rules": [
-    {
-      "from": "/phase4-hosted-native-redirect-20261130",
-      "to": "/privacy"
-    }
-  ]
+  "rules": []
 }
