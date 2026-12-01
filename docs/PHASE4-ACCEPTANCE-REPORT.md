@@ -1,8 +1,52 @@
 # Phase 4 acceptance and release record
 
-30 November 2026. **IN PROGRESS — the Phase 4 code release is verified live; follow-up fixes and final hosted operations are in progress.** This record separates implemented safeguards, local tests, authenticated service observations and publication receipts. Historical processing, visual and performance results retain the environments and dates in the [Phase 3 handover](PHASE3-FINAL-HANDOVER.md).
+1 December 2026. **VERIFIED RELEASE — final code, native CMS operations, clean publication and one-URL notification are proven within the scope below.** This record separates implementation, local tests, native hosted operations and publication receipts. Historical processing, visual and performance evidence keeps its original environment and date.
 
-## Latest verified checkpoint — 30 November 2026
+## Final verified release — 1 December 2026
+
+**PASS within the recorded scope.** Public main and cleaned review branch are `329f13e81c2574e17b5cb2ea6452e5f14f822a4b`, exact candidate `fdc6616b66fa3fdf46ae8bbf5ccb2d4af5322c15` tree `b2d2b6014c00c922b3efb12cfda1d0fd6556cf4b`. [PR 7](https://github.com/abdulhameed-developer/filecompresser/pull/7), [main CI 46601462438](https://github.com/abdulhameed-developer/filecompresser/actions/runs/46601462438), production Cloudflare `43d2462c-afff-42b1-bc97-f303e9b3a3e9` (3m20s) and publication artifact `15464491200` form the final trace. All source/build/export/publication steps pass, with **1,629 tests / 86 files**, stable 707 production inputs/schema lock and exact 28-view/27-canonical public parity. The existing sole-owner merge exception is disclosed: zero independent human approvals; branch protections were not changed.
+
+| Area | Verified result | Scope or limit |
+| --- | --- | --- |
+| Native editing | PASS: owned new draft, all 12 blocks, list edits/reorder/remove, links/HTML, real upload/alt/caption, six collections' Save → Git → reload/reopen | Original content and PNG draft preserved; not every theoretical input combination tested |
+| Failure/recovery | PASS: SEO length/newline, invalid dates, unsafe HTML/numbered link, missing featured alt, incomplete FAQ and unpublished redirect are refused and repaired/reset | Some errors occur before Submit rather than inline disabling |
+| Main safety | PASS: genuine main Save refused before write; independent Git unchanged; Reset restores clean form | Use review branch and approval; Save alone does not publish |
+| Owned rendered preview | PASS: 73aa1e2a/source6c0163 owner exact marker, draft200/noindex, 12 blocks, real uploaded image, FAQ7 visible/schema agreement, redirect301/privacy200; six anonymous Access302 | Initial failed captures/transport attempts retained; selected visual views, separate prior full PNG36-frame review |
+| Final protected candidate | PASS: 66333641/sourcefdc exact owner marker, sourceMatchesCommit true, drafts[], noindex; six anonymous Access302 | Cleaned review rebuild `bce95494-543b-4766-8709-c204c2b20bbf` separately succeeds on exact329f |
+| Content cleanup | PASS: main==review329f, 29 original captures/PNG hash retained; native six original posts, six original FAQs, empty redirects and media library only pipeline.webp | No permanent history/CDN-store purge claim |
+| Public cleanup | PASS: owned draft/asset/redirect and original PNG draft routes404; genuine compress description138 | The existing PNG stays unpublished |
+| Future content changes | PASS: actual added/published/archive fixtures; fixed counts, figure uniqueness, body order/count, label lengths and date/card position assumptions removed from tests | Shared input/resource/link/publication validators retained; final baseline1629/86; earlier two full actual-content variants1626/86 each |
+| Prose layout | PASS: shared h3/ol/HTML reading-column repair, actual local build and phone/desktop visual review; all nine requested widths align without overflow | Two rendered files byte-match final candidate; no new dependency |
+| Local preview | PASS: final local CMS/static build, 30 generated public HTML, 28-view crawl/27 canonicals, public/export gates and708 local pins stable; compress console0 warnings/errors | Extra local source is the handover document; localhost/noindex/local CMS artifact must not be deployed |
+| Security | Production audit0, critical0; exact cross-spawn7.1.0 package update; project-scoped admin storage prefix | Raw development8 high/10 moderate/2 low and verified Zod backport/deprecations remain documented, not zero warnings |
+| IndexNow | PASS: real zero-request seed, then [automatic46602072862](https://github.com/abdulhameed-developer/filecompresser/actions/runs/46602072862), exactly1 changed URL/compress,0 retries, HTTP202 | Key validation pending; receipt is not indexing proof. Prepared15463479345/final15463349929/evidence15464995117 retained |
+| Google/Bing | Earlier Google27 canonical inspections and four intended exclusions retained; fresh Bing indexed filter still No data available | Not a new Google27 reread or numeric global Bing-index count; provider recrawl/indexing remains external |
+| Ads/privacy | Ads and RUM remain disabled | Owner requested checklist only; no signup, legal/payment acceptance, publisher ID or ads.txt placeholder |
+
+### Route inventory and visual scope
+
+All 27 canonical content routes are individually covered by the retained site audit and final source/export/publication inventory:
+
+- Home: `/`.
+- Tools: `/compress`, `/image-compressor`, `/jpg-compressor`, `/jpeg-compressor`, `/png-compressor`, `/webp-compressor`, `/gif-compressor`, `/video-compressor`, `/webm-to-mp4`, `/mp3-compressor`, `/wav-compressor`, `/pdf-compressor`, `/zip-compressor`, `/archive-compressor`.
+- Information: `/blog`, `/about`, `/contact`, `/privacy`, `/terms`, `/disclaimer`, `/sitemap`.
+- Published articles: `/blog/how-browser-compression-works`, `/blog/choosing-a-compression-mode`, `/blog/compressing-files-for-the-web`, `/blog/honest-file-size-reporting`, `/blog/what-privacy-claim-really-means`.
+
+The `/wav-to-mp3` alias,404 state and framework not-found output are checked separately. CMS `/admin/`, robots, XML sitemap, release marker, notices and public IndexNow key retain their distinct non-content roles. C2's90 route views/29 distinct human-facing routes, C3's42 metadata views/seven blog views, prior29 axe scans and separate51-pair contrast assessment keep their source/date and incompletes. The final prose repair has fresh nine-width geometry and phone/desktop images; this is not a new every-route × nine-width × every-state matrix. Historical79 tool workflows/57 verified downloads and source/asset bindings remain dated evidence; no new complete Dec1 production processing or physical cross-browser run is claimed.
+
+### Performance and before/after evidence
+
+Fresh final329f article [mobile report](https://pagespeed.web.dev/analysis/https-filecompresser-com-blog-how-browser-compression-works/oxx0g5l7smqka3bgevyjkd?form_factor=mobile): **99 performance,100 accessibility,100 best practices,100 SEO**; FCP0.9s,LCP2.1s,TBT40ms,CLS0,SpeedIndex1.2s. [Desktop](https://pagespeed.web.dev/analysis/https-filecompresser-com-blog-how-browser-compression-works/oxx0g5l7smqka3bgevyjkd?form_factor=desktop): all100; FCP0.2s,LCP0.4s,TBT0ms,CLS0,SpeedIndex0.5s. Source is bracketed by the successful publication and after-report release200/329f. Both show field No Data. No better-score rerun was selected. Earlier Dec1 home/PNG all100 on both profiles remain bound to M before the final prose CSS; the earlier homepage4a BEFORE also scored100, so no invented score gain is claimed.
+
+Private evidence base: `.qa-results/phase4/finish-20261201/`. Actual desktop BEFORE: `owned-preview-desktop-formatting.png`; AFTER: `prose-after-desktop.png`; phone AFTER: `prose-after-phone.png`. Additional native editor/media, FAQ expanded, actual article and final PSI images are indexed beside their AX/HTTP receipts. `review-and-prose-closure.json`, `final-prose-source-binding.json`, `final-psi-summary.json`, `native-closure-summary.json` and `final-local-source-pins.json` identify their exact scope. Early full-page/keyboard batch captures remain failed/incomplete, not polished evidence.
+
+### Recovery, handover and remaining limits
+
+[Operational handover](PHASE4-NEXT-SESSION.md) records the final recovery directory, documentation checkpoint and running clean [local preview](http://127.0.0.1:3405). The temporary fixture server3404 was stopped by verified PID/cwd; the user's3000 service was not stopped. The first local preview build began before source synchronization, was stopped and excluded; the second correct-source CMS/static build and source-stability checks pass. Symlink/copy setup failures and earlier failed CI/CF/test assumptions are retained.
+
+External/vendor limits remain: Bing crawl/index decisions and IndexNow key validation; AdSense owner/account/legal/provider stages; field CWV No Data; default vendor OS-picker selection not observed despite real custom chooser success; vendor Media Manager Escape/offscreen sidebar focus limitations; intermittent built-in-browser QUIC failures recovered through normal navigation, without weakening security; no fresh physical-device/WCAG or universal perfect-score certification. Native current-branch media cleanup is proven; immutable history or CDN copies are not claimed physically erased. No further application release is required for the final documentation/recovery checkpoint. All earlier pending labels below are historical and superseded by this final section.
+
+## Historical checkpoint — 30 November 2026
 
 **18:00 office-hours stop requested.** The final combined local code is `e8c53e0dc06b42e08da68fafdfacfe74e3239dfb`, 707 files / nine approved changed paths. All 11 local gates PASS at 17:55:55 Pakistan time, including **1,620 tests / 86 files**, CMS/static build, export/packaging, final types, unchanged 707 source pins and unchanged schema lock; 387 exported files are recorded. This includes the real native New File/filename fix and the unsuppressed React 18 image-mock correction. This later code is **not pushed or deployed**. Draft PR 5 remains on earlier e9, with its independently successful CI and protected Cloudflare f40 proof; its checks do not cover e8. The remaining hosted operations and controlled IndexNow actions are preserved in [next-session instructions](PHASE4-NEXT-SESSION.md) for 1 December at 10:00. Ads and analytics remain disabled.
 

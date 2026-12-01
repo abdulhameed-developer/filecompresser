@@ -1,8 +1,24 @@
 # FileCompresser product overhaul — engineering progress
 
-## Phase 4 — CMS, indexing and monetization operations (30 November 2026)
+## Phase 4 — CMS, indexing and monetization operations (1 December 2026)
 
-### Current release checkpoint — public code verified; final editor fixes in validation
+### Verified release and handover — 1 December 2026
+
+**Published and verified:** `329f13e81c2574e17b5cb2ea6452e5f14f822a4b`, exact tested tree `b2d2b6014c00c922b3efb12cfda1d0fd6556cf4b`, through [PR 7](https://github.com/abdulhameed-developer/filecompresser/pull/7). [Main CI 46601462438](https://github.com/abdulhameed-developer/filecompresser/actions/runs/46601462438) and production Cloudflare `43d2462c-afff-42b1-bc97-f303e9b3a3e9` succeed. Artifact `15464491200` verifies **28 served views / 27 canonical URLs** against that exact source. All **1,629 tests / 86 files**, lint, types, dependency dispositions, CMS/static build, export, packaging and publication gates pass. All 707 production source pins and the schema lock match the tested candidate.
+
+The hosted CMS now passes real creation, all 12 body types, lists/links/safe HTML, image upload/alt/caption, all six collections' Save → Git → reload/reopen, invalid feedback/repair and main-write refusal. Native per-character filenames and absent optional lists are repaired. Admin upload permits only the required Tina project storage prefix. The newly disclosed cross-spawn critical advisory is fixed; production audit is zero, while documented development advisories/deprecations remain qualified. Ordinary added/published/archived, HTML-only and short valid content no longer fails hidden fixed-count/style assumptions in deployment tests. Published/archive full suites separately pass 1,626/86 on their recorded earlier fixture source; the final exact candidate passes 1,629/86.
+
+Actual protected owner rendering proves the owned article's 12 blocks, image, seven visible/schema-matching FAQs and a real 301 redirect. Its draft is noindex and all six anonymous Access checks pass. The final clean candidate's owner marker exactly matches source with no selected drafts. The only public content change is the genuine 138-character `/compress` description, preserving its native b337 Save history. `main` and `content-review` now share the same final commit/tree; all 29 captured original records and the unpublished PNG hash are preserved. Native Tool/Posts/Redirects/media readbacks are clean; only the original `pipeline.webp` appears in the current-branch library. Owned post, asset, redirect and original unpublished PNG route all return public 404. Historical Git/CDN copies are not claimed permanently purged.
+
+The rendered acceptance article exposed unequal reading-column alignment for h3, numbered lists and HTML. A shared two-file repair is built and visually checked on phone/desktop. All nine requested widths from 320 to 1920 have matching text-column alignment without overflow. Final application files match those locally reviewed bytes. The clean local CMS/static build, 28-route export crawl and 708 doc-inclusive local source pins pass; [local preview](http://127.0.0.1:3405) is running. The temporary fixture server on 3404 was stopped; the user's 3000 service was untouched.
+
+Controlled IndexNow run [46602072862](https://github.com/abdulhameed-developer/filecompresser/actions/runs/46602072862) submits **only `/compress`, once, zero retries** after durable checkpoint `15463479345`. HTTP **202 means receipt with key validation pending, not indexing**. Final ledger `15463349929` advances to the actual final main; evidence `15464995117` is retained. The earlier real seed sends zero requests. Repository activation is true, with no production override.
+
+Fresh final-source article PageSpeed is **99/100/100/100 mobile**, **100/100/100/100 desktop**, with field No Data. Earlier home/PNG all-100 results remain explicitly bound to M before the last prose CSS. Bing's refreshed Indexed URLs filter still says No data available; the earlier 27 inspections/five Live tests keep their own scope. Ads and automatic analytics stay disabled by owner choice.
+
+[Final acceptance and evidence](docs/PHASE4-ACCEPTANCE-REPORT.md) lists complete route coverage, before/after images, source identities, retained failures, recovery and remaining limitations. This is a verified release, not a claim of universal perfection, new physical-device certification or a fresh all-tool production rerun. Earlier milestones below retain their dates and are superseded here.
+
+### Earlier 30 November release checkpoint
 
 The larger Phase 4 code is now live as `aab353063b2e177c59b4fc192e7f58cf95c14507`, merged through [PR 4](https://github.com/abdulhameed-developer/filecompresser/pull/4). [Main CI 46412659436](https://github.com/abdulhameed-developer/filecompresser/actions/runs/46412659436) succeeds, including exact custom-domain verification of 28 served views / 27 canonical URLs, sitemap/indexability and draft exclusion. Cloudflare production `237db350-26a9-4ca6-bc29-eb2ffa274e45` succeeds in 3m 33s. All 705 committed files match tested candidate `329ef8b`; the existing sole-owner admin exception is explicit, with no independent approving-review claim or protection weakening. Checkpoint `checkpoint/2026-11-30-phase4-code-aab3530` preserves this release.
 
