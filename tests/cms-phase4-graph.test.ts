@@ -61,7 +61,7 @@ describe('fresh branch-aware CMS publication preflight', () => {
   it('rejects a duplicate create and malformed filenames without trusting the placeholder form ID', async () => {
     const env = environment()
     await expect(checkCmsSubmission({ cms: env.cms, form: { ...form, path: 'content/posts/how-browser-compression-works.json' }, collection: schema, values })).rejects.toThrow(/already exists/)
-    for (const filename of ['Bad_Name', 'nested/guide', 'bad--name']) await expect(checkCmsSubmission({ cms: env.cms, form: { ...form, path: `content/posts/${filename}.json` }, collection: schema, values })).rejects.toThrow(/filename|address|hyphens/)
+    for (const filename of ['', '.hidden', 'Bad_Name', 'nested/guide', 'bad--name']) await expect(checkCmsSubmission({ cms: env.cms, form: { ...form, path: `content/posts/${filename}.json` }, collection: schema, values })).rejects.toThrow(/filename|address|hyphens/)
   })
   it('checks inbound references against the pending archive state', async () => {
     const env = environment(), original = initial.find(record => record.path === 'content/posts/how-browser-compression-works.json')!

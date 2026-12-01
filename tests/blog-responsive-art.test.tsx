@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { createElement } from 'react'
+import { createElement, type ImgHTMLAttributes } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import BlogImage from '@/components/BlogImage'
 import { stockBlogFigure } from '@/lib/stock-blog-art'
@@ -14,7 +14,11 @@ import { checkStockBlogArt } from '@/scripts/check-stock-blog-art.mjs'
 const editorial = vi.hoisted(() => ({ post: undefined as BlogPost | undefined }))
 vi.mock('server-only', () => ({}))
 // This test checks authored markup, not Next's separately verified image loader.
-vi.mock('next/image', () => ({ default: 'img' }))
+// Match Next Image's lowercase DOM attribute for the locked React 18 runtime.
+vi.mock('next/image', () => ({
+  default: ({ fetchPriority, ...props }: ImgHTMLAttributes<HTMLImageElement>) =>
+    createElement('img', { ...props, ...{ fetchpriority: fetchPriority } }),
+}))
 vi.mock('@/lib/blog', async importOriginal => {
   const original = await importOriginal<typeof import('@/lib/blog')>()
   return { ...original, getPost: () => editorial.post, postsByDate: () => [] }
@@ -94,6 +98,8 @@ describe('reviewed stock artwork identity', () => {
 
 describe('responsive article artwork', () => {
   it('preserves authored fallback/alternative text and supplies honest stock candidates', () => {
+    // The spy preserves console output while guarding the mock's DOM fidelity.
+    const consoleErrors = vi.spyOn(console, 'error')
     const html = renderToStaticMarkup(createElement(BlogImage, {
       figure: 'pipeline', fallbackSrc: '/uploads/pipeline.webp', alt: 'Authored image description.',
       sizes: '(max-width: 900px) calc(100vw - 40px), 860px', priority: true,
@@ -109,6 +115,14 @@ describe('responsive article artwork', () => {
     expect(image.getAttribute('loading')).toBe('eager')
     expect(image.getAttribute('fetchpriority')).toBe('high')
     expect(view.querySelector('link[rel=preload]')).toBeNull()
+    const defaultView = document.createElement('div')
+    defaultView.innerHTML = renderToStaticMarkup(createElement(BlogImage, { figure: 'pipeline', sizes: '100vw' }))
+    expect(defaultView.querySelector('img')?.getAttribute('loading')).toBe('lazy')
+    expect(defaultView.querySelector('img')?.hasAttribute('fetchpriority')).toBe(false)
+    expect(consoleErrors.mock.calls.filter(args =>
+      args.some(value => String(value).includes('does not recognize')) &&
+      args.some(value => String(value).includes('fetchPriority')),
+    )).toEqual([])
   })
 
   it.each(['stock', 'unknown', 'replacement'])('preserves authored hero content and metadata for %s artwork', async scenario => {
