@@ -117,7 +117,11 @@ describe('effective published article tool notifications', () => {
     expect(oldManifest.pages.find((page: { route: string }) => page.route === '/blog/how-browser-compression-works')!.relatedTools.map((tool: { slug: string }) => tool.slug)).toEqual(['compress', 'image-compressor'])
     expect(newManifest.pages.find((page: { route: string }) => page.route === '/blog/how-browser-compression-works')!.relatedTools.map((tool: { slug: string }) => tool.slug)).toEqual(['png-compressor'])
     expect((await manifest()).pages.find((page: { route: string }) => page.route === '/blog/how-browser-compression-works')!.relatedTools.map((tool: { slug: string }) => tool.slug)).toEqual(['pdf-compressor'])
-    const expectedChanged = oldManifest.pages.filter((page: { kind: string; post?: { figure: string; relatedTools?: string[] } }) => page.kind === 'post' && page.post?.figure === 'pipeline' && !page.post.relatedTools?.length).map((page: { route: string }) => oldManifest.origin + page.route).sort()
+    const expectedChanged = oldManifest.pages.filter((page: { kind: string; post?: { figure: string; relatedTools?: string[] }; relatedTools?: { slug: string }[] }) => {
+      if (page.kind !== 'post' || !page.post) return false
+      const expectedNew = page.post.relatedTools?.length ? page.post.relatedTools : page.post.figure === 'pipeline' ? ['png-compressor'] : legacyDefaults[page.post.figure]
+      return JSON.stringify(page.relatedTools!.map(tool => tool.slug)) !== JSON.stringify(expectedNew)
+    }).map((page: { route: string }) => oldManifest.origin + page.route).sort()
     expect(createChangePlan(seedLedger(snapshotFromManifest(oldManifest, legacy)), snapshotFromManifest(newManifest, newer)).changes.map(item => item.url).sort()).toEqual(expectedChanged)
   }, 30000)
 })
