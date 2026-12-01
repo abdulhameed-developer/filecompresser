@@ -2920,9 +2920,13 @@ details[open] > :not(summary) { animation: answerEnter .18s ease-out; }
 .articleContents strong { font-size: 14px; }
 .articleContents ol { padding-left: 20px; margin: 14px 0 0; font-size: 13px; line-height: 1.7; }
 .articleContents a { color: var(--ink-soft); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.postPage > :is(p,h2,ul,.postCallout,.postFigure) { max-width: 680px; margin-left: auto; margin-right: auto; }
-.postPage > p { font-size: 16px; line-height: 1.85; }
+.postPage > :is(p,h2,h3,ul,ol,.postHtml,.postCallout,.postFigure) { max-width: 680px; margin-left: auto; margin-right: auto; }
+.postPage > p, .postHtml p { font-size: 16px; line-height: 1.85; }
 .postPage > h2 { font-size: 26px; line-height: 1.3; margin-top: 48px; scroll-margin-top: 100px; }
+.postPage > h3 { font-size: 20px; line-height: 1.4; margin-top: 28px; margin-bottom: 12px; scroll-margin-top: 100px; }
+.postPage > :is(ul,ol), .postHtml :is(ul,ol) { color: var(--muted); font-size: 14.5px; line-height: 1.72; margin-top: 0; margin-bottom: 18px; padding-left: 20px; }
+.postHtml p { color: var(--muted); margin: 0 0 16px; }
+.postHtml blockquote { color: var(--muted); font-size: 16px; line-height: 1.85; margin: 16px 0; padding-left: 20px; border-left: 2px solid var(--line); }
 .articleToolCta { background: var(--ink); color: white; padding: 28px; border-radius: 16px; margin: 44px auto; max-width: 680px; }
 .articleToolCta h2 { color: white; margin: 0 0 12px; }
 .articleToolCta p { font-size: 14px; line-height: 1.7; color: #e0eadb; }
