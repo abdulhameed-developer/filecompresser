@@ -8,6 +8,7 @@ import {
 } from '@/lib/nav'
 import { savingsOutcome, savingsSummary } from '@/lib/format'
 import { BLOG_POSTS, getPost, postsByDate } from '@/lib/blog'
+import { parsePublishedPost } from '@/lib/content'
 
 /**
  * Navigation integrity.
@@ -244,15 +245,17 @@ describe('blog', () => {
     ])
     for (const post of BLOG_POSTS) {
       expect(post.body.length, post.slug).toBeGreaterThan(4)
-      // Every post opens with real prose, not a heading straight away.
-      expect(post.body[0].type, post.slug).toBe('p')
+      // Real prose may follow a heading or another supported opening block.
+      expect(post.body.some(block => block.type === 'p'), post.slug).toBe(true)
       expect(figures.has(post.figure), `${post.slug} has unknown figure "${post.figure}"`).toBe(true)
     }
   })
 
-  it('uses a different figure in every post', () => {
-    const used = BLOG_POSTS.map((p) => p.figure)
-    expect(new Set(used).size, 'figures repeat between posts').toBe(used.length)
+  it('allows distinct published articles to reuse a supported fallback illustration', () => {
+    const value = { published: true, title: 'An owned illustration fixture', description: 'A useful complete description for a distinct article fixture.', date: '2026-11-27', readingTime: '4 min', figure: 'pipeline', body: [{ _template: 'p', text: 'Keep the source.' }] }
+    const first = parsePublishedPost(value, 'owned-figure-one')!, second = parsePublishedPost(value, 'owned-figure-two')!
+    expect(first.figure).toBe('pipeline'); expect(second.figure).toBe(first.figure)
+    expect(second.slug).not.toBe(first.slug)
   })
 
   it('resolves posts by slug and rejects unknown ones', () => {

@@ -27,6 +27,8 @@ const article = 'content/posts/how-browser-compression-works.json', draft = 'con
 let fixture: string
 let baseline: Awaited<ReturnType<typeof buildContentManifest>>
 const originals = new Map<string, Buffer>()
+const legacyFixturePaths: string[] = []
+const ownedArticle = (figure: string) => ({ published: true, archived: false, title: 'Owned fallback resolver fixture', description: 'A complete independent article for revision-specific fallback checks.', date: '2026-09-04', readingTime: '3 min', figure, body: [{ _template: 'p', text: 'Keep the source and read [privacy](/privacy).' }] })
 const git = (args: string[]) => execFileSync('git', args, { cwd: fixture, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
 const commit = (message: string) => { git(['add', '.']); git(['-c', 'user.name=Owned QA fixture', '-c', 'user.email=qa@example.invalid', 'commit', '-qm', message]); return git(['rev-parse', 'HEAD']) }
 const manifest = () => buildContentManifest({ projectRoot: fixture })
@@ -45,11 +47,13 @@ beforeAll(async () => {
     }
   }
   copyImages('public')
+  // Resolver fixtures must not require a live article to stay published or keep its illustration.
+  writeFileSync(path.join(fixture, article), JSON.stringify(ownedArticle('pipeline'), null, 2) + '\n')
   for (const file of [article, draft, 'lib/blog-art.ts', 'lib/blog-related-tools.mjs']) originals.set(file, readFileSync(path.join(fixture, file)))
   git(['init', '-q', '-b', 'main']); commit('Owned article CTA fixture')
   baseline = await manifest()
 }, 30000)
-afterEach(() => { for (const [file, bytes] of originals) writeFileSync(path.join(fixture, file), bytes) })
+afterEach(() => { for (const [file, bytes] of originals) writeFileSync(path.join(fixture, file), bytes); for (const file of legacyFixturePaths.splice(0)) rmSync(path.join(fixture, file)) })
 afterAll(() => { if (fixture) rmSync(fixture, { recursive: true, force: true }) })
 
 describe('effective published article tool notifications', () => {
@@ -83,6 +87,10 @@ describe('effective published article tool notifications', () => {
 
   it('loads legacy defaults and a newer resolver from their requested Git revisions, not the current filesystem', async () => {
     expect(createHash('sha256').update(LEGACY_BLOG_ART_SOURCE).digest('hex')).toBe(LEGACY_BLOG_ART_SHA256)
+    for (const figure of ['pipeline', 'sizebars', 'qualitycurve', 'dataflow', 'formattree']) {
+      const file = `content/posts/owned-legacy-${figure}.json`
+      writeFileSync(path.join(fixture, file), JSON.stringify(ownedArticle(figure), null, 2) + '\n'); legacyFixturePaths.push(file)
+    }
     writeFileSync(path.join(fixture, 'lib/blog-art.ts'), LEGACY_BLOG_ART_SOURCE); rmSync(path.join(fixture, 'lib/blog-related-tools.mjs'))
     const legacy = commit('Owned legacy art-only fallback revision')
     writeFileSync(path.join(fixture, 'lib/blog-art.ts'), originals.get('lib/blog-art.ts')!)
@@ -102,13 +110,14 @@ describe('effective published article tool notifications', () => {
       formattree: ['image-compressor', 'video-compressor', 'wav-compressor'],
     }
     for (const [figure, expected] of Object.entries(legacyDefaults)) {
-      const page = oldManifest.pages.find((page: { post?: { figure: string } }) => page.post?.figure === figure)
+      const page = oldManifest.pages.find((page: { route: string }) => page.route === `/blog/owned-legacy-${figure}`)
       expect(page).toBeDefined()
       expect(page!.relatedTools.map((tool: { slug: string }) => tool.slug)).toEqual(expected)
     }
     expect(oldManifest.pages.find((page: { route: string }) => page.route === '/blog/how-browser-compression-works')!.relatedTools.map((tool: { slug: string }) => tool.slug)).toEqual(['compress', 'image-compressor'])
     expect(newManifest.pages.find((page: { route: string }) => page.route === '/blog/how-browser-compression-works')!.relatedTools.map((tool: { slug: string }) => tool.slug)).toEqual(['png-compressor'])
     expect((await manifest()).pages.find((page: { route: string }) => page.route === '/blog/how-browser-compression-works')!.relatedTools.map((tool: { slug: string }) => tool.slug)).toEqual(['pdf-compressor'])
-    expect(createChangePlan(seedLedger(snapshotFromManifest(oldManifest, legacy)), snapshotFromManifest(newManifest, newer)).changes.map(item => item.url)).toEqual(['https://filecompresser.com/blog/how-browser-compression-works'])
+    const expectedChanged = oldManifest.pages.filter((page: { kind: string; post?: { figure: string; relatedTools?: string[] } }) => page.kind === 'post' && page.post?.figure === 'pipeline' && !page.post.relatedTools?.length).map((page: { route: string }) => oldManifest.origin + page.route).sort()
+    expect(createChangePlan(seedLedger(snapshotFromManifest(oldManifest, legacy)), snapshotFromManifest(newManifest, newer)).changes.map(item => item.url).sort()).toEqual(expectedChanged)
   }, 30000)
 })
