@@ -8,9 +8,9 @@
   "readingTime": "2 min",
   "figure": "qualitycurve",
   "featuredImage": {
-    "src": "/uploads/pipeline.webp",
-    "alt": "An owned review illustration used to check the featured image field.",
-    "caption": "Temporary featured image for hosted review."
+    "src": "/uploads/phase4-review-media-20261130.webp",
+    "alt": "File preparation, compression and download in a browser.",
+    "caption": "Temporary featured image for hosted review. Upload verified."
   },
   "author": {
     "name": "FileCompresser",
