@@ -244,16 +244,20 @@ describe('blog', () => {
       'formattree',
     ])
     for (const post of BLOG_POSTS) {
-      expect(post.body.length, post.slug).toBeGreaterThan(4)
-      // Real prose may follow a heading or another supported opening block.
-      expect(post.body.some(block => block.type === 'p'), post.slug).toBe(true)
+      // The CMS accepts any nonempty combination of supported authored blocks.
+      expect(post.body.length, post.slug).toBeGreaterThan(0)
       expect(figures.has(post.figure), `${post.slug} has unknown figure "${post.figure}"`).toBe(true)
     }
   })
 
-  it('allows distinct published articles to reuse a supported fallback illustration', () => {
-    const value = { published: true, title: 'An owned illustration fixture', description: 'A useful complete description for a distinct article fixture.', date: '2026-11-27', readingTime: '4 min', figure: 'pipeline', body: [{ _template: 'p', text: 'Keep the source.' }] }
+  it.each([
+    { name: 'paragraph', body: [{ _template: 'p', text: 'Keep the source.' }] },
+    { name: 'heading-led', body: [{ _template: 'h2', text: 'A useful heading' }, { _template: 'p', text: 'Keep the source.' }] },
+    { name: 'safe HTML-only', body: [{ _template: 'html', html: '<p>Keep the source in this complete HTML-only body.</p>' }] },
+  ])('accepts $name content and distinct published articles sharing a supported illustration', ({ body }) => {
+    const value = { published: true, title: 'An owned illustration fixture', description: 'A useful complete description for a distinct article fixture.', date: '2026-11-27', readingTime: '4 min', figure: 'pipeline', body }
     const first = parsePublishedPost(value, 'owned-figure-one')!, second = parsePublishedPost(value, 'owned-figure-two')!
+    expect(first.body.map(block => block.type)).toEqual(body.map(block => block._template))
     expect(first.figure).toBe('pipeline'); expect(second.figure).toBe(first.figure)
     expect(second.slug).not.toBe(first.slug)
   })
