@@ -64,9 +64,12 @@ const requiredForPublication = label => (value, values = {}) => {
   if (values.published === true && values.archived !== true && !nonBlank(value)) return `Complete ${label} before publishing; an unfinished draft can leave it empty.`
 }
 // Tina resolves the create form's path while the filename is still absent.
-// Keep unusable input undefined, and use the same safe visible slug for typed
-// filenames and titles; an empty string would become the unmatched ".json".
+// Keep unusable input undefined; an empty string becomes the unmatched ".json".
+// Manual parsing runs on each key: retain one trailing separator until the next
+// word is typed. Title-generated slugs stay canonical; Save preflight rejects
+// an unfinished manual filename ending with a separator.
 const postFilename = value => typeof value === 'string' ? value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || undefined : undefined
+const editingPostFilename = value => typeof value === 'string' && /[a-z0-9]/i.test(value) ? value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-/, '') : undefined
 export const collections = [
   {
     name: 'post', label: 'Blog posts', path: 'content/posts', format: 'json', match: { include: '*' },
@@ -74,7 +77,7 @@ export const collections = [
       filename: {
         showFirst: true,
         description: 'The article address. Use lowercase words separated by hyphens; keep it stable after publication. Saving a draft does not publish it.',
-        parse: postFilename,
+        parse: editingPostFilename,
         slugify: values => postFilename(values.title),
       },
       allowedActions: { create: true, delete: false, createNestedFolder: false },
