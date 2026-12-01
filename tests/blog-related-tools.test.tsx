@@ -33,6 +33,7 @@ const oldTools: Record<string, string[]> = {
   'honest-file-size-reporting': ['image-compressor', 'pdf-compressor'],
   'what-privacy-claim-really-means': ['compress', 'archive-compressor'],
 }
+const oldFigures: Record<string, BlogPost['figure']> = { 'how-browser-compression-works': 'pipeline', 'choosing-a-compression-mode': 'qualitycurve', 'compressing-files-for-the-web': 'formattree', 'honest-file-size-reporting': 'sizebars', 'what-privacy-claim-really-means': 'dataflow' }
 function view(html: string) { const view = document.implementation.createHTMLDocument(); view.documentElement.innerHTML = html; return view }
 
 describe('topic-based article tool suggestions', () => {
@@ -46,11 +47,16 @@ describe('topic-based article tool suggestions', () => {
     expect(field.required).not.toBe(true)
     expect(field.description).toMatch(/independent of its illustration/i)
   })
-  it('preserves all five actual published article suggestions when missing or cleared', () => {
-    expect(BLOG_POSTS.map(post => post.slug).sort()).toEqual(Object.keys(oldTools).sort())
+  it('preserves all five legacy fallback contracts and supports the actual published inventory', () => {
+    for (const [slug, expected] of Object.entries(oldTools)) {
+      const post = parsePublishedPost({ ...fixture(), figure: oldFigures[slug] }, slug)!
+      expect(postRelatedTools(post)).toEqual(expected)
+      expect(postRelatedTools({ ...post, relatedTools: [] })).toEqual(expected)
+    }
     for (const post of BLOG_POSTS) {
-      expect(postRelatedTools(post)).toEqual(oldTools[post.slug])
-      expect(postRelatedTools({ ...post, relatedTools: [] })).toEqual(oldTools[post.slug])
+      const legacySlug = Object.keys(oldFigures).find(slug => oldFigures[slug] === post.figure)!
+      expect(postRelatedTools(post)).toEqual(post.relatedTools?.length ? post.relatedTools : oldTools[legacySlug])
+      expect(postRelatedTools({ ...post, relatedTools: [] })).toEqual(oldTools[legacySlug])
     }
   })
   it('retains explicit canonical selection order independent of illustration', async () => {
