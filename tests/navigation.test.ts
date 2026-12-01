@@ -8,6 +8,7 @@ import {
 } from '@/lib/nav'
 import { savingsOutcome, savingsSummary } from '@/lib/format'
 import { BLOG_POSTS, getPost, postsByDate } from '@/lib/blog'
+import { parsePublishedPost } from '@/lib/content'
 
 /**
  * Navigation integrity.
@@ -225,12 +226,13 @@ describe('blog', () => {
 
   it('gives every post a real title, description, date and reading time', () => {
     for (const post of BLOG_POSTS) {
-      expect(post.title.length, post.slug).toBeGreaterThan(10)
-      expect(post.description.length, post.slug).toBeGreaterThan(40)
-      expect(post.readingTime, post.slug).toMatch(/min$/)
+      expect(post.title.trim(), post.slug).not.toBe('')
+      expect(post.description.trim(), post.slug).not.toBe('')
+      expect(post.readingTime.trim(), post.slug).not.toBe('')
       // ISO date, so the sitemap's lastmod and the JSON-LD datePublished agree.
       expect(post.date, post.slug).toMatch(/^\d{4}-\d{2}-\d{2}$/)
       expect(Number.isNaN(Date.parse(post.date)), post.slug).toBe(false)
+      expect(new Date(post.date).toISOString().slice(0, 10), post.slug).toBe(post.date)
     }
   })
 
@@ -243,16 +245,24 @@ describe('blog', () => {
       'formattree',
     ])
     for (const post of BLOG_POSTS) {
-      expect(post.body.length, post.slug).toBeGreaterThan(4)
-      // Every post opens with real prose, not a heading straight away.
-      expect(post.body[0].type, post.slug).toBe('p')
+      // The CMS accepts any nonempty combination of supported authored blocks.
+      expect(post.body.length, post.slug).toBeGreaterThan(0)
       expect(figures.has(post.figure), `${post.slug} has unknown figure "${post.figure}"`).toBe(true)
     }
   })
 
-  it('uses a different figure in every post', () => {
-    const used = BLOG_POSTS.map((p) => p.figure)
-    expect(new Set(used).size, 'figures repeat between posts').toBe(used.length)
+  it.each([
+    { name: 'paragraph', body: [{ _template: 'p', text: 'Keep the source.' }] },
+    { name: 'heading-led', body: [{ _template: 'h2', text: 'A useful heading' }, { _template: 'p', text: 'Keep the source.' }] },
+    { name: 'safe HTML-only', body: [{ _template: 'html', html: '<p>Keep the source in this complete HTML-only body.</p>' }] },
+    { name: 'short valid metadata and a minutes label', title: 'ZIP', description: 'A note.', readingTime: '5 minutes', body: [{ _template: 'p', text: 'Keep the source.' }] },
+  ].map(value => ({ title: 'An owned illustration fixture', description: 'A useful complete description for a distinct article fixture.', readingTime: '4 min', ...value })))('accepts $name content and distinct published articles sharing a supported illustration', ({ body, title, description, readingTime }) => {
+    const value = { published: true, title, description, date: '2026-11-27', readingTime, figure: 'pipeline', body }
+    const first = parsePublishedPost(value, 'owned-figure-one')!, second = parsePublishedPost(value, 'owned-figure-two')!
+    expect(first.body.map(block => block.type)).toEqual(body.map(block => block._template))
+    expect(first.title).toBe(title); expect(first.description).toBe(description); expect(first.readingTime).toBe(readingTime)
+    expect(first.figure).toBe('pipeline'); expect(second.figure).toBe(first.figure)
+    expect(second.slug).not.toBe(first.slug)
   })
 
   it('resolves posts by slug and rejects unknown ones', () => {

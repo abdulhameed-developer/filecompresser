@@ -51,16 +51,15 @@ describe('existing CMS publication resource limits', () => {
     expect(calls).toBe(0)
   })
 
-  it('keeps optional undefined fields serializable and all 29 existing records within bounds', () => {
+  it('keeps optional undefined fields serializable and every independently inventoried source record within bounds', () => {
     expect(cmsRecordPublicationError({ optional: undefined, list: [], title: 'Example' })).toBeUndefined()
-    let count = 0
-    for (const directory of readdirSync('content', { withFileTypes: true }).filter(entry => entry.isDirectory())) {
-      for (const file of readdirSync(path.join('content', directory.name)).filter(file => file.endsWith('.json'))) {
-        const name = path.join('content', directory.name, file)
-        expect(cmsRecordPublicationError(JSON.parse(readFileSync(name, 'utf8'))), name).toBeUndefined()
-        count++
-      }
-    }
-    expect(count).toBe(29)
+    const filenames = readdirSync('content', { withFileTypes: true }).filter(entry => entry.isDirectory()).flatMap(directory => readdirSync(path.join('content', directory.name)).filter(file => file.endsWith('.json')).map(file => path.join('content', directory.name, file)))
+    expect(filenames.length).toBeGreaterThan(0)
+    for (const name of filenames) expect(cmsRecordPublicationError(JSON.parse(readFileSync(name, 'utf8'))), name).toBeUndefined()
+  })
+  it('accepts a legitimate new draft while applying the same byte bound to unpublished content', () => {
+    const draft = { ...structuredClone(post), published: false, archived: false, title: 'An owned unpublished resource-check guide' }
+    expect(cmsRecordPublicationError(draft)).toBeUndefined()
+    expect(cmsRecordPublicationError({ ...draft, description: 'A'.repeat(limit + 1) })).toMatch(/2 MiB/)
   })
 })

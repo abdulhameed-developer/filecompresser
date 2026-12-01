@@ -8,7 +8,7 @@ import { EditorialHtml, InlineEditorialText } from './EditorialText'
 export default function BlogContent({ blocks }: { blocks: Block[] }) {
   return <>{blocks.map((block, index) => {
     switch (block.type) {
-      case 'html': return <div key={index}><EditorialHtml value={block.html} /></div>
+      case 'html': return <div className="postHtml" key={index}><EditorialHtml value={block.html} /></div>
       case 'h2': return <h2 id={`section-${index}`} key={index}>{block.text}</h2>
       case 'h3': return <h3 id={`section-${index}`} key={index}>{block.text}</h3>
       case 'p': return <p key={index}><InlineEditorialText value={block.text} /></p>

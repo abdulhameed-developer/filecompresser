@@ -65,6 +65,7 @@
       "href": "/blog/what-privacy-claim-really-means"
     }
   ],
+  "faqMode": "custom",
   "faq": [
     {
       "q": "Can I compress multiple files at once?",
@@ -92,6 +93,5 @@
     }
   ],
   "seoTitle": "Compress Any File Online Free Without Uploading",
-  "seoDescription": "Compress files online for free, including images, videos, audio, PDFs and ZIP files. Process multiple file types privately in your browser.",
-  "faqMode": "custom"
+  "seoDescription": "Compress images, GIFs, MP4/MOV, MP3 and PDFs in your browser. Convert WAV to MP3 or extract ZIP contents; selected files are not uploaded."
 }

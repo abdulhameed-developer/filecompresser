@@ -27,11 +27,37 @@ function hashes(root: string): [string, string][] {
   walk(root); return result.sort(([a], [b]) => a.localeCompare(b))
 }
 
+function inventory(root: string, files = hashes(root)) {
+  const records = files.map(([filename]) => filename).filter(filename => filename.startsWith(`content${path.sep}`) && filename.endsWith('.json'))
+  const publishedPosts = records.filter(filename => {
+    if (!filename.startsWith(path.join('content', 'posts') + path.sep)) return false
+    const value = JSON.parse(readFileSync(path.join(root, filename), 'utf8'))
+    return value.published === true && value.archived !== true
+  }).length
+  return { records: records.length, publishedPosts }
+}
+
 describe('complete semantic preflight runs before the CMS index/build', () => {
   it('checks all actual records, routes, references and media without modifying source', async () => {
     const root = project(), before = hashes(root)
-    await expect(checkCmsContent(root)).resolves.toMatchObject({ passed: true, records: 29, publishedPosts: 5, assetsChecked: true, canonicalRoutes: expect.arrayContaining(['/', '/png-compressor', '/blog/how-browser-compression-works']) })
+    await expect(checkCmsContent(root)).resolves.toMatchObject({ passed: true, ...inventory(root, before), assetsChecked: true, canonicalRoutes: expect.arrayContaining(['/', '/png-compressor', '/blog/how-browser-compression-works']) })
     expect(hashes(root)).toEqual(before)
+  })
+  it('checks a legitimate added draft and its later published route without modifying either source state', async () => {
+    const root = project(), initialFiles = hashes(root), expected = inventory(root, initialFiles)
+    const initial = await checkCmsContent(root)
+    expect(hashes(root)).toEqual(initialFiles)
+    const filename = path.join(root, 'content/posts/owned-preflight-new-guide.json')
+    expect(existsSync(filename)).toBe(false)
+    const draft = { ...JSON.parse(readFileSync(path.join(root, 'content/posts/honest-file-size-reporting.json'), 'utf8')), published: false, archived: false, title: 'An owned unpublished guide for semantic checks' }
+    writeFileSync(filename, JSON.stringify(draft, null, 2) + '\n')
+    const draftFiles = hashes(root)
+    await expect(checkCmsContent(root)).resolves.toMatchObject({ passed: true, records: expected.records + 1, publishedPosts: expected.publishedPosts, canonicalRoutes: initial.canonicalRoutes, assetsChecked: true })
+    expect(hashes(root)).toEqual(draftFiles)
+    writeFileSync(filename, JSON.stringify({ ...draft, published: true }, null, 2) + '\n')
+    const publishedFiles = hashes(root)
+    await expect(checkCmsContent(root)).resolves.toMatchObject({ passed: true, records: expected.records + 1, publishedPosts: expected.publishedPosts + 1, canonicalRoutes: [...initial.canonicalRoutes, '/blog/owned-preflight-new-guide'].sort(), assetsChecked: true })
+    expect(hashes(root)).toEqual(publishedFiles)
   })
   it.each([
     ['missing internal page', 'content/tools/png-compressor.json', (value: Record<string, unknown>) => ({ ...value, links: [{ label: 'Read', href: '/blog/not-a-page' }] }), /png-compressor\.json:links\[0\]\.href/],
