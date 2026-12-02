@@ -48,7 +48,7 @@ function image(format: Format, width: number, height: number, size: number, bitD
   return format === 'png' ? png(width, height, size, false, bitDepth) : format === 'webp' ? webp(width, height, size) : jpeg(width, height, size)
 }
 
-function adapter(config: { size?: number | ((q: number) => number); alpha?: boolean; outputAlpha?: boolean; pixelsEqual?: boolean; wrongDimensions?: boolean; wrongFormat?: boolean; wrongBitDepth?: boolean; afterEncode?: () => void } = {}) {
+function adapter(config: { size?: number | ((q: number) => number); alpha?: boolean; outputAlpha?: boolean; alphaEqual?: boolean; pixelsEqual?: boolean; wrongDimensions?: boolean; wrongFormat?: boolean; wrongBitDepth?: boolean; afterEncode?: () => void } = {}) {
   const close = vi.fn()
   const encode = vi.fn(async (format: Format, quality: number, _effort?: number) => {
     const output = image(config.wrongFormat ? 'webp' : format, config.wrongDimensions ? 100 : outputWidth, outputHeight, typeof config.size === 'function' ? config.size(quality) : config.size ?? 500, config.wrongBitDepth ? 8 : pngBitDepth)
@@ -64,7 +64,7 @@ function adapter(config: { size?: number | ((q: number) => number); alpha?: bool
       encode,
       verify: vi.fn(async (blob: Blob) => {
         const found = await inspectImageHeader(blob)
-        return { width: found.width, height: found.height, hasAlpha: config.outputAlpha ?? config.alpha ?? false, pixelsEqual: config.pixelsEqual ?? true }
+        return { width: found.width, height: found.height, hasAlpha: config.outputAlpha ?? config.alpha ?? false, pixelsEqual: config.pixelsEqual ?? true, ...(config.alphaEqual !== undefined ? { alphaEqual: config.alphaEqual } : {}) }
       }),
       close,
     }
@@ -170,6 +170,31 @@ describe('image recovery output policy', () => {
     }
     expect(qualities[0]).toBeGreaterThan(qualities[1])
     expect(qualities[1]).toBeGreaterThan(qualities[2])
+  })
+
+  it.each(['lossless', 'smart', 'maximum'])('does not claim Automatic analysis for an explicit PNG %s preset', async pngMode => {
+    const codec = adapter()
+    const originalDecode = codec.decode.getMockImplementation()!
+    const analyze = vi.fn(() => ({ structure: 'flat-edges' }))
+    codec.decode.mockImplementation(async (...args) => ({ ...await originalDecode(...args), analyze }))
+    const result = await runImagePipeline(png(), { mode: 'recommended', pngMode }, codec)
+    expect(analyze).not.toHaveBeenCalled()
+    expect(result.inspection).not.toHaveProperty('automaticDecision')
+    expect(result.inspection).not.toHaveProperty('recommendationNote')
+  })
+
+  it('offers an optional format comparison only for high-color Recommended PNG without another encode', async () => {
+    const codec = adapter()
+    const originalDecode = codec.decode.getMockImplementation()!
+    codec.decode.mockImplementation(async (...args) => ({ ...await originalDecode(...args), analyze: () => ({ structure: 'continuous-tone' }) }))
+    const result = await runImagePipeline(png(), { mode: 'recommended', pngMode: 'recommended' }, codec)
+    expect(result.inspection).toMatchObject({ outputFormat: 'png', recommendedFormat: 'webp' })
+    expect(result.inspection).toHaveProperty('recommendationNote', 'Optional: choose WebP in Settings and compare the result. This changes the file format.')
+    expect(codec.encode).toHaveBeenCalledExactlyOnceWith('png', undefined, 2)
+  })
+
+  it('refuses WebP output that retains an alpha channel but changes actual alpha values', async () => {
+    await expect(runImagePipeline(png(), { mode: 'balanced', outputFormat: 'webp' }, adapter({ alpha: true, outputAlpha: true, alphaEqual: false }))).rejects.toMatchObject({ code: 'transparency' })
   })
 
   it('allows byte growth for an explicitly requested conversion and labels it converted', async () => {
