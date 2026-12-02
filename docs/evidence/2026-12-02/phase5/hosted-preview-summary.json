@@ -1,0 +1,59 @@
+{
+  "status": "PASS_WITH_RETAINED_EARLIER_FAILURES",
+  "checkedAt": "2026-12-02T07:30:02.081890+00:00",
+  "previewOrigin": "https://phase5-default-images-202612.filecompresser.pages.dev",
+  "deployment": "a4013dcd-a90e-4353-a185-004e434e5f48",
+  "deploymentDuration": "2m47s",
+  "sourceMarker": {
+    "kind": "ISOLATED_REVIEW_PREVIEW_NOT_PRODUCTION",
+    "sourceIdentity": {
+      "baseCommit": "f3a9b7c38f9e509c8ba5a55f5f0ffa6de8e22de6",
+      "sourceMatchesCommit": true,
+      "sourceInventorySha256": "d78588f5a257906ccbed46ead38e1a1f9c417e40f0d1ad99439c9fe2767f653b"
+    },
+    "branch": "phase5/default-images-20261202",
+    "draftRoutes": [],
+    "indexable": false,
+    "publishedOnlyBootstrap": false,
+    "accessProtectionOperatorVerified": true
+  },
+  "ciRun": 46831847637,
+  "ciStatus": "success",
+  "ownerSignIn": "completed by owner in browser",
+  "hostedScope": [
+    "PNG ordinary default without Settings",
+    "native actual download",
+    "independent Pillow decode",
+    "exact match to accepted output",
+    "corrected PNG usage instructions"
+  ],
+  "output": {
+    "bytes": 431278,
+    "sha256": "f41e71b4bca21dde03ecafd35422067345b1e848fc34ddd6c9af27b2a29ddebf",
+    "format": "PNG",
+    "dimensions": [
+      1280,
+      575
+    ],
+    "mode": "P"
+  },
+  "aliasConsoleWarningsOrErrors": 0,
+  "initialFailures": [
+    "Immutable deployment URL source-marker navigation: ERR_QUIC_PROTOCOL_ERROR twice.",
+    "Immutable URL lazy settings chunk failed twice, triggering route recovery. Try again restored selection but repeated load failed.",
+    "Successful alias run does not prove immutable-host transport reliability or a site-wide network repair."
+  ],
+  "notPassed": [
+    "Production publication and live default retest: independent GitHub review required.",
+    "Fresh full hosted fourteen-tool matrix."
+  ],
+  "recovery": {
+    "sourceCommit": "f3a9b7c38f9e509c8ba5a55f5f0ffa6de8e22de6",
+    "sourceArchiveSha256": "a03a8cdfdf3a05a1928067831a165b158ef17b41b6a30df46dd84c18d1dbc24a",
+    "sourceFilesIndependentlyCompared": 728,
+    "gitBundleSha256": "549a2ae57de4ab1e830f7bcdac185dbaeeaadff4557619d168083bbf88ce70ee",
+    "benchmarkArchiveSha256": "4aaaa8280bbad357de726a9e4106312028e633188ef98ed1192f0133901915a3",
+    "benchmarkPayloadFiles": 348,
+    "benchmarkIndependentExtractHashChecks": "PASS"
+  }
+}
