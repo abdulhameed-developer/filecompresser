@@ -1,8 +1,10 @@
-# Single-owner release procedure — proposed, not applied
+# Single-owner release procedure — original proposal
+
+**Later update:** the owner approved the three-setting minimum policy and it was applied with exact and independent readbacks. No merge or deployment was authorized. [Current applied status and remaining limitations](SINGLE-OWNER-RELEASE-STATUS.md). The original proposal below is retained as the decision record; optional changes remain unapplied.
 
 2 December 2026, Asia/Karachi. Repository: `abdulhameed-developer/filecompresser`.
 
-PR 8 remains open at `8ef03ffddfb855445886ed490ceab4f73e154b29`. Main and production remain `329f13e`. No protection, access, workflow, hosting or publishing setting has been changed. This proposal is on a separate local documentation branch; the verified compression candidate is unchanged.
+At proposal preparation, PR 8 was open at `8ef03ffddfb855445886ed490ceab4f73e154b29`, main and production were `329f13e`, and no setting had changed. The later approved policy update is recorded separately above. This proposal is on a separate local documentation branch; the verified compression candidate is unchanged.
 
 The owner has no independent reviewer available. Do not request another username, invite arbitrary people, create another account, fabricate approval or use a merge bypass.
 
@@ -10,7 +12,7 @@ The owner has no independent reviewer available. Do not request another username
 
 Keep normal pull requests and automated quality gates, but replace the unavailable independent-review requirement with an explicit owner release decision. GitHub documents that a required pull request need not require approval, and its classic protection API accepts zero required approving reviews. Keep the existing review-protection object; do not delete it. [Required pull requests](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets#require-a-pull-request-before-merging), [classic review protection API](https://docs.github.com/en/rest/branches/branch-protection?apiVersion=2026-03-10#update-pull-request-review-protection).
 
-| Control on main | Current | Proposed |
+| Control on main | Before approval | Proposed minimum |
 |---|---|---|
 | Require a pull request | On | Keep on |
 | Required approving reviews | 1 | **0** |

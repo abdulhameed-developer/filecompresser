@@ -1,0 +1,452 @@
+{
+  "status": "PASS_FRESH_EXACT_FINAL_SOURCE_TIMINGS",
+  "checkedAt": "2026-12-02T10:20:45.478006+00:00",
+  "candidateCommit": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+  "baselineCommit": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+  "finalPipelineSha256": "de11b43bbd2acf466033ab34e3c0e8933da99a942f143672003be069699e25b0",
+  "exactFinalSourceTimings": true,
+  "earlier2eabReceiptsOverwritten": false,
+  "measuredOutputCount": 48,
+  "representativeFixtures": 4,
+  "method": "Three before/after alternating trials, one browser process at a time; existing actual compressImage client. Each profile/trial creates a new browser process; each fixture creates a fresh context. First operation is cold context/worker/codec; immediately repeated second operation reuses the initialized owned worker. Timers include client/header/worker/startup/decode/encode/verification/return, exclude page navigation, fixture serialization and output serialization.",
+  "quietWindow": "Root confirmed native encoding done before start and performed only light readbacks during this serialized benchmark. No exclusive whole-host isolation or absence of all unrelated system work is asserted.",
+  "limitations": [
+    "Three cold and three warm observations support medians, not a reliablep95.",
+    "This covers four named original fixtures, not every file/device/browser or a cross-provider speed ranking.",
+    "Initialization/decoding/encoding/verification were not separately isolated.",
+    "No fresh peak-memory or field-performance measurement is claimed."
+  ],
+  "p95Claim": false,
+  "sourceChecksBeforeAfter": [
+    {
+      "profile": "baseline",
+      "file": "workers/image-canvas.mjs",
+      "sha256": "96e366066cc5720a4a9267c878d05af80b591cc5e69bde773f71b8f5adbc4173",
+      "matchesCommittedSource": true,
+      "afterSha256": "96e366066cc5720a4a9267c878d05af80b591cc5e69bde773f71b8f5adbc4173",
+      "unchangedThroughTrials": true
+    },
+    {
+      "profile": "baseline",
+      "file": "workers/image-engine.mjs",
+      "sha256": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a",
+      "matchesCommittedSource": true,
+      "afterSha256": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a",
+      "unchangedThroughTrials": true
+    },
+    {
+      "profile": "baseline",
+      "file": "workers/image-metadata.mjs",
+      "sha256": "a584b568d2735f3fb1f345157c2c118a3ab63e9e1cb3377684c03caff09b3ec9",
+      "matchesCommittedSource": true,
+      "afterSha256": "a584b568d2735f3fb1f345157c2c118a3ab63e9e1cb3377684c03caff09b3ec9",
+      "unchangedThroughTrials": true
+    },
+    {
+      "profile": "baseline",
+      "file": "workers/image-pipeline.mjs",
+      "sha256": "770e69f8d76d5f682fda6183d5e2405d1c0c0e197205471c6220c98ea4522b8a",
+      "matchesCommittedSource": true,
+      "afterSha256": "770e69f8d76d5f682fda6183d5e2405d1c0c0e197205471c6220c98ea4522b8a",
+      "unchangedThroughTrials": true
+    },
+    {
+      "profile": "baseline",
+      "file": "workers/image-png.mjs",
+      "sha256": "d4beabe725a453099f39a337cf63f54fc0d2d5983753e820f9c810e057680a1f",
+      "matchesCommittedSource": true,
+      "afterSha256": "d4beabe725a453099f39a337cf63f54fc0d2d5983753e820f9c810e057680a1f",
+      "unchangedThroughTrials": true
+    },
+    {
+      "profile": "final",
+      "file": "workers/image-canvas.mjs",
+      "sha256": "8ddca37069f70aa33701acaa4efd28616d0d0e714be85deb239f3034d787cc95",
+      "matchesCommittedSource": true,
+      "afterSha256": "8ddca37069f70aa33701acaa4efd28616d0d0e714be85deb239f3034d787cc95",
+      "unchangedThroughTrials": true
+    },
+    {
+      "profile": "final",
+      "file": "workers/image-engine.mjs",
+      "sha256": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a",
+      "matchesCommittedSource": true,
+      "afterSha256": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a",
+      "unchangedThroughTrials": true
+    },
+    {
+      "profile": "final",
+      "file": "workers/image-metadata.mjs",
+      "sha256": "43b321c87ca11f1076e98cda80fb90ce4bca1644d5b7f84ffc8b974beaf5606e",
+      "matchesCommittedSource": true,
+      "afterSha256": "43b321c87ca11f1076e98cda80fb90ce4bca1644d5b7f84ffc8b974beaf5606e",
+      "unchangedThroughTrials": true
+    },
+    {
+      "profile": "final",
+      "file": "workers/image-pipeline.mjs",
+      "sha256": "de11b43bbd2acf466033ab34e3c0e8933da99a942f143672003be069699e25b0",
+      "matchesCommittedSource": true,
+      "afterSha256": "de11b43bbd2acf466033ab34e3c0e8933da99a942f143672003be069699e25b0",
+      "unchangedThroughTrials": true
+    },
+    {
+      "profile": "final",
+      "file": "workers/image-png.mjs",
+      "sha256": "7013265d5adbc28309f8650b17834002eb5b83f205ef7c3924fe9001593f6a5a",
+      "matchesCommittedSource": true,
+      "afterSha256": "7013265d5adbc28309f8650b17834002eb5b83f205ef7c3924fe9001593f6a5a",
+      "unchangedThroughTrials": true
+    }
+  ],
+  "clientBundleBinding": {
+    "method": "Fresh private browser-ESM bundles from unchanged committed client graphs, existing esbuild dependency; no application/dependency changes.",
+    "profiles": {
+      "baseline": {
+        "commit": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+        "bundleSha256": "596a258b3a8774f578582cfec1a9a07b2e5361b3b2a1abbc4c708bf9c9d4ad54",
+        "inputs": [
+          {
+            "file": "lib/format.ts",
+            "sha256": "aa4dd3e91238a20e0beb418dc018fd97333ff1c5d24ce119b1ecf7cb7316dc52",
+            "matchesCommittedSource": true
+          },
+          {
+            "file": "lib/types.ts",
+            "sha256": "04507d077ec1cb07c6f880a8976f28aa6b30c23a6e2be1b00946d66731a06be9",
+            "matchesCommittedSource": true
+          },
+          {
+            "file": "lib/image-settings.ts",
+            "sha256": "0969ecd99046955c78afdecb93d3959c47d1529c484b5bac4e01eb44cee7ba48",
+            "matchesCommittedSource": true
+          },
+          {
+            "file": "workers/image-metadata.mjs",
+            "sha256": "a584b568d2735f3fb1f345157c2c118a3ab63e9e1cb3377684c03caff09b3ec9",
+            "matchesCommittedSource": true
+          },
+          {
+            "file": "workers/image-png.mjs",
+            "sha256": "d4beabe725a453099f39a337cf63f54fc0d2d5983753e820f9c810e057680a1f",
+            "matchesCommittedSource": true
+          },
+          {
+            "file": "workers/image-pipeline.mjs",
+            "sha256": "770e69f8d76d5f682fda6183d5e2405d1c0c0e197205471c6220c98ea4522b8a",
+            "matchesCommittedSource": true
+          },
+          {
+            "file": "workers/image-canvas.mjs",
+            "sha256": "96e366066cc5720a4a9267c878d05af80b591cc5e69bde773f71b8f5adbc4173",
+            "matchesCommittedSource": true
+          },
+          {
+            "file": "lib/engines/image.ts",
+            "sha256": "de4f9b440c62489863be26be6557cf21dedd4ad6a5e07671606f47adf72628f1",
+            "matchesCommittedSource": true
+          }
+        ]
+      },
+      "final": {
+        "commit": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+        "bundleSha256": "ac4e7c9cfd53e20764b800274c8d7e5b1502295b50532774ad40ad4f28262d36",
+        "inputs": [
+          {
+            "file": "lib/format.ts",
+            "sha256": "aa4dd3e91238a20e0beb418dc018fd97333ff1c5d24ce119b1ecf7cb7316dc52",
+            "matchesCommittedSource": true
+          },
+          {
+            "file": "lib/types.ts",
+            "sha256": "50ac26d923bf9c4d54a678fabd65d0e4b63c114c9d0e0fc4be535e8c676be92d",
+            "matchesCommittedSource": true
+          },
+          {
+            "file": "lib/image-settings.ts",
+            "sha256": "0969ecd99046955c78afdecb93d3959c47d1529c484b5bac4e01eb44cee7ba48",
+            "matchesCommittedSource": true
+          },
+          {
+            "file": "workers/image-metadata.mjs",
+            "sha256": "43b321c87ca11f1076e98cda80fb90ce4bca1644d5b7f84ffc8b974beaf5606e",
+            "matchesCommittedSource": true
+          },
+          {
+            "file": "workers/image-png.mjs",
+            "sha256": "7013265d5adbc28309f8650b17834002eb5b83f205ef7c3924fe9001593f6a5a",
+            "matchesCommittedSource": true
+          },
+          {
+            "file": "workers/image-pipeline.mjs",
+            "sha256": "de11b43bbd2acf466033ab34e3c0e8933da99a942f143672003be069699e25b0",
+            "matchesCommittedSource": true
+          },
+          {
+            "file": "workers/image-canvas.mjs",
+            "sha256": "8ddca37069f70aa33701acaa4efd28616d0d0e714be85deb239f3034d787cc95",
+            "matchesCommittedSource": true
+          },
+          {
+            "file": "lib/engines/image.ts",
+            "sha256": "dc7132c6b999242d4d53c5355f1f600927d4d84f63096100ee269687f1986ae3",
+            "matchesCommittedSource": true
+          }
+        ]
+      }
+    }
+  },
+  "runs": [
+    {
+      "trial": 1,
+      "profile": "before",
+      "browserVersion": "156.0.8078.47",
+      "timestamp": "2026-12-02T10:17:27.862Z",
+      "resultFile": "trial-1-before/results.json",
+      "resultSha256": "75e3be5767aee165f616b2767c57e2f191eaca6b9be6384ff0a1bc871f69557a",
+      "caseCount": 8,
+      "errors": []
+    },
+    {
+      "trial": 1,
+      "profile": "after",
+      "browserVersion": "156.0.8078.47",
+      "timestamp": "2026-12-02T10:17:37.860Z",
+      "resultFile": "trial-1-after/results.json",
+      "resultSha256": "ef2f999af405b377354617f2fd593b7c335e0963667628b3a1c48b8db1bd444d",
+      "caseCount": 8,
+      "errors": []
+    },
+    {
+      "trial": 2,
+      "profile": "before",
+      "browserVersion": "156.0.8078.47",
+      "timestamp": "2026-12-02T10:17:51.307Z",
+      "resultFile": "trial-2-before/results.json",
+      "resultSha256": "bb8d30bd38bf117cedc410f54a8723f8cb11ff932636e10d4b34ec353b859db0",
+      "caseCount": 8,
+      "errors": []
+    },
+    {
+      "trial": 2,
+      "profile": "after",
+      "browserVersion": "156.0.8078.47",
+      "timestamp": "2026-12-02T10:18:00.930Z",
+      "resultFile": "trial-2-after/results.json",
+      "resultSha256": "dd20297116308563a1df1ccd0790ed48c8166d35126fe26ed1036e4474e1d33a",
+      "caseCount": 8,
+      "errors": []
+    },
+    {
+      "trial": 3,
+      "profile": "before",
+      "browserVersion": "156.0.8078.47",
+      "timestamp": "2026-12-02T10:18:16.923Z",
+      "resultFile": "trial-3-before/results.json",
+      "resultSha256": "a44ebdb2a1574819ff28047c46e877c9a4eac7d16c8af6aeb7b33e36848696a0",
+      "caseCount": 8,
+      "errors": []
+    },
+    {
+      "trial": 3,
+      "profile": "after",
+      "browserVersion": "156.0.8078.47",
+      "timestamp": "2026-12-02T10:18:29.807Z",
+      "resultFile": "trial-3-after/results.json",
+      "resultSha256": "346f4f00427f3faf21f6e4c73102c67211fcc55206c299c6c129a3f550d52001",
+      "caseCount": 8,
+      "errors": []
+    }
+  ],
+  "records": [
+    {
+      "profile": "before",
+      "fixture": "portrait-hq",
+      "coldRunsMs": [
+        690.9,
+        670.7,
+        891.9
+      ],
+      "warmRunsMs": [
+        608.9,
+        600.9,
+        590.1
+      ],
+      "coldMedianMs": 690.9,
+      "warmMedianMs": 600.9,
+      "sampleCountPerCondition": 3,
+      "p95Ms": null,
+      "inputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "outputSha256": "1a40d032e57809f913b08dd0e7caef197892fca0ee27d449db74d65b45561c5f",
+      "outputBytes": 210656,
+      "allSixOutputsByteIdentical": true,
+      "oneInitializedWorkerServedColdAndWarmPair": true
+    },
+    {
+      "profile": "before",
+      "fixture": "landscape-photo",
+      "coldRunsMs": [
+        1591.3,
+        1585.2,
+        2106.1
+      ],
+      "warmRunsMs": [
+        1298.5,
+        1326.1,
+        1636.2
+      ],
+      "coldMedianMs": 1591.3,
+      "warmMedianMs": 1326.1,
+      "sampleCountPerCondition": 3,
+      "p95Ms": null,
+      "inputSha256": "3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc",
+      "outputSha256": "3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc",
+      "outputBytes": 1367176,
+      "allSixOutputsByteIdentical": true,
+      "oneInitializedWorkerServedColdAndWarmPair": true
+    },
+    {
+      "profile": "before",
+      "fixture": "transparent",
+      "coldRunsMs": [
+        1298.8,
+        1058.8,
+        1331.9
+      ],
+      "warmRunsMs": [
+        680.2,
+        666.7,
+        750.9
+      ],
+      "coldMedianMs": 1298.8,
+      "warmMedianMs": 680.2,
+      "sampleCountPerCondition": 3,
+      "p95Ms": null,
+      "inputSha256": "401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9",
+      "outputSha256": "d42201e50d9fa57552dc740224c1d450f8aa234583d256affb05b320fa0ab8f2",
+      "outputBytes": 29945,
+      "allSixOutputsByteIdentical": true,
+      "oneInitializedWorkerServedColdAndWarmPair": true
+    },
+    {
+      "profile": "before",
+      "fixture": "landscape-hq-webp",
+      "coldRunsMs": [
+        234.5,
+        280.4,
+        421.8
+      ],
+      "warmRunsMs": [
+        209.2,
+        194.4,
+        234.9
+      ],
+      "coldMedianMs": 280.4,
+      "warmMedianMs": 209.2,
+      "sampleCountPerCondition": 3,
+      "p95Ms": null,
+      "inputSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e",
+      "outputSha256": "17be4cd6598b2b371ca54812b2c0772561c8594648c878094dceb11071a89d83",
+      "outputBytes": 132326,
+      "allSixOutputsByteIdentical": true,
+      "oneInitializedWorkerServedColdAndWarmPair": true
+    },
+    {
+      "profile": "after",
+      "fixture": "portrait-hq",
+      "coldRunsMs": [
+        558.1,
+        673.1,
+        773.4
+      ],
+      "warmRunsMs": [
+        496.1,
+        506.7,
+        706.4
+      ],
+      "coldMedianMs": 673.1,
+      "warmMedianMs": 506.7,
+      "sampleCountPerCondition": 3,
+      "p95Ms": null,
+      "inputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "outputSha256": "2cbf74ac695210626ab280b462f4d3b66290f5dec79acab8679c51e9ef880cc3",
+      "outputBytes": 159240,
+      "allSixOutputsByteIdentical": true,
+      "oneInitializedWorkerServedColdAndWarmPair": true
+    },
+    {
+      "profile": "after",
+      "fixture": "landscape-photo",
+      "coldRunsMs": [
+        3318.9,
+        3913.3,
+        5207.6
+      ],
+      "warmRunsMs": [
+        2843.8,
+        3175.6,
+        4376.8
+      ],
+      "coldMedianMs": 3913.3,
+      "warmMedianMs": 3175.6,
+      "sampleCountPerCondition": 3,
+      "p95Ms": null,
+      "inputSha256": "3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc",
+      "outputSha256": "f41e71b4bca21dde03ecafd35422067345b1e848fc34ddd6c9af27b2a29ddebf",
+      "outputBytes": 431278,
+      "allSixOutputsByteIdentical": true,
+      "oneInitializedWorkerServedColdAndWarmPair": true
+    },
+    {
+      "profile": "after",
+      "fixture": "transparent",
+      "coldRunsMs": [
+        1790.1,
+        1924.3,
+        2732
+      ],
+      "warmRunsMs": [
+        1385,
+        1428.1,
+        1705.2
+      ],
+      "coldMedianMs": 1924.3,
+      "warmMedianMs": 1428.1,
+      "sampleCountPerCondition": 3,
+      "p95Ms": null,
+      "inputSha256": "401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9",
+      "outputSha256": "481754007137b54371b2dd68139db1c15ad2378eaab31ebb418f0363fcd3dbc6",
+      "outputBytes": 11431,
+      "allSixOutputsByteIdentical": true,
+      "oneInitializedWorkerServedColdAndWarmPair": true
+    },
+    {
+      "profile": "after",
+      "fixture": "landscape-hq-webp",
+      "coldRunsMs": [
+        222.8,
+        249.3,
+        343
+      ],
+      "warmRunsMs": [
+        211.2,
+        181.3,
+        316.3
+      ],
+      "coldMedianMs": 249.3,
+      "warmMedianMs": 211.2,
+      "sampleCountPerCondition": 3,
+      "p95Ms": null,
+      "inputSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e",
+      "outputSha256": "7974bd3b020f08f396caad000fe28b8a358eef6c102f696f664bf073c3e65884",
+      "outputBytes": 93892,
+      "allSixOutputsByteIdentical": true,
+      "oneInitializedWorkerServedColdAndWarmPair": true
+    }
+  ],
+  "outputFilesHashVerified": 48,
+  "workerReuseChecksPassed": 48,
+  "afterOutputsMatchAcceptedDefaultHashPairs": true,
+  "workingTreeClean": true,
+  "headUnchanged": "8ef03ffddfb855445886ed490ceab4f73e154b29"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "PASS_APPROVED_POLICY_APPLIED",
+  "approval": "User explicitly answered: Approve policy change only",
+  "appliedAtAsiaKarachi": "2026-12-02T15:14:31.319247+05:00",
+  "verifiedWholeRule": true,
+  "candidateUnchanged": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+  "mainUnchanged": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+  "applicationReceiptSha256": "a66578a242b4bbee47bb6368e9ac7e226b33b84a8b92d6479c90a7b4650aec2c",
+  "independentReadbackSha256": "7f8ed2e9e1495f7bbd7b5f04e043ae71285e6b133987916e4770c64fc0cf2c85",
+  "independentReadbackFile": "independent-policy-readback-2026-12-02T10-15-40-085Z-summary.json",
+  "merged": false,
+  "deployed": false,
+  "extraCloudflareGateApplied": false
+}
