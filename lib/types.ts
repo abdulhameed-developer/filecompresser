@@ -17,8 +17,8 @@ export type ArchiveInputFailureCode = typeof ARCHIVE_INPUT_FAILURE_CODES[keyof t
 export type CompressionLevel = 'recommended' | 'maximum'
 
 /** Image modes have separate encoder policies; media retain their existing levels. */
-export type ImageMode = 'balanced' | 'high-quality' | 'maximum' | 'target'
-export type PngMode = 'lossless' | 'smart' | 'maximum' | 'target'
+export type ImageMode = 'recommended' | 'balanced' | 'high-quality' | 'maximum' | 'target'
+export type PngMode = 'recommended' | 'lossless' | 'smart' | 'maximum' | 'target'
 export type ImageOutcome = 'reduced' | 'unchanged' | 'converted' | 'resized' | 'target-met' | 'target-unmet'
 
 /** Dimensions are decoded, orientation-normalized display pixels. */
@@ -37,6 +37,12 @@ export interface ImageInspection {
   outputHasAlpha?: boolean
   compressionKind?: 'lossless' | 'lossy' | 'original'
   colorLimit?: number
+  automaticDecision?: string
+  recommendedFormat?: 'webp'
+  recommendationNote?: string
+  sourceQualityEstimate?: number
+  sampledStructure?: 'flat-edges' | 'continuous-tone' | 'mixed-detail'
+  encodeAttempts?: number
 }
 
 /** Output containers an engine can genuinely re-encode to. */

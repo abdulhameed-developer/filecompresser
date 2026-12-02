@@ -4,6 +4,8 @@
  * This is codec evidence, not browser UI or real-device certification.
  *
  * PW_TOOLS=/path/to/isolated/qa node scripts/media-core-audit.mjs [recording.webm]
+ * Ordinary unconfigured audio defaults (192 kbps), preserving explicit bitrate cases:
+ * MEDIA_DEFAULTS=1 node scripts/media-core-audit.mjs
  * Only the 18 low-sample-rate bitrate boundaries:
  * PW_TOOLS=/path/to/isolated/qa MEDIA_CASE_FILTER='Low-rate WAV' MEDIA_AUDIT_REPORT=audio-low-rate-core-audit.json node scripts/media-core-audit.mjs
  * QA tools: ffmpeg-static, ffprobe-static. esbuild is a local development tool.
@@ -117,6 +119,9 @@ if (process.argv[2]) cases.push({ name: 'Provided screen recording → MP4', fil
 const results = []
 const caseFilter = process.env.MEDIA_CASE_FILTER
 const selectedCases = caseFilter ? cases.filter(test => test.name.includes(caseFilter)) : cases
+// Historical runs intentionally requested 96k. Opt in to the actual ordinary
+// audio default without rewriting that old benchmark or explicit bitrate cases.
+const ordinaryDefaults = process.env.MEDIA_DEFAULTS === '1'
 assert(selectedCases.length > 0, 'The media case filter must select at least one test')
 for (const test of selectedCases) {
   try {
@@ -124,7 +129,9 @@ for (const test of selectedCases) {
     const progress = []
     const onProgress = (percent, stage) => progress.push({ percent, stage })
     const processingStarted = performance.now()
-    const operation = test.gif ? engines.compressGif(input, test.options, onProgress) : test.audio ? engines.processAudio(input, { bitrate: test.bitrate || '96k' }, onProgress) : engines.compressVideo(input, { allowWebm: test.conversion, ...test.options }, onProgress)
+    const audioOptions = test.bitrate ? { bitrate: test.bitrate } : ordinaryDefaults ? {} : { bitrate: '96k' }
+    const expectedBitrate = test.bitrate || (ordinaryDefaults ? '192k' : '96k')
+    const operation = test.gif ? engines.compressGif(input, test.options, onProgress) : test.audio ? engines.processAudio(input, audioOptions, onProgress) : engines.compressVideo(input, { allowWebm: test.conversion, ...test.options }, onProgress)
     if (test.expectedError) {
       await assert.rejects(operation, test.expectedError)
       results.push({ name: test.name, pass: true, expectedRejection: String(test.expectedError), outputVerified: false })
@@ -151,7 +158,7 @@ for (const test of selectedCases) {
       const encoded = after.streams.find(stream => stream.codec_type === 'audio')
       assert.equal(encoded.codec_name, 'mp3')
       assert.equal(original.channels, encoded.channels)
-      assert.equal(Number(encoded.bit_rate), Number((test.bitrate || '96k').replace('k', '')) * 1000)
+      assert.equal(Number(encoded.bit_rate), Number(expectedBitrate.replace('k', '')) * 1000)
       if (test.expectedSampleRate) {
         assert.equal(Number(encoded.sample_rate), test.expectedSampleRate)
         assert.match(output.note, new RegExp(`at ${test.bitrate.replace('k', '')} kbps`))
@@ -190,7 +197,7 @@ for (const test of selectedCases) {
   }
 }
 const sourceHashes = Object.fromEntries(['lib/engines/video.ts', 'lib/engines/audio.ts', 'lib/engines/media-inspection.ts'].map(file => [file, createHash('sha256').update(readFileSync(path.join(root, file))).digest('hex')]))
-const report = { generatedAt: new Date().toISOString(), runtime: 'Direct shipped WASM in Node/V8 with production engine orchestration; browser UI not covered', wasmSha256: manifest.sha256, sourceHashes, caseFilter, loadMs, fixtureDirectory: directory, results, pass: results.every(item => item.pass) }
+const report = { generatedAt: new Date().toISOString(), ordinaryAudioDefaults: ordinaryDefaults, unconfiguredAudioRequest: ordinaryDefaults ? {} : { bitrate: '96k' }, runtime: 'Direct shipped WASM in Node/V8 with production engine orchestration; browser UI not covered', wasmSha256: manifest.sha256, sourceHashes, caseFilter, loadMs, fixtureDirectory: directory, results, pass: results.every(item => item.pass) }
 const reportName = process.env.MEDIA_AUDIT_REPORT || 'media-core-audit.json'
 assert(/^[a-z0-9-]+\.json$/.test(reportName), 'Use a plain JSON report filename')
 const reportPath = path.join(evidenceDirectory, reportName)

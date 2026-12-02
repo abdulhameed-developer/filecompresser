@@ -29,7 +29,7 @@
       "_template": "ul",
       "items": [
         "JPG/JPEG: a practical choice for photographs. Re-encoding is lossy, and JPEG cannot store transparency.",
-        "PNG: useful for screenshots, diagrams and transparent artwork. Lossless is the default and preserves decoded pixels. Smart, Maximum and Target size are optional color-reduction modes that preserve checked transparency values; visible color changes are possible. Original dimensions are kept. Re-encoding can also normalize color or remove metadata.",
+        "PNG: useful for screenshots, diagrams and transparent artwork. Recommended is the default and may reduce colors after quality checks while preserving checked transparency values. Choose Lossless for exact decoded pixels, or Maximum and Target size for stronger color trade-offs. Visible color changes are possible. Original dimensions are kept. Re-encoding can also normalize color or remove metadata.",
         "WebP: supports transparency and can be useful for compact web images. FileCompresser offers JPG, PNG and WebP output for supported still images; compare the downloaded result before publishing."
       ]
     },

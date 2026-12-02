@@ -20,13 +20,15 @@ interface CompressionSettingsProps {
 
 const NO_LEVEL_ENGINES = new Set(['zip-extract', 'zip-create', 'pdf-compress', 'webm-to-mp4'])
 const IMAGE_MODES = [
+  { value: 'recommended', label: 'Recommended', description: 'Automatically choose quality for each image. Dimensions are preserved; the output format is selected above.' },
   { value: 'balanced', label: 'Balanced', description: 'A balance of file size and detail.' },
   { value: 'high-quality', label: 'High quality', description: 'More detail, usually a larger file.' },
   { value: 'maximum', label: 'Maximum', description: 'Smaller files with a stronger quality trade-off.' },
   { value: 'target', label: 'Target size', description: 'Prioritize your byte limit, with lower quality when needed.' },
 ] as const
 const PNG_MODES = [
-  { value: 'smart', label: 'Smart', description: 'May reduce colors. Keeps a lossless result when color changes are too large.' },
+  { value: 'recommended', label: 'Recommended', description: 'Automatic PNG optimization. May reduce colors after color-error checks, with exact transparency and a lossless fallback.' },
+  { value: 'smart', label: 'Smart', description: 'More conservative color reduction. Keeps a lossless result when color changes are too large or no accepted palette is smaller.' },
   { value: 'lossless', label: 'Lossless', description: 'Preserve every image pixel and transparency value.' },
   { value: 'maximum', label: 'Maximum', description: 'Try smaller color palettes. Color changes may be visible.' },
   { value: 'target', label: 'Target size', description: 'Prioritize your byte limit. Strong color reduction may change appearance visibly.' },
@@ -35,11 +37,11 @@ const TARGET_PRESETS = [20_000, 50_000, 100_000, 200_000, 500_000, 1_000_000]
 
 export default function CompressionSettings({ tool, level, onLevel, settings, onSetting, targetAllowed = true, imageSettings = tool.engine === 'image-compress', imageFormat, hasPng = imageFormat === 'png', hasLossy = imageFormat !== 'png' }: CompressionSettingsProps) {
   const prefix = useId()
-  const mode = String(settings.imageMode || 'balanced')
-  const pngMode = String(settings.pngMode || (mode === 'target' || mode === 'maximum' ? mode : 'lossless'))
+  const mode = String(settings.imageMode || 'recommended')
+  const pngMode = String(settings.pngMode || (mode === 'target' || mode === 'maximum' ? mode : 'recommended'))
   const quality = typeof settings.quality === 'number' ? Math.round(settings.quality * 100) : mode === 'high-quality' ? 93 : mode === 'maximum' ? 60 : 82
   const presetQuality = mode === 'high-quality' ? 93 : mode === 'maximum' ? 60 : 82
-  const customQuality = mode !== 'target' && typeof settings.quality === 'number' && quality !== presetQuality
+  const customQuality = mode !== 'target' && typeof settings.quality === 'number' && (mode === 'recommended' || quality !== presetQuality)
   const targeting = (hasLossy && mode === 'target') || (hasPng && pngMode === 'target')
 
   return <div className={`settings${imageSettings ? ' imageSettings' : ''}`}>
@@ -47,14 +49,14 @@ export default function CompressionSettings({ tool, level, onLevel, settings, on
       {hasLossy && <fieldset className="settingBlock imageModeBlock">
         <legend>{hasPng ? 'JPG / WEBP mode' : 'Compression mode'}{customQuality && <span className="customQualityLabel">Custom quality</span>}</legend>
         <div className="imageModeGrid" role="group" aria-label="Image compression mode">
-          {IMAGE_MODES.map(option => <button key={option.value} type="button" className={`imageModeOption${mode === option.value && !customQuality ? ' active' : ''}`} aria-pressed={mode === option.value && !customQuality} disabled={option.value === 'target' && !targetAllowed} onClick={() => { onSetting('imageMode', option.value); onSetting('quality', '') }}><span>{option.label}</span></button>)}
+          {IMAGE_MODES.map(option => <button key={option.value} type="button" className={`imageModeOption${option.value === 'recommended' ? ' recommendedOption' : ''}${mode === option.value && !customQuality ? ' active' : ''}`} aria-pressed={mode === option.value && !customQuality} disabled={option.value === 'target' && !targetAllowed} onClick={() => { onSetting('imageMode', option.value); onSetting('quality', '') }}><span>{option.label}</span></button>)}
         </div>
         <p className="settingHelp modeDescription">{customQuality ? 'Using your quality setting. Choose a mode to restore its preset.' : IMAGE_MODES.find(option => option.value === mode)?.description}</p>
       </fieldset>}
       {hasPng && <fieldset className="settingBlock imageModeBlock pngModeBlock">
         <legend>PNG mode</legend>
         <div className="imageModeGrid" role="group" aria-label="PNG compression mode">
-          {PNG_MODES.map(option => <button key={option.value} type="button" className={`imageModeOption${pngMode === option.value ? ' active' : ''}`} aria-pressed={pngMode === option.value} disabled={option.value === 'target' && !targetAllowed} onClick={() => onSetting('pngMode', option.value)}><span>{option.label}</span></button>)}
+          {PNG_MODES.map(option => <button key={option.value} type="button" className={`imageModeOption${option.value === 'recommended' ? ' recommendedOption' : ''}${pngMode === option.value ? ' active' : ''}`} aria-pressed={pngMode === option.value} disabled={option.value === 'target' && !targetAllowed} onClick={() => onSetting('pngMode', option.value)}><span>{option.label}</span></button>)}
         </div>
         <p className="settingHelp modeDescription">{PNG_MODES.find(option => option.value === pngMode)?.description} Transparency is preserved.</p>
       </fieldset>}
@@ -62,9 +64,9 @@ export default function CompressionSettings({ tool, level, onLevel, settings, on
       {targeting && <TargetSizeField prefix={prefix} value={settings.targetSize} enabled={targetAllowed} pngOnly={!hasLossy} onChange={next => onSetting('targetSize', next)} />}
 
       {hasLossy && mode !== 'target' && <div className="settingField qualityControl">
-        <label htmlFor={`${prefix}-quality`}>Quality <output htmlFor={`${prefix}-quality`}>{quality}%</output></label>
+        <label htmlFor={`${prefix}-quality`}>{mode === 'recommended' ? 'Override automatic quality' : 'Quality'} <output htmlFor={`${prefix}-quality`}>{mode === 'recommended' && !customQuality ? 'Automatic' : `${quality}%`}</output></label>
         <input id={`${prefix}-quality`} type="range" min={10} max={100} step={1} value={quality} onChange={event => onSetting('quality', Number(event.target.value) / 100)} aria-describedby={`${prefix}-quality-hint`} />
-        <p className="settingHelp" id={`${prefix}-quality-hint`}>Higher keeps more detail, usually in a larger file. Encoder setting, not a measured quality score.</p>
+        <p className="settingHelp" id={`${prefix}-quality-hint`}>{mode === 'recommended' && !customQuality ? 'Recommended chooses the encoder setting per image. Move this slider only to use a fixed custom setting.' : 'Higher keeps more detail, usually in a larger file. Encoder setting, not a measured quality score.'}</p>
       </div>}
     </> : tool.engine !== 'image-compress' && !NO_LEVEL_ENGINES.has(tool.engine) && tool.category !== 'audio' && <fieldset className="settingBlock">
       <legend>Compression level</legend>

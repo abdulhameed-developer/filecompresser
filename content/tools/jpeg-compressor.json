@@ -16,11 +16,15 @@
     },
     {
       "heading": "How to Compress JPEG Images Online",
-      "body": "1. Select a JPEG, JPG or JFIF image from your device.\n2. Wait for file validation.\n3. Open Settings and choose Balanced, High Quality, Maximum or Target Size.\n4. Choose Compress.\n5. Review the size, visible detail, colors and orientation.\n6. Download a suitable result and keep your original."
+      "body": "1. Select a JPEG, JPG or JFIF image from your device.\n2. Wait for file validation.\n3. Choose Compress to use Recommended automatic quality. Settings are optional for fixed presets, a format conversion or Target Size.\n4. Choose Compress.\n5. Review the size, visible detail, colors and orientation.\n6. Download a suitable result and keep your original."
     },
     {
       "heading": "Select a Suitable JPEG Quality Setting",
       "body": "Not every photograph needs the same compression level. A small image for an online form may have different requirements from a high-quality product photograph."
+    },
+    {
+      "heading": "Recommended: automatic compression",
+      "body": "Upload your image and choose Compress. Recommended chooses the encoder setting for each image without requiring a quality adjustment. The original format and display dimensions stay unchanged. Re-encoding JPEG and WebP is lossy, so compare detail, text and color before replacing your source. A low-quality or already efficient original may be retained when another encoding would not provide a useful result."
     },
     {
       "heading": "Balanced",

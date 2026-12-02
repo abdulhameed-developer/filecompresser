@@ -91,7 +91,7 @@
     },
     {
       "q": "Will compression reduce image or video quality?",
-      "a": "PNG starts in Lossless mode, preserving decoded pixels. JPG and WebP start in Balanced mode and use lossy encoding. Optional Smart or Maximum PNG settings can reduce colors. Video and audio re-encoding can also change quality. Use Compare for images and check downloaded media before replacing the original."
+      "a": "PNG starts in Recommended mode, which may reduce colors after quality checks while preserving checked transparency values. JPG and WebP use Recommended automatic quality and lossy encoding. Choose PNG Lossless in Settings when exact decoded pixels matter. Video and audio re-encoding can also change quality. Use Compare for images and check downloaded media before replacing the original."
     },
     {
       "q": "Why is my compressed file not smaller?",

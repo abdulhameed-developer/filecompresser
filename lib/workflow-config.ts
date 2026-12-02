@@ -1,8 +1,8 @@
 import type { CompressionLevel, EngineKind, ProcessingOptions, QueueItem, SettingValue, ToolDefinition, WorkflowConfig } from './types'
 import { optionsForQueue } from './image-settings'
 
-// Color-reducing PNG optimization is an explicit choice, including mixed queues.
-const DEFAULT_IMAGE_SETTINGS = { imageMode: 'balanced', pngMode: 'lossless' } as const
+// The ordinary action uses adaptive quality and guarded PNG color reduction.
+const DEFAULT_IMAGE_SETTINGS = { imageMode: 'recommended', pngMode: 'recommended' } as const
 
 export function workflowDefaults(tool: ToolDefinition): Record<string, SettingValue> {
   return {
@@ -30,15 +30,15 @@ const numberValue = (value: SettingValue | undefined) => {
 export function normalizedWorkflowOptions(engine: EngineKind, format: string | undefined, options: ProcessingOptions): ProcessingOptions {
   const level = options.level === 'maximum' ? 'maximum' : 'recommended'
   if (engine === 'image-compress') {
-    const imageMode = ['balanced', 'high-quality', 'maximum', 'target'].includes(String(options.imageMode))
-      ? options.imageMode! : level === 'maximum' ? 'maximum' : 'balanced'
+    const imageMode = ['recommended', 'balanced', 'high-quality', 'maximum', 'target'].includes(String(options.imageMode))
+      ? options.imageMode! : level === 'maximum' ? 'maximum' : 'recommended'
     const outputFormat = ['jpeg', 'png', 'webp'].includes(String(options.outputFormat)) ? options.outputFormat : undefined
     const result: ProcessingOptions = { imageMode }
     // Explicitly selecting the detected source container has the same effect as Keep original.
     if (outputFormat && outputFormat !== format) result.outputFormat = outputFormat
     const pngOutput = (outputFormat ?? format) === 'png'
     if (pngOutput) {
-      const pngMode = ['lossless', 'smart', 'maximum', 'target'].includes(String(options.pngMode)) ? options.pngMode! : 'lossless'
+      const pngMode = ['recommended', 'lossless', 'smart', 'maximum', 'target'].includes(String(options.pngMode)) ? options.pngMode! : 'recommended'
       delete result.imageMode
       result.pngMode = pngMode
       if (pngMode === 'target') result.targetSize = numberValue(options.targetSize)
@@ -46,7 +46,10 @@ export function normalizedWorkflowOptions(engine: EngineKind, format: string | u
     else {
       const preset = imageMode === 'high-quality' ? 0.93 : imageMode === 'maximum' ? 0.6 : 0.82
       const quality = numberValue(options.quality)
-      result.quality = typeof quality === 'number' ? Math.min(1, Math.max(0.1, quality)) : preset
+      // Leaving quality absent is essential: Recommended is chosen per input by
+      // the engine, rather than being overwritten by the old fixed 82 preset.
+      if (typeof quality === 'number') result.quality = Math.min(1, Math.max(0.1, quality))
+      else if (imageMode !== 'recommended') result.quality = preset
     }
     return Object.fromEntries(Object.entries(result).filter(([, value]) => value !== undefined))
   }

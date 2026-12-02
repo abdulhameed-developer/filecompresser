@@ -20,7 +20,7 @@
     },
     {
       "heading": "How to Compress Images Online",
-      "body": "You can use FileCompresser without installing an image editing application.\n\n1. Select JPG, JPEG, PNG or WebP images from your device.\n2. Wait for the website to validate the selected files.\n3. Open Settings to choose a compression mode or output format.\n4. Start processing.\n5. Compare the original and final image sizes.\n6. Inspect the image quality and download the result.\n\nOriginal image dimensions are preserved."
+      "body": "You can use FileCompresser without installing an image editing application.\n\n1. Select JPG, JPEG, PNG or WebP images from your device.\n2. Wait for the website to validate the selected files.\n3. Choose Compress to use the recommended defaults. Settings are optional for a fixed preset, another format or a maximum-byte target.\n4. Start processing.\n5. Compare the original and final image sizes.\n6. Inspect the image quality and download the result.\n\nOriginal image dimensions are preserved."
     },
     {
       "heading": "Choose the Right Compression Mode",
@@ -31,8 +31,12 @@
       "body": "Maximum is an optional stronger compression mode. It applies a greater quality trade-off to reduce file size. For JPEG and WebP, this can affect visible image detail."
     },
     {
+      "heading": "Recommended: automatic compression",
+      "body": "Upload your image and choose Compress. Recommended chooses the encoder setting for each image without requiring a quality adjustment. The original format and display dimensions stay unchanged. Re-encoding JPEG and WebP is lossy, so compare detail, text and color before replacing your source. A low-quality or already efficient original may be retained when another encoding would not provide a useful result."
+    },
+    {
       "heading": "Balanced",
-      "body": "Balanced is the default for JPEG and WebP. It offers a more moderate approach when you want to reduce file size without choosing the strongest compression setting."
+      "body": "Recommended is the default for JPEG and WebP. It chooses an encoder setting from measured image structure and available source-encoding information. Balanced remains an optional fixed preset."
     },
     {
       "heading": "High Quality",
@@ -40,7 +44,7 @@
     },
     {
       "heading": "PNG Lossless",
-      "body": "PNG starts in Lossless mode, which preserves decoded image pixels and transparency. Choose Smart, Maximum or Target size explicitly when color reduction is acceptable."
+      "body": "PNG starts in Recommended mode. It compares guarded color reduction with lossless optimization, keeps the smaller accepted output and checks every transparency value. Color reduction can change RGB pixels; choose Lossless when exact decoded pixels are required."
     },
     {
       "heading": "Target Size",
@@ -64,7 +68,7 @@
     },
     {
       "heading": "Compress Images for Everyday Use",
-      "body": "Whether you manage an online store, publish blog articles or simply need smaller photographs for sharing, image compression can make file management easier. FileCompresser gives you format-specific options for JPG, JPEG, PNG and WebP images. Select your files, choose a suitable mode and compare the output before downloading."
+      "body": "Whether you manage an online store, publish blog articles or simply need smaller photographs for sharing, image compression can make file management easier. FileCompresser gives you format-specific options for JPG, JPEG, PNG and WebP images. Select your files, choose Compress and compare the output before downloading. Advanced settings are optional."
     }
   ],
   "links": [

@@ -38,7 +38,7 @@ export async function processFile(
         {
           level: options.level,
           pngMode: options.pngMode,
-          mode: ['balanced', 'high-quality', 'maximum', 'target'].includes(String(options.imageMode))
+          mode: ['recommended', 'balanced', 'high-quality', 'maximum', 'target'].includes(String(options.imageMode))
             ? options.imageMode
             : undefined,
           quality:

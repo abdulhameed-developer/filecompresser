@@ -49,6 +49,32 @@ function alphaPresent(data, cancelled) {
   return false
 }
 
+/** Bounded measurements, not a semantic image classifier. Neighbour samples
+ * protect predominantly flat pixels with sharp edges (often UI/text/graphics).
+ * No resizing, extra decode or full-raster copy is needed. */
+export function sampleImageStructure(data, width, height, cancelled = () => false) {
+  const strideX = Math.max(1, Math.ceil(width / 128)), strideY = Math.max(1, Math.ceil(height / 128))
+  const colors = new Set()
+  let samples = 0, flat = 0, sharp = 0, squaredDifference = 0
+  for (let y = 0; y < height; y += strideY) for (let x = 0; x < width; x += strideX) {
+    if ((samples & 1023) === 0 && cancelled()) throw new ImagePipelineError('Processing was cancelled.', 'cancelled')
+    const offset = (y * width + x) * 4
+    if (data[offset + 3] === 0) continue
+    if (colors.size <= 1024) colors.add((data[offset] << 16) | (data[offset + 1] << 8) | data[offset + 2])
+    if (x + 1 >= width) continue
+    const difference = Math.max(Math.abs(data[offset] - data[offset + 4]), Math.abs(data[offset + 1] - data[offset + 5]), Math.abs(data[offset + 2] - data[offset + 6]))
+    if (difference <= 6) flat++
+    if (difference >= 50) sharp++
+    squaredDifference += difference * difference
+    samples++
+  }
+  const flatFraction = samples ? flat / samples : 1
+  const sharpFraction = samples ? sharp / samples : 0
+  const structure = colors.size <= 256 || flatFraction >= 0.7 && sharpFraction >= 0.015
+    ? 'flat-edges' : flatFraction < 0.05 && sharpFraction > 0.5 ? 'mixed-detail' : 'continuous-tone'
+  return { structure, sampledColors: colors.size, flatFraction, sharpFraction, neighbourRms: samples ? Math.sqrt(squaredDifference / samples) : 0, samples }
+}
+
 function makeCanvas(width, height, mainThread) {
   const canvas = typeof OffscreenCanvas === 'function'
     ? new OffscreenCanvas(width, height)
@@ -111,19 +137,30 @@ export function createImageCanvasAdapter({ mainThread = false, cancelled = () =>
       const normalizedNote = `EXIF orientation normalized. Browser-managed colors rendered to sRGB; source EXIF, GPS and ICC metadata are not copied.${fallbackNote}`
       return {
         sourceWidth, sourceHeight, hasAlpha,
+        analyze: () => sampleImageStructure(pixels.data, geometry.width, geometry.height, cancelled),
         pngQuantizationUnavailableNote: header.format === 'png' && header.bitDepth === 16
           ? PNG_HIGH_PRECISION_NOTE
           : mainThread ? 'Color reduction requires a browser worker; only the lossless PNG path was available.' : undefined,
-        async encode(format, quality, effort) {
+        async encode(format, quality, effort, policy) {
           if (cancelled()) throw new ImagePipelineError('Processing was cancelled.', 'cancelled')
           if (format === 'jpeg') {
             try {
               const encode = await mozJpeg()
-              const bytes = await encode(pixels, { quality: Math.round(quality * 100) })
-              return { blob: new Blob([bytes], { type: IMAGE_MIME.jpeg }), encoder: `MozJPEG (@jsquash/jpeg 1.6.0, ${mainThread ? 'main-thread fallback' : 'worker'})`, metadataNote: normalizedNote }
+              // This binding uses the sampling factor 1 for 4:4:4 (not 0).
+              const bytes = await encode(pixels, { quality: Math.round(quality * 100), ...(policy?.preserveChroma ? { auto_subsample: false, chroma_subsample: 1 } : {}) })
+              return { blob: new Blob([bytes], { type: IMAGE_MIME.jpeg }), encoder: `MozJPEG (@jsquash/jpeg 1.6.0, ${mainThread ? 'main-thread fallback' : 'worker'}${policy?.preserveChroma ? ', full chroma 4:4:4' : ''})`, metadataNote: normalizedNote }
             } catch (error) {
               if (cancelled()) throw new ImagePipelineError('Processing was cancelled.', 'cancelled')
               if (error instanceof ImagePipelineError) throw error
+              if (policy?.preserveChroma) {
+                if (header.format === 'jpeg') return {
+                  blob: file.type === IMAGE_MIME.jpeg ? file : new Blob([file], { type: IMAGE_MIME.jpeg }),
+                  encoder: 'Original file',
+                  metadataNote: 'Original bytes and metadata retained.',
+                  note: 'The full-color JPEG encoder was unavailable. The original was kept to avoid losing dense color detail.',
+                }
+                throw new ImagePipelineError('The full-color JPEG encoder is unavailable in this browser. Keep the original format or try another browser; no output with reduced color detail was returned.', 'jpeg-chroma-unavailable')
+              }
               const blob = await canvasBlob(canvas, IMAGE_MIME.jpeg, quality)
               return { blob, encoder: 'Browser JPEG fallback', metadataNote: `${normalizedNote} The optional MozJPEG codec was unavailable; browser JPEG was used.` }
             }
@@ -248,7 +285,7 @@ export function createImageCanvasAdapter({ mainThread = false, cancelled = () =>
               verificationContext.drawImage(result.image ?? result, x, y, w, h, 0, 0, w, h)
               const actual = verificationContext.getImageData(0, 0, w, h).data
               if (alphaPresent(actual, cancelled)) outputHasAlpha = true
-              if (format === 'png') for (let row = 0; row < h; row++)
+              if (format === 'png' || hasAlpha) for (let row = 0; row < h; row++)
                 comparison.add(pixels.data, actual, ((y + row) * width + x) * 4, row * w * 4, w)
             }
             return { width, height, hasAlpha: outputHasAlpha, ...comparison.result() }

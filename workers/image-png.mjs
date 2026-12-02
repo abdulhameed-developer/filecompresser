@@ -1,10 +1,14 @@
 import { ImagePipelineError } from './image-metadata.mjs'
 
-export const PNG_MODES = ['lossless', 'smart', 'maximum', 'target']
+export const PNG_MODES = ['recommended', 'lossless', 'smart', 'maximum', 'target']
 export const PNG_COLOR_LIMITS = [256, 128, 64, 32, 16]
 export const PNG_TARGET_COLOR_LIMITS = [256, 128, 64, 32, 16, 8, 4, 2]
 export const PNG_HIGH_PRECISION_NOTE = 'Color reduction was skipped to preserve the PNG’s original 16-bit samples and alpha. Only original-byte lossless optimization was allowed.'
 export const PNG_QUALITY_GUARDS = {
+  // Measured photographic256-color PNGs can exceed Smart's36 peak guard
+  // while retaining40 dB aggregate fidelity. Automatic permits 48, still far
+  // below Maximum 64. Exact alpha and dimensions remain mandatory.
+  recommended: { minimumPsnr: 40, maximumError: 48 },
   smart: { minimumPsnr: 40, maximumError: 36 },
   maximum: { minimumPsnr: 34, maximumError: 64 },
   target: { minimumPsnr: 34, maximumError: 64 },
@@ -12,7 +16,7 @@ export const PNG_QUALITY_GUARDS = {
 
 export function pngModeFor(options = {}) {
   if (PNG_MODES.includes(options.pngMode)) return options.pngMode
-  return options.mode === 'target' ? 'target' : options.mode === 'maximum' ? 'maximum' : 'lossless'
+  return options.mode === 'target' ? 'target' : options.mode === 'maximum' ? 'maximum' : options.mode === 'recommended' || !options.mode ? 'recommended' : 'lossless'
 }
 
 /** For high-precision/profiled PNGs, canvas RGBA cannot prove sample fidelity. */
@@ -133,7 +137,7 @@ export function pngQualityAccepted(metrics, mode) {
 
 /**
  * Bounded real-palette search; byte sizes and fidelity need not be monotonic.
- * @param {{ mode: string, targetBytes?: number, allowLosslessColorTrial?: boolean }} options
+ * @param {{ mode: string, targetBytes?: number, allowLosslessColorTrial?: boolean, structure?: string }} options
  */
 export async function choosePngCandidate(lossless, options, { quantize, verify, unavailableNote = 'Color-reduction trials were unavailable; a verified lossless PNG was used.', cancelled = () => false, progress = () => {} }) {
   const { mode, targetBytes } = options
@@ -146,12 +150,13 @@ export async function choosePngCandidate(lossless, options, { quantize, verify, 
   if (mode === 'lossless' || mode === 'target' && best.blob.size <= targetBytes) return best
   if (!quantize) return { ...best, note: unavailableNote }
   let accepted = 0, tested = 0
-  // Smart tests one higher-color candidate. Maximum starts at 64 colors and
+  // Automatic tests 128 for sampled flat/edge content, 256 otherwise; a
+  // rejected 128 trial can recover once at 256. Smart tests one higher-color candidate. Maximum starts at 64 colors and
   // searches 32/16 if fidelity permits; if 64 fails it tries 128/256 instead.
   // Target keeps the greatest-color-first search for its maximum-byte limit.
   // Compare actual tested sizes. This bounded heuristic is not an exhaustive
   // proof of the smallest possible PNG or of invisible color changes.
-  const colorLimits = mode === 'smart' ? [256] : mode === 'maximum' ? [64, 32, 16] : [...PNG_TARGET_COLOR_LIMITS]
+  const colorLimits = mode === 'recommended' ? options.structure === 'flat-edges' ? [128, 256] : [256] : mode === 'smart' ? [256] : mode === 'maximum' ? [64, 32, 16] : [...PNG_TARGET_COLOR_LIMITS]
   for (let index = 0; index < colorLimits.length; index++) {
     const colorLimit = colorLimits[index]
     assertActive()
@@ -174,6 +179,7 @@ export async function choosePngCandidate(lossless, options, { quantize, verify, 
     // spending more CPU on progressively smaller color limits. This does not
     // assume that PNG byte size is monotonic or promise an exhaustive optimum.
     if (!pngQualityAccepted(trial.verified, mode)) {
+      if (mode === 'recommended' && colorLimit === 128) continue
       if (mode === 'maximum' && index === 0 && colorLimit === 64) { colorLimits.splice(1, 2, 128, 256); continue }
       if (mode === 'maximum' && colorLimit === 128 && colorLimits[index + 1] === 256) continue
       break
@@ -214,6 +220,9 @@ export async function choosePngCandidate(lossless, options, { quantize, verify, 
       return { ...fit, pngTrials: tested }
     }
     if (trial.blob.size < best.blob.size) best = trial
+    // A default job tries at most one accepted palette. The second larger
+    // palette is a recovery only when128 fails, never an exhaustive search.
+    if (mode === 'recommended') break
   }
   return { ...best, pngTrials: tested, note: best.compressionKind === 'lossy'
     ? mode === 'target' ? 'Target mode allowed strong color reduction; transparency and dimensions were preserved.' : `Color-reduced PNG passed the ${PNG_QUALITY_GUARDS[mode].minimumPsnr} dB composite-error guard. This numerical check is a heuristic, not a guarantee of invisible changes.`
