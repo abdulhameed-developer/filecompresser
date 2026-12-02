@@ -8,7 +8,7 @@
     },
     {
       "heading": "How to Compress PNG Images Online",
-      "body": "1. Select a PNG from your device and wait for validation.\n2. Choose Compress to use Recommended optimization automatically.\n3. Wait for the verified result.\n4. Settings are optional for Lossless, Smart, Maximum, Target Size or a format conversion.\n5. Use Compare and inspect text, edges and transparency.\n6. Download a suitable result and keep your source.\n\nThe image tools preserve original display dimensions. There is no image resize control."
+      "body": "1. Select a PNG from your device and wait for validation.\n2. Choose Compress to use Recommended optimization automatically.\n3. Wait for the verified result.\n4. Use Compare and inspect text, edges and transparency.\n5. Download a suitable result and keep your source.\n\nSettings are optional for Lossless, Smart, Maximum, Target Size or a format conversion. Original display dimensions are preserved; image resizing is not offered."
     },
     {
       "heading": "Understanding PNG Compression Modes",
@@ -40,7 +40,7 @@
     },
     {
       "heading": "Does PNG Compression Reduce Image Quality?",
-      "body": "It depends on the selected mode.\n\nLossless mode preserves decoded pixels. Smart and Maximum may reduce the number of colors, which can change the appearance of gradients, text and detailed graphics.\n\nTarget Size may also use color reduction to reach the selected limit. Color-error checks act as safeguards, but they do not guarantee that every change will be invisible. For images containing small text, sharp lines or detailed illustrations, compare the processed version with the original before using it."
+      "body": "It depends on the selected mode.\n\nLossless mode preserves decoded pixels. Recommended, Smart and Maximum may reduce the number of colors, which can change the appearance of gradients, text and detailed graphics.\n\nTarget Size may also use color reduction to reach the selected limit. Color-error checks act as safeguards, but they do not guarantee that every change will be invisible. For images containing small text, sharp lines or detailed illustrations, compare the processed version with the original before using it."
     },
     {
       "heading": "PNG Compression for Websites",

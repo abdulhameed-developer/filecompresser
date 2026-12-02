@@ -1,0 +1,2111 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-02",
+  "scope": "Fresh local source-engine validation using generated fixtures. No browser UI, physical-device, production-download or universal performance claim. Media is a single trial per case, so no media median or p95 is reported. PDF/ZIP are three same-process trials; no p95 is inferred.",
+  "status": "PASS",
+  "media": {
+    "generatedAt": "2026-12-02T06:12:47.606Z",
+    "runtime": "Direct shipped WASM in Node/V8 with production engine orchestration; browser UI not covered",
+    "wasmSha256": "584febef0d37a76379d5c2c53539250e78c250e2c5f2710493301ea55198d5ab",
+    "sourceHashes": {
+      "lib/engines/video.ts": "8ea9a4a76aaffd54e85c43d28bf09cfec6eb716bff90ba7c887decf3cc4b376b",
+      "lib/engines/audio.ts": "a62161bd38b1c8326c8980995b9ce022399e0c5b05d92a4de8079616036fc875",
+      "lib/engines/media-inspection.ts": "746a4c4e6f870de4be0b9679b6f9a6fcf67563924aac80f5a511818e91742123"
+    },
+    "ordinaryAudioDefaults": true,
+    "unconfiguredAudioRequest": {},
+    "caseCount": 46,
+    "passedCaseCount": 46,
+    "validOutputCount": 45,
+    "expectedRejectionCount": 1,
+    "engineInitializationMs": 108,
+    "records": [
+      {
+        "name": "VP8 + Opus → H.264 + AAC",
+        "pass": true,
+        "inputBytes": 57351,
+        "inputSha256": "b3b2fb7f8fee250e3e5045edf16f5fbfd111f189ccb28fe34eb516a2e6397290",
+        "expectedRejection": null,
+        "outputBytes": 117724,
+        "outputSha256": "afd15c5526b70411cdc99f3aba43d984a1783fea8ab780a836b9df99c8d22fb6",
+        "durationMs": 523,
+        "outcome": "converted",
+        "note": "Converted WebM to H.264/AAC MP4 while preserving display dimensions.",
+        "inputFilename": "vp8.webm",
+        "outputFilename": "output-0-vp8.mp4"
+      },
+      {
+        "name": "VP9 + Opus → H.264 + AAC",
+        "pass": true,
+        "inputBytes": 61884,
+        "inputSha256": "831c2038ca8c2b33b2199684ffb96b8e7d1dbc83bd5868befee8e7be538f51b9",
+        "expectedRejection": null,
+        "outputBytes": 118888,
+        "outputSha256": "6cedcb9030824dc04fc86bd08eae74d6d9c538e2b76c1cfb4e61eb277bc79854",
+        "durationMs": 320,
+        "outcome": "converted",
+        "note": "Converted WebM to H.264/AAC MP4 while preserving display dimensions.",
+        "inputFilename": "vp9.webm",
+        "outputFilename": "output-1-vp9.mp4"
+      },
+      {
+        "name": "Unknown-duration VFR VP9 → H.264",
+        "pass": true,
+        "inputBytes": 36438,
+        "inputSha256": "6f2b2d02c47ab02906ef70fec97050798a30844fd086d49d509e8a7323caf067",
+        "expectedRejection": null,
+        "outputBytes": 71136,
+        "outputSha256": "2a31fe3d549c7dbff95294a307042734842db882126dce9b51ad26014c6b5bb7",
+        "durationMs": 137,
+        "outcome": "converted",
+        "note": "Converted WebM to H.264/AAC MP4 while preserving display dimensions.",
+        "inputFilename": "unknown-duration-vfr.webm",
+        "outputFilename": "output-2-unknown-duration-vfr.mp4"
+      },
+      {
+        "name": "Compatible H.264 + AAC remux",
+        "pass": true,
+        "inputBytes": 98312,
+        "inputSha256": "4392edafdb7f0c162627bc9124169d0ea5d068e702b43444eeb4865feedec74f",
+        "expectedRejection": null,
+        "outputBytes": 99076,
+        "outputSha256": "e359fd99327f00cf162ebfa51b779b9b4be2998355af8d2725734865a3b77739",
+        "durationMs": 51,
+        "outcome": "converted",
+        "note": "Converted to MP4 without re-encoding the compatible H.264 video. Original video quality and display dimensions are preserved.",
+        "inputFilename": "compatible-recording.webm",
+        "outputFilename": "output-3-compatible-recording.mp4"
+      },
+      {
+        "name": "MP4 compression",
+        "pass": true,
+        "inputBytes": 98951,
+        "inputSha256": "8ba4241565dd586d6c4b1af4a2a7a628f250890636446be46514b37c5d34e047",
+        "expectedRejection": null,
+        "outputBytes": 49302,
+        "outputSha256": "48ad780d170af8156acaa385748e0f0c9ce058e87f9463af18d570555d9d3f5a",
+        "durationMs": 457,
+        "outcome": "reduced",
+        "note": "Encoded as H.264/AAC MP4 while preserving display dimensions.",
+        "inputFilename": "video.mp4",
+        "outputFilename": "output-4-video-compressed.mp4"
+      },
+      {
+        "name": "MOV → MP4",
+        "pass": true,
+        "inputBytes": 99002,
+        "inputSha256": "41b3d192dea895da2d2e967ecfa3a521c5d0b44745d96352fa13cf38c61f0068",
+        "expectedRejection": null,
+        "outputBytes": 49302,
+        "outputSha256": "48ad780d170af8156acaa385748e0f0c9ce058e87f9463af18d570555d9d3f5a",
+        "durationMs": 388,
+        "outcome": "converted",
+        "note": "Converted MOV to H.264/AAC MP4 while preserving display dimensions.",
+        "inputFilename": "video.mov",
+        "outputFilename": "output-5-video-compressed.mp4"
+      },
+      {
+        "name": "HEVC MP4 → compatible H.264 MP4",
+        "pass": true,
+        "inputBytes": 25431,
+        "inputSha256": "5ec2b65623df6101761452eb5c646d0dd41834c8e3ab9ef2b6cc1b978c69a190",
+        "expectedRejection": null,
+        "outputBytes": 45023,
+        "outputSha256": "346399992e8112a58fb77f3c0212b75f326bd2ff2a17c845a0f0547ad00b908e",
+        "durationMs": 399,
+        "outcome": "converted",
+        "note": "Converted the source codecs to compatible H.264/AAC MP4 while preserving display dimensions. A compatibility conversion can produce a larger file.",
+        "inputFilename": "hevc.mp4",
+        "outputFilename": "output-6-hevc-compressed.mp4"
+      },
+      {
+        "name": "VP9 MP4 → compatible H.264 MP4",
+        "pass": true,
+        "inputBytes": 44428,
+        "inputSha256": "8f9efe275c1d27d0de80e17570425237ddd5e070f0ea480866116bce1dbaa757",
+        "expectedRejection": null,
+        "outputBytes": 52761,
+        "outputSha256": "dc1be712ee651808456fcde9e6ee76739cd4de2e3af894130e317813d7cb9b5b",
+        "durationMs": 401,
+        "outcome": "converted",
+        "note": "Converted the source codecs to compatible H.264/AAC MP4 while preserving display dimensions. A compatibility conversion can produce a larger file.",
+        "inputFilename": "vp9.mp4",
+        "outputFilename": "output-7-vp9-compressed.mp4"
+      },
+      {
+        "name": "Portrait video recommended, original",
+        "pass": true,
+        "inputBytes": 88645,
+        "inputSha256": "5291670d061fd3ded05b5a51d583cec23164b8685cdd57404e903f22e9b9d4d6",
+        "expectedRejection": null,
+        "outputBytes": 35493,
+        "outputSha256": "807c6e5866de83f749402a5e5b7bf53ed63b1e65491e6e731d1024463e7674e4",
+        "durationMs": 243,
+        "outcome": "reduced",
+        "note": "Encoded as H.264/AAC MP4 while preserving display dimensions.",
+        "inputFilename": "portrait.mp4",
+        "outputFilename": "output-8-portrait-compressed.mp4"
+      },
+      {
+        "name": "Portrait video recommended, 1080",
+        "pass": true,
+        "inputBytes": 88645,
+        "inputSha256": "5291670d061fd3ded05b5a51d583cec23164b8685cdd57404e903f22e9b9d4d6",
+        "expectedRejection": null,
+        "outputBytes": 35493,
+        "outputSha256": "807c6e5866de83f749402a5e5b7bf53ed63b1e65491e6e731d1024463e7674e4",
+        "durationMs": 233,
+        "outcome": "reduced",
+        "note": "Encoded as H.264/AAC MP4 while preserving display dimensions.",
+        "inputFilename": "portrait.mp4",
+        "outputFilename": "output-9-portrait-compressed.mp4"
+      },
+      {
+        "name": "Portrait video recommended, 720",
+        "pass": true,
+        "inputBytes": 88645,
+        "inputSha256": "5291670d061fd3ded05b5a51d583cec23164b8685cdd57404e903f22e9b9d4d6",
+        "expectedRejection": null,
+        "outputBytes": 35493,
+        "outputSha256": "807c6e5866de83f749402a5e5b7bf53ed63b1e65491e6e731d1024463e7674e4",
+        "durationMs": 240,
+        "outcome": "reduced",
+        "note": "Encoded as H.264/AAC MP4 while preserving display dimensions.",
+        "inputFilename": "portrait.mp4",
+        "outputFilename": "output-10-portrait-compressed.mp4"
+      },
+      {
+        "name": "Portrait video recommended, 480",
+        "pass": true,
+        "inputBytes": 88645,
+        "inputSha256": "5291670d061fd3ded05b5a51d583cec23164b8685cdd57404e903f22e9b9d4d6",
+        "expectedRejection": null,
+        "outputBytes": 20743,
+        "outputSha256": "2bd61b99e155025a8d597eb984f13e8d62b2c9affd35f20ee271a8375e11fad3",
+        "durationMs": 175,
+        "outcome": "resized",
+        "note": "Resized to your selected resolution and encoded as H.264/AAC MP4. Dimensions are rounded down to even pixels for compatible playback.",
+        "inputFilename": "portrait.mp4",
+        "outputFilename": "output-11-portrait-compressed.mp4"
+      },
+      {
+        "name": "Portrait video maximum, original",
+        "pass": true,
+        "inputBytes": 88645,
+        "inputSha256": "5291670d061fd3ded05b5a51d583cec23164b8685cdd57404e903f22e9b9d4d6",
+        "expectedRejection": null,
+        "outputBytes": 23722,
+        "outputSha256": "2d7f9141f2948d90b0f8aa8154c72ed81aedf29f5549b96e5245dba3e908a520",
+        "durationMs": 191,
+        "outcome": "reduced",
+        "note": "Encoded as H.264/AAC MP4 while preserving display dimensions.",
+        "inputFilename": "portrait.mp4",
+        "outputFilename": "output-12-portrait-compressed.mp4"
+      },
+      {
+        "name": "Portrait video maximum, 1080",
+        "pass": true,
+        "inputBytes": 88645,
+        "inputSha256": "5291670d061fd3ded05b5a51d583cec23164b8685cdd57404e903f22e9b9d4d6",
+        "expectedRejection": null,
+        "outputBytes": 23722,
+        "outputSha256": "2d7f9141f2948d90b0f8aa8154c72ed81aedf29f5549b96e5245dba3e908a520",
+        "durationMs": 166,
+        "outcome": "reduced",
+        "note": "Encoded as H.264/AAC MP4 while preserving display dimensions.",
+        "inputFilename": "portrait.mp4",
+        "outputFilename": "output-13-portrait-compressed.mp4"
+      },
+      {
+        "name": "Portrait video maximum, 720",
+        "pass": true,
+        "inputBytes": 88645,
+        "inputSha256": "5291670d061fd3ded05b5a51d583cec23164b8685cdd57404e903f22e9b9d4d6",
+        "expectedRejection": null,
+        "outputBytes": 23722,
+        "outputSha256": "2d7f9141f2948d90b0f8aa8154c72ed81aedf29f5549b96e5245dba3e908a520",
+        "durationMs": 166,
+        "outcome": "reduced",
+        "note": "Encoded as H.264/AAC MP4 while preserving display dimensions.",
+        "inputFilename": "portrait.mp4",
+        "outputFilename": "output-14-portrait-compressed.mp4"
+      },
+      {
+        "name": "Portrait video maximum, 480",
+        "pass": true,
+        "inputBytes": 88645,
+        "inputSha256": "5291670d061fd3ded05b5a51d583cec23164b8685cdd57404e903f22e9b9d4d6",
+        "expectedRejection": null,
+        "outputBytes": 16204,
+        "outputSha256": "74bf4c175f96007636588de0c2b7f909a0aa34212288d5fd2923896eab62ec3e",
+        "durationMs": 132,
+        "outcome": "resized",
+        "note": "Resized to your selected resolution and encoded as H.264/AAC MP4. Dimensions are rounded down to even pixels for compatible playback.",
+        "inputFilename": "portrait.mp4",
+        "outputFilename": "output-15-portrait-compressed.mp4"
+      },
+      {
+        "name": "Odd portrait rounds down to even pixels only for explicit 480 cap",
+        "pass": true,
+        "inputBytes": 19713,
+        "inputSha256": "138882dd8cf31bfb2f448b3f8ca9855ba11dafc0a82a1a3a07d6d67ab5f96684",
+        "expectedRejection": null,
+        "outputBytes": 5591,
+        "outputSha256": "f4c4d21c6251edc397a3da1faa8c64ba8609ce06e0c4a4f2d30b0e762bdc09a9",
+        "durationMs": 95,
+        "outcome": "resized",
+        "note": "Resized to your selected resolution and encoded as H.264/AAC MP4. Dimensions are rounded down to even pixels for compatible playback.",
+        "inputFilename": "odd-portrait.mp4",
+        "outputFilename": "output-16-odd-portrait-compressed.mp4"
+      },
+      {
+        "name": "Odd portrait original dimensions rejected without unrequested resizing",
+        "pass": true,
+        "inputBytes": 19713,
+        "inputSha256": "138882dd8cf31bfb2f448b3f8ca9855ba11dafc0a82a1a3a07d6d67ab5f96684",
+        "expectedRejection": "/even dimensions/",
+        "inputFilename": "odd-portrait.mp4"
+      },
+      {
+        "name": "GIF recommended",
+        "pass": true,
+        "inputBytes": 16010,
+        "inputSha256": "056e28401c5cd5fb98bcdfb9881a504ed40c101d33584f776a768cf6344a4034",
+        "expectedRejection": null,
+        "outputBytes": 16010,
+        "outputSha256": "056e28401c5cd5fb98bcdfb9881a504ed40c101d33584f776a768cf6344a4034",
+        "durationMs": 56,
+        "outcome": "unchanged",
+        "note": "No smaller safe result was found. Your original file is unchanged (0% reduction).",
+        "inputAnimation": {
+          "dimensions": [
+            160,
+            120
+          ],
+          "frames": 8,
+          "loop": 2,
+          "totalDurationMs": 1010,
+          "frameData": [
+            {
+              "durationMs": 130,
+              "rgbaSha256": "3d22fef7c48955bd5a7a75a79b9d70c625b0cb435f32f973811a413809f6b0b6"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "cf7132abb760e5830eb631bf912d8e052b399dae56e381262dd78bfe107b08be"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "f81e1f2c7268abd5b641c37c208f70b32eb4051bbe6a08b24500bd3967f53926"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "8b9eca6def5477f5fcc2893dadc23320f6892f97f5f2a8471f34fc292975cbc7"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "9ea7f013dc527675f93ba8b740ab7c20caad22d4a7cdbfdfdabad0246ebd0dfd"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "2c6c667527079bd1855977a9893788f0c1aef396ca144eb8db00a928fbb328fa"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "68ad22d0a02ec1f27e22440034e1689a4d1762fa1704edb79dd26deaa8a7e2fc"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "a351bf404cd46b64a1ad5fe308b51058c264b370f392d9664df71998a1a3ec90"
+            }
+          ]
+        },
+        "outputAnimation": {
+          "dimensions": [
+            160,
+            120
+          ],
+          "frames": 8,
+          "loop": 2,
+          "totalDurationMs": 1010,
+          "frameData": [
+            {
+              "durationMs": 130,
+              "rgbaSha256": "3d22fef7c48955bd5a7a75a79b9d70c625b0cb435f32f973811a413809f6b0b6"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "cf7132abb760e5830eb631bf912d8e052b399dae56e381262dd78bfe107b08be"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "f81e1f2c7268abd5b641c37c208f70b32eb4051bbe6a08b24500bd3967f53926"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "8b9eca6def5477f5fcc2893dadc23320f6892f97f5f2a8471f34fc292975cbc7"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "9ea7f013dc527675f93ba8b740ab7c20caad22d4a7cdbfdfdabad0246ebd0dfd"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "2c6c667527079bd1855977a9893788f0c1aef396ca144eb8db00a928fbb328fa"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "68ad22d0a02ec1f27e22440034e1689a4d1762fa1704edb79dd26deaa8a7e2fc"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "a351bf404cd46b64a1ad5fe308b51058c264b370f392d9664df71998a1a3ec90"
+            }
+          ]
+        },
+        "animationTimingExact": true,
+        "animationLoopExact": true,
+        "inputFilename": "animation.gif",
+        "outputFilename": "output-18-animation.gif"
+      },
+      {
+        "name": "GIF maximum",
+        "pass": true,
+        "inputBytes": 16010,
+        "inputSha256": "056e28401c5cd5fb98bcdfb9881a504ed40c101d33584f776a768cf6344a4034",
+        "expectedRejection": null,
+        "outputBytes": 16010,
+        "outputSha256": "056e28401c5cd5fb98bcdfb9881a504ed40c101d33584f776a768cf6344a4034",
+        "durationMs": 44,
+        "outcome": "unchanged",
+        "note": "No smaller safe result was found. Your original file is unchanged (0% reduction).",
+        "inputAnimation": {
+          "dimensions": [
+            160,
+            120
+          ],
+          "frames": 8,
+          "loop": 2,
+          "totalDurationMs": 1010,
+          "frameData": [
+            {
+              "durationMs": 130,
+              "rgbaSha256": "3d22fef7c48955bd5a7a75a79b9d70c625b0cb435f32f973811a413809f6b0b6"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "cf7132abb760e5830eb631bf912d8e052b399dae56e381262dd78bfe107b08be"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "f81e1f2c7268abd5b641c37c208f70b32eb4051bbe6a08b24500bd3967f53926"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "8b9eca6def5477f5fcc2893dadc23320f6892f97f5f2a8471f34fc292975cbc7"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "9ea7f013dc527675f93ba8b740ab7c20caad22d4a7cdbfdfdabad0246ebd0dfd"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "2c6c667527079bd1855977a9893788f0c1aef396ca144eb8db00a928fbb328fa"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "68ad22d0a02ec1f27e22440034e1689a4d1762fa1704edb79dd26deaa8a7e2fc"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "a351bf404cd46b64a1ad5fe308b51058c264b370f392d9664df71998a1a3ec90"
+            }
+          ]
+        },
+        "outputAnimation": {
+          "dimensions": [
+            160,
+            120
+          ],
+          "frames": 8,
+          "loop": 2,
+          "totalDurationMs": 1010,
+          "frameData": [
+            {
+              "durationMs": 130,
+              "rgbaSha256": "3d22fef7c48955bd5a7a75a79b9d70c625b0cb435f32f973811a413809f6b0b6"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "cf7132abb760e5830eb631bf912d8e052b399dae56e381262dd78bfe107b08be"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "f81e1f2c7268abd5b641c37c208f70b32eb4051bbe6a08b24500bd3967f53926"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "8b9eca6def5477f5fcc2893dadc23320f6892f97f5f2a8471f34fc292975cbc7"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "9ea7f013dc527675f93ba8b740ab7c20caad22d4a7cdbfdfdabad0246ebd0dfd"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "2c6c667527079bd1855977a9893788f0c1aef396ca144eb8db00a928fbb328fa"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "68ad22d0a02ec1f27e22440034e1689a4d1762fa1704edb79dd26deaa8a7e2fc"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "a351bf404cd46b64a1ad5fe308b51058c264b370f392d9664df71998a1a3ec90"
+            }
+          ]
+        },
+        "animationTimingExact": true,
+        "animationLoopExact": true,
+        "inputFilename": "animation.gif",
+        "outputFilename": "output-19-animation.gif"
+      },
+      {
+        "name": "Unoptimized GIF recommended",
+        "pass": true,
+        "inputBytes": 34872,
+        "inputSha256": "1061e4c0dc986e993add3e515de70ab145e0cd9260b8618d0fdd905f05287c54",
+        "expectedRejection": null,
+        "outputBytes": 24106,
+        "outputSha256": "1664a90f4b2c52fbf8d7874218ae564c126f2b35c2b607b9415c45fde4424fdc",
+        "durationMs": 46,
+        "outcome": "reduced",
+        "note": "Animation dimensions, frame delays and loop count preserved. Maximum mode uses a smaller color palette; other metadata may be removed.",
+        "inputAnimation": {
+          "dimensions": [
+            160,
+            120
+          ],
+          "frames": 8,
+          "loop": 2,
+          "totalDurationMs": 1010,
+          "frameData": [
+            {
+              "durationMs": 130,
+              "rgbaSha256": "1160f9578fcbd9bcd5dc4eb2bc6cf554b446bbfdd4ae4c8df377e04e5cdc6aaa"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "d6640d025267676810c2216b8d741a42c3a07cd701cc18547138e23d0860adcf"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "142e73d7d7d4ffd9576ff562c55e0e1522102850fb94d57e73b4283fd327402b"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "a728538876755a09176c0c91f2929a7520d5e629ae18bd5d225a942943ea8c31"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "35d53ca9780b2fce3631d200bc73efcd2b336e64dfb25879378723aa4ee13e86"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "caa9f6351d85113520d0696171760f75fb982d33a6a8f7099a80ae7784058511"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "eb5e9d18f34f8a30e6a44042ed3587841b6f6f937b34e735b301b44a249075d5"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "5db58010782080b28e1ee7fb1f670ce9af7f3701c02c5c1e06eccafaf5fbffbc"
+            }
+          ]
+        },
+        "outputAnimation": {
+          "dimensions": [
+            160,
+            120
+          ],
+          "frames": 8,
+          "loop": 2,
+          "totalDurationMs": 1010,
+          "frameData": [
+            {
+              "durationMs": 130,
+              "rgbaSha256": "0eb973317ac55add6ce3cbe81b965f3a4df0ed8c84b997a36565d10a191df7c5"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "227fc0f1c121c724f063f4e43481a112761cfdecdfeed32a1a81dd09343e0888"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "09f1c701d98f40e8ed9a68b6ded3b129d25008ff54a9937ea9723aca02bd96f2"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "0e5a97f7599d97ec49864a14c64b453d5b6347d5e6405c2c0c1755be62b734ec"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "5b6f9282df734e78d8de2dd88b19a8c8a81ca35196aa6e6cabfc47e4a26cfb22"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "e796f4abbff8b450e6f81edb3a835935b72a339bf5b4050a0a06e7db581194b0"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "0bcc5694b8f4d2827558543802030b188ec75751006883365e39e1a805e96458"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "4e1f2706b6a4b376c5124613cefd0c7670cda150c92a754eaa6e7556130c36b1"
+            }
+          ]
+        },
+        "animationTimingExact": true,
+        "animationLoopExact": true,
+        "inputFilename": "animation-unoptimized.gif",
+        "outputFilename": "output-20-animation-unoptimized-compressed.gif"
+      },
+      {
+        "name": "Unoptimized GIF maximum",
+        "pass": true,
+        "inputBytes": 34872,
+        "inputSha256": "1061e4c0dc986e993add3e515de70ab145e0cd9260b8618d0fdd905f05287c54",
+        "expectedRejection": null,
+        "outputBytes": 21956,
+        "outputSha256": "9cb045f54182a0f3fc17369d5504a5abf61d04cce5b7777a1a8982d3ecc14816",
+        "durationMs": 43,
+        "outcome": "reduced",
+        "note": "Animation dimensions, frame delays and loop count preserved. Maximum mode uses a smaller color palette; other metadata may be removed.",
+        "inputAnimation": {
+          "dimensions": [
+            160,
+            120
+          ],
+          "frames": 8,
+          "loop": 2,
+          "totalDurationMs": 1010,
+          "frameData": [
+            {
+              "durationMs": 130,
+              "rgbaSha256": "1160f9578fcbd9bcd5dc4eb2bc6cf554b446bbfdd4ae4c8df377e04e5cdc6aaa"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "d6640d025267676810c2216b8d741a42c3a07cd701cc18547138e23d0860adcf"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "142e73d7d7d4ffd9576ff562c55e0e1522102850fb94d57e73b4283fd327402b"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "a728538876755a09176c0c91f2929a7520d5e629ae18bd5d225a942943ea8c31"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "35d53ca9780b2fce3631d200bc73efcd2b336e64dfb25879378723aa4ee13e86"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "caa9f6351d85113520d0696171760f75fb982d33a6a8f7099a80ae7784058511"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "eb5e9d18f34f8a30e6a44042ed3587841b6f6f937b34e735b301b44a249075d5"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "5db58010782080b28e1ee7fb1f670ce9af7f3701c02c5c1e06eccafaf5fbffbc"
+            }
+          ]
+        },
+        "outputAnimation": {
+          "dimensions": [
+            160,
+            120
+          ],
+          "frames": 8,
+          "loop": 2,
+          "totalDurationMs": 1010,
+          "frameData": [
+            {
+              "durationMs": 130,
+              "rgbaSha256": "c8ad1618c13aad650fef043240116b4569f3e087856bc26b072fd0e05f8e337b"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "5d62b9cdc86f8df244363a0d11afd656589fda681039cfec4f49564230884f72"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "2cf0436be6054411d1dd8749565dd0fb7c4f534dcf0d24c3f8df2ffa10053512"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "75c93e4297f891f2de0a90245cb29bdfb56d6efc4b475fc753d6bba3c3fa5529"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "0c9fb33da7d02d50cb265abeea36c12aefc06940be954e5c411e84c2b8756054"
+            },
+            {
+              "durationMs": 120,
+              "rgbaSha256": "652f9b9ad004b8071a6334e0ef4830d98bc6978b1a01675ad78c4d3502be4e17"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "1520653084d9f4b97f8b28f546c215571112fbfb44fad4f4c189cbdbb34629bb"
+            },
+            {
+              "durationMs": 130,
+              "rgbaSha256": "2650f67e8ffce151968e42738743c661c3660319eb5e8218fcbea94fb371acde"
+            }
+          ]
+        },
+        "animationTimingExact": true,
+        "animationLoopExact": true,
+        "inputFilename": "animation-unoptimized.gif",
+        "outputFilename": "output-21-animation-unoptimized-compressed.gif"
+      },
+      {
+        "name": "WAV → MP3",
+        "pass": true,
+        "inputBytes": 352878,
+        "inputSha256": "0dca40294378f4065982ec2b2fe6aeb1fbc229c80f6589467dd53151926d4348",
+        "expectedRejection": null,
+        "outputBytes": 49572,
+        "outputSha256": "ebdc4019e05267253b9eae6ba9f54a5a2a076b395ed8facf9a1550afa308fc89",
+        "durationMs": 107,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 192 kbps. MP3 encoding is lossy.",
+        "inputFilename": "audio.wav",
+        "outputFilename": "output-22-audio.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/44100",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "44100",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 353600,
+            "start_time": "0.025057",
+            "duration_ts": 28753920,
+            "duration": "2.037551",
+            "bit_rate": "192000",
+            "nb_read_frames": "78",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            },
+            "tags": {
+              "encoder": "Lavc59.37"
+            }
+          }
+        ]
+      },
+      {
+        "name": "WAV → MP3 at 128 kbps",
+        "pass": true,
+        "inputBytes": 352878,
+        "inputSha256": "0dca40294378f4065982ec2b2fe6aeb1fbc229c80f6589467dd53151926d4348",
+        "expectedRejection": null,
+        "outputBytes": 33062,
+        "outputSha256": "2218a721440b0e1e7c4b4ac4c3e6d629cb5a76e53435bd9c18cfa88bfcda5bde",
+        "durationMs": 89,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 128 kbps. MP3 encoding is lossy.",
+        "inputFilename": "audio.wav",
+        "outputFilename": "output-23-audio.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/44100",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "44100",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 353600,
+            "start_time": "0.025057",
+            "duration_ts": 28753920,
+            "duration": "2.037551",
+            "bit_rate": "128000",
+            "nb_read_frames": "78",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            },
+            "tags": {
+              "encoder": "Lavc59.37"
+            }
+          }
+        ]
+      },
+      {
+        "name": "WAV → MP3 at 192 kbps",
+        "pass": true,
+        "inputBytes": 352878,
+        "inputSha256": "0dca40294378f4065982ec2b2fe6aeb1fbc229c80f6589467dd53151926d4348",
+        "expectedRejection": null,
+        "outputBytes": 49572,
+        "outputSha256": "ebdc4019e05267253b9eae6ba9f54a5a2a076b395ed8facf9a1550afa308fc89",
+        "durationMs": 75,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 192 kbps. MP3 encoding is lossy.",
+        "inputFilename": "audio.wav",
+        "outputFilename": "output-24-audio.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/44100",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "44100",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 353600,
+            "start_time": "0.025057",
+            "duration_ts": 28753920,
+            "duration": "2.037551",
+            "bit_rate": "192000",
+            "nb_read_frames": "78",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            },
+            "tags": {
+              "encoder": "Lavc59.37"
+            }
+          }
+        ]
+      },
+      {
+        "name": "WAV → MP3 at 256 kbps",
+        "pass": true,
+        "inputBytes": 352878,
+        "inputSha256": "0dca40294378f4065982ec2b2fe6aeb1fbc229c80f6589467dd53151926d4348",
+        "expectedRejection": null,
+        "outputBytes": 66081,
+        "outputSha256": "4377d51d4f90dbe9e74f44fe0edfafdc82d23ddfa11a6f67e897537644c26c4b",
+        "durationMs": 76,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 256 kbps. MP3 encoding is lossy.",
+        "inputFilename": "audio.wav",
+        "outputFilename": "output-25-audio.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/44100",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "44100",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 353600,
+            "start_time": "0.025057",
+            "duration_ts": 28753920,
+            "duration": "2.037551",
+            "bit_rate": "256000",
+            "nb_read_frames": "78",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            },
+            "tags": {
+              "encoder": "Lavc59.37"
+            }
+          }
+        ]
+      },
+      {
+        "name": "WAV → MP3 at 320 kbps",
+        "pass": true,
+        "inputBytes": 352878,
+        "inputSha256": "0dca40294378f4065982ec2b2fe6aeb1fbc229c80f6589467dd53151926d4348",
+        "expectedRejection": null,
+        "outputBytes": 82591,
+        "outputSha256": "e44ab8e8afefeaa490f7b6dbc4848f1c840c55a9389700765c241041eb3682ed",
+        "durationMs": 80,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 320 kbps. MP3 encoding is lossy.",
+        "inputFilename": "audio.wav",
+        "outputFilename": "output-26-audio.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/44100",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "44100",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 353600,
+            "start_time": "0.025057",
+            "duration_ts": 28753920,
+            "duration": "2.037551",
+            "bit_rate": "320000",
+            "nb_read_frames": "78",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            },
+            "tags": {
+              "encoder": "Lavc59.37"
+            }
+          }
+        ]
+      },
+      {
+        "name": "MP3 compression",
+        "pass": true,
+        "inputBytes": 49571,
+        "inputSha256": "7c3f246402404d1bb0a3312a5e6ded97e19c2641fb553c024e9cf8fbbc1c4aa2",
+        "expectedRejection": null,
+        "outputBytes": 49571,
+        "outputSha256": "7c3f246402404d1bb0a3312a5e6ded97e19c2641fb553c024e9cf8fbbc1c4aa2",
+        "durationMs": 52,
+        "outcome": "unchanged",
+        "note": "No smaller safe result was found. Your original file is unchanged (0% reduction).",
+        "inputFilename": "audio.mp3",
+        "outputFilename": "output-27-audio.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/44100",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "44100",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 353600,
+            "start_time": "0.025057",
+            "duration_ts": 28753920,
+            "duration": "2.037551",
+            "bit_rate": "192000",
+            "nb_read_frames": "78",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            },
+            "tags": {
+              "encoder": "Lavc61.3."
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 8000 Hz → 96 kbps MP3",
+        "pass": true,
+        "inputBytes": 32078,
+        "inputSha256": "fb8262b94310a8b2a7ac2735f86ff8f059fcd377b9412f0d386e05e4762c623d",
+        "expectedRejection": null,
+        "outputBytes": 13437,
+        "outputSha256": "68bea24a752eb43c8eb074ab853681a68d589f32b7c4f0abb2b15746fc9bc60c",
+        "durationMs": 56,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 96 kbps. MP3 encoding is lossy. Sample rate changed from 8,000 Hz to 16,000 Hz for MP3 compatibility. Resampling does not restore missing detail.",
+        "inputFilename": "audio-8000.wav",
+        "outputFilename": "output-28-audio-8000.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/16000",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "16000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 974610,
+            "start_time": "0.069062",
+            "duration_ts": 15240960,
+            "duration": "1.080000",
+            "bit_rate": "96000",
+            "nb_read_frames": "29",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 8000 Hz → 128 kbps MP3",
+        "pass": true,
+        "inputBytes": 32078,
+        "inputSha256": "fb8262b94310a8b2a7ac2735f86ff8f059fcd377b9412f0d386e05e4762c623d",
+        "expectedRejection": null,
+        "outputBytes": 17901,
+        "outputSha256": "6f72aa2aae93df5c4e7c5a9638cfb4f5a8b95d0ff4ac926bcd9a280c4d7a8918",
+        "durationMs": 22,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 128 kbps. MP3 encoding is lossy. Sample rate changed from 8,000 Hz to 16,000 Hz for MP3 compatibility. Resampling does not restore missing detail.",
+        "inputFilename": "audio-8000.wav",
+        "outputFilename": "output-29-audio-8000.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/16000",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "16000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 974610,
+            "start_time": "0.069062",
+            "duration_ts": 15240960,
+            "duration": "1.080000",
+            "bit_rate": "128000",
+            "nb_read_frames": "29",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 8000 Hz → 160 kbps MP3",
+        "pass": true,
+        "inputBytes": 32078,
+        "inputSha256": "fb8262b94310a8b2a7ac2735f86ff8f059fcd377b9412f0d386e05e4762c623d",
+        "expectedRejection": null,
+        "outputBytes": 22365,
+        "outputSha256": "9b60338bc57b0f03a9b432328a901fb94e692aa324cff7d38f1710959bdc0915",
+        "durationMs": 24,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 160 kbps. MP3 encoding is lossy. Sample rate changed from 8,000 Hz to 16,000 Hz for MP3 compatibility. Resampling does not restore missing detail.",
+        "inputFilename": "audio-8000.wav",
+        "outputFilename": "output-30-audio-8000.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/16000",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "16000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 974610,
+            "start_time": "0.069062",
+            "duration_ts": 15240960,
+            "duration": "1.080000",
+            "bit_rate": "160000",
+            "nb_read_frames": "29",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 8000 Hz → 192 kbps MP3",
+        "pass": true,
+        "inputBytes": 32078,
+        "inputSha256": "fb8262b94310a8b2a7ac2735f86ff8f059fcd377b9412f0d386e05e4762c623d",
+        "expectedRejection": null,
+        "outputBytes": 25965,
+        "outputSha256": "ca5a45e0d1adbde5df9130b8c39ba4ed44bc6aa6dc527b347cec9bc6f9faf3c3",
+        "durationMs": 29,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 192 kbps. MP3 encoding is lossy. Sample rate changed from 8,000 Hz to 32,000 Hz for MP3 compatibility. Resampling does not restore missing detail.",
+        "inputFilename": "audio-8000.wav",
+        "outputFilename": "output-31-audio-8000.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/32000",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "32000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 487305,
+            "start_time": "0.034531",
+            "duration_ts": 14732928,
+            "duration": "1.044000",
+            "bit_rate": "192000",
+            "nb_read_frames": "29",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            },
+            "tags": {
+              "encoder": "Lavc59.37"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 8000 Hz → 256 kbps MP3",
+        "pass": true,
+        "inputBytes": 32078,
+        "inputSha256": "fb8262b94310a8b2a7ac2735f86ff8f059fcd377b9412f0d386e05e4762c623d",
+        "expectedRejection": null,
+        "outputBytes": 34605,
+        "outputSha256": "b494f2a3bde6f1ab6f90d0e97db157f0355994cba13294637efc56d264fcb82c",
+        "durationMs": 33,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 256 kbps. MP3 encoding is lossy. Sample rate changed from 8,000 Hz to 32,000 Hz for MP3 compatibility. Resampling does not restore missing detail.",
+        "inputFilename": "audio-8000.wav",
+        "outputFilename": "output-32-audio-8000.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/32000",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "32000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 487305,
+            "start_time": "0.034531",
+            "duration_ts": 14732928,
+            "duration": "1.044000",
+            "bit_rate": "256000",
+            "nb_read_frames": "29",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            },
+            "tags": {
+              "encoder": "Lavc59.37"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 8000 Hz → 320 kbps MP3",
+        "pass": true,
+        "inputBytes": 32078,
+        "inputSha256": "fb8262b94310a8b2a7ac2735f86ff8f059fcd377b9412f0d386e05e4762c623d",
+        "expectedRejection": null,
+        "outputBytes": 43245,
+        "outputSha256": "1113c8afbf3a7e2314728258cc6a69703c1ba346c1a466470280ed7bfe3e1388",
+        "durationMs": 33,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 320 kbps. MP3 encoding is lossy. Sample rate changed from 8,000 Hz to 32,000 Hz for MP3 compatibility. Resampling does not restore missing detail.",
+        "inputFilename": "audio-8000.wav",
+        "outputFilename": "output-33-audio-8000.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/32000",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "32000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 487305,
+            "start_time": "0.034531",
+            "duration_ts": 14732928,
+            "duration": "1.044000",
+            "bit_rate": "320000",
+            "nb_read_frames": "29",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            },
+            "tags": {
+              "encoder": "Lavc59.37"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 16000 Hz → 96 kbps MP3",
+        "pass": true,
+        "inputBytes": 64078,
+        "inputSha256": "48f81e5dc6981337340f0c49f1668a4a15f95ceda5492a5136dd25b6b941d1a9",
+        "expectedRejection": null,
+        "outputBytes": 13437,
+        "outputSha256": "927a9fe8ba213450cfc075cc656bbeca7682eee67c7d782b5e82f758038d6b2c",
+        "durationMs": 29,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 96 kbps. MP3 encoding is lossy.",
+        "inputFilename": "audio-16000.wav",
+        "outputFilename": "output-34-audio-16000.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/16000",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "16000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 974610,
+            "start_time": "0.069062",
+            "duration_ts": 15240960,
+            "duration": "1.080000",
+            "bit_rate": "96000",
+            "nb_read_frames": "29",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 16000 Hz → 128 kbps MP3",
+        "pass": true,
+        "inputBytes": 64078,
+        "inputSha256": "48f81e5dc6981337340f0c49f1668a4a15f95ceda5492a5136dd25b6b941d1a9",
+        "expectedRejection": null,
+        "outputBytes": 17901,
+        "outputSha256": "fb11eabd96fd99982300db774f0e4f6ef02b755b973f6b182bd63c498439a706",
+        "durationMs": 29,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 128 kbps. MP3 encoding is lossy.",
+        "inputFilename": "audio-16000.wav",
+        "outputFilename": "output-35-audio-16000.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/16000",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "16000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 974610,
+            "start_time": "0.069062",
+            "duration_ts": 15240960,
+            "duration": "1.080000",
+            "bit_rate": "128000",
+            "nb_read_frames": "29",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 16000 Hz → 160 kbps MP3",
+        "pass": true,
+        "inputBytes": 64078,
+        "inputSha256": "48f81e5dc6981337340f0c49f1668a4a15f95ceda5492a5136dd25b6b941d1a9",
+        "expectedRejection": null,
+        "outputBytes": 22365,
+        "outputSha256": "a7f7ae18c1e52f578341601f4330534988f301d74582e14dda58be4e031d0988",
+        "durationMs": 31,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 160 kbps. MP3 encoding is lossy.",
+        "inputFilename": "audio-16000.wav",
+        "outputFilename": "output-36-audio-16000.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/16000",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "16000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 974610,
+            "start_time": "0.069062",
+            "duration_ts": 15240960,
+            "duration": "1.080000",
+            "bit_rate": "160000",
+            "nb_read_frames": "29",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 16000 Hz → 192 kbps MP3",
+        "pass": true,
+        "inputBytes": 64078,
+        "inputSha256": "48f81e5dc6981337340f0c49f1668a4a15f95ceda5492a5136dd25b6b941d1a9",
+        "expectedRejection": null,
+        "outputBytes": 25965,
+        "outputSha256": "766decde11acb31aa670cb375aa4c660b48d24a38086957feaf69bd652014db7",
+        "durationMs": 39,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 192 kbps. MP3 encoding is lossy. Sample rate changed from 16,000 Hz to 32,000 Hz for MP3 compatibility. Resampling does not restore missing detail.",
+        "inputFilename": "audio-16000.wav",
+        "outputFilename": "output-37-audio-16000.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/32000",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "32000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 487305,
+            "start_time": "0.034531",
+            "duration_ts": 14732928,
+            "duration": "1.044000",
+            "bit_rate": "192000",
+            "nb_read_frames": "29",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            },
+            "tags": {
+              "encoder": "Lavc59.37"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 16000 Hz → 256 kbps MP3",
+        "pass": true,
+        "inputBytes": 64078,
+        "inputSha256": "48f81e5dc6981337340f0c49f1668a4a15f95ceda5492a5136dd25b6b941d1a9",
+        "expectedRejection": null,
+        "outputBytes": 34605,
+        "outputSha256": "f0abc124c0a23a419aed7b1ff932d3376f8b041fb48d8baaa17c92ea0f9bbdac",
+        "durationMs": 40,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 256 kbps. MP3 encoding is lossy. Sample rate changed from 16,000 Hz to 32,000 Hz for MP3 compatibility. Resampling does not restore missing detail.",
+        "inputFilename": "audio-16000.wav",
+        "outputFilename": "output-38-audio-16000.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/32000",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "32000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 487305,
+            "start_time": "0.034531",
+            "duration_ts": 14732928,
+            "duration": "1.044000",
+            "bit_rate": "256000",
+            "nb_read_frames": "29",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            },
+            "tags": {
+              "encoder": "Lavc59.37"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 16000 Hz → 320 kbps MP3",
+        "pass": true,
+        "inputBytes": 64078,
+        "inputSha256": "48f81e5dc6981337340f0c49f1668a4a15f95ceda5492a5136dd25b6b941d1a9",
+        "expectedRejection": null,
+        "outputBytes": 43245,
+        "outputSha256": "9f647d1ffd1c4c6913470bd5688f45933ebab7eaf82fe0afb08012c0e912264f",
+        "durationMs": 42,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 320 kbps. MP3 encoding is lossy. Sample rate changed from 16,000 Hz to 32,000 Hz for MP3 compatibility. Resampling does not restore missing detail.",
+        "inputFilename": "audio-16000.wav",
+        "outputFilename": "output-39-audio-16000.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/32000",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "32000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 487305,
+            "start_time": "0.034531",
+            "duration_ts": 14732928,
+            "duration": "1.044000",
+            "bit_rate": "320000",
+            "nb_read_frames": "29",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            },
+            "tags": {
+              "encoder": "Lavc59.37"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 22050 Hz → 96 kbps MP3",
+        "pass": true,
+        "inputBytes": 88278,
+        "inputSha256": "5c41164de49bcd6cab5c3cdc27af2daec75982db4c43b66b46c3269f3aacf742",
+        "expectedRejection": null,
+        "outputBytes": 13210,
+        "outputSha256": "4a5896bc877877790d3b18f35765a0691394f895bb7ca3b3145242bcb64c03b7",
+        "durationMs": 43,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 96 kbps. MP3 encoding is lossy.",
+        "inputFilename": "audio-22050.wav",
+        "outputFilename": "output-40-audio-22050.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/22050",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "22050",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 707200,
+            "start_time": "0.050113",
+            "duration_ts": 15114240,
+            "duration": "1.071020",
+            "bit_rate": "96000",
+            "nb_read_frames": "40",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 22050 Hz → 128 kbps MP3",
+        "pass": true,
+        "inputBytes": 88278,
+        "inputSha256": "5c41164de49bcd6cab5c3cdc27af2daec75982db4c43b66b46c3269f3aacf742",
+        "expectedRejection": null,
+        "outputBytes": 17598,
+        "outputSha256": "cd0e58f15915a6424b62eb2b6c644e81bc251a84bbf6135b83677f61f4023737",
+        "durationMs": 42,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 128 kbps. MP3 encoding is lossy.",
+        "inputFilename": "audio-22050.wav",
+        "outputFilename": "output-41-audio-22050.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/22050",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "22050",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 707200,
+            "start_time": "0.050113",
+            "duration_ts": 15114240,
+            "duration": "1.071020",
+            "bit_rate": "128000",
+            "nb_read_frames": "40",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 22050 Hz → 160 kbps MP3",
+        "pass": true,
+        "inputBytes": 88278,
+        "inputSha256": "5c41164de49bcd6cab5c3cdc27af2daec75982db4c43b66b46c3269f3aacf742",
+        "expectedRejection": null,
+        "outputBytes": 21987,
+        "outputSha256": "d898699f674fe9bd4f4c24cc429c632661225555320229114f09b92f15ef4740",
+        "durationMs": 43,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 160 kbps. MP3 encoding is lossy.",
+        "inputFilename": "audio-22050.wav",
+        "outputFilename": "output-42-audio-22050.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/22050",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "22050",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 707200,
+            "start_time": "0.050113",
+            "duration_ts": 15114240,
+            "duration": "1.071020",
+            "bit_rate": "160000",
+            "nb_read_frames": "40",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 22050 Hz → 192 kbps MP3",
+        "pass": true,
+        "inputBytes": 88278,
+        "inputSha256": "5c41164de49bcd6cab5c3cdc27af2daec75982db4c43b66b46c3269f3aacf742",
+        "expectedRejection": null,
+        "outputBytes": 25965,
+        "outputSha256": "0936758de68a18687da58c8c072e760d0e610e34d36a768d8c49000fc331ef10",
+        "durationMs": 50,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 192 kbps. MP3 encoding is lossy. Sample rate changed from 22,050 Hz to 32,000 Hz for MP3 compatibility. Resampling does not restore missing detail.",
+        "inputFilename": "audio-22050.wav",
+        "outputFilename": "output-43-audio-22050.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/32000",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "32000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 487305,
+            "start_time": "0.034531",
+            "duration_ts": 14732928,
+            "duration": "1.044000",
+            "bit_rate": "192000",
+            "nb_read_frames": "29",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            },
+            "tags": {
+              "encoder": "Lavc59.37"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 22050 Hz → 256 kbps MP3",
+        "pass": true,
+        "inputBytes": 88278,
+        "inputSha256": "5c41164de49bcd6cab5c3cdc27af2daec75982db4c43b66b46c3269f3aacf742",
+        "expectedRejection": null,
+        "outputBytes": 34605,
+        "outputSha256": "b8788fc1938cefcddcac6087b18680f767077227cc1e87ff48b18624b6046ca8",
+        "durationMs": 54,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 256 kbps. MP3 encoding is lossy. Sample rate changed from 22,050 Hz to 32,000 Hz for MP3 compatibility. Resampling does not restore missing detail.",
+        "inputFilename": "audio-22050.wav",
+        "outputFilename": "output-44-audio-22050.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/32000",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "32000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 487305,
+            "start_time": "0.034531",
+            "duration_ts": 14732928,
+            "duration": "1.044000",
+            "bit_rate": "256000",
+            "nb_read_frames": "29",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            },
+            "tags": {
+              "encoder": "Lavc59.37"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Low-rate WAV 22050 Hz → 320 kbps MP3",
+        "pass": true,
+        "inputBytes": 88278,
+        "inputSha256": "5c41164de49bcd6cab5c3cdc27af2daec75982db4c43b66b46c3269f3aacf742",
+        "expectedRejection": null,
+        "outputBytes": 43245,
+        "outputSha256": "3af9bd6c5b01bcfa8c7009f8fc1141220e410f2b08d012f6c05556433818ca81",
+        "durationMs": 55,
+        "outcome": "converted",
+        "note": "Encoded as MP3 at 320 kbps. MP3 encoding is lossy. Sample rate changed from 22,050 Hz to 32,000 Hz for MP3 compatibility. Resampling does not restore missing detail.",
+        "inputFilename": "audio-22050.wav",
+        "outputFilename": "output-45-audio-22050.mp3",
+        "verifiedAudioStreams": [
+          {
+            "index": 0,
+            "codec_name": "mp3",
+            "codec_long_name": "MP3 (MPEG audio layer 3)",
+            "codec_type": "audio",
+            "codec_time_base": "1/32000",
+            "codec_tag_string": "[0][0][0][0]",
+            "codec_tag": "0x0000",
+            "sample_fmt": "fltp",
+            "sample_rate": "32000",
+            "channels": 2,
+            "channel_layout": "stereo",
+            "bits_per_sample": 0,
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/14112000",
+            "start_pts": 487305,
+            "start_time": "0.034531",
+            "duration_ts": 14732928,
+            "duration": "1.044000",
+            "bit_rate": "320000",
+            "nb_read_frames": "29",
+            "disposition": {
+              "default": 0,
+              "dub": 0,
+              "original": 0,
+              "comment": 0,
+              "lyrics": 0,
+              "karaoke": 0,
+              "forced": 0,
+              "hearing_impaired": 0,
+              "visual_impaired": 0,
+              "clean_effects": 0,
+              "attached_pic": 0,
+              "timed_thumbnails": 0
+            },
+            "tags": {
+              "encoder": "Lavc59.37"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "documents": {
+    "measuredAt": "2026-12-02T06:12:22.600Z",
+    "runtime": "v22.23.5",
+    "platform": "linux",
+    "sourceHashes": {
+      "lib/engines/pdf.ts": "7e12b9f8bd4faea2ea2e43e74da4bdc2c34bf3297fc39c8338b9615c13375f46",
+      "lib/engines/zip.ts": "ab768118f0260fd148d008411366ab362dc9534d182dfd94ca9cde91bb183b63"
+    },
+    "method": "Bundled actual source engines in Node. Three repetitions; times include processing only, exclude generation and independent native output validation. First PDF repetition includes first-use module/runtime effects; all are the same process. Not browser UI or universal speed evidence.",
+    "pdfFixtures": 4,
+    "repetitionsPerFixture": 3,
+    "zipInputFileCount": 500,
+    "zipRepetitions": 3,
+    "records": [
+      {
+        "id": "text-24-pages",
+        "inputBytes": 273765,
+        "outputBytes": 21373,
+        "reductionPercent": 92.19293919967856,
+        "inputSha256": "76c265300527520f112e192cfb19ffd7aab1c6a8952378efeeee367ccf0e46c9",
+        "outputSha256": "dbf5728454aa7d573d2c34e7c19cf502352d39cbec6f5cda8fb51c857b03ab31",
+        "outcome": "reduced",
+        "note": "Rewrote the document without document-info or catalog XMP metadata. Embedded content and attachments are not sanitized.",
+        "pages": 24,
+        "pageGeometryPreserved": true,
+        "independentTextExact": true,
+        "nativePdfInfoParsed": true,
+        "repetitionsMs": [
+          151.90153499999997,
+          104.259773,
+          55.4251569999999
+        ],
+        "medianMs": 104.259773
+      },
+      {
+        "id": "interactive-attachment",
+        "inputBytes": 119257,
+        "outputBytes": 2010,
+        "reductionPercent": 98.31456434423137,
+        "inputSha256": "9aeac5649971ebef8b1b8b08df97c0ce4de149e520254399f12c3f49a1502110",
+        "outputSha256": "37709f94ac6b8b8a893e38d195e84dac80185f9363969a1e94eb3bc47662180b",
+        "outcome": "reduced",
+        "note": "Rewrote the document without document-info or catalog XMP metadata. Embedded content and attachments are not sanitized.",
+        "pages": 1,
+        "pageGeometryPreserved": true,
+        "independentTextExact": true,
+        "nativePdfInfoParsed": true,
+        "formValuePreserved": true,
+        "nativeAttachmentBytesExact": true,
+        "repetitionsMs": [
+          11.62430900000004,
+          41.47890899999993,
+          10.741395000000011
+        ],
+        "medianMs": 11.62430900000004
+      },
+      {
+        "id": "already-optimized",
+        "inputBytes": 856,
+        "outputBytes": 856,
+        "reductionPercent": 0,
+        "inputSha256": "fc8b25c4803a1e8347d25253b67f2336fd4f7b60449efdaf60767340434092d1",
+        "outputSha256": "fc8b25c4803a1e8347d25253b67f2336fd4f7b60449efdaf60767340434092d1",
+        "outcome": "unchanged",
+        "note": "No smaller safe result was found. Your original file is unchanged (0% reduction).",
+        "pages": 1,
+        "pageGeometryPreserved": true,
+        "independentTextExact": true,
+        "nativePdfInfoParsed": true,
+        "repetitionsMs": [
+          5.2944290000000365,
+          5.122902000000067,
+          8.747730000000047
+        ],
+        "medianMs": 5.2944290000000365
+      },
+      {
+        "id": "image-dominated-scan-surrogate",
+        "inputBytes": 37559,
+        "outputBytes": 37559,
+        "reductionPercent": 0,
+        "inputSha256": "6539e80ac496796752b0868d785624db4e4bc8f94d3c6ddaf41372fc3d44ac62",
+        "outputSha256": "6539e80ac496796752b0868d785624db4e4bc8f94d3c6ddaf41372fc3d44ac62",
+        "outcome": "unchanged",
+        "note": "No smaller safe result was found. Your original file is unchanged (0% reduction).",
+        "pages": 1,
+        "pageGeometryPreserved": true,
+        "independentTextExact": true,
+        "nativePdfInfoParsed": true,
+        "nativeRenderedScanExact": true,
+        "repetitionsMs": [
+          4.910633999999845,
+          3.7216169999996964,
+          3.5025180000002365
+        ],
+        "medianMs": 3.7216169999996964
+      },
+      {
+        "id": "create-zip-500-files",
+        "sourceBytes": 101890,
+        "outputBytes": 70192,
+        "fileCount": 500,
+        "nativeZipByteHashesExact": true,
+        "repetitionsMs": [
+          162.76114599999983,
+          88.90650099999993,
+          94.07896699999992
+        ],
+        "medianMs": 94.07896699999992,
+        "outputSha256": "ea6c7d71ea8b397bd04af86df102f687c0ee955eabcb34d02579749e420c32bb",
+        "sourceEntryHashesManifestSha256": "cb89fa825727f5808a9271ff94905ab9fc1866ba8e2a15361db34b5fa833f874",
+        "sourceEntryHashesManifestMethod": "SHA-256 of UTF-8 compact JSON object mapping sorted generated entry names to their source SHA-256; not a hash of a single input file."
+      }
+    ]
+  }
+}

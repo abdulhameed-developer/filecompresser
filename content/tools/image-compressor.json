@@ -20,7 +20,7 @@
     },
     {
       "heading": "How to Compress Images Online",
-      "body": "You can use FileCompresser without installing an image editing application.\n\n1. Select JPG, JPEG, PNG or WebP images from your device.\n2. Wait for the website to validate the selected files.\n3. Choose Compress to use the recommended defaults. Settings are optional for a fixed preset, another format or a maximum-byte target.\n4. Start processing.\n5. Compare the original and final image sizes.\n6. Inspect the image quality and download the result.\n\nOriginal image dimensions are preserved."
+      "body": "You can use FileCompresser without installing an image editing application.\n\n1. Select JPG, JPEG, PNG or still WebP images and wait for validation.\n2. Choose Compress to use the recommended defaults.\n3. Wait for the verified results.\n4. Compare actual file sizes and visible image quality.\n5. Download suitable results and keep your originals.\n\nSettings are optional for fixed presets, PNG Lossless, another format or Target Size. Original display dimensions are preserved."
     },
     {
       "heading": "Choose the Right Compression Mode",

@@ -1,5 +1,18 @@
 # FileCompresser product overhaul — engineering progress
 
+## Phase 5 — default image compression (2 December 2026)
+
+**Implemented and locally verified; not released.** Final application `c7b7dd2` is isolated on `phase5/default-images-20261202`. Live/main/review were rechecked at `329f13e`; Phase 4 recovery and the `78beec4` documentation checkpoint remain preserved. [Full report](docs/PHASE5-DEFAULT-COMPRESSION-REPORT.md), [fourteen-tool register](docs/PHASE5-TOOL-DEFAULTS-AUDIT.md), [hash-bound measurements](docs/evidence/2026-12-02/phase5/benchmark-summary.json).
+
+- **Implemented:** actual Recommended engine mode, sampled detail/resolution JPEG settings, recognized-table generation protection, bounded PNG palette selection with lossless fallback, separate WebP defaults, exact alpha verification, consistent upload/reset/mixed-queue defaults, truthful format/quality/byte explanations. Explicit Target Size and advanced presets remain separate.
+- **Measured:** 33 licensed/generated fixtures; old/new/ImageCompressor 33 pairs each, TinyPNG eight and Squoosh one: 108 independently decoded pairs. All 33 new defaults preserve format/display dimensions/exact alpha and avoid enlargement. Eight JPEG photo variants meet the declared byte/SSIM/MS-SSIM screen, with only two photographic source scenes; no market-wide guarantee.
+- **Improved:** photographic PNG 1,367,176 → 431,278 bytes versus competitor 429,598; JPEG portrait old 210,656 → new 159,240; transparent PNG old 29,945 → new 11,431 with exact alpha. Repeated text82/noise88 outputs retain exact bytes with zero further encodes.
+- **Application gates PASS:** 1,659 tests / 87 files; lint/types, CMS security and 29-record validation, prohibited vocabulary rules, CMS/static production build, post-build types, public/export checks, 28-route crawl and packaging. Chromium 79/79 real-output workflows pass; Firefox 6/6 and WebKit 6/6 specialist-image/default mixed-output checks pass. Chromium mobile taps pass 6/6; responsive workspaces pass 24/24 across six routes and four widths, with 12 axe checks and zero violations.
+- **Other tools PASS:** fresh 46 media cases (45 valid outputs plus one expected rejection), four PDF cases ×3 trials and 500-file ZIP round trips ×3. Ordinary audio genuinely uses192 kbps. All fourteen policies and actual testing boundaries are recorded in the register.
+- **Performance:** three cold/three warm observations per profile; JPEG improved on the tested portrait, WebP similar, PNG smaller but roughly1–2 seconds slower. No reliable p95 from three samples or universal two-second claim. Phase4 Lighthouse scores retain their historical sources; no fresh Phase5 score is invented.
+- **Safety:** compatible ws8.22.1→8.23.1 changes only its lock record; production advisories0 and critical0, existing verified development dispositions qualified. No added application dependency, resizing, upload service or tracking. Ads/RUM remain disabled. Firefox's saved-and-opened WebP required a stricter QA capture; no speculative download-code rewrite was made.
+- **BLOCKED:** exact owner's1.9MB/270KB/1.5MB three-file set remains unconfirmed; private candidates were not uploaded or committed. Normal GitHub merge requires independent approval of the last push, but the author is the only collaborator and cannot self-approve. No protection bypass, main push, production deployment, CMS main write or indexing notification has occurred. Live default/output/CMS-copy verification awaits that normal publication gate. Physical-device certification and broad independent-scene superiority are not claimed.
+
 ## Phase 4 — CMS, indexing and monetization operations (1 December 2026)
 
 ### Verified release and handover — 1 December 2026

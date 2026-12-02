@@ -10,8 +10,13 @@ import {
   writeFileSync,
   truncateSync,
   existsSync,
+  readdirSync,
+  statSync,
+  lstatSync,
+  realpathSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
+import { fileURLToPath } from 'node:url'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
 import assert from 'node:assert/strict'
@@ -205,16 +210,27 @@ const oversized = path.join(fixtures, 'oversized.jpg')
 // accumulating repeated physical zero buffers in the host's memory-backed /tmp.
 writeFileSync(oversized, new Uint8Array())
 truncateSync(oversized, 51 * 1024 * 1024)
+const browserDownloadDirectory = path.join(evidence, 'browser-downloads')
+mkdirSync(browserDownloadDirectory, { recursive: true })
 const browser = await browsers[browserName].launch(browserName === 'chromium' ? {
+  downloadsPath: browserDownloadDirectory,
   executablePath: chrome,
   args: ['--no-sandbox', '--disable-dev-shm-usage'],
-} : { headless: true, ...(process.env.TEST_BROWSER_PATH ? { executablePath: process.env.TEST_BROWSER_PATH } : {}) })
+} : { headless: true, downloadsPath: browserDownloadDirectory, ...(process.env.TEST_BROWSER_PATH ? { executablePath: process.env.TEST_BROWSER_PATH } : {}) })
 const context = await browser.newContext({
   acceptDownloads: true,
   viewport: configuredViewport,
   ...(touchEmulation ? { hasTouch: true, ...(browserName !== 'firefox' ? { isMobile: true } : {}) } : {}),
 })
 context.setDefaultTimeout(30_000)
+// Observe the real download anchor; this does not change application actions.
+await context.addInitScript(() => {
+  window.__qaDownloadClicks = []
+  document.addEventListener('click', event => {
+    const anchor = event.target instanceof Element ? event.target.closest('a[download]') : null
+    if (anchor) window.__qaDownloadClicks.push({ href: anchor.href, filename: anchor.download, at: Date.now() })
+  }, true)
+})
 if (process.env.QA_ACTION_TRACE) await context.addInitScript(traceScroll => {
   globalThis.__actionEvents = []
   const record = (type, event = {}, extra = {}) => {
@@ -372,6 +388,68 @@ async function upload(route, files) {
   )
   if (captureFullStates && await page.locator('.file:not(.status-failed)').count()) await captureToolState('populated')
 }
+/** Firefox can save and open a retained image without emitting Playwright's
+ * Download event. Accept only a newly saved, independently verified original
+ * in this browser's explicitly owned output directory, never a selected source.
+ */
+async function receiveSingleDownload(locator, source) {
+  const retained = browserName === 'firefox' && typeof source === 'string' &&
+    ['.jpg', '.jpeg', '.png', '.webp'].includes(path.extname(source).toLowerCase()) &&
+    await page.locator('.resultBadge').first().innerText() === 'Original retained'
+  const existing = new Set(readdirSync(browserDownloadDirectory))
+  const expectedFilename = retained ? path.basename(source) : undefined
+  const clickedAt = Date.now()
+  let cleanup = () => {}
+  const delivery = new Promise((resolve, reject) => {
+    let settled = false
+    const finish = (error, result) => {
+      if (settled) return
+      settled = true
+      cleanup()
+      if (error) reject(error)
+      else resolve(result)
+    }
+    const onDownload = download => {
+      if (!download.url().startsWith(`blob:${new URL(base).origin}/`)) return finish(Error('Unexpected download origin'))
+      finish(undefined, { kind: 'download', download })
+    }
+    const onPage = async popup => {
+      popup.on('download', onDownload)
+      if (!retained) return
+      try {
+        // Firefox's image document does not emit HTML DOMContentLoaded.
+        await popup.waitForURL(url => url.protocol === 'file:', { waitUntil: 'load', timeout: 10000 })
+        if (settled || !popup.url().startsWith('file:')) return
+        const saved = fileURLToPath(popup.url())
+        assert.equal(path.dirname(saved), browserDownloadDirectory, 'Saved popup must belong to this owned download directory')
+        assert.equal(realpathSync(path.dirname(saved)), realpathSync(browserDownloadDirectory))
+        assert.equal(path.basename(saved), expectedFilename, 'Saved popup filename must match the retained source')
+        assert(!existing.has(path.basename(saved)), 'Saved popup file must not exist before the click')
+        assert(lstatSync(saved).isFile() && !lstatSync(saved).isSymbolicLink())
+        const stat = statSync(saved)
+        assert(stat.birthtimeMs >= clickedAt && stat.mtimeMs >= clickedAt, 'Saved popup must be newly created after the click')
+        const anchor = await page.evaluate(() => window.__qaDownloadClicks.at(-1))
+        assert(anchor?.href.startsWith(`blob:${new URL(base).origin}/`) && anchor.filename === expectedFilename, 'Saved popup must follow the actual same-origin download anchor')
+        const bytes = readFileSync(saved)
+        assert.deepEqual(bytes, readFileSync(source), 'Retained output must exactly match the source bytes')
+        assertImageGeometry(source, saved)
+        decode(saved)
+        const proof = { event: 'browser-saved-opened-file', capturedAt: new Date().toISOString(), currentCase, currentStep, popupUrl: popup.url(), anchorUrl: anchor.href, suggestedFilename: expectedFilename, savedPath: saved, bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'), absentBeforeClick: true, clickedAt, birthtimeMs: stat.birthtimeMs, mtimeMs: stat.mtimeMs, exactOriginalBytes: true, independentGeometryAndDecode: true }
+        downloadProofs.push(proof)
+        await popup.screenshot({ path: path.join(evidence, 'firefox-retained-original-saved-view.png') })
+        finish(undefined, { kind: 'browser-saved-opened-file', saved, filename: expectedFilename, popup })
+      } catch (error) { finish(error) }
+    }
+    const timeout = setTimeout(() => finish(Error('No verified download delivery within 30000ms')), 30000)
+    cleanup = () => { clearTimeout(timeout); page.off('download', onDownload); context.off('page', onPage) }
+    page.on('download', onDownload)
+    context.on('page', onPage)
+  })
+  const click = retained ? touchEmulation ? locator.tap({ noWaitAfter: true }) : locator.click({ noWaitAfter: true }) : activate(locator)
+  try { const [result] = await Promise.all([delivery, click]); return result }
+  catch (error) { cleanup(); throw error }
+}
+
 async function processAndDownload(route, source, configure) {
   await upload(route, source)
   if (configure) {
@@ -401,15 +479,12 @@ async function processAndDownload(route, source, configure) {
   if (!captureFullStates) await page.screenshot({ path: path.join(evidence, `${route.slice(1)}-completed.png`) })
   assert.equal(await page.locator('.compressBtn').count(), 0, 'Completed-only queues must not offer processing zero files')
   currentStep = 'download-click'
-  const [download] = await Promise.all([
-    page.waitForEvent('download'),
-    activate(page.getByRole('button', { name: 'Download file', exact: true })).then(() => { currentStep = 'await-download' }),
-  ])
-  const out = path.join(
-    fixtures,
-    `result-${results.length}-${download.suggestedFilename()}`,
-  )
-  await download.saveAs(out)
+  const delivery = await receiveSingleDownload(page.getByRole('button', { name: 'Download file', exact: true }), source)
+  currentStep = 'await-download'
+  const filename = delivery.kind === 'download' ? delivery.download.suggestedFilename() : delivery.filename
+  const out = path.join(fixtures, `result-${results.length}-${filename}`)
+  if (delivery.kind === 'download') await delivery.download.saveAs(out)
+  else { writeFileSync(out, readFileSync(delivery.saved)); await delivery.popup.close() }
   assert(readFileSync(out).length > 0)
   const inputBytes = (Array.isArray(source) ? source : [source]).reduce((total, file) => total + readFileSync(file).length, 0)
   timings.push({ route, inputBytes, outputBytes: readFileSync(out).length, processingMs, output: out })
