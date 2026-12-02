@@ -1,0 +1,74 @@
+[
+  {
+    "branch": "checkpoint/2026-12-01-phase4-final",
+    "deletedHead": "78beec468a5ac27fb99b3ac77b3699651d4eaed4",
+    "recoveryTag": "recovery/2026-12-02-pre-reconciliation/checkpoint/2026-12-01-phase4-final",
+    "proof": "Full head ancestry in approved normal main merge verified",
+    "checkedAt": "2026-12-02T11:50:55.118605+00:00",
+    "status": "RETIRED_REMOTE_READBACK_404",
+    "retiredAt": "2026-12-02T11:50:57.185454+00:00"
+  },
+  {
+    "branch": "fix/bing-site-scan-20261123",
+    "deletedHead": "0970be4c9670c0e4c980747c25b767bca01c4d68",
+    "recoveryTag": "recovery/2026-12-02-pre-reconciliation/fix/bing-site-scan-20261123",
+    "proof": "PR2 squash patch/tree/blob integration independently verified",
+    "checkedAt": "2026-12-02T11:50:57.931341+00:00",
+    "status": "RETIRED_REMOTE_READBACK_404",
+    "retiredAt": "2026-12-02T11:51:00.479769+00:00"
+  },
+  {
+    "branch": "phase4/cms-indexing-20261130",
+    "deletedHead": "329ef8b7c8973abfbcb878b7458752fead05647a",
+    "recoveryTag": "recovery/2026-12-02-pre-reconciliation/phase4/cms-indexing-20261130",
+    "proof": "Full head ancestry in approved normal main merge verified",
+    "checkedAt": "2026-12-02T11:51:01.272125+00:00",
+    "status": "RETIRED_REMOTE_READBACK_404",
+    "retiredAt": "2026-12-02T11:51:03.521925+00:00"
+  },
+  {
+    "branch": "phase4/indexnow-workflow-context-20261130",
+    "deletedHead": "fdc6616b66fa3fdf46ae8bbf5ccb2d4af5322c15",
+    "recoveryTag": "recovery/2026-12-02-pre-reconciliation/phase4/indexnow-workflow-context-20261130",
+    "proof": "Full head ancestry in approved normal main merge verified",
+    "checkedAt": "2026-12-02T11:51:04.467800+00:00",
+    "status": "RETIRED_REMOTE_READBACK_404",
+    "retiredAt": "2026-12-02T11:51:06.916409+00:00"
+  },
+  {
+    "branch": "phase5/default-images-20261202",
+    "deletedHead": "98a6081026d6beaf4d530fd32bcaf08a96f84449",
+    "recoveryTag": "recovery/2026-12-02-merged-phase5-98a6081",
+    "proof": "Full head ancestry in approved normal main merge verified",
+    "checkedAt": "2026-12-02T11:51:07.725806+00:00",
+    "status": "RETIRED_REMOTE_READBACK_404",
+    "retiredAt": "2026-12-02T11:51:10.085538+00:00"
+  },
+  {
+    "branch": "release/approved-workspace-20261124",
+    "deletedHead": "5e082ce7b86909c6e2af49a651285f3ba6213231",
+    "recoveryTag": "recovery/2026-12-02-pre-reconciliation/release/approved-workspace-20261124",
+    "proof": "PR3 squash patch/tree/blob integration independently verified",
+    "checkedAt": "2026-12-02T11:51:10.823545+00:00",
+    "status": "RETIRED_REMOTE_READBACK_404",
+    "retiredAt": "2026-12-02T11:51:12.899131+00:00"
+  },
+  {
+    "branch": "work/filecompresser-production-20261121",
+    "deletedHead": "29b7763aabf1396e07ed25593760302fd84b4eeb",
+    "recoveryTag": "recovery/2026-12-02-pre-reconciliation/work/filecompresser-production-20261121",
+    "proof": "Full head ancestry in approved normal main merge verified",
+    "checkedAt": "2026-12-02T11:51:13.815546+00:00",
+    "status": "RETIRED_REMOTE_READBACK_404",
+    "retiredAt": "2026-12-02T11:51:15.962136+00:00"
+  },
+  {
+    "branch": "qa/cms-release-20261202",
+    "deletedHead": "22893df73885548132dcb9d4d3932ec8f047163a",
+    "recoveryTag": "recovery/2026-12-02-cms-save-22893df",
+    "proof": "Native owned unpublished draft only; existing29 source records unchanged",
+    "checkedAt": "2026-12-02T11:51:16.675304+00:00",
+    "status": "RETIRED_REMOTE_READBACK_404",
+    "retiredAt": "2026-12-02T11:51:18.885622+00:00"
+  }
+]

@@ -1,0 +1,211 @@
+{
+  "scope": "Local shared-host lab only. Review build is intentionally noindex; SEO excluded and ineligible. Not production, field Core Web Vitals, or a universal performance guarantee. No tuning or score-selected reruns.",
+  "results": [
+    {
+      "mode": "mobile",
+      "exitCode": 0,
+      "json": "png-compressor-mobile.report.json",
+      "html": "png-compressor-mobile.report.html",
+      "capturedAt": "2026-12-02T10:22:58.836Z",
+      "lighthouseVersion": "13.6.0",
+      "requestedUrl": "http://127.0.0.1:3510/png-compressor",
+      "finalDisplayedUrl": "http://127.0.0.1:3510/png-compressor",
+      "scores": {
+        "performance": 98,
+        "accessibility": 100,
+        "best-practices": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 1826.1927,
+        "largest-contentful-paint": 1826.1927,
+        "total-blocking-time": 73.5,
+        "cumulative-layout-shift": 0,
+        "speed-index": 1826.1927
+      },
+      "warnings": [
+        "The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your performance score. Learn more about [calibrating an appropriate CPU slowdown multiplier](https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md#cpu-throttling)."
+      ],
+      "runtimeError": null,
+      "failedAudits": [
+        {
+          "id": "first-contentful-paint",
+          "title": "First Contentful Paint",
+          "score": 0.89,
+          "displayValue": "1.8\u00a0s",
+          "explanation": null
+        },
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint",
+          "score": 0.98,
+          "displayValue": "1.8\u00a0s",
+          "explanation": null
+        },
+        {
+          "id": "total-blocking-time",
+          "title": "Total Blocking Time",
+          "score": 0.99,
+          "displayValue": "70\u00a0ms",
+          "explanation": null
+        },
+        {
+          "id": "max-potential-fid",
+          "title": "Max Potential First Input Delay",
+          "score": 0.71,
+          "displayValue": "190\u00a0ms",
+          "explanation": null
+        },
+        {
+          "id": "interactive",
+          "title": "Time to Interactive",
+          "score": 0.71,
+          "displayValue": "5.4\u00a0s",
+          "explanation": null
+        },
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "score": 0,
+          "displayValue": "Est savings of 87\u00a0KiB",
+          "explanation": null
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 230\u00a0KiB",
+          "explanation": null
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0.5,
+          "displayValue": "Est savings of 9\u00a0KiB",
+          "explanation": null
+        },
+        {
+          "id": "document-latency-insight",
+          "title": "Document request latency",
+          "score": 0.5,
+          "displayValue": "Est savings of 58\u00a0KiB",
+          "explanation": null
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 20\u00a0KiB",
+          "explanation": null
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 43\u00a0KiB",
+          "explanation": null
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "displayValue": null,
+          "explanation": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "displayValue": "Est savings of 350\u00a0ms",
+          "explanation": null
+        }
+      ]
+    },
+    {
+      "mode": "desktop",
+      "exitCode": 0,
+      "json": "png-compressor-desktop.report.json",
+      "html": "png-compressor-desktop.report.html",
+      "capturedAt": "2026-12-02T10:23:13.782Z",
+      "lighthouseVersion": "13.6.0",
+      "requestedUrl": "http://127.0.0.1:3510/png-compressor",
+      "finalDisplayedUrl": "http://127.0.0.1:3510/png-compressor",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100
+      },
+      "metrics": {
+        "first-contentful-paint": 430.4706,
+        "largest-contentful-paint": 430.4706,
+        "total-blocking-time": 6,
+        "cumulative-layout-shift": 0,
+        "speed-index": 430.4706
+      },
+      "warnings": [],
+      "runtimeError": null,
+      "failedAudits": [
+        {
+          "id": "unused-css-rules",
+          "title": "Reduce unused CSS",
+          "score": 0,
+          "displayValue": "Est savings of 88\u00a0KiB",
+          "explanation": null
+        },
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 229\u00a0KiB",
+          "explanation": null
+        },
+        {
+          "id": "cache-insight",
+          "title": "Use efficient cache lifetimes",
+          "score": 0.5,
+          "displayValue": "Est savings of 9\u00a0KiB",
+          "explanation": null
+        },
+        {
+          "id": "document-latency-insight",
+          "title": "Document request latency",
+          "score": 0.5,
+          "displayValue": "Est savings of 58\u00a0KiB",
+          "explanation": null
+        },
+        {
+          "id": "image-delivery-insight",
+          "title": "Improve image delivery",
+          "score": 0.5,
+          "displayValue": "Est savings of 21\u00a0KiB",
+          "explanation": null
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "displayValue": "Est savings of 43\u00a0KiB",
+          "explanation": null
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0,
+          "displayValue": null,
+          "explanation": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "displayValue": "Est savings of 110\u00a0ms",
+          "explanation": null
+        }
+      ]
+    }
+  ],
+  "applicationAndExportStable": true,
+  "gitHeadBefore": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+  "gitHeadAfter": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+  "sourceBindingBefore": "source-binding-before.json",
+  "sourceBindingAfter": "source-binding-after.json"
+}

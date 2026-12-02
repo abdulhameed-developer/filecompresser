@@ -1,0 +1,56 @@
+{
+  "head": "98a6081026d6beaf4d530fd32bcaf08a96f84449",
+  "engineCommit": "50b8756b15f89b60b2b9fedcd027860f239cb4b9",
+  "status": "PASS",
+  "tests": 1667,
+  "testFiles": 87,
+  "applicationDeltaFromEngineCommit": false,
+  "localCmsBuild": "PASS_NO_PRODUCTION_RELEASE_MARKER",
+  "logs": {
+    "full-tests-webp80.log": {
+      "bytes": 615,
+      "sha256": "cf788933de26d6bf42a1b05ca2790c52e4258d4dba74428f549c26b5c1745f17"
+    },
+    "dependency-gate.log": {
+      "bytes": 673,
+      "sha256": "2532f34f4d6fd568da07c47f10b5383b0071e607e579d17a2cb5e34a3fbb4ed7"
+    },
+    "lint.log": {
+      "bytes": 41,
+      "sha256": "55da4ae1ac4a63d94aeed794e4304fde703670f2411805c6e4f7283324bd5de5"
+    },
+    "types.log": {
+      "bytes": 50,
+      "sha256": "5ef856e5e8fa3b74918977b955aac415f414b9526fdbb950b9e3cc0773067f06"
+    },
+    "local-cms-build.log": {
+      "bytes": 4438,
+      "sha256": "7c73ca52b87f25cd7ab96d2fc6152862e8358537f14158a3a061d9ba220b4b65"
+    },
+    "types-after-build.log": {
+      "bytes": 50,
+      "sha256": "5ef856e5e8fa3b74918977b955aac415f414b9526fdbb950b9e3cc0773067f06"
+    },
+    "public-export.log": {
+      "bytes": 158,
+      "sha256": "e30f90302545724c5f0ada6030773ff3af631c07f53a2e95a0e740c954bc1068"
+    },
+    "export.log": {
+      "bytes": 448,
+      "sha256": "a305798933467a9ed466a11f7f296182306a9ccf2f17d7a6e36ac031aa5599fb"
+    },
+    "package.log": {
+      "bytes": 109,
+      "sha256": "e57839b9aa2c5feb6075b6b6a86a0dae60fec44086bcb52e59f744ce297596dd"
+    },
+    "editorial.log": {
+      "bytes": 139,
+      "sha256": "59ff29e4b8413cc918b63162384317ebbdb702b98ef783a53ab850477a95afeb"
+    },
+    "source-secret.log": {
+      "bytes": 118,
+      "sha256": "e9967bd55735c1a0b74749e0375532102f25f76935196d65608bdfe9b30b800f"
+    }
+  },
+  "time": "2026-12-02T11:30:12.661884+00:00"
+}

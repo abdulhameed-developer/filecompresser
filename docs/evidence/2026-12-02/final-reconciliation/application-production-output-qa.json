@@ -1,0 +1,723 @@
+{
+  "version": 1,
+  "status": "PASS_PRODUCTION_M_DEFAULTS_AND_TARGET",
+  "completedAt": "2026-12-02T11:46:36.943Z",
+  "candidate": "98a6081026d6beaf4d530fd32bcaf08a96f84449",
+  "merge": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0",
+  "publicReleaseSha": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0",
+  "defaultsReportSha256": "19f497e83cf2e66d3372cf06b767ad519e91f504749edc087d76d97089a1baac",
+  "targetReportSha256": "8406764db392e661216b4c58533dc4f06d4e9a47ebfa5f5bf716d482992e61ae",
+  "routeParityReportSha256": "a7fb856d528f3a9ad3e8a7e367bac36373f2452f727c00b8e41c5de8c9227679",
+  "actualDefaultFiles": 38,
+  "uniqueCorpusFixtures": 33,
+  "all33NativeZipAndIndependentDecode": true,
+  "individualRoutes": [
+    {
+      "route": "/compress",
+      "fixture": "landscape-photo",
+      "processingMs": 4864,
+      "outputBytes": 431278,
+      "outputSha256": "f41e71b4bca21dde03ecafd35422067345b1e848fc34ddd6c9af27b2a29ddebf"
+    },
+    {
+      "route": "/jpg-compressor",
+      "fixture": "portrait-hq",
+      "processingMs": 1022,
+      "outputBytes": 159240,
+      "outputSha256": "2cbf74ac695210626ab280b462f4d3b66290f5dec79acab8679c51e9ef880cc3"
+    },
+    {
+      "route": "/jpeg-compressor",
+      "fixture": "text-high-quality",
+      "processingMs": 789,
+      "outputBytes": 98204,
+      "outputSha256": "d0d27b2bf0069199d030262bf3b845bb4f74d3cd3c70293a8145f705f6201acd"
+    },
+    {
+      "route": "/png-compressor",
+      "fixture": "landscape-photo",
+      "processingMs": 4628,
+      "outputBytes": 431278,
+      "outputSha256": "f41e71b4bca21dde03ecafd35422067345b1e848fc34ddd6c9af27b2a29ddebf"
+    },
+    {
+      "route": "/webp-compressor",
+      "fixture": "landscape-hq-webp",
+      "processingMs": 762,
+      "outputBytes": 120666,
+      "outputSha256": "2d7ab8bbba0df19c02033836d4f3c6ce0574a41f9b236154824b62168d59bcef"
+    }
+  ],
+  "batch": {
+    "filename": "filecompresser-image-compressor.zip",
+    "bytes": 5610857,
+    "sha256": "883916096022fbd4f96d01647ce0603e306c5c1d3742bde8772d376441d93fbd",
+    "entryCount": 33
+  },
+  "all28SourceHtmlParity": true,
+  "canonicalRoutes": 27,
+  "workerModulesExactBeforeAfter": 5,
+  "consoleErrors": 0,
+  "pageExceptions": 0,
+  "requestFailures": 0,
+  "unexpectedWrites": 0,
+  "target": {
+    "total": 9,
+    "passed": 9,
+    "met": 6,
+    "unreachable": 3,
+    "aboveTargetSuccesses": 0
+  },
+  "targetCases": [
+    {
+      "id": "portrait-hq-20KB",
+      "route": "/jpg-compressor",
+      "targetBytes": 20000,
+      "status": "MET",
+      "outputBytes": 19634,
+      "outputSha256": "2c6075d6961c10417fd9a9aa14323e2a03e2ed835a57d1721726bd5ad0167900",
+      "pass": true
+    },
+    {
+      "id": "portrait-hq-above-original",
+      "route": "/jpg-compressor",
+      "targetBytes": 1098638,
+      "status": "MET",
+      "outputBytes": 1097638,
+      "outputSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "pass": true
+    },
+    {
+      "id": "portrait-hq-1B",
+      "route": "/jpg-compressor",
+      "targetBytes": 1,
+      "status": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "outputBytes": null,
+      "pass": true
+    },
+    {
+      "id": "landscape-photo-20KB",
+      "route": "/png-compressor",
+      "targetBytes": 20000,
+      "status": "MET",
+      "outputBytes": 17722,
+      "outputSha256": "d376e275ef36d39027dd1d02218443ebe586d9e88539b7fe12de888ba117f784",
+      "pass": true
+    },
+    {
+      "id": "landscape-photo-above-original",
+      "route": "/png-compressor",
+      "targetBytes": 1368176,
+      "status": "MET",
+      "outputBytes": 1367176,
+      "outputSha256": "3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc",
+      "pass": true
+    },
+    {
+      "id": "landscape-photo-1B",
+      "route": "/png-compressor",
+      "targetBytes": 1,
+      "status": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "outputBytes": null,
+      "pass": true
+    },
+    {
+      "id": "landscape-hq-webp-20KB",
+      "route": "/webp-compressor",
+      "targetBytes": 20000,
+      "status": "MET",
+      "outputBytes": 19612,
+      "outputSha256": "0ae5027c75d13b1d81ff243ede2de956e1e9d582e8c92cc5cdc78a7a1f8a61b2",
+      "pass": true
+    },
+    {
+      "id": "landscape-hq-webp-above-original",
+      "route": "/webp-compressor",
+      "targetBytes": 363206,
+      "status": "MET",
+      "outputBytes": 362206,
+      "outputSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e",
+      "pass": true
+    },
+    {
+      "id": "landscape-hq-webp-1B",
+      "route": "/webp-compressor",
+      "targetBytes": 1,
+      "status": "UNREACHABLE_IN_TESTED_CONSTRAINTS",
+      "outputBytes": null,
+      "pass": true
+    }
+  ],
+  "qualityBinding": [
+    {
+      "fixture": "screenshot",
+      "outputBytes": 41358,
+      "outputSha256": "dc81c4a91ed1255ab6d351977ea1a278f7d8ef70d43fb34c061f408efa3103ce",
+      "format": "PNG",
+      "displayDimensions": [
+        1440,
+        900
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218",
+      "lumaGaussianSsim": 0.999995078348242,
+      "lumaMsSsim": 0.9999978414820864,
+      "rgbPsnrDb": 62.10626800998558
+    },
+    {
+      "fixture": "text-high-quality",
+      "outputBytes": 98204,
+      "outputSha256": "d0d27b2bf0069199d030262bf3b845bb4f74d3cd3c70293a8145f705f6201acd",
+      "format": "JPEG",
+      "displayDimensions": [
+        1440,
+        900
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee",
+      "lumaGaussianSsim": 0.9911225876840503,
+      "lumaMsSsim": 0.9991089352835779,
+      "rgbPsnrDb": 36.27120958590996
+    },
+    {
+      "fixture": "screenshot-optimized",
+      "outputBytes": 41358,
+      "outputSha256": "dc81c4a91ed1255ab6d351977ea1a278f7d8ef70d43fb34c061f408efa3103ce",
+      "format": "PNG",
+      "displayDimensions": [
+        1440,
+        900
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "ae3fdac51e407800e85a0d5841d4dbdea519d4b1e18f1644b8a7c179d86ab10e",
+      "lumaGaussianSsim": 0.999995078348242,
+      "lumaMsSsim": 0.9999978414820864,
+      "rgbPsnrDb": 62.10626800998558
+    },
+    {
+      "fixture": "transparent",
+      "outputBytes": 11431,
+      "outputSha256": "481754007137b54371b2dd68139db1c15ad2378eaab31ebb418f0363fcd3dbc6",
+      "format": "PNG",
+      "displayDimensions": [
+        768,
+        512
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9",
+      "lumaGaussianSsim": 0.999773417538531,
+      "lumaMsSsim": 0.9999264703064674,
+      "rgbPsnrDb": 61.56805235797275
+    },
+    {
+      "fixture": "gradient",
+      "outputBytes": 82808,
+      "outputSha256": "165be4c33738e3bc471752f017cc016144580d5806a2950f8bc7f961956c9d38",
+      "format": "PNG",
+      "displayDimensions": [
+        1600,
+        900
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "e58ae4d2121e77249f2f1518d977fdf396b00e6f94bec9eb1cab5840d3b0db95",
+      "lumaGaussianSsim": 1,
+      "lumaMsSsim": 1,
+      "rgbPsnrDb": null
+    },
+    {
+      "fixture": "fine-details",
+      "outputBytes": 1328389,
+      "outputSha256": "5e9137c4142d86bc55b86a8de7f18c569bd1de8e37ba4df35a2f79cf3f2252db",
+      "format": "JPEG",
+      "displayDimensions": [
+        2048,
+        1365
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "f74cf1dcff3e905ed6a3db0fb577566e610730449241cff75e84bf53035205fd",
+      "lumaGaussianSsim": 0.9167640326534587,
+      "lumaMsSsim": 0.9950427833488912,
+      "rgbPsnrDb": 22.84641433498523
+    },
+    {
+      "fixture": "portrait-hq",
+      "outputBytes": 159240,
+      "outputSha256": "2cbf74ac695210626ab280b462f4d3b66290f5dec79acab8679c51e9ef880cc3",
+      "format": "JPEG",
+      "displayDimensions": [
+        1280,
+        1599
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+      "lumaGaussianSsim": 0.9566005861750976,
+      "lumaMsSsim": 0.9940370515220449,
+      "rgbPsnrDb": 38.31147762560658
+    },
+    {
+      "fixture": "portrait-large",
+      "outputBytes": 820862,
+      "outputSha256": "a91abe76f2ddedac0e395d6d86503201a364ef73a22cdf3b6bb16abcf798f130",
+      "format": "JPEG",
+      "displayDimensions": [
+        2687,
+        3356
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597",
+      "lumaGaussianSsim": 0.977297611753275,
+      "lumaMsSsim": 0.9954914679859016,
+      "rgbPsnrDb": 42.442231765995174
+    },
+    {
+      "fixture": "landscape-hq",
+      "outputBytes": 415134,
+      "outputSha256": "b44902247fac0b9c4366f41f296864c770b63891f3b61afc8d71687e353efd1c",
+      "format": "JPEG",
+      "displayDimensions": [
+        2560,
+        1150
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "f86a38e4d24dd504dfb52ed5c0cbe9429dd85b8ab01968d255f52a8936f8262e",
+      "lumaGaussianSsim": 0.9163795704302639,
+      "lumaMsSsim": 0.9908550171214003,
+      "rgbPsnrDb": 33.08121196621825
+    },
+    {
+      "fixture": "landscape-optimized",
+      "outputBytes": 409170,
+      "outputSha256": "0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12",
+      "format": "JPEG",
+      "displayDimensions": [
+        2560,
+        1150
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12",
+      "lumaGaussianSsim": 1,
+      "lumaMsSsim": 1,
+      "rgbPsnrDb": null
+    },
+    {
+      "fixture": "landscape-photo",
+      "outputBytes": 431278,
+      "outputSha256": "f41e71b4bca21dde03ecafd35422067345b1e848fc34ddd6c9af27b2a29ddebf",
+      "format": "PNG",
+      "displayDimensions": [
+        1280,
+        575
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc",
+      "lumaGaussianSsim": 0.9859447997667737,
+      "lumaMsSsim": 0.9970778968779079,
+      "rgbPsnrDb": 40.44436764360344
+    },
+    {
+      "fixture": "landscape-hq-webp",
+      "outputBytes": 120666,
+      "outputSha256": "2d7ab8bbba0df19c02033836d4f3c6ce0574a41f9b236154824b62168d59bcef",
+      "format": "WEBP",
+      "displayDimensions": [
+        1280,
+        575
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e",
+      "lumaGaussianSsim": 0.9522856025669151,
+      "lumaMsSsim": 0.9920017208677923,
+      "rgbPsnrDb": 35.58891566421822
+    },
+    {
+      "fixture": "orientation-6",
+      "outputBytes": 112351,
+      "outputSha256": "c7a4696fad0d15781c14c168e25da3181fc50a17e565aa40086da2d1acbd4729",
+      "format": "JPEG",
+      "displayDimensions": [
+        1200,
+        900
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "0ef353d4a16a34c4e3b2397c65a6ed4086164bc72bace028b6ece3809a959324",
+      "lumaGaussianSsim": 0.9692814337641898,
+      "lumaMsSsim": 0.9958215900791536,
+      "rgbPsnrDb": 39.44690567146281
+    },
+    {
+      "fixture": "profiled-srgb",
+      "outputBytes": 42353,
+      "outputSha256": "9ccf9a8fcb0caecafc05eb123824da7960b162938501663e566effda956dd691",
+      "format": "PNG",
+      "displayDimensions": [
+        960,
+        600
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b",
+      "lumaGaussianSsim": 0.9999532367071464,
+      "lumaMsSsim": 0.9999800011138194,
+      "rgbPsnrDb": 57.06623063044663
+    },
+    {
+      "fixture": "precision-16",
+      "outputBytes": 1964,
+      "outputSha256": "9dd9f4e720e041147eea67e0361bc34cf40a33cc743174afadaa796a424e8a00",
+      "format": "PNG",
+      "displayDimensions": [
+        512,
+        256
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "f796b75d6ada6156cbb45169864a43b04b14a1d4f92771e252bf056a4a12863e",
+      "lumaGaussianSsim": 1,
+      "lumaMsSsim": 1,
+      "rgbPsnrDb": null
+    },
+    {
+      "fixture": "portrait-hq-640-q96",
+      "outputBytes": 49731,
+      "outputSha256": "6bc9613270347ac689195b23893aba8a328063f1902972a5c31f891f7b60dc12",
+      "format": "JPEG",
+      "displayDimensions": [
+        512,
+        640
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "e7e418517eff7a8b1c0fd672eff55ec7c497a7b2ab5ef1a9505f43a056c68161",
+      "lumaGaussianSsim": 0.9772451514854522,
+      "lumaMsSsim": 0.9970880822674562,
+      "rgbPsnrDb": 37.3488781784763
+    },
+    {
+      "fixture": "portrait-hq-1600-q90",
+      "outputBytes": 162403,
+      "outputSha256": "1e66e698bf92f06cb756523dfd8971a0aafef1c7cfe7edb2f463bbe52ea7e429",
+      "format": "JPEG",
+      "displayDimensions": [
+        1280,
+        1599
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "c8cfcd6e98f85e28dad1746f210c5913f00948a84f8f095ae45b59004267ddb8",
+      "lumaGaussianSsim": 0.9667690407529445,
+      "lumaMsSsim": 0.9945670237346136,
+      "rgbPsnrDb": 38.72850826923294
+    },
+    {
+      "fixture": "portrait-hq-1024-q75",
+      "outputBytes": 88211,
+      "outputSha256": "eb7f9c65c7b5aa91a662d350786558e307b396ec06c2a4670442527dd651765a",
+      "format": "JPEG",
+      "displayDimensions": [
+        820,
+        1024
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "eb7f9c65c7b5aa91a662d350786558e307b396ec06c2a4670442527dd651765a",
+      "lumaGaussianSsim": 1,
+      "lumaMsSsim": 1,
+      "rgbPsnrDb": null
+    },
+    {
+      "fixture": "portrait-hq-800-q60",
+      "outputBytes": 46280,
+      "outputSha256": "4f45d02991567bc68008926bc0373b07aae75b1962ed1fbfa8c7c60466b1d6ea",
+      "format": "JPEG",
+      "displayDimensions": [
+        640,
+        800
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "4f45d02991567bc68008926bc0373b07aae75b1962ed1fbfa8c7c60466b1d6ea",
+      "lumaGaussianSsim": 1,
+      "lumaMsSsim": 1,
+      "rgbPsnrDb": null
+    },
+    {
+      "fixture": "portrait-hq-640-q95-webp",
+      "outputBytes": 30430,
+      "outputSha256": "bfa80eb1818c55ddbb2f8081ddb1a729248f73c0af47908a6e9f0261235c430e",
+      "format": "WEBP",
+      "displayDimensions": [
+        512,
+        640
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "abae1f523691cc5816674924f70df61823cdbb93250ea1ddbb3ee5f9e9f352e3",
+      "lumaGaussianSsim": 0.9795611266049079,
+      "lumaMsSsim": 0.996098039158335,
+      "rgbPsnrDb": 38.22629546883676
+    },
+    {
+      "fixture": "portrait-hq-1024-q82-webp",
+      "outputBytes": 54620,
+      "outputSha256": "ab76c7da929d2182a45a402b5415b5e8acdfc1c46c57a7ee00850836868aba0c",
+      "format": "WEBP",
+      "displayDimensions": [
+        820,
+        1024
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "4337b56cecc3492b472681f147f959a140d89b1c79ebb81fe64a3689fd802d8e",
+      "lumaGaussianSsim": 0.9909279140737571,
+      "lumaMsSsim": 0.9975936827756574,
+      "rgbPsnrDb": 42.28947069934891
+    },
+    {
+      "fixture": "landscape-hq-640-q96",
+      "outputBytes": 35745,
+      "outputSha256": "98f1556e85fa16714505643f63cd0a5a41008afa2578c2b6fe2bfd1097115f00",
+      "format": "JPEG",
+      "displayDimensions": [
+        640,
+        288
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "d3dfd749ee4a014f703e7e97c43596f0219fbb2340f2e94651764f2d4c731b86",
+      "lumaGaussianSsim": 0.9270244159801801,
+      "lumaMsSsim": 0.9928017098869606,
+      "rgbPsnrDb": 33.31430363847089
+    },
+    {
+      "fixture": "landscape-hq-1600-q90",
+      "outputBytes": 202148,
+      "outputSha256": "2813bd56b92846358db74a336192b18ec364a2e70b06bbad350b713e2cf83bf2",
+      "format": "JPEG",
+      "displayDimensions": [
+        1600,
+        719
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "9361d2c3aa139a8fa943c02daf8bb0f466bb72a39360e7163851648f4b7fdfc4",
+      "lumaGaussianSsim": 0.9288443484571837,
+      "lumaMsSsim": 0.9924363764595819,
+      "rgbPsnrDb": 33.92262650338036
+    },
+    {
+      "fixture": "landscape-hq-1024-q75",
+      "outputBytes": 76676,
+      "outputSha256": "5651dd81756c74ff930bdbc80207b7ef73d7067c2627dd8de13038050f8f8a05",
+      "format": "JPEG",
+      "displayDimensions": [
+        1024,
+        460
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "5651dd81756c74ff930bdbc80207b7ef73d7067c2627dd8de13038050f8f8a05",
+      "lumaGaussianSsim": 1,
+      "lumaMsSsim": 1,
+      "rgbPsnrDb": null
+    },
+    {
+      "fixture": "landscape-hq-800-q60",
+      "outputBytes": 35004,
+      "outputSha256": "ea9ba3fdf31f6fadc4f942fd1f62bb92bde74269a5dbdaf92358a78db357a2ad",
+      "format": "JPEG",
+      "displayDimensions": [
+        800,
+        359
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "ea9ba3fdf31f6fadc4f942fd1f62bb92bde74269a5dbdaf92358a78db357a2ad",
+      "lumaGaussianSsim": 1,
+      "lumaMsSsim": 1,
+      "rgbPsnrDb": null
+    },
+    {
+      "fixture": "landscape-hq-640-q95-webp",
+      "outputBytes": 29746,
+      "outputSha256": "2aa3e6711448ff8e7c030bc631c7396f5d329ed68cb40cfabeac41f07b1079b9",
+      "format": "WEBP",
+      "displayDimensions": [
+        640,
+        288
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "e2918a55a72f259f26e13f91c4f1efe4673c852917a6c851383df2c261dc3adf",
+      "lumaGaussianSsim": 0.9537304907854768,
+      "lumaMsSsim": 0.9929558009331377,
+      "rgbPsnrDb": 35.43281135806741
+    },
+    {
+      "fixture": "landscape-hq-1024-q82-webp",
+      "outputBytes": 76936,
+      "outputSha256": "7a12811e4cf3bb8d8f869b7c3b9f3e25b7d25b80515840a0b53eae42718f35bf",
+      "format": "WEBP",
+      "displayDimensions": [
+        1024,
+        460
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "e662e924f3e79819b917d863603bf88b21da358d7b4055abecb2c4f03cd53314",
+      "lumaGaussianSsim": 0.9885799684468457,
+      "lumaMsSsim": 0.9965278141158963,
+      "rgbPsnrDb": 40.375101948246396
+    },
+    {
+      "fixture": "text-ui-webp",
+      "outputBytes": 61984,
+      "outputSha256": "173a1e62392d2dd76c619166b63fa395268c71241245625e331a6319fb98c87e",
+      "format": "WEBP",
+      "displayDimensions": [
+        1440,
+        900
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "902439826f2463773af201331e6b982bd29f7e6373503debbb08428d5ae682c9",
+      "lumaGaussianSsim": 0.9982833773304524,
+      "lumaMsSsim": 0.9996176958551292,
+      "rgbPsnrDb": 43.74499884765846
+    },
+    {
+      "fixture": "transparent-lossless-webp",
+      "outputBytes": 20762,
+      "outputSha256": "172f6da2179b5804b1577f166c5c4d392be7c47ddfec21a419546221f83d820f",
+      "format": "WEBP",
+      "displayDimensions": [
+        768,
+        512
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "172f6da2179b5804b1577f166c5c4d392be7c47ddfec21a419546221f83d820f",
+      "lumaGaussianSsim": 1,
+      "lumaMsSsim": 1,
+      "rgbPsnrDb": null
+    },
+    {
+      "fixture": "flat-logo",
+      "outputBytes": 3121,
+      "outputSha256": "8baecdbf6e1d5ed000363fc845ee963fa55ef5c167efa3953fe34152d0a48754",
+      "format": "PNG",
+      "displayDimensions": [
+        640,
+        480
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "9958bceb13091089a89dccc49a950c5008bf4c7921404534ce23db3863ace880",
+      "lumaGaussianSsim": 0.999999942367008,
+      "lumaMsSsim": 0.9999999905172285,
+      "rgbPsnrDb": 81.4415437136746
+    },
+    {
+      "fixture": "flat-logo-webp",
+      "outputBytes": 1722,
+      "outputSha256": "ac87b8b0818b423c08028885fb9409fa5f4d2db169b56f65ee6f8dc2fddb6bca",
+      "format": "WEBP",
+      "displayDimensions": [
+        640,
+        480
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "ac87b8b0818b423c08028885fb9409fa5f4d2db169b56f65ee6f8dc2fddb6bca",
+      "lumaGaussianSsim": 1,
+      "lumaMsSsim": 1,
+      "rgbPsnrDb": null
+    },
+    {
+      "fixture": "noise-hq",
+      "outputBytes": 728211,
+      "outputSha256": "05f9b03054e1e7f2ad71ec68c188605ae0d5c4a628b14ff3c522cee511fafc60",
+      "format": "JPEG",
+      "displayDimensions": [
+        800,
+        600
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "9180f7dc3517e43132a547cc6a6597a2d7033b69ee520317cafb3af4adbc7fba",
+      "lumaGaussianSsim": 0.9797621056591415,
+      "lumaMsSsim": 0.9981409243359652,
+      "rgbPsnrDb": 23.67037143920178
+    },
+    {
+      "fixture": "gradient-webp",
+      "outputBytes": 14462,
+      "outputSha256": "98ffc1b07fd32667114fd8e9fecf95a476af71bd4e047fbace0f3b6a0e89f698",
+      "format": "WEBP",
+      "displayDimensions": [
+        1600,
+        900
+      ],
+      "alphaExact": true,
+      "bitDepthPreserved": true,
+      "qualityMetricsBoundByExactInputOutputHash": true,
+      "sourceSha256": "820b2dff6c29612145290490de5308a9b3c358d44cc55987c7efc1547c4a1a68",
+      "lumaGaussianSsim": 0.9962283476033372,
+      "lumaMsSsim": 0.9968794976135356,
+      "rgbPsnrDb": 46.69130687822226
+    }
+  ],
+  "limitations": [
+    "Exact unidentified original owner sample remains unavailable.",
+    "Default outputs tested in one Chromium environment, not universal physical-device/browser certification.",
+    "Production outputs reuse independently measured quality metrics only because exact input/output hashes match accepted candidate; this is not a new SSIM computation.",
+    "Single serial batch UI32738ms and individual samples are not median/p95 or quiet encoder benchmarks.",
+    "First harness attempt injected hiddeninput immediatelyatDOMContentLoaded and nevergotqueue; ordinary visiblecontrol/filechooser flow succeeded. Original failure preserved.",
+    "Final documentation merge D not tested by this M receipt.",
+    "Nonimage tool routes have source/render parity here; all nonimage real processing workflows were not rerun in this scoped M output test."
+  ]
+}

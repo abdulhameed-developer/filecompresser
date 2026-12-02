@@ -1,0 +1,25 @@
+{
+  "status": "PASS_SOURCE_TESTS_LINT_TYPES_BUILD_STILL_IN_PROGRESS",
+  "baseApplicationMain": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0",
+  "sourceChanges": [
+    "scripts/indexnow/workflow-state.mjs",
+    "tests/indexnow.test.ts"
+  ],
+  "workflowStateSha256": "70a6b963551331b3a57ae3b1bf0b00ddf41f358a0f329c8e2687b34d38b720bb",
+  "fullTests": {
+    "passed": 1673,
+    "files": 87,
+    "durationSeconds": 145.49,
+    "sourceLogSha256": "9dda83a72169e26bb10fa03a1a849e7536d041da9f8cee26597db1a9d158be79"
+  },
+  "focusedIndexnowTests": {
+    "passed": 34,
+    "newRegressions": 6
+  },
+  "lint": "PASS",
+  "types": "PASS",
+  "cmsBuildExportPackage": "IN_PROGRESS_NOT_CLAIMED_PASS",
+  "requestsPerformedByOfflineVerification": 0,
+  "imageEnginesUiContentAndDependencyChanges": false,
+  "scope": "Local tested source before final reconciliation commit; exact remote CI/preview and final-main publication require separate checks. This record preserves its pre-build-completion checkpoint status."
+}

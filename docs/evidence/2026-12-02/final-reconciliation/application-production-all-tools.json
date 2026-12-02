@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-02T11:50:50.871Z",
+  "status": "PASS_BOUNDED_PRODUCTION_M_ALL14_TOOL_OUTPUT_VERIFICATION",
+  "candidate": "98a6081026d6beaf4d530fd32bcaf08a96f84449",
+  "main": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0",
+  "receipts": [
+    {
+      "file": "PRODUCTION_QA_SUMMARY.json",
+      "sha256": "b36fd923003b1592e2a0ebc20b8a6c4cccfab83017a6dcab722d9ce79c4f7295"
+    },
+    {
+      "file": "NONIMAGE_INDEPENDENT_OUTPUT_VERIFICATION.json",
+      "sha256": "0f3d58e6087465a2d0a9140f9cdae0da6583fb79d1345c76e471bd5e8b6c8d93"
+    },
+    {
+      "file": "defaults-attempt2/report.json",
+      "sha256": "19f497e83cf2e66d3372cf06b767ad519e91f504749edc087d76d97089a1baac"
+    },
+    {
+      "file": "target-attempt1/report.json",
+      "sha256": "8406764db392e661216b4c58533dc4f06d4e9a47ebfa5f5bf716d482992e61ae"
+    },
+    {
+      "file": "nonimage-attempt1/functionality.json",
+      "sha256": "bfc7f0e8caf63579b68e62e4f5ceba7919c3bdf63fba5cda9e492bafc356fec8"
+    },
+    {
+      "file": "release-after-target.json",
+      "sha256": "3ef083a5cbfbfadc850af903e1d981da14718058e9e911dceaf65dbbc3807bbf"
+    }
+  ],
+  "coverage": {
+    "servedRoutes": 28,
+    "canonicalRoutes": 27,
+    "canonicalToolsActualFileProcessing": 14,
+    "wavAliasActualFileProcessing": 1,
+    "defaultCorpusFixtures": 33,
+    "defaultIndividualImageRoutes": 5,
+    "actualDefaultImageOutputsIndependentlyDecoded": 38,
+    "targetSmokeCases": 9,
+    "targetActualWithinLimitOutputs": 6,
+    "targetTruthfulUnreachable": 3,
+    "nonimageAndMixedUiChecks": 11,
+    "nonimageDownloadArtifacts": 11,
+    "nativeZipCrcChecks": 3,
+    "imageWorkersExactBeforeAfter": 5
+  },
+  "consoleErrors": 0,
+  "pageExceptions": 0,
+  "failedResources": 0,
+  "unexpectedWrites": 0,
+  "importantOutcomes": [
+    "WebPnewdefaultlandscape120666B exactapprovedhash2d7ab8bbba0df19c02033836d4f3c6ce0574a41f9b236154824b62168d59bcef.",
+    "All33defaultcorpusoutputs retainformat/displaydimensions/alpha/precision and neverenlarge.",
+    "GIF/MP3/compatibleMP4 shortfixtures retainedoriginal whencandidateprovidednoimprovement.",
+    "WebMconversion19921→37369B validH264/AACMP4; notmisreportedcompressiongain.",
+    "ActualTargetJPG19634B/PNG17722B/WebP19612B each<=20000; allabove-originalplansbyteexact;1-byteplansfailtruthfully."
+  ],
+  "limitations": [
+    "Exactunidentifiedowners1.9MBsampleunavailable.",
+    "OneChromiumdesktopenvironment withshortgeneratednonimagefixtures; notallcodecs/settings/faultpaths/physicaldevices.",
+    "Sharedhostworkflowtimingssinglesamples; nomedian,p95oruniversalspeedclaim.",
+    "Firstinstantprehydrationhiddeninputinjectiondidnotpopulatequeue; retainedfailure. Normalvisibleuploadcontrol/filechooser workflowpass.",
+    "Independentqualitymetrics reusedonlyforexactacceptedinput/outputhashpairs; nofreshmetriccomputationinproductionpass.",
+    "FinaldocumentationmainDnotyetverifiedbythisMreceipt.",
+    "IndexNowseparatenotify46873511369failedclosedbeforePOSTbecauseitrestoredstalePREPAREDartifact; root/auditinvestigating; notcountedasappCIorproductionfailure."
+  ]
+}

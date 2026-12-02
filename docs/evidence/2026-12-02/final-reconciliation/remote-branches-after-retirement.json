@@ -1,0 +1,42 @@
+[
+  {
+    "ref": "refs/heads/content-review",
+    "node_id": "REF_kwDOU50Q4blyZWZzL2hlYWRzL2NvbnRlbnQtcmV2aWV3",
+    "url": "https://api.github.com/repos/abdulhameed-developer/filecompresser/git/refs/heads/content-review",
+    "object": {
+      "sha": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+      "type": "commit",
+      "url": "https://api.github.com/repos/abdulhameed-developer/filecompresser/git/commits/329f13e81c2574e17b5cb2ea6452e5f14f822a4b"
+    }
+  },
+  {
+    "ref": "refs/heads/main",
+    "node_id": "REF_kwDOU50Q4a9yZWZzL2hlYWRzL21haW4",
+    "url": "https://api.github.com/repos/abdulhameed-developer/filecompresser/git/refs/heads/main",
+    "object": {
+      "sha": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0",
+      "type": "commit",
+      "url": "https://api.github.com/repos/abdulhameed-developer/filecompresser/git/commits/dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0"
+    }
+  },
+  {
+    "ref": "refs/heads/work/codec-source-rebuild-20261121",
+    "node_id": "REF_kwDOU50Q4doALXJlZnMvaGVhZHMvd29yay9jb2RlYy1zb3VyY2UtcmVidWlsZC0yMDI2MTEyMQ",
+    "url": "https://api.github.com/repos/abdulhameed-developer/filecompresser/git/refs/heads/work/codec-source-rebuild-20261121",
+    "object": {
+      "sha": "8834c97516c24b930c9d5d1c7cba8141661612b1",
+      "type": "commit",
+      "url": "https://api.github.com/repos/abdulhameed-developer/filecompresser/git/commits/8834c97516c24b930c9d5d1c7cba8141661612b1"
+    }
+  },
+  {
+    "ref": "refs/heads/work/filecompresser-live-smoke-20261121",
+    "node_id": "REF_kwDOU50Q4doAMnJlZnMvaGVhZHMvd29yay9maWxlY29tcHJlc3Nlci1saXZlLXNtb2tlLTIwMjYxMTIx",
+    "url": "https://api.github.com/repos/abdulhameed-developer/filecompresser/git/refs/heads/work/filecompresser-live-smoke-20261121",
+    "object": {
+      "sha": "275d82231a5031861ad6d3865b1ce47d92e08875",
+      "type": "commit",
+      "url": "https://api.github.com/repos/abdulhameed-developer/filecompresser/git/commits/275d82231a5031861ad6d3865b1ce47d92e08875"
+    }
+  }
+]

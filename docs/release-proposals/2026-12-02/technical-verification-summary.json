@@ -1,0 +1,98 @@
+{
+  "status": "SCOPED_CHECKS_PASS_WITH_DOCUMENTED_QUALITY_AND_COVERAGE_LIMITS",
+  "candidate": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+  "implementationChanged": false,
+  "prMerged": false,
+  "productionDeployed": false,
+  "requiredCI": {
+    "run": 46833334398,
+    "status": "SUCCESS",
+    "newFullSuiteRunThisPass": false,
+    "existingTests": 1659
+  },
+  "freshDependencyAudit": {
+    "production": 0,
+    "critical": 0,
+    "developmentHigh": 8,
+    "developmentModerate": 10,
+    "developmentLow": 2,
+    "gate": "PASS_WITH_EXISTING_VERIFIED_BACKPORT_DISPOSITION"
+  },
+  "newHostedOutputs": {
+    "status": "PASS_SCOPED_OUTPUT_CHECKS",
+    "candidate": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+    "cases": [
+      {
+        "fixture": "portrait-hq",
+        "bytes": 159240,
+        "sha256": "2cbf74ac695210626ab280b462f4d3b66290f5dec79acab8679c51e9ef880cc3",
+        "format": "JPEG",
+        "dimensions": [
+          1280,
+          1599
+        ],
+        "mode": "RGB",
+        "matchesAcceptedLabOutput": true,
+        "settingsOpened": false,
+        "downloadAndIndependentDecode": "PASS",
+        "newConsoleLogCollection": "NOT_COLLECTED"
+      },
+      {
+        "fixture": "landscape-hq-webp",
+        "bytes": 93892,
+        "sha256": "7974bd3b020f08f396caad000fe28b8a358eef6c102f696f664bf073c3e65884",
+        "format": "WEBP",
+        "dimensions": [
+          1280,
+          575
+        ],
+        "mode": "RGB",
+        "matchesAcceptedLabOutput": true,
+        "settingsOpened": false,
+        "downloadAndIndependentDecode": "PASS",
+        "newConsoleLogCollection": "NOT_COLLECTED"
+      }
+    ],
+    "qualityLimit": "Smaller WebP outputs are not proof of equivalent perceptual quality; see native comparison receipt."
+  },
+  "freshTiming": {
+    "file": "final-source-timing-summary.json",
+    "count": 48,
+    "exactSource": true,
+    "pipeline": "de11b43bbd2acf466033ab34e3c0e8933da99a942f143672003be069699e25b0",
+    "reliableP95": false
+  },
+  "localPngLighthouse": {
+    "file": "local-png-lighthouse-summary.json",
+    "mobile": [
+      98,
+      100,
+      100
+    ],
+    "desktop": [
+      100,
+      100,
+      100
+    ],
+    "categories": [
+      "performance",
+      "accessibility",
+      "best-practices"
+    ],
+    "seo": "EXCLUDED_INTENTIONAL_NOINDEX",
+    "productionOrFieldClaim": false
+  },
+  "qualityLimit": {
+    "scope": "two native landscape WebP comparisons",
+    "finding": "FileCompresser is smaller but visibly softer/lower SSIM than competitor; not equal-quality superiority",
+    "freshMetrics": "stored metrics reproduced from exact input/output pairs; MS-SSIM reused only after exact hash equality"
+  },
+  "remainingLimits": [
+    "Exact user fixture unconfirmed",
+    "Photo variants share two source scenes",
+    "Physical-device/full alternate-browser matrix incomplete",
+    "Earlier immutable-host transport failures remain qualified",
+    "Other fresh Lighthouse routes/production/field scores not claimed",
+    "Production source/output/CMS verification awaits separate release authorization"
+  ]
+}

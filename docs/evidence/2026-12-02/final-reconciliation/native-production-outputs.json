@@ -1,0 +1,85 @@
+{
+  "status": "PASS_NATIVE_BUILT_IN_BROWSER_DEFAULT_MIXED_BATCH_AND_ACTUAL_ZIP",
+  "release": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0",
+  "advancedSettingsOpened": false,
+  "zipBytes": 1127672,
+  "zipSha256": "030c9a8305a9cbf4973fadd9c1d8c33b37545ce068eff1654c04a319d1f5305d",
+  "decodedEntries": [
+    {
+      "fixture": "transparent",
+      "downloadName": "transparent-compressed.png",
+      "inputBytes": 74504,
+      "outputBytes": 11431,
+      "outputSha256": "481754007137b54371b2dd68139db1c15ad2378eaab31ebb418f0363fcd3dbc6",
+      "format": "PNG",
+      "dimensions": [
+        768,
+        512
+      ],
+      "alphaExact": true,
+      "acceptedHashMatch": true,
+      "originalRetained": false
+    },
+    {
+      "fixture": "portrait-hq",
+      "downloadName": "portrait-hq-compressed.jpg",
+      "inputBytes": 1097638,
+      "outputBytes": 159240,
+      "outputSha256": "2cbf74ac695210626ab280b462f4d3b66290f5dec79acab8679c51e9ef880cc3",
+      "format": "JPEG",
+      "dimensions": [
+        1280,
+        1599
+      ],
+      "alphaExact": true,
+      "acceptedHashMatch": true,
+      "originalRetained": false
+    },
+    {
+      "fixture": "landscape-optimized",
+      "downloadName": "landscape-optimized.jpg",
+      "inputBytes": 409170,
+      "outputBytes": 409170,
+      "outputSha256": "0c86a30261471d9b6bd046f6e979230c9c9f2b182d7a20cc60e1a1307b38ee12",
+      "format": "JPEG",
+      "dimensions": [
+        2560,
+        1150
+      ],
+      "alphaExact": true,
+      "acceptedHashMatch": true,
+      "originalRetained": true
+    },
+    {
+      "fixture": "landscape-photo",
+      "downloadName": "landscape-photo-compressed.png",
+      "inputBytes": 1367176,
+      "outputBytes": 431278,
+      "outputSha256": "f41e71b4bca21dde03ecafd35422067345b1e848fc34ddd6c9af27b2a29ddebf",
+      "format": "PNG",
+      "dimensions": [
+        1280,
+        575
+      ],
+      "alphaExact": true,
+      "acceptedHashMatch": true,
+      "originalRetained": false
+    },
+    {
+      "fixture": "landscape-hq-webp",
+      "downloadName": "landscape-hq-compressed.webp",
+      "inputBytes": 362206,
+      "outputBytes": 120666,
+      "outputSha256": "2d7ab8bbba0df19c02033836d4f3c6ce0574a41f9b236154824b62168d59bcef",
+      "format": "WEBP",
+      "dimensions": [
+        1280,
+        575
+      ],
+      "alphaExact": true,
+      "acceptedHashMatch": true,
+      "originalRetained": false
+    }
+  ],
+  "recordedAt": "2026-12-02T11:46:21.369518+00:00"
+}

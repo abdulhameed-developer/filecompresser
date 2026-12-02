@@ -1,0 +1,50 @@
+{
+  "capturedAt": "2026-12-02T10:15:43.367Z",
+  "scope": "Independent read-only GET verification after owner-approved policy-only application. No mutation, merge, source push or deployment.",
+  "baselineReceipt": "2026-12-02T09-58-34-811Z-main-protection-exact.json",
+  "prefix": "independent-policy-readback-2026-12-02T10-15-40-085Z",
+  "differences": [
+    {
+      "path": "required_pull_request_reviews.require_last_push_approval",
+      "before": true,
+      "after": false
+    },
+    {
+      "path": "required_pull_request_reviews.required_approving_review_count",
+      "before": 1,
+      "after": 0
+    },
+    {
+      "path": "enforce_admins.enabled",
+      "before": false,
+      "after": true
+    }
+  ],
+  "checks": {
+    "onlyApprovedThreeDifferences": true,
+    "reviewProtectionObjectNonNull": true,
+    "adminEnforced": true,
+    "strictActionsCheckPreserved": true,
+    "conversationResolutionPreserved": true,
+    "forceAndDeletionDisabled": true,
+    "pr8HeadUnchanged": true,
+    "mainHeadUnchanged": true,
+    "prNotMerged": true
+  },
+  "pass": true,
+  "pr": {
+    "number": 8,
+    "state": "open",
+    "draft": false,
+    "headSha": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+    "baseSha": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+    "mergeable": true,
+    "mergeableState": "clean",
+    "merged": false
+  },
+  "main": {
+    "name": "main",
+    "sha": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+    "protected": true
+  }
+}

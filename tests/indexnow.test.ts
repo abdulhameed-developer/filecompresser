@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { snapshotFromManifest, seedLedger, createChangePlan, checkpointAttempt, finishAttempt, assertPublishedProof, submissionBody, validateProtocolKey } from '../scripts/indexnow/core.mjs'
 import { dispatchPrepared, verifyPublishedKey, verifyDeletions, assertProductionContext } from '../scripts/indexnow/transport.mjs'
-import { trustedPublicationRun, trustedLedgerRun } from '../scripts/indexnow/workflow-state.mjs'
+import { trustedPublicationRun, trustedLedgerRun, selectLedgerArtifact } from '../scripts/indexnow/workflow-state.mjs'
 
 const A = 'a'.repeat(40), B = 'b'.repeat(40), C = 'c'.repeat(40), D = 'd'.repeat(40)
 const origin = 'https://filecompresser.com', key = 'TEST-PROTOCOL-KEY-1234'
@@ -172,5 +172,52 @@ describe('offline notification transport controls', () => {
     expect(trustedPublicationRun({ ...run, path: '.github/workflows/other.yml' }, B)).toBe(false)
     expect(trustedPublicationRun({ ...run, head_repository: { full_name: 'other/fork' } }, B)).toBe(false)
     expect(trustedLedgerRun({ ...run, event: 'workflow_dispatch', path: '.github/workflows/indexnow.yml' })).toBe(true)
+  })
+})
+
+describe('persisted notification receipt selection', () => {
+  const run = (id = 10, created_at = '2026-12-01T07:53:12Z') => ({ id, run_number: id, created_at, event: 'workflow_run', head_branch: 'main', head_sha: B, path: '.github/workflows/indexnow.yml', repository: { id: 123, full_name: 'abdulhameed-developer/filecompresser' }, head_repository: { id: 123, full_name: 'abdulhameed-developer/filecompresser' } })
+  const artifact = (name: string, id: number, created_at: string, source = run()) => ({ name, id, created_at, expired: false, workflow_run: { id: source.id, head_branch: 'main', head_sha: source.head_sha, repository_id: 123, head_repository_id: 123 } })
+
+  it('restores the real later final receipt even when its artifact ID is lower', () => {
+    const source = run(), prepared = artifact('indexnow-ledger-prepared', 15463479345, '2026-12-01T07:54:39Z'), final = artifact('indexnow-ledger-final', 15463349929, '2026-12-01T07:54:42Z')
+    expect(selectLedgerArtifact([prepared, final], [source])?.artifact).toEqual(final)
+    const { checkpoint, plan } = changed(), accepted = finishAttempt(checkpoint, plan, { status: 202 })
+    expect(createChangePlan(accepted, plan.after).changes).toEqual([])
+  })
+
+  it('still blocks a final receipt whose transport outcome is unknown', () => {
+    const source = run(), prepared = artifact('indexnow-ledger-prepared', 20, '2026-12-01T07:54:39Z'), final = artifact('indexnow-ledger-final', 19, '2026-12-01T07:54:42Z')
+    expect(selectLedgerArtifact([prepared, final], [source])?.artifact).toEqual(final)
+    const { checkpoint, plan } = changed(), unknown = finishAttempt(checkpoint, plan, { error: 'Connection interrupted' })
+    expect(() => createChangePlan(unknown, plan.after)).toThrow(/unresolved/)
+  })
+
+  it('never skips a newer run checkpoint in favor of an older final receipt', () => {
+    const older = run(), newer = run(11, '2026-12-02T07:53:12Z')
+    const final = artifact('indexnow-ledger-final', 999, '2026-12-01T07:54:42Z', older), prepared = artifact('indexnow-ledger-prepared', 1, '2026-12-02T07:54:39Z', newer)
+    expect(selectLedgerArtifact([final, prepared], [older, newer])?.artifact).toEqual(prepared)
+    const { checkpoint, plan } = changed()
+    expect(() => createChangePlan(checkpoint, plan.after)).toThrow(/unresolved/)
+  })
+
+  it('prefers the same-run final receipt deterministically when timestamps tie', () => {
+    const source = run(), prepared = artifact('indexnow-ledger-prepared', 100, '2026-12-01T07:54:39Z'), final = artifact('indexnow-ledger-final', 1, '2026-12-01T07:54:39Z')
+    expect(selectLedgerArtifact([prepared, final], [source])?.artifact).toEqual(final)
+    expect(selectLedgerArtifact([final, prepared], [source])?.artifact).toEqual(final)
+  })
+
+  it('retains a later checkpoint instead of reusing an older same-run final receipt', () => {
+    const source = run(), prepared = artifact('indexnow-ledger-prepared', 1, '2026-12-02T07:54:39Z'), final = artifact('indexnow-ledger-final', 999, '2026-12-01T07:54:39Z')
+    expect(selectLedgerArtifact([final, prepared], [source])?.artifact).toEqual(prepared)
+  })
+
+  it('uses workflow sequence for run timestamp ties and fails closed on ambiguous source metadata', () => {
+    const first = run(), second = run(11)
+    const prepared = artifact('indexnow-ledger-prepared', 1, '2026-12-01T07:54:39Z', second), final = artifact('indexnow-ledger-final', 999, '2026-12-01T07:54:42Z', first)
+    expect(selectLedgerArtifact([final, prepared], [first, second])?.artifact).toEqual(prepared)
+    expect(() => selectLedgerArtifact([prepared], [{ ...second, created_at: 'unavailable' }])).toThrow(/chronology/)
+    expect(() => selectLedgerArtifact([{ ...prepared, workflow_run: { ...prepared.workflow_run, head_sha: A } }], [second])).toThrow(/source run/)
+    expect(() => selectLedgerArtifact([prepared, { ...prepared, id: 2 }], [second])).toThrow(/same receipt name/)
   })
 })
