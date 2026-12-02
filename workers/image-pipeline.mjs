@@ -86,7 +86,9 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
         structure: measured.structure,
         protectEdges,
         preserveChroma: outputFormat === 'jpeg' && measured.structure === 'mixed-detail',
-        quality: outputFormat === 'webp' ? protectEdges ? 0.82 : 0.75 : protectEdges ? 0.82 : measured.structure === 'mixed-detail' ? 0.88 : jpegResolutionFloor ? 0.80 : 0.78,
+        // Native WebP trials at 80 preserved photographic fine texture that
+        // softened at 75; fixed presets and explicit quality remain separate.
+        quality: outputFormat === 'webp' ? protectEdges ? 0.82 : measured.structure === 'continuous-tone' ? 0.80 : 0.75 : protectEdges ? 0.82 : measured.structure === 'mixed-detail' ? 0.88 : jpegResolutionFloor ? 0.80 : 0.78,
         note: measured.structure === 'mixed-detail' && outputFormat === 'jpeg' ? 'Automatic compression preserved full color detail in sampled dense textures.' : protectEdges ? 'Automatic compression protected sampled flat areas and sharp edges.' : outputFormat === 'jpeg' ? 'Automatic compression used sampled image detail and original resolution to select a quality/size balance.' : 'Automatic compression used sampled image detail to select a quality/size balance.',
       }
     }

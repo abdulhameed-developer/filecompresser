@@ -48,7 +48,7 @@ function image(format: Format, width: number, height: number, size: number, bitD
   return format === 'png' ? png(width, height, size, false, bitDepth) : format === 'webp' ? webp(width, height, size) : jpeg(width, height, size)
 }
 
-function adapter(config: { size?: number | ((q: number) => number); alpha?: boolean; outputAlpha?: boolean; alphaEqual?: boolean; pixelsEqual?: boolean; wrongDimensions?: boolean; wrongFormat?: boolean; wrongBitDepth?: boolean; afterEncode?: () => void } = {}) {
+function adapter(config: { size?: number | ((q: number) => number); structure?: 'flat-edges' | 'continuous-tone' | 'mixed-detail'; alpha?: boolean; outputAlpha?: boolean; alphaEqual?: boolean; pixelsEqual?: boolean; wrongDimensions?: boolean; wrongFormat?: boolean; wrongBitDepth?: boolean; afterEncode?: () => void } = {}) {
   const close = vi.fn()
   const encode = vi.fn(async (format: Format, quality: number, _effort?: number) => {
     const output = image(config.wrongFormat ? 'webp' : format, config.wrongDimensions ? 100 : outputWidth, outputHeight, typeof config.size === 'function' ? config.size(quality) : config.size ?? 500, config.wrongBitDepth ? 8 : pngBitDepth)
@@ -61,6 +61,7 @@ function adapter(config: { size?: number | ((q: number) => number); alpha?: bool
     pngBitDepth = header.bitDepth ?? 8
     return {
       sourceWidth: header.width, sourceHeight: header.height, hasAlpha: config.alpha ?? false,
+      ...(config.structure ? { analyze: () => ({ structure: config.structure }) } : {}),
       encode,
       verify: vi.fn(async (blob: Blob) => {
         const found = await inspectImageHeader(blob)
@@ -71,6 +72,40 @@ function adapter(config: { size?: number | ((q: number) => number); alpha?: bool
   })
   return { decode, encode, close }
 }
+
+describe('Recommended WebP photographic fidelity', () => {
+  it.each([['continuous-tone', .80], ['flat-edges', .82], ['mixed-detail', .75]] as const)('encodes %s once at its independent default', async (structure, quality) => {
+    const codec = adapter({ structure })
+    const result = await runImagePipeline(webp(), { mode: 'recommended' }, codec)
+    expect(codec.encode).toHaveBeenCalledExactlyOnceWith('webp', quality, 2)
+    expect(result.inspection).toMatchObject({ outputFormat: 'webp', qualityUsed: quality, sampledStructure: structure, encodeAttempts: 1 })
+  })
+
+  it.each([
+    [{ mode: 'balanced' }, .82, 2],
+    [{ mode: 'high-quality' }, .93, 1],
+    [{ mode: 'maximum' }, .60, 4],
+    [{ mode: 'recommended', quality: .74 }, .74, 2],
+  ] as const)('preserves the explicit WebP request %j', async (options, quality, effort) => {
+    const codec = adapter({ structure: 'continuous-tone' })
+    const result = await runImagePipeline(webp(), options, codec)
+    expect(codec.encode).toHaveBeenCalledExactlyOnceWith('webp', quality, effort)
+    expect(result.inspection).not.toHaveProperty('automaticDecision')
+  })
+
+  it('leaves the WebP Target Size trials and final hard limit independent of automatic analysis', async () => {
+    const options = { mode: 'target', targetSize: 400 }
+    const original = adapter({ size: quality => Math.round(quality * 1000) })
+    const analyzed = adapter({ size: quality => Math.round(quality * 1000), structure: 'continuous-tone' })
+    const baseline = await runImagePipeline(webp(), options, original)
+    const result = await runImagePipeline(webp(), options, analyzed)
+    expect(analyzed.encode.mock.calls).toEqual(original.encode.mock.calls)
+    expect(result.blob.size).toBe(baseline.blob.size)
+    expect(result.blob.size).toBeLessThanOrEqual(options.targetSize)
+    expect(result.outcome).toBe('target-met')
+    expect(result.inspection).not.toHaveProperty('automaticDecision')
+  })
+})
 
 describe('image preflight and original geometry', () => {
   it.each([[4000, 3000], [1001, 501], [3000, 4000], [200, 100]])('preserves %i × %i dimensions even if obsolete resize options are supplied', async (width, height) => {
@@ -175,7 +210,7 @@ describe('image recovery output policy', () => {
   it.each(['lossless', 'smart', 'maximum'])('does not claim Automatic analysis for an explicit PNG %s preset', async pngMode => {
     const codec = adapter()
     const originalDecode = codec.decode.getMockImplementation()!
-    const analyze = vi.fn(() => ({ structure: 'flat-edges' }))
+    const analyze = vi.fn(() => ({ structure: 'flat-edges' as const }))
     codec.decode.mockImplementation(async (...args) => ({ ...await originalDecode(...args), analyze }))
     const result = await runImagePipeline(png(), { mode: 'recommended', pngMode }, codec)
     expect(analyze).not.toHaveBeenCalled()
