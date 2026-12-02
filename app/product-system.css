@@ -758,3 +758,8 @@ details[open] > summary > svg { transform: rotate(180deg); }
 .editorialDiagram--compact > .diagramViewport { max-inline-size: 490px; margin-inline: auto; }
 .editorialDiagram--compact > .diagramViewport > .figureSvg { inline-size: 490px; }
 @container editorial-figure-compact (width < 490px) { .diagramScrollHint { display: flex; } }
+
+/* Recommended is the ordinary image path; fixed presets remain explicit. */
+.settingsDialog .imageModeOption.recommendedOption { grid-column: 1 / -1; }
+.workflowWorkspace .fileOutputFacts { color: #52655a; font-size: 12px; line-height: 1.6; margin: 4px 0 0; overflow-wrap: anywhere; }
+.workflowWorkspace .singleFileGallery .fileOutputFacts { font-size: 14px; }

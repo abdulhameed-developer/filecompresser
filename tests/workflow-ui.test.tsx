@@ -140,14 +140,14 @@ describe('original → draft → applied result journeys', () => {
     expect(container.querySelector('form')?.firstElementChild?.classList.contains('workflowActionBar')).toBe(true)
     await click(primary()!)
     expect(mocks.process.mock.calls[0][0].file).toBe(original)
-    expect(container.querySelector('.workflowConfig')?.textContent).toContain('Quality 82%')
+    expect(container.querySelector('.workflowConfig')?.textContent).toContain('Automatic quality')
     expect(button('Download file')).toBeDefined()
     const quality = container.querySelector<HTMLInputElement>('input[type=range]')!
     await change(quality, '74')
     expect(container.querySelector('.customQualityLabel')?.textContent).toBe('Custom quality')
     expect(container.querySelectorAll('.imageModeOption[aria-pressed=true]')).toHaveLength(0)
     expect(container.querySelector('.previousResultNotice')?.textContent).toContain('Recompress to apply')
-    expect(container.querySelector('.workflowConfig')?.textContent).toContain('Quality 82%')
+    expect(container.querySelector('.workflowConfig')?.textContent).toContain('Automatic quality')
     expect(button('Download previous')).toBeDefined()
     expect(primary()?.textContent).toContain('Recompress')
     await act(async () => { Simulate.submit(container.querySelector('form')!); await flush(); await flush() })
@@ -210,7 +210,7 @@ describe('original → draft → applied result journeys', () => {
     expect(mocks.process.mock.calls[2][0].file).toBe(first)
     const cards = container.querySelectorAll('.resultFile')
     expect(cards[0].querySelector('.workflowConfig')?.textContent).toContain('Quality 74%')
-    expect(cards[1].querySelector('.workflowConfig')?.textContent).toContain('Quality 82%')
+    expect(cards[1].querySelector('.workflowConfig')?.textContent).toContain('Automatic quality')
     expect(cards[1].querySelector('.previousResultNotice')).toBeNull()
     expect(cards[1].classList.contains('dirtyResultFile')).toBe(false)
     expect(cards[1].querySelector('.fileDownloadButton')).not.toBeNull()
@@ -298,7 +298,7 @@ describe('original → draft → applied result journeys', () => {
     expect(container.querySelector('.compactDownloads')?.textContent).toContain('1 current · 1 previous result')
     expect(container.querySelectorAll('.previousResultNotice')).toHaveLength(1)
     expect(container.querySelectorAll('.resultFile')[0].textContent).toContain('Quality 74%')
-    expect(container.querySelectorAll('.resultFile')[1].textContent).toContain('Quality 82%')
+    expect(container.querySelectorAll('.resultFile')[1].textContent).toContain('Automatic quality')
   })
 
   it('retains valid decimal editing buffers instead of canonicalizing away their zeros', async () => {
@@ -455,20 +455,35 @@ it('keeps selection and processing scope across paged compact cards, then clears
   expect(container.querySelector('.compactDownloads')).toBeNull()
 })
 
-it('uses Balanced on upload and reset, while stronger compression remains an explicit choice', async () => {
+it.each(['compress', 'image-compressor', 'jpg-compressor', 'jpeg-compressor', 'webp-compressor'])('runs %s default images without opening Settings or forcing quality', async slug => {
+  await mount(slug)
+  const source = image()
+  if (slug === 'webp-compressor') {
+    const webp = new File([new Uint8Array([82, 73, 70, 70, 4, 0, 0, 0, 87, 69, 66, 80])], 'picture.webp', { type: 'image/webp' }) as unknown as globalThis.File
+    await upload([webp])
+  } else await upload([source])
+  expect(container.querySelector('dialog')?.open).not.toBe(true)
+  await click(primary()!)
+  expect(mocks.process).toHaveBeenCalledTimes(1)
+  expect(mocks.process.mock.calls[0][0].options).toEqual({ imageMode: 'recommended' })
+  expect(container.querySelector('dialog')?.open).not.toBe(true)
+})
+
+it('uses adaptive Recommended on upload and reset without a fixed quality override', async () => {
   await mount(); await upload([image()])
-  expect(container.querySelector('.imageModeOption[aria-pressed=true]')?.textContent).toBe('Balanced')
-  expect((container.querySelector('input[type=range]') as HTMLInputElement).value).toBe('82')
-  expect(container.querySelector('.imageOutputPolicy')?.textContent).toContain('lossy encoding')
+  expect(container.querySelector('.imageModeOption[aria-pressed=true]')?.textContent).toBe('Recommended')
+  expect(container.querySelector('.qualityControl output')?.textContent).toBe('Automatic')
+  expect(container.querySelector('.imageOutputPolicy')?.textContent).toContain('encoding is lossy')
   await click(button('Maximum')!)
   expect((container.querySelector('input[type=range]') as HTMLInputElement).value).toBe('60')
   await click(primary()!)
   expect(mocks.process.mock.calls[0][0].options).toMatchObject({ imageMode: 'maximum', quality: .6 })
   await click(button('Reset')!)
-  expect(container.querySelector('.imageModeOption[aria-pressed=true]')?.textContent).toBe('Balanced')
+  expect(container.querySelector('.imageModeOption[aria-pressed=true]')?.textContent).toBe('Recommended')
   expect(primary()?.textContent).toContain('Recompress')
   await click(primary()!)
-  expect(mocks.process.mock.calls[1][0].options).toMatchObject({ imageMode: 'balanced', quality: .82 })
+  expect(mocks.process.mock.calls[1][0].options).toEqual({ imageMode: 'recommended' })
+  expect(mocks.process.mock.calls[1][0].options).not.toHaveProperty('quality')
 })
 
 it('opens and focuses collapsed settings from the main action without starting processing', async () => {
@@ -497,17 +512,20 @@ it('keeps converter settings contextual and exposes its fixed output format', as
   expect(container.querySelector('.workflowSettingsShortcut')).toBeNull()
 })
 
-it('defaults PNG to Lossless and discloses color reduction only when chosen', async () => {
+it('defaults PNG to disclosed Recommended and keeps exact Lossless as an explicit choice', async () => {
   await mount('png-compressor')
   await upload([new File([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10])], 'graphic.png', { type: 'image/png' }) as unknown as globalThis.File])
-  expect(container.querySelector('.pngModeBlock .imageModeOption[aria-pressed=true]')?.textContent).toBe('Lossless')
-  expect(container.querySelector('.imageOutputPolicy')?.textContent).toContain('Lossless keeps pixels unchanged')
+  expect(container.querySelector('.pngModeBlock .imageModeOption[aria-pressed=true]')?.textContent).toBe('Recommended')
+  expect(container.querySelector('.imageOutputPolicy')?.textContent).toContain('Recommended can reduce colors')
   expect(container.querySelector('input[type=range]')).toBeNull()
-  await click(button('Smart')!)
-  expect(container.querySelector('.pngModeBlock .imageModeOption[aria-pressed=true]')?.textContent).toBe('Smart')
-  expect(container.querySelector('.imageOutputPolicy')?.textContent).toContain('Smart can reduce colors')
-  await click(button('Reset')!)
+  expect(container.querySelector('dialog')?.open).not.toBe(true)
+  await click(primary()!)
+  expect(mocks.process.mock.calls[0][0].options).toEqual({ pngMode: 'recommended' })
+  await click(button('Lossless')!)
   expect(container.querySelector('.pngModeBlock .imageModeOption[aria-pressed=true]')?.textContent).toBe('Lossless')
+  expect(container.querySelector('.imageOutputPolicy')?.textContent).toContain('Lossless keeps decoded pixels unchanged')
+  await click(button('Reset')!)
+  expect(container.querySelector('.pngModeBlock .imageModeOption[aria-pressed=true]')?.textContent).toBe('Recommended')
 })
 
 describe('archive recovery controls', () => {

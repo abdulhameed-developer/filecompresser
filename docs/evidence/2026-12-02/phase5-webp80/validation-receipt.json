@@ -1,0 +1,567 @@
+{
+  "version": 1,
+  "createdUtc": "2026-12-02T11:14:46.049762+00:00",
+  "status": "PASS_BOUNDED_OUTPUT_AND_QUALITY_REGRESSION",
+  "baselineHistoricalProduction": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+  "previousCandidate": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+  "candidateIdentity": "8ef base plus authorized uncommitted continuous-tone WebP80 pipeline; root owns final commit/release",
+  "sourceBindings": [
+    {
+      "file": "workers/image-canvas.mjs",
+      "sourceSha256": "8ddca37069f70aa33701acaa4efd28616d0d0e714be85deb239f3034d787cc95",
+      "snapshotSha256": "8ddca37069f70aa33701acaa4efd28616d0d0e714be85deb239f3034d787cc95"
+    },
+    {
+      "file": "workers/image-engine.mjs",
+      "sourceSha256": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a",
+      "snapshotSha256": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a"
+    },
+    {
+      "file": "workers/image-metadata.mjs",
+      "sourceSha256": "43b321c87ca11f1076e98cda80fb90ce4bca1644d5b7f84ffc8b974beaf5606e",
+      "snapshotSha256": "43b321c87ca11f1076e98cda80fb90ce4bca1644d5b7f84ffc8b974beaf5606e"
+    },
+    {
+      "file": "workers/image-pipeline.mjs",
+      "sourceSha256": "a4b9dc1fa8de7aa7fa126b5d0d929c25ce6e8d6e8dd2ff7090f3da68da9aaa35",
+      "snapshotSha256": "a4b9dc1fa8de7aa7fa126b5d0d929c25ce6e8d6e8dd2ff7090f3da68da9aaa35"
+    },
+    {
+      "file": "workers/image-png.mjs",
+      "sourceSha256": "7013265d5adbc28309f8650b17834002eb5b83f205ef7c3924fe9001593f6a5a",
+      "snapshotSha256": "7013265d5adbc28309f8650b17834002eb5b83f205ef7c3924fe9001593f6a5a"
+    }
+  ],
+  "fixtureManifestSha256": "4451f1d653a4d9293186b51da7993a5721fdc414691f35d182b202969bc2de37",
+  "benchmarkResultsSha256": "352efb441ec37f26a47925adf26885ff3744d535723b90a062480e2f71982ab1",
+  "qualityResultsSha256": "33bbe1d2e10e0c5cace677e691f81566d62e1d2b237e6c57f6d2aced3b4a207a",
+  "qualityTools": {
+    "scripts/phase5-quality.py": "51539fb0845711ed91fb4dbad5fc3974277ea5e995dedc4744d8c4938514990f",
+    "scripts/image-quality-audit.py": "c8f1a33a6ede06ccef1719cc4643d7e96aef0f0d022ca028f0300374b42a5f45"
+  },
+  "coverage": {
+    "fixtures": 33,
+    "actualOutputs": 33,
+    "benchmarkErrors": 0,
+    "qualityPairs": 33,
+    "newIndependentWebpPairs": 9,
+    "exactHashReusedJpegPngPairs": 24,
+    "sameFormatDimensionsAlphaNoEnlargement": true,
+    "previousCandidateOutputHashesUnchanged": 27,
+    "changedContinuousToneWebpIds": [
+      "landscape-hq-webp",
+      "portrait-hq-640-q95-webp",
+      "portrait-hq-1024-q82-webp",
+      "landscape-hq-640-q95-webp",
+      "landscape-hq-1024-q82-webp",
+      "gradient-webp"
+    ]
+  },
+  "advancedTargetActualBeforeAfter": [
+    {
+      "options": {
+        "mode": "balanced"
+      },
+      "identicalBeforeAfterHash": true,
+      "outputBytes": 132326,
+      "outputSha256": "17be4cd6598b2b371ca54812b2c0772561c8594648c878094dceb11071a89d83",
+      "outcome": "reduced"
+    },
+    {
+      "options": {
+        "mode": "high-quality"
+      },
+      "identicalBeforeAfterHash": true,
+      "outputBytes": 249004,
+      "outputSha256": "f773e2c2e46a418d911aa73b8968bb08eeea11d3fa62a3c5fa5193d7b1c5a75e",
+      "outcome": "reduced"
+    },
+    {
+      "options": {
+        "mode": "maximum"
+      },
+      "identicalBeforeAfterHash": true,
+      "outputBytes": 75688,
+      "outputSha256": "6ebb725b505bf3e9dba0763a118bb822dc48254a6d8e6e32b258f259876fd9f8",
+      "outcome": "reduced"
+    },
+    {
+      "options": {
+        "mode": "target",
+        "targetSize": 100000
+      },
+      "identicalBeforeAfterHash": true,
+      "outputBytes": 98752,
+      "outputSha256": "00b8067f53a94c8df10982c574ed966144e6133f09577d68bf81b9315a17152c",
+      "outcome": "target-met"
+    }
+  ],
+  "webpComparisons": [
+    {
+      "fixture": "landscape-hq-webp",
+      "inputSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e",
+      "inputBytes": 362206,
+      "classification": "continuous-tone",
+      "before8ef": {
+        "outputBytes": 93892,
+        "outputSha256": "7974bd3b020f08f396caad000fe28b8a358eef6c102f696f664bf073c3e65884",
+        "quality": {
+          "rgbMse": 25.480372735507245,
+          "rgbPsnrDb": 34.06874584151615,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 3.607026721014493,
+          "rgbMaximumAbsoluteError": 41.0,
+          "rgbGaussianSsim": 0.9099699680034342,
+          "lumaGaussianSsim": 0.9307332905529242,
+          "lumaMsSsim": 0.9882040887548833
+        }
+      },
+      "candidate80": {
+        "outputBytes": 120666,
+        "outputSha256": "2d7ab8bbba0df19c02033836d4f3c6ce0574a41f9b236154824b62168d59bcef",
+        "quality": {
+          "rgbMse": 17.955139945652174,
+          "rgbPsnrDb": 35.58891566421822,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 3.060404438405797,
+          "rgbMaximumAbsoluteError": 32.0,
+          "rgbGaussianSsim": 0.9337175603390985,
+          "lumaGaussianSsim": 0.9522856025669151,
+          "lumaMsSsim": 0.9920017208677923
+        }
+      },
+      "imageCompressorActualDefault": {
+        "outputBytes": 120470,
+        "outputSha256": "a9743c9dbf7cca1362e7a5e57b5d04c84d52ef80dd23ddf1aeff0292b3669225",
+        "quality": {
+          "rgbMse": 17.918503623188407,
+          "rgbPsnrDb": 35.59778622022086,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 3.0560570652173915,
+          "rgbMaximumAbsoluteError": 34.0,
+          "rgbGaussianSsim": 0.9339542117712007,
+          "lumaGaussianSsim": 0.9525050571599112,
+          "lumaMsSsim": 0.9920920239120613
+        }
+      },
+      "relativeBytesToCompetitor": 1.001626961069146,
+      "candidateMinusCompetitorSsim": -0.00023665143210227502
+    },
+    {
+      "fixture": "portrait-hq-640-q95-webp",
+      "inputSha256": "abae1f523691cc5816674924f70df61823cdbb93250ea1ddbb3ee5f9e9f352e3",
+      "inputBytes": 74004,
+      "classification": "continuous-tone",
+      "before8ef": {
+        "outputBytes": 24694,
+        "outputSha256": "664b8242c60a002f02f19bb95fdb297f155d315de3d4268293be7ee3bd3fb181",
+        "quality": {
+          "rgbMse": 13.430323282877604,
+          "rgbPsnrDb": 36.84993894120265,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 2.5413177490234373,
+          "rgbMaximumAbsoluteError": 40.0,
+          "rgbGaussianSsim": 0.9604886245155906,
+          "lumaGaussianSsim": 0.9738562005628629,
+          "lumaMsSsim": 0.9947765639508803
+        }
+      },
+      "candidate80": {
+        "outputBytes": 30430,
+        "outputSha256": "bfa80eb1818c55ddbb2f8081ddb1a729248f73c0af47908a6e9f0261235c430e",
+        "quality": {
+          "rgbMse": 9.782521565755209,
+          "rgbPsnrDb": 38.22629546883676,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 2.1921732584635416,
+          "rgbMaximumAbsoluteError": 30.0,
+          "rgbGaussianSsim": 0.9679441881984561,
+          "lumaGaussianSsim": 0.9795611266049079,
+          "lumaMsSsim": 0.996098039158335
+        }
+      },
+      "imageCompressorActualDefault": {
+        "outputBytes": 30016,
+        "outputSha256": "8a13abdb07ef64dca1013aea045c9ae73ef3e67713c87ca1d2f36773a2399a5a",
+        "quality": {
+          "rgbMse": 9.799718221028646,
+          "rgbPsnrDb": 38.21866772605184,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 2.1945892333984376,
+          "rgbMaximumAbsoluteError": 31.0,
+          "rgbGaussianSsim": 0.9678922190258697,
+          "lumaGaussianSsim": 0.9795557406764333,
+          "lumaMsSsim": 0.9961377972738151
+        }
+      },
+      "relativeBytesToCompetitor": 1.013792643923241,
+      "candidateMinusCompetitorSsim": 5.196917258631917e-05
+    },
+    {
+      "fixture": "portrait-hq-1024-q82-webp",
+      "inputSha256": "4337b56cecc3492b472681f147f959a140d89b1c79ebb81fe64a3689fd802d8e",
+      "inputBytes": 60328,
+      "classification": "continuous-tone",
+      "before8ef": {
+        "outputBytes": 46748,
+        "outputSha256": "8ed1e7c157fafdfb62b12b36db9dc3f06a6e5e874df97443e67d9f2d1d48a5a7",
+        "quality": {
+          "rgbMse": 7.128587477769309,
+          "rgbPsnrDb": 39.60076877493414,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 1.7358775565294715,
+          "rgbMaximumAbsoluteError": 44.0,
+          "rgbGaussianSsim": 0.9755742693711841,
+          "lumaGaussianSsim": 0.985039113253113,
+          "lumaMsSsim": 0.9962783249837392
+        }
+      },
+      "candidate80": {
+        "outputBytes": 54620,
+        "outputSha256": "ab76c7da929d2182a45a402b5415b5e8acdfc1c46c57a7ee00850836868aba0c",
+        "quality": {
+          "rgbMse": 3.838250285823171,
+          "rgbPsnrDb": 42.28947069934891,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 1.2808077680386178,
+          "rgbMaximumAbsoluteError": 25.0,
+          "rgbGaussianSsim": 0.9847855741635139,
+          "lumaGaussianSsim": 0.9909279140737571,
+          "lumaMsSsim": 0.9975936827756574
+        }
+      },
+      "imageCompressorActualDefault": {
+        "outputBytes": 54188,
+        "outputSha256": "6a963427a233912e305e86d5b11b502501b70666ebba2af0478898f3af121af8",
+        "quality": {
+          "rgbMse": 3.823483152311992,
+          "rgbPsnrDb": 42.306211800016655,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 1.2769900438262196,
+          "rgbMaximumAbsoluteError": 25.0,
+          "rgbGaussianSsim": 0.9848550622218895,
+          "lumaGaussianSsim": 0.9910064069590498,
+          "lumaMsSsim": 0.9976043745211526
+        }
+      },
+      "relativeBytesToCompetitor": 1.0079722447774415,
+      "candidateMinusCompetitorSsim": -6.948805837558858e-05
+    },
+    {
+      "fixture": "landscape-hq-640-q95-webp",
+      "inputSha256": "e2918a55a72f259f26e13f91c4f1efe4673c852917a6c851383df2c261dc3adf",
+      "inputBytes": 71522,
+      "classification": "continuous-tone",
+      "before8ef": {
+        "outputBytes": 23800,
+        "outputSha256": "d8b981e0922e3fd4c980ae7f56c02cca7bab5578a3501ac04951d27455c495b8",
+        "quality": {
+          "rgbMse": 25.53541847511574,
+          "rgbPsnrDb": 34.05937381388536,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 3.6449417679398146,
+          "rgbMaximumAbsoluteError": 38.0,
+          "rgbGaussianSsim": 0.9068640500689861,
+          "lumaGaussianSsim": 0.9347008654807187,
+          "lumaMsSsim": 0.989857177950681
+        }
+      },
+      "candidate80": {
+        "outputBytes": 29746,
+        "outputSha256": "2aa3e6711448ff8e7c030bc631c7396f5d329ed68cb40cfabeac41f07b1079b9",
+        "quality": {
+          "rgbMse": 18.61226490162037,
+          "rgbPsnrDb": 35.43281135806741,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 3.1320203993055555,
+          "rgbMaximumAbsoluteError": 33.0,
+          "rgbGaussianSsim": 0.9290687214067364,
+          "lumaGaussianSsim": 0.9537304907854768,
+          "lumaMsSsim": 0.9929558009331377
+        }
+      },
+      "imageCompressorActualDefault": {
+        "outputBytes": 29262,
+        "outputSha256": "359d84d6b03755d25b26eed06da0783674ad2d505be21ce319fe38d173f8ae1e",
+        "quality": {
+          "rgbMse": 18.619115306712963,
+          "rgbPsnrDb": 35.43121319375148,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 3.1329897280092593,
+          "rgbMaximumAbsoluteError": 32.0,
+          "rgbGaussianSsim": 0.9292185462113407,
+          "lumaGaussianSsim": 0.9540694047453406,
+          "lumaMsSsim": 0.9930333987896164
+        }
+      },
+      "relativeBytesToCompetitor": 1.016540222814572,
+      "candidateMinusCompetitorSsim": -0.00014982480460434822
+    },
+    {
+      "fixture": "landscape-hq-1024-q82-webp",
+      "inputSha256": "e662e924f3e79819b917d863603bf88b21da358d7b4055abecb2c4f03cd53314",
+      "inputBytes": 82444,
+      "classification": "continuous-tone",
+      "before8ef": {
+        "outputBytes": 66134,
+        "outputSha256": "66faccbdbe391eedb1fdd22d3aaef8ea83762a9ba1e8b1eab75e934e22e4baf3",
+        "quality": {
+          "rgbMse": 15.920994678442028,
+          "rgbPsnrDb": 36.11110163680828,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 2.7578408061594204,
+          "rgbMaximumAbsoluteError": 38.0,
+          "rgbGaussianSsim": 0.9492179651177014,
+          "lumaGaussianSsim": 0.9644589110800619,
+          "lumaMsSsim": 0.9917982896876437
+        }
+      },
+      "candidate80": {
+        "outputBytes": 76936,
+        "outputSha256": "7a12811e4cf3bb8d8f869b7c3b9f3e25b7d25b80515840a0b53eae42718f35bf",
+        "quality": {
+          "rgbMse": 5.96444675611413,
+          "rgbPsnrDb": 40.375101948246396,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 1.6512037194293478,
+          "rgbMaximumAbsoluteError": 25.0,
+          "rgbGaussianSsim": 0.9800832291931109,
+          "lumaGaussianSsim": 0.9885799684468457,
+          "lumaMsSsim": 0.9965278141158963
+        }
+      },
+      "imageCompressorActualDefault": {
+        "outputBytes": 76558,
+        "outputSha256": "ee25db64d86374e6442a1c879e2be0a57a3d6c6b46e434e13d0aa38ee5323203",
+        "quality": {
+          "rgbMse": 5.907770748414855,
+          "rgbPsnrDb": 40.41656726738178,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 1.6402138530344204,
+          "rgbMaximumAbsoluteError": 26.0,
+          "rgbGaussianSsim": 0.9803037186493775,
+          "lumaGaussianSsim": 0.9887448243924222,
+          "lumaMsSsim": 0.9965964839408119
+        }
+      },
+      "relativeBytesToCompetitor": 1.00493743305729,
+      "candidateMinusCompetitorSsim": -0.00022048945626662597
+    },
+    {
+      "fixture": "text-ui-webp",
+      "inputSha256": "902439826f2463773af201331e6b982bd29f7e6373503debbb08428d5ae682c9",
+      "inputBytes": 110342,
+      "classification": "flat-edges",
+      "before8ef": {
+        "outputBytes": 61984,
+        "outputSha256": "173a1e62392d2dd76c619166b63fa395268c71241245625e331a6319fb98c87e",
+        "quality": {
+          "rgbMse": 2.745240997942387,
+          "rgbPsnrDb": 43.74499884765846,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 0.6089194958847737,
+          "rgbMaximumAbsoluteError": 28.0,
+          "rgbGaussianSsim": 0.9963670709515536,
+          "lumaGaussianSsim": 0.9982833773304524,
+          "lumaMsSsim": 0.9996176958551292
+        }
+      },
+      "candidate80": {
+        "outputBytes": 61984,
+        "outputSha256": "173a1e62392d2dd76c619166b63fa395268c71241245625e331a6319fb98c87e",
+        "quality": {
+          "rgbMse": 2.745240997942387,
+          "rgbPsnrDb": 43.74499884765846,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 0.6089194958847737,
+          "rgbMaximumAbsoluteError": 28.0,
+          "rgbGaussianSsim": 0.9963670709515536,
+          "lumaGaussianSsim": 0.9982833773304524,
+          "lumaMsSsim": 0.9996176958551292
+        }
+      },
+      "imageCompressorActualDefault": {
+        "outputBytes": 59642,
+        "outputSha256": "40e8cad88cc5fd3a528d6e8776dc150263ea847752a43cd59e2f00e4c1cff6d5",
+        "quality": {
+          "rgbMse": 3.1057278806584363,
+          "rgbPsnrDb": 43.20916960056724,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 0.6466440329218107,
+          "rgbMaximumAbsoluteError": 28.0,
+          "rgbGaussianSsim": 0.9957441409796467,
+          "lumaGaussianSsim": 0.9978713847042882,
+          "lumaMsSsim": 0.999506418606027
+        }
+      },
+      "relativeBytesToCompetitor": 1.0392676301934878,
+      "candidateMinusCompetitorSsim": 0.0006229299719069381
+    },
+    {
+      "fixture": "transparent-lossless-webp",
+      "inputSha256": "172f6da2179b5804b1577f166c5c4d392be7c47ddfec21a419546221f83d820f",
+      "inputBytes": 20762,
+      "classification": "flat-edges",
+      "before8ef": {
+        "outputBytes": 20762,
+        "outputSha256": "172f6da2179b5804b1577f166c5c4d392be7c47ddfec21a419546221f83d820f",
+        "quality": {
+          "rgbMse": 0.0,
+          "rgbPsnrDb": null,
+          "infinitePsnr": true,
+          "rgbMeanAbsoluteError": 0.0,
+          "rgbMaximumAbsoluteError": 0.0,
+          "rgbGaussianSsim": 1.0,
+          "lumaGaussianSsim": 1.0,
+          "lumaMsSsim": 1.0
+        }
+      },
+      "candidate80": {
+        "outputBytes": 20762,
+        "outputSha256": "172f6da2179b5804b1577f166c5c4d392be7c47ddfec21a419546221f83d820f",
+        "quality": {
+          "rgbMse": 0.0,
+          "rgbPsnrDb": null,
+          "infinitePsnr": true,
+          "rgbMeanAbsoluteError": 0.0,
+          "rgbMaximumAbsoluteError": 0.0,
+          "rgbGaussianSsim": 1.0,
+          "lumaGaussianSsim": 1.0,
+          "lumaMsSsim": 1.0
+        }
+      },
+      "imageCompressorActualDefault": {
+        "outputBytes": 20762,
+        "outputSha256": "172f6da2179b5804b1577f166c5c4d392be7c47ddfec21a419546221f83d820f",
+        "quality": {
+          "rgbMse": 0.0,
+          "rgbPsnrDb": null,
+          "infinitePsnr": true,
+          "rgbMeanAbsoluteError": 0.0,
+          "rgbMaximumAbsoluteError": 0.0,
+          "rgbGaussianSsim": 1.0,
+          "lumaGaussianSsim": 1.0,
+          "lumaMsSsim": 1.0
+        }
+      },
+      "relativeBytesToCompetitor": 1.0,
+      "candidateMinusCompetitorSsim": 0.0
+    },
+    {
+      "fixture": "flat-logo-webp",
+      "inputSha256": "ac87b8b0818b423c08028885fb9409fa5f4d2db169b56f65ee6f8dc2fddb6bca",
+      "inputBytes": 1722,
+      "classification": "flat-edges",
+      "before8ef": {
+        "outputBytes": 1722,
+        "outputSha256": "ac87b8b0818b423c08028885fb9409fa5f4d2db169b56f65ee6f8dc2fddb6bca",
+        "quality": {
+          "rgbMse": 0.0,
+          "rgbPsnrDb": null,
+          "infinitePsnr": true,
+          "rgbMeanAbsoluteError": 0.0,
+          "rgbMaximumAbsoluteError": 0.0,
+          "rgbGaussianSsim": 1.0,
+          "lumaGaussianSsim": 1.0,
+          "lumaMsSsim": 1.0
+        }
+      },
+      "candidate80": {
+        "outputBytes": 1722,
+        "outputSha256": "ac87b8b0818b423c08028885fb9409fa5f4d2db169b56f65ee6f8dc2fddb6bca",
+        "quality": {
+          "rgbMse": 0.0,
+          "rgbPsnrDb": null,
+          "infinitePsnr": true,
+          "rgbMeanAbsoluteError": 0.0,
+          "rgbMaximumAbsoluteError": 0.0,
+          "rgbGaussianSsim": 1.0,
+          "lumaGaussianSsim": 1.0,
+          "lumaMsSsim": 1.0
+        }
+      },
+      "imageCompressorActualDefault": {
+        "outputBytes": 1722,
+        "outputSha256": "ac87b8b0818b423c08028885fb9409fa5f4d2db169b56f65ee6f8dc2fddb6bca",
+        "quality": {
+          "rgbMse": 0.0,
+          "rgbPsnrDb": null,
+          "infinitePsnr": true,
+          "rgbMeanAbsoluteError": 0.0,
+          "rgbMaximumAbsoluteError": 0.0,
+          "rgbGaussianSsim": 1.0,
+          "lumaGaussianSsim": 1.0,
+          "lumaMsSsim": 1.0
+        }
+      },
+      "relativeBytesToCompetitor": 1.0,
+      "candidateMinusCompetitorSsim": 0.0
+    },
+    {
+      "fixture": "gradient-webp",
+      "inputSha256": "820b2dff6c29612145290490de5308a9b3c358d44cc55987c7efc1547c4a1a68",
+      "inputBytes": 137286,
+      "classification": "continuous-tone",
+      "before8ef": {
+        "outputBytes": 12408,
+        "outputSha256": "a2caf06db2e80f20375c09af6a099bac189c6e3529c9e290ec0b97bf91d597fe",
+        "quality": {
+          "rgbMse": 1.415119212962963,
+          "rgbPsnrDb": 46.622873334802776,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 0.8606872685185185,
+          "rgbMaximumAbsoluteError": 9.0,
+          "rgbGaussianSsim": 0.9873793161398889,
+          "lumaGaussianSsim": 0.9962003702647615,
+          "lumaMsSsim": 0.9966360524213795
+        }
+      },
+      "candidate80": {
+        "outputBytes": 14462,
+        "outputSha256": "98ffc1b07fd32667114fd8e9fecf95a476af71bd4e047fbace0f3b6a0e89f698",
+        "quality": {
+          "rgbMse": 1.3929953703703704,
+          "rgbPsnrDb": 46.69130687822226,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 0.8393037037037037,
+          "rgbMaximumAbsoluteError": 9.0,
+          "rgbGaussianSsim": 0.986953842997613,
+          "lumaGaussianSsim": 0.9962283476033372,
+          "lumaMsSsim": 0.9968794976135356
+        }
+      },
+      "imageCompressorActualDefault": {
+        "outputBytes": 13964,
+        "outputSha256": "06c8ae3532b7adaa8b835a5bb50771bb02c4d63d65f909ec2f1a8703dfbeb6aa",
+        "quality": {
+          "rgbMse": 1.3857430555555557,
+          "rgbPsnrDb": 46.71397649999918,
+          "infinitePsnr": false,
+          "rgbMeanAbsoluteError": 0.839049074074074,
+          "rgbMaximumAbsoluteError": 8.0,
+          "rgbGaussianSsim": 0.9869128981454269,
+          "lumaGaussianSsim": 0.9962310727072855,
+          "lumaMsSsim": 0.9968785181974916
+        }
+      },
+      "relativeBytesToCompetitor": 1.035663133772558,
+      "candidateMinusCompetitorSsim": 4.094485218608668e-05
+    }
+  ],
+  "limitations": [
+    "Two licensed photo scenes with derivatives, not population equivalence.",
+    "Exact owner original plus both outputs unconfirmed.",
+    "Direct-worker replay, not fresh native mixed-queue UI test.",
+    "Exploratory shared-host elapsed times, not controlled final-source performance; historical48 de11 timing does not bind candidatea4b.",
+    "Native visual inspection delegated to root.",
+    "No new competitor uploads; previous actual native downloads reused by identical input hashes."
+  ],
+  "browser": "156.0.8078.47",
+  "environment": {
+    "platform": "linux",
+    "architecture": "x64",
+    "cpu": "Intel(R) Core(TM) i5-2400 CPU @ 3.10GHz",
+    "logicalCpus": 4,
+    "memoryBytes": 7603048448
+  }
+}

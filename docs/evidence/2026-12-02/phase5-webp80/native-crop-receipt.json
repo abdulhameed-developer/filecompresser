@@ -1,0 +1,83 @@
+{
+  "status": "PASS_RENDER_AND_SOURCE_HASH_BINDING",
+  "renderer": "Repository image-quality-audit.py decoded/composite functions; Pillow native pixel crops; standard four overview/difference sheets in quality.json",
+  "rendererSha256": "c8f1a33a6ede06ccef1719cc4643d7e96aef0f0d022ca028f0300374b42a5f45",
+  "cropScriptSha256": "85b7f19c88ae83e99aebef210c258aad0768a4264cae7655c5e8be2c69972f90",
+  "pairs": [
+    {
+      "fixture": "landscape-hq-webp",
+      "nativeCropBox": [
+        460,
+        157,
+        820,
+        417
+      ],
+      "comparisonPath": "native-comparisons/landscape-hq-webp-threeway-native.png",
+      "comparisonSha256": "5dff97bbb203a997fb185611e918654475256e483686dfffee695cbeabb37732",
+      "inputSha256": "15bdf58265ca82dc7d01d26bc19f848ed7a97e36cecd539d3fb5c11f88cda41e",
+      "candidateOutputSha256": "2d7ab8bbba0df19c02033836d4f3c6ce0574a41f9b236154824b62168d59bcef",
+      "competitorOutputSha256": "a9743c9dbf7cca1362e7a5e57b5d04c84d52ef80dd23ddf1aeff0292b3669225",
+      "candidateQuality": {
+        "rgbMse": 17.955139945652174,
+        "rgbPsnrDb": 35.58891566421822,
+        "infinitePsnr": false,
+        "rgbMeanAbsoluteError": 3.060404438405797,
+        "rgbMaximumAbsoluteError": 32.0,
+        "rgbGaussianSsim": 0.9337175603390985,
+        "lumaGaussianSsim": 0.9522856025669151,
+        "lumaMsSsim": 0.9920017208677923
+      },
+      "competitorQuality": {
+        "rgbMse": 17.918503623188407,
+        "rgbPsnrDb": 35.59778622022086,
+        "infinitePsnr": false,
+        "rgbMeanAbsoluteError": 3.0560570652173915,
+        "rgbMaximumAbsoluteError": 34.0,
+        "rgbGaussianSsim": 0.9339542117712007,
+        "lumaGaussianSsim": 0.9525050571599112,
+        "lumaMsSsim": 0.9920920239120613
+      },
+      "resizingAppliedToNativeCrops": false,
+      "humanVisualJudgment": "PENDING_ROOT_NATIVE_INSPECTION"
+    },
+    {
+      "fixture": "landscape-hq-1024-q82-webp",
+      "nativeCropBox": [
+        332,
+        100,
+        692,
+        360
+      ],
+      "comparisonPath": "native-comparisons/landscape-hq-1024-q82-webp-threeway-native.png",
+      "comparisonSha256": "72efb06da5c5a029e66ed27365cd0f0b46d9ed92d795e6ebd681c90a19c03513",
+      "inputSha256": "e662e924f3e79819b917d863603bf88b21da358d7b4055abecb2c4f03cd53314",
+      "candidateOutputSha256": "7a12811e4cf3bb8d8f869b7c3b9f3e25b7d25b80515840a0b53eae42718f35bf",
+      "competitorOutputSha256": "ee25db64d86374e6442a1c879e2be0a57a3d6c6b46e434e13d0aa38ee5323203",
+      "candidateQuality": {
+        "rgbMse": 5.96444675611413,
+        "rgbPsnrDb": 40.375101948246396,
+        "infinitePsnr": false,
+        "rgbMeanAbsoluteError": 1.6512037194293478,
+        "rgbMaximumAbsoluteError": 25.0,
+        "rgbGaussianSsim": 0.9800832291931109,
+        "lumaGaussianSsim": 0.9885799684468457,
+        "lumaMsSsim": 0.9965278141158963
+      },
+      "competitorQuality": {
+        "rgbMse": 5.907770748414855,
+        "rgbPsnrDb": 40.41656726738178,
+        "infinitePsnr": false,
+        "rgbMeanAbsoluteError": 1.6402138530344204,
+        "rgbMaximumAbsoluteError": 26.0,
+        "rgbGaussianSsim": 0.9803037186493775,
+        "lumaGaussianSsim": 0.9887448243924222,
+        "lumaMsSsim": 0.9965964839408119
+      },
+      "resizingAppliedToNativeCrops": false,
+      "humanVisualJudgment": "PENDING_ROOT_NATIVE_INSPECTION"
+    }
+  ],
+  "inputOutputsMutated": false,
+  "encodeTuning": false,
+  "scopeLimit": "Only two narrow licensed landscape examples; no universal WebP quality equivalence."
+}

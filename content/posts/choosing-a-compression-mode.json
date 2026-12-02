@@ -18,11 +18,11 @@
     },
     {
       "_template": "h2",
-      "text": "Balanced: a useful starting point"
+      "text": "Recommended: automatic quality without setup"
     },
     {
       "_template": "p",
-      "text": "Balanced is the default for JPEG and WebP. It aims for a practical compromise between encoded size and visible detail. Maximum is an optional stronger trade-off. Results depend on the image and its existing encoding, so inspect faces, text, gradients and fine textures at the same scale. PNG starts in its separate Lossless mode."
+      "text": "Recommended is the default for JPEG and WebP. Upload an image and choose Compress; the engine selects an encoder setting using measured pixel structure and available source-encoding information. No fixed quality setting fits every image. Balanced, High quality and Maximum remain optional fixed presets. Re-encoding is lossy, so inspect faces, text, gradients and fine textures at the same scale. PNG uses its separate Recommended default."
     },
     {
       "_template": "h2",
@@ -58,11 +58,11 @@
     },
     {
       "_template": "h2",
-      "text": "PNG: Lossless by default, optional color reduction"
+      "text": "PNG: Recommended by default, exact Lossless when needed"
     },
     {
       "_template": "p",
-      "text": "The default Lossless mode preserves the decoded PNG pixels and transparency. Choose Smart, Maximum or Target size explicitly to allow color reduction. Those modes preserve checked transparency values, but their color changes can be visible. Dimensions stay unchanged. PNG uses these named modes rather than the JPEG/WebP quality slider."
+      "text": "Recommended is the default PNG mode. It compares guarded color reduction with lossless optimization and keeps the smaller accepted candidate. Every checked transparency value and the original dimensions are preserved, but RGB colors can change. Choose Lossless in Settings when identical decoded pixels are required. Maximum and Target size allow stronger color trade-offs. Color-error checks are safeguards, not a guarantee that every change is invisible. PNG uses these named modes rather than the JPEG/WebP quality slider."
     },
     {
       "_template": "p",

@@ -1,0 +1,58 @@
+{
+  "status": "PASS_EXACT_FIVE_WORKER_SOURCE_BINDING",
+  "verifiedCommit": "50b8756b15f89b60b2b9fedcd027860f239cb4b9",
+  "parent": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+  "scope": "All five worker modules replayed before the commit exactly match the committed source. The original measurement receipt retains its original uncommitted-candidate identity and is not relabeled. This does not certify fresh CI, hosted preview or production.",
+  "originalReceiptSha256": "6f232c56b7deae3ae69a4c17a0c4658c3e0655cdeb1bd0977982f348bed4a3e0",
+  "rows": [
+    {
+      "file": "workers/image-canvas.mjs",
+      "commitBlob": "500c0766757bf0bbb23df9016c26f29c524c1542",
+      "commitContentSha256": "8ddca37069f70aa33701acaa4efd28616d0d0e714be85deb239f3034d787cc95",
+      "replayedSnapshotSha256": "8ddca37069f70aa33701acaa4efd28616d0d0e714be85deb239f3034d787cc95",
+      "matches": true
+    },
+    {
+      "file": "workers/image-engine.mjs",
+      "commitBlob": "a22a2d5094712779eb033ab5c5c61ce67641c133",
+      "commitContentSha256": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a",
+      "replayedSnapshotSha256": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a",
+      "matches": true
+    },
+    {
+      "file": "workers/image-metadata.mjs",
+      "commitBlob": "056d7696549ca448161ec08c19619959f232ef14",
+      "commitContentSha256": "43b321c87ca11f1076e98cda80fb90ce4bca1644d5b7f84ffc8b974beaf5606e",
+      "replayedSnapshotSha256": "43b321c87ca11f1076e98cda80fb90ce4bca1644d5b7f84ffc8b974beaf5606e",
+      "matches": true
+    },
+    {
+      "file": "workers/image-pipeline.mjs",
+      "commitBlob": "28d735f028e983d0b3c51e4596fd6a0eaf1528c4",
+      "commitContentSha256": "a4b9dc1fa8de7aa7fa126b5d0d929c25ce6e8d6e8dd2ff7090f3da68da9aaa35",
+      "replayedSnapshotSha256": "a4b9dc1fa8de7aa7fa126b5d0d929c25ce6e8d6e8dd2ff7090f3da68da9aaa35",
+      "matches": true
+    },
+    {
+      "file": "workers/image-png.mjs",
+      "commitBlob": "591bef970aa75b123cc26b1c3a5033edddd2dbfe",
+      "commitContentSha256": "7013265d5adbc28309f8650b17834002eb5b83f205ef7c3924fe9001593f6a5a",
+      "replayedSnapshotSha256": "7013265d5adbc28309f8650b17834002eb5b83f205ef7c3924fe9001593f6a5a",
+      "matches": true
+    }
+  ],
+  "currentHumanVisualAssessment": {
+    "reviewer": "Root engineering agent",
+    "status": "Accepted for release subject to fresh required checks",
+    "basis": "Actual original, candidate and downloaded competitor native crops inspected for the two landscape examples. The excessive forest and rock texture loss observed at the previous q75 setting is addressed by q80. Ordinary lossy differences and the two-scene sample boundary remain.",
+    "sourceOfAssessment": "Parent task instruction confirms actual native-crop inspection; original crop receipt preserves its earlier pending status."
+  },
+  "copiedEvidenceSha256": {
+    "README.md": "4adf765c5939d9abdc0991d16569df06e79ca5f1730ecdc647cf1ef12e478b17",
+    "validation-receipt.json": "6f232c56b7deae3ae69a4c17a0c4658c3e0655cdeb1bd0977982f348bed4a3e0",
+    "benchmark-summary.json": "1e22144db10c0f5f6663cc802ff3c394caaab9e97ca7c873b5d31d3ea5e04a4d",
+    "native-crop-receipt.json": "c43b075a26d5880d2aa898bc7a66327dd7621b562f68cbd724fc8dbe07f136f1",
+    "native-comparisons/landscape-hq-1024-q82-webp-threeway-native.png": "72efb06da5c5a029e66ed27365cd0f0b46d9ed92d795e6ebd681c90a19c03513",
+    "native-comparisons/landscape-hq-webp-threeway-native.png": "5dff97bbb203a997fb185611e918654475256e483686dfffee695cbeabb37732"
+  }
+}

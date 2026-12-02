@@ -234,7 +234,7 @@ export async function availableOutputFormats(file: File, signal?: CancelSignal, 
 export async function compressImage(file: File, options: ImageCompressOptions = {}, onProgress?: ProgressCallback, signal?: CancelSignal): Promise<ImageCompressResult> {
   const started = performance.now()
   assertNotCancelled(signal)
-  const mode = options.mode ?? (options.targetSize && options.targetSize > 0 ? 'target' : options.level === 'maximum' ? 'maximum' : 'balanced')
+  const mode = options.mode ?? (options.targetSize && options.targetSize > 0 ? 'target' : options.level === 'maximum' ? 'maximum' : 'recommended')
   try {
     // Reject animation and pathological headers before allocating any worker bitmap.
     onProgress?.(0, 'Checking image…')

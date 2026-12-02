@@ -3,6 +3,10 @@
   "introduction": "Process a mixed batch of supported images, GIFs, videos, audio, PDFs and ZIP files on your device. Each file uses its matching workflow: WAV becomes MP3, ZIP inputs are extracted, and the other formats use their supported compression settings.",
   "sections": [
     {
+      "heading": "Recommended image compression without setup",
+      "body": "For JPG, JPEG and WebP, upload a file and choose Compress to use automatic quality. PNG uses Recommended optimization, which may reduce colors after quality checks and preserves checked transparency values. Images keep their original formats and display dimensions. These image defaults also apply in mixed batches; unrelated settings and hidden conversions do not carry over. Select only images to choose fixed presets, Lossless PNG, a format conversion or a separate Target Size."
+    },
+    {
       "heading": "What Is the Compress Any File Tool?",
       "body": "Compress Any File is a browser-based file processing tool that recognizes supported file formats and applies the relevant workflow. Instead of asking you to select an individual compressor for every file, it identifies the file type and prepares the appropriate operation.\n\nFor example, a JPG image follows an image compression process, while an MP4 video uses the video processing engine. A WAV recording can be converted into MP3, and a PDF can go through structural optimization.\n\nZIP files follow a different process. When you add a ZIP archive to this tool, its contents are extracted rather than compressed again. This distinction is important because extraction and compression are two separate file operations.\n\nThe tool is useful when you have a mixed collection of supported files and want to manage them from one interface."
     },

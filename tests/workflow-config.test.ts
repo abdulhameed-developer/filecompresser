@@ -10,6 +10,22 @@ function config(settings: Record<string, SettingValue>) {
 }
 
 describe('effective workflow configuration', () => {
+
+  it('never injects the old quality override into the adaptive default', () => {
+    for (const format of ['jpeg', 'webp']) {
+      const defaults = normalizedWorkflowOptions('image-compress', format, workflowDefaults(tool))
+      expect(defaults).toEqual({ imageMode: 'recommended' })
+      expect(defaults).not.toHaveProperty('quality')
+      expect(defaults).not.toHaveProperty('targetSize')
+    }
+    expect(normalizedWorkflowOptions('image-compress', 'jpeg', { imageMode: 'recommended', quality: .74 }))
+      .toEqual({ imageMode: 'recommended', quality: .74 })
+    expect(normalizedWorkflowOptions('image-compress', 'jpeg', { imageMode: 'balanced' }))
+      .toEqual({ imageMode: 'balanced', quality: .82 })
+    expect(normalizedWorkflowOptions('image-compress', 'jpeg', { imageMode: 'target', targetSize: 270001, quality: .82 }))
+      .toEqual({ imageMode: 'target', targetSize: 270001 })
+  })
+
   it('normalizes default quality and same-format output', () => {
     expect(config({ imageMode: 'balanced' }).fingerprint).toBe(config({
       imageMode: 'balanced', quality: 0.82, outputFormat: 'jpeg', targetSize: 50000,
@@ -52,20 +68,20 @@ describe('effective workflow configuration', () => {
     expect(Object.isFrozen(snapshot.options)).toBe(true)
   })
 
-  it('starts with balanced photos and lossless PNG, including hidden mixed-file settings', () => {
-    expect(workflowDefaults(tool)).toMatchObject({ imageMode: 'balanced', pngMode: 'lossless' })
+  it('starts with adaptive photos and guarded Recommended PNG, including hidden mixed-file settings', () => {
+    expect(workflowDefaults(tool)).toMatchObject({ imageMode: 'recommended', pngMode: 'recommended' })
     const mixed = [{ inputFormat: 'png' }, { inputFormat: 'pdf' }] as QueueItem[]
     expect(scopeWorkflowOptions(getTool('compress')!, mixed, 'maximum', {
       imageMode: 'target', pngMode: 'target', targetSize: 50000, quality: 0.4,
-    })).toEqual({ level: 'recommended', imageMode: 'balanced', pngMode: 'lossless' })
+    })).toEqual({ level: 'recommended', imageMode: 'recommended', pngMode: 'recommended' })
   })
 
-  it('does not silently quantize PNG in a mixed batch or inherit a hidden conversion', () => {
+  it('uses the same disclosed image defaults in a mixed batch without inheriting hidden conversions', () => {
     const mixed = [{ inputFormat: 'png' }, { inputFormat: 'pdf' }] as QueueItem[]
     const options = scopeWorkflowOptions(getTool('compress')!, mixed, 'maximum', {
       imageMode: 'maximum', pngMode: 'maximum', outputFormat: 'webp', quality: 0.1,
     })
-    expect(normalizedWorkflowOptions('image-compress', 'png', options)).toEqual({ pngMode: 'lossless' })
-    expect(normalizedWorkflowOptions('image-compress', 'jpeg', options)).toEqual({ imageMode: 'balanced', quality: 0.82 })
+    expect(normalizedWorkflowOptions('image-compress', 'png', options)).toEqual({ pngMode: 'recommended' })
+    expect(normalizedWorkflowOptions('image-compress', 'jpeg', options)).toEqual({ imageMode: 'recommended' })
   })
 })

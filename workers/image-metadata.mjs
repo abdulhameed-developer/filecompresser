@@ -47,6 +47,40 @@ function exifOrientation(bytes) {
   return 1
 }
 
+// JPEG quality is not stored as a universal percentage. Recognize only exact
+// IJG Annex-K or MozJPEG table-3 luminance scaling; other tables stay unknown.
+// The standard table is defined by ITU-T T.81 Annex K; IJG's public scaling
+// rounds (base * scale + 50) / 100 and clamps baseline entries to 1..255.
+const JPEG_ANNEX_K_LUMA = [
+  16, 11, 10, 16, 24, 40, 51, 61, 12, 12, 14, 19, 26, 58, 60, 55,
+  14, 13, 16, 24, 40, 57, 69, 56, 14, 17, 22, 29, 51, 87, 80, 62,
+  18, 22, 37, 56, 68, 109, 103, 77, 24, 35, 55, 64, 81, 104, 113, 92,
+  49, 64, 78, 87, 103, 121, 120, 101, 72, 92, 95, 98, 112, 100, 103, 99,
+]
+// MozJPEG's published quant_table=3 base table (the shipped encoder default).
+// Exact recognition also avoids another lossy generation on our own outputs.
+const JPEG_MOZJPEG_3_LUMA = [
+  16, 16, 16, 18, 25, 37, 56, 85, 16, 17, 20, 27, 34, 40, 53, 75,
+  16, 20, 24, 31, 43, 62, 91, 135, 18, 27, 31, 40, 53, 74, 106, 156,
+  25, 34, 43, 53, 69, 94, 131, 189, 37, 40, 62, 74, 94, 124, 169, 238,
+  56, 53, 91, 106, 131, 169, 226, 311, 85, 75, 135, 156, 189, 238, 311, 418,
+]
+const JPEG_ZIGZAG = [
+  0, 1, 8, 16, 9, 2, 3, 10, 17, 24, 32, 25, 18, 11, 4, 5,
+  12, 19, 26, 33, 40, 48, 41, 34, 27, 20, 13, 6, 7, 14, 21, 28,
+  35, 42, 49, 56, 57, 50, 43, 36, 29, 22, 15, 23, 30, 37, 44, 51,
+  58, 59, 52, 45, 38, 31, 39, 46, 53, 60, 61, 54, 47, 55, 62, 63,
+]
+
+export function estimateJpegQuality(table, base = JPEG_ANNEX_K_LUMA) {
+  if (!table || table.length !== 64 || table.some(value => !Number.isInteger(value) || value < 1 || value > 255)) return undefined
+  for (let quality = 1; quality <= 100; quality++) {
+    const scale = quality < 50 ? Math.floor(5000 / quality) : 200 - quality * 2
+    if (table.every((value, index) => value === Math.min(255, Math.max(1, Math.floor((base[JPEG_ZIGZAG[index]] * scale + 50) / 100))))) return quality
+  }
+  return undefined
+}
+
 function checkDimensions(width, height) {
   if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0)
     throw new ImagePipelineError('The image has invalid dimensions.', 'invalid-image')
@@ -64,7 +98,7 @@ export async function inspectImageHeader(file, cancelled = () => false) {
     if (offset + length <= initial.length) return initial.subarray(offset, offset + length)
     return new Uint8Array(await file.slice(offset, offset + length).arrayBuffer())
   }
-  let format, width = 0, height = 0, orientation = 1, hasProfile = false, bitDepth, pngAlphaPossible = false
+  let format, width = 0, height = 0, orientation = 1, hasProfile = false, bitDepth, pngAlphaPossible = false, jpegQualityEstimate, jpegQualityEstimateKind, jpegLumaTable
   if (bytesEqual(initial, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) {
     format = 'png'
     let offset = 8
@@ -102,6 +136,21 @@ export async function inspectImageHeader(file, cancelled = () => false) {
       if ([0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf].includes(marker)) {
         const dimensions = await read(offset + 4, 5)
         height = u16(dimensions, 1); width = u16(dimensions, 3)
+        if (size >= 11) jpegLumaTable = (await read(offset + 4, 9))[8]
+      }
+      if (marker === 0xdb) {
+        const tables = await read(offset + 4, size - 2)
+        for (let cursor = 0; cursor < tables.length;) {
+          const specifier = tables[cursor++], precision = specifier >> 4, id = specifier & 15
+          if (precision > 1 || cursor + 64 * (precision + 1) > tables.length) break
+          if (id === 0 && precision === 0) {
+            const table = Array.from(tables.subarray(cursor, cursor + 64))
+            const standardQuality = estimateJpegQuality(table)
+            jpegQualityEstimate = standardQuality ?? estimateJpegQuality(table, JPEG_MOZJPEG_3_LUMA)
+            jpegQualityEstimateKind = standardQuality !== undefined ? 'exact-annex-k-luma' : 'exact-mozjpeg-3-luma'
+          }
+          cursor += 64 * (precision + 1)
+        }
       }
       if (marker === 0xe1) {
         const metadata = await read(offset + 4, size - 2)
@@ -143,7 +192,7 @@ export async function inspectImageHeader(file, cancelled = () => false) {
   } else throw new ImagePipelineError('This tool supports still JPEG, PNG and WebP images. The file content is not a supported image.', 'unsupported-image')
   checkDimensions(width, height)
   const rotated = orientation >= 5 && orientation <= 8
-  return { format, encodedWidth: width, encodedHeight: height, width: rotated ? height : width, height: rotated ? width : height, orientation, hasProfile, ...(format === 'png' ? { bitDepth, jpegPrecisionSafe: bitDepth !== 16 || !pngAlphaPossible } : {}) }
+  return { format, encodedWidth: width, encodedHeight: height, width: rotated ? height : width, height: rotated ? width : height, orientation, hasProfile, ...(format === 'jpeg' && jpegLumaTable === 0 && jpegQualityEstimate !== undefined ? { jpegQualityEstimate, jpegQualityEstimateKind } : {}), ...(format === 'png' ? { bitDepth, jpegPrecisionSafe: bitDepth !== 16 || !pngAlphaPossible } : {}) }
 }
 
 /** Remove ancillary JPEG segments without touching the encoded image scans. */

@@ -139,8 +139,10 @@ describe('bounded, honest PNG strategy selection', () => {
     return { lossless, quantize, verify }
   }
 
-  it('keeps lossless as the omitted default and honors explicit independent PNG settings', () => {
-    expect(pngModeFor({})).toBe('lossless')
+  it('uses guarded Automatic by default and honors explicit independent PNG settings', () => {
+    expect(pngModeFor({})).toBe('recommended')
+    expect(pngModeFor({ mode: 'recommended' })).toBe('recommended')
+    expect(pngModeFor({ mode: 'balanced' })).toBe('lossless')
     expect(pngModeFor({ mode: 'maximum', pngMode: 'lossless' })).toBe('lossless')
     expect(pngModeFor({ mode: 'target', pngMode: 'smart' })).toBe('smart')
     expect(pngModeFor({ mode: 'balanced', pngMode: 'target' })).toBe('target')
@@ -154,6 +156,47 @@ describe('bounded, honest PNG strategy selection', () => {
     const second = candidates()
     expect((await choosePngCandidate(second.lossless, { mode: 'target', targetBytes: 600 }, second)).blob.size).toBe(600)
     expect(second.quantize).not.toHaveBeenCalled()
+  })
+
+  it('uses one lower-color Automatic trial for sampled flat content and recovers only after rejection', async () => {
+    const simple = candidates()
+    simple.verify.mockImplementation(async (candidate: { colorLimit?: number }) => candidate.colorLimit ? fidelity(45, 20) : fidelity(Infinity, 0, true))
+    const output = await choosePngCandidate(simple.lossless, { mode: 'recommended', structure: 'flat-edges' }, simple)
+    expect(simple.quantize).toHaveBeenCalledExactlyOnceWith(128)
+    expect(output.blob.size).toBe(250)
+    expect(output.colorLimit).toBe(128)
+    expect(output.compressionKind).toBe('lossy')
+    const recovery = candidates()
+    const recovered = await choosePngCandidate(recovery.lossless, { mode: 'recommended', structure: 'flat-edges' }, recovery)
+    expect(recovery.quantize.mock.calls.map(call => call[0])).toEqual([128, 256])
+    expect(recovered.colorLimit).toBe(256)
+  })
+
+  it('keeps Automatic photographic PNG quality separate from explicit Smart and Maximum', async () => {
+    // Measured256-color photographic fixture:40.44 dB and42 peak error.
+    const measured = fidelity(40.44, 42)
+    expect(pngQualityAccepted(measured, 'recommended')).toBe(true)
+    expect(pngQualityAccepted(measured, 'smart')).toBe(false)
+    expect(pngQualityAccepted(fidelity(39.99, 42), 'recommended')).toBe(false)
+    expect(pngQualityAccepted(fidelity(41, 48.01), 'recommended')).toBe(false)
+    expect(pngQualityAccepted({ ...measured, alphaEqual: false }, 'recommended')).toBe(false)
+    const options = candidates()
+    options.verify.mockImplementation(async (candidate: { colorLimit?: number }) => candidate.colorLimit ? measured : fidelity(Infinity, 0, true))
+    const output = await choosePngCandidate(options.lossless, { mode: 'recommended', structure: 'continuous-tone' }, options)
+    expect(options.quantize).toHaveBeenCalledExactlyOnceWith(256)
+    expect(output.blob.size).toBe(400)
+  })
+
+  it('retains lossless when an Automatic palette fails quality or saves no bytes', async () => {
+    const failing = candidates()
+    failing.verify.mockImplementation(async (candidate: { colorLimit?: number }) => candidate.colorLimit ? fidelity(31.84, 29) : fidelity(Infinity, 0, true))
+    expect((await choosePngCandidate(failing.lossless, { mode: 'recommended' }, failing)).blob.size).toBe(600)
+    expect(failing.quantize).toHaveBeenCalledOnce()
+    const larger = candidates()
+    larger.quantize.mockImplementation(async colorLimit => ({ blob: new Blob([new Uint8Array(700)]), encoder: 'Quantizer', colorLimit }))
+    larger.verify.mockImplementation(async (candidate: { colorLimit?: number }) => candidate.colorLimit ? fidelity(45, 20) : fidelity(Infinity, 0, true))
+    expect((await choosePngCandidate(larger.lossless, { mode: 'recommended', structure: 'flat-edges' }, larger)).blob.size).toBe(600)
+    expect(larger.quantize).toHaveBeenCalledExactlyOnceWith(128)
   })
 
   it('finds distinct Smart/Maximum results and compares actual nonmonotonic byte sizes', async () => {

@@ -1,6 +1,6 @@
 {
   "heading": "PNG Compressor Online to Reduce File Size and Keep Transparency",
-  "introduction": "Optimize PNG screenshots, diagrams and transparent artwork on your device. Start with Lossless for exact decoded pixels, or choose Smart, Maximum or Target Size when color changes are acceptable. Display dimensions stay unchanged.",
+  "introduction": "Optimize PNG screenshots, diagrams and transparent artwork on your device. Recommended is the default and may reduce colors after quality checks while preserving transparency. Choose Lossless when exact decoded pixels are required; Maximum and Target Size remain separate choices. Display dimensions stay unchanged.",
   "sections": [
     {
       "heading": "What Is a PNG Compressor?",
@@ -8,15 +8,19 @@
     },
     {
       "heading": "How to Compress PNG Images Online",
-      "body": "1. Select a PNG from your device and wait for validation.\n2. Open Settings and review the PNG modes.\n3. Keep Lossless, or choose Smart, Maximum or Target Size.\n4. Choose Compress and wait for the result.\n5. Use Compare and inspect text, edges and transparency.\n6. Download a suitable result and keep your source.\n\nThe image tools preserve original display dimensions. There is no image resize control."
+      "body": "1. Select a PNG from your device and wait for validation.\n2. Choose Compress to use Recommended optimization automatically.\n3. Wait for the verified result.\n4. Use Compare and inspect text, edges and transparency.\n5. Download a suitable result and keep your source.\n\nSettings are optional for Lossless, Smart, Maximum, Target Size or a format conversion. Original display dimensions are preserved; image resizing is not offered."
     },
     {
       "heading": "Understanding PNG Compression Modes",
       "body": "Choosing a suitable mode is important because PNG images can contain different types of visual information."
     },
     {
+      "heading": "Recommended: automatic PNG optimization",
+      "body": "Upload a PNG and choose Compress. Recommended uses measured image structure to choose a bounded color-reduction attempt, compares it with lossless optimization and keeps the smaller accepted output. Every checked alpha value and the original dimensions are preserved. Color-error checks reject unsuitable candidates, but accepted RGB colors may still change. Choose Lossless for exact decoded pixels. A photographic PNG may be better suited to WebP; changing format is a separate choice in Settings."
+    },
+    {
       "heading": "Maximum",
-      "body": "Maximum is an optional color-reduction mode. Lossless is the default. Maximum can create a smaller PNG while preserving checked transparency values, but gradients, lettering and fine detail can change. Compare the result at its intended scale."
+      "body": "Maximum is an optional stronger color-reduction mode. Recommended is the default. Maximum can create a smaller PNG while preserving checked transparency values, but gradients, lettering and fine detail can change. Compare the result at its intended scale."
     },
     {
       "heading": "Lossless",
@@ -24,7 +28,7 @@
     },
     {
       "heading": "Smart",
-      "body": "Smart uses a more conservative approach to color reduction. It can be useful when you want to reduce the size of a PNG while keeping changes to visual detail under control. The actual result depends on the number of colors and complexity of the original image."
+      "body": "Smart is an optional, more conservative color-reduction mode. It can be useful when you want to reduce the size of a PNG while keeping changes to visual detail under control. The actual result depends on the number of colors and complexity of the original image. The selected output must preserve every checked alpha value and pass color-error limits. If no acceptable color-reduced candidate beats lossless optimization, the lossless result is kept. This is a lossy color-reduction option, not a promise of identical pixels. High-precision images keep the verified lossless path."
     },
     {
       "heading": "Target Size",
@@ -36,7 +40,7 @@
     },
     {
       "heading": "Does PNG Compression Reduce Image Quality?",
-      "body": "It depends on the selected mode.\n\nLossless mode preserves decoded pixels. Smart and Maximum may reduce the number of colors, which can change the appearance of gradients, text and detailed graphics.\n\nTarget Size may also use color reduction to reach the selected limit. Color-error checks act as safeguards, but they do not guarantee that every change will be invisible. For images containing small text, sharp lines or detailed illustrations, compare the processed version with the original before using it."
+      "body": "It depends on the selected mode.\n\nLossless mode preserves decoded pixels. Recommended, Smart and Maximum may reduce the number of colors, which can change the appearance of gradients, text and detailed graphics.\n\nTarget Size may also use color reduction to reach the selected limit. Color-error checks act as safeguards, but they do not guarantee that every change will be invisible. For images containing small text, sharp lines or detailed illustrations, compare the processed version with the original before using it."
     },
     {
       "heading": "PNG Compression for Websites",

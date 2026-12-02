@@ -99,10 +99,10 @@ export default function ToolWorkspace({ tool, formatsLabel }: ToolWorkspaceProps
   const outputFormat = String(queue.settings.outputFormat || '')
   const hasPng = outputFormat ? outputFormat === 'png' : scopeFormats.has('png')
   const hasLossy = outputFormat ? outputFormat !== 'png' : scopeFormats.has('jpeg') || scopeFormats.has('webp')
-  const pngMode = String(queue.settings.pngMode || 'lossless')
+  const pngMode = String(queue.settings.pngMode || 'recommended')
   const pngPolicy = pngMode === 'lossless'
-    ? 'PNG: Lossless keeps pixels unchanged. Choose Smart in Settings for color reduction and smaller files.'
-    : `PNG: ${pngMode === 'smart' ? 'Smart' : pngMode === 'target' ? 'Target size' : 'Maximum'} can reduce colors. Transparency is preserved; compare the result.`
+    ? 'PNG: Lossless keeps decoded pixels unchanged.'
+    : `PNG: ${pngMode === 'recommended' ? 'Recommended' : pngMode === 'smart' ? 'Smart' : pngMode === 'target' ? 'Target size' : 'Maximum'} can reduce colors. Transparency is preserved; compare the result.`
   const scopeImages = queue.selectedImageFiles
   const hasSettings = readyScope && (imageSettings || tool.engine !== 'image-compress' && (!['pdf-compress', 'zip-create', 'zip-extract', 'webm-to-mp4'].includes(tool.engine) || Boolean(tool.settings?.length)))
   const eligible = scope.filter(item => canProcessQueueItem(item, item.draftConfig?.engine ?? tool.engine, tool.maxFileSize))
@@ -191,8 +191,8 @@ export default function ToolWorkspace({ tool, formatsLabel }: ToolWorkspaceProps
           </div>
         </div>
         {readyScope && ['webm-to-mp4', 'video-compress', 'audio-compress'].includes(tool.engine) && <p className="workflowOutput"><Icon name="arrow" /><span>{tool.engine === 'video-compress' ? 'Encode to: ' : 'Output: '}{tool.engine === 'audio-compress' ? <strong>MP3 audio</strong> : <><strong>MP4</strong> · H.264 video, AAC audio when present</>}{tool.engine === 'video-compress' && <span className="workflowOutputNote">Compatible originals kept if re-encoding does not save space.</span>}</span></p>}
-        {imageSettings && <p className="workflowOutput imageOutputPolicy"><Icon name="image" /><span>Output: <strong>{outputFormat ? outputFormat === 'jpeg' ? 'JPG' : outputFormat.toUpperCase() : 'Original format'}</strong> · Original dimensions<span className="workflowOutputNote">{hasPng && pngPolicy}{hasPng && hasLossy ? ' ' : ''}{hasLossy && 'JPG / WebP use lossy encoding. Review quality in Settings.'}</span></span></p>}
-        {readyScope && tool.slug === 'compress' && scopeImages.length > 0 && !imageSettings && <p className="workflowOutput"><Icon name="file" /><span>Images keep their dimensions and format.<span className="workflowOutputNote">PNG uses Lossless; JPG / WebP use Balanced. Select only images to change their settings.</span></span></p>}
+        {imageSettings && <p className="workflowOutput imageOutputPolicy"><Icon name="image" /><span>Output: <strong>{outputFormat ? outputFormat === 'jpeg' ? 'JPG' : outputFormat.toUpperCase() : 'Original format'}</strong> · Original dimensions<span className="workflowOutputNote">{hasPng && pngPolicy}{hasPng && hasLossy ? ' ' : ''}{hasLossy && (queue.settings.imageMode === 'recommended' && typeof queue.settings.quality !== 'number' ? 'Recommended chooses quality automatically. JPG / WebP encoding is lossy; compare the result.' : 'JPG / WebP use lossy encoding; compare the result.')}</span></span></p>}
+        {readyScope && tool.slug === 'compress' && scopeImages.length > 0 && !imageSettings && <p className="workflowOutput"><Icon name="file" /><span>Images keep their dimensions and format.<span className="workflowOutputNote">PNG uses Recommended color reduction with checked transparency; JPG / WebP use Recommended automatic quality. Select only images to change their settings.</span></span></p>}
         <div className={`workflowBody${hasSettings ? ' withSettings' : ''}`}>
           <section className="workspaceGallery" aria-label="Uploaded files and results">
       <div className="workspaceResultsHeading"><h3>{completedSources ? 'Files & results' : 'Source files'}</h3>{queue.failedCount > 0 && <span className="summaryFailed">{queue.failedCount} {queue.failedCount === 1 ? 'needs' : 'need'} attention</span>}{visibleItems.length > 1 && <div className="galleryScrollControls"><button type="button" aria-label="Scroll file cards left" disabled={galleryEdges.start} aria-controls={galleryId} onClick={() => moveCards(-1)}><Icon name="arrow-left" /></button><button type="button" aria-label="Scroll file cards right" disabled={galleryEdges.end} aria-controls={galleryId} onClick={() => moveCards(1)}><Icon name="arrow" /></button></div>}</div>

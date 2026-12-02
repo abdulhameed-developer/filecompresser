@@ -1,13 +1,14 @@
 import { ImagePipelineError, inspectImageHeader } from './image-metadata.mjs'
 import { choosePngCandidate, PNG_HIGH_PRECISION_NOTE, pngModeFor, pngQualityAccepted } from './image-png.mjs'
 
-export const IMAGE_MODES = ['balanced', 'high-quality', 'maximum', 'target']
+export const IMAGE_MODES = ['recommended', 'balanced', 'high-quality', 'maximum', 'target']
 export const TARGET_QUALITY_FLOOR = 0
 export const TARGET_QUALITY_CEILING = 1
 export const TARGET_MAX_ENCODES = 16
 export const IMAGE_MIME = { jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' }
 
 const MODES = {
+  recommended: { quality: 0.78, effort: 2 },
   balanced: { quality: 0.82, effort: 2 },
   'high-quality': { quality: 0.93, effort: 1 },
   maximum: { quality: 0.6, effort: 4 },
@@ -33,7 +34,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
     if (cancelled()) throw new ImagePipelineError('Processing was cancelled.', 'cancelled')
   }
   const stage = message => { assertActive(); hooks.progress?.(0, message) }
-  const imageMode = IMAGE_MODES.includes(options.mode) ? options.mode : 'balanced'
+  const imageMode = IMAGE_MODES.includes(options.mode) ? options.mode : 'recommended'
   stage('Checking image dimensions and animation…')
   const header = await inspectImageHeader(file, cancelled)
   assertActive()
@@ -62,6 +63,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
   const converted = outputFormat !== header.format
   let decoded
   let attempts = 0
+  let automaticPolicy
   try {
     stage('Decoding once with browser color management…')
     decoded = await adapter.decode(file, header, geometry)
@@ -70,6 +72,35 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
       throw new ImagePipelineError('This browser could not preserve the image’s EXIF-oriented dimensions. No altered output was returned.', 'dimension-mismatch')
     if (decoded.hasAlpha && outputFormat === 'jpeg')
       throw new ImagePipelineError('This image has transparency. Choose PNG or WebP to preserve it; JPEG cannot store transparency.', 'transparency')
+
+    if (imageMode === 'recommended' && mode !== 'target' && (outputFormat !== 'png' || pngMode === 'recommended') && typeof options.quality !== 'number' && typeof decoded.analyze === 'function') {
+      const measured = decoded.analyze()
+      assertActive()
+      const protectEdges = measured.structure === 'flat-edges'
+      // A conservative, measured fidelity floor for small or very large JPEG
+      // rasters. Middle-size photos retain the smaller 78 setting. These bounds
+      // are corpus-calibrated heuristics, not semantic or universal guarantees.
+      const jpegResolutionFloor = outputFormat === 'jpeg' && measured.structure === 'continuous-tone' &&
+        (geometry.width * geometry.height <= 1_200_000 || geometry.width * geometry.height >= 8_000_000)
+      automaticPolicy = {
+        structure: measured.structure,
+        protectEdges,
+        preserveChroma: outputFormat === 'jpeg' && measured.structure === 'mixed-detail',
+        // Native WebP trials at 80 preserved photographic fine texture that
+        // softened at 75; fixed presets and explicit quality remain separate.
+        quality: outputFormat === 'webp' ? protectEdges ? 0.82 : measured.structure === 'continuous-tone' ? 0.80 : 0.75 : protectEdges ? 0.82 : measured.structure === 'mixed-detail' ? 0.88 : jpegResolutionFloor ? 0.80 : 0.78,
+        note: measured.structure === 'mixed-detail' && outputFormat === 'jpeg' ? 'Automatic compression preserved full color detail in sampled dense textures.' : protectEdges ? 'Automatic compression protected sampled flat areas and sharp edges.' : outputFormat === 'jpeg' ? 'Automatic compression used sampled image detail and original resolution to select a quality/size balance.' : 'Automatic compression used sampled image detail to select a quality/size balance.',
+      }
+    }
+    const automaticInspection = () => imageMode === 'recommended' ? {
+      ...(automaticPolicy ? { automaticDecision: automaticPolicy.note, sampledStructure: automaticPolicy.structure } : {}),
+      ...(header.jpegQualityEstimate !== undefined ? { sourceQualityEstimate: header.jpegQualityEstimate } : {}),
+      ...(pngMode === 'recommended' && !converted && header.format === 'png' && header.bitDepth !== 16 && automaticPolicy?.structure === 'continuous-tone' ? {
+        recommendedFormat: 'webp',
+        recommendationNote: 'Optional: choose WebP in Settings and compare the result. This changes the file format.',
+      } : {}),
+      encodeAttempts: attempts,
+    } : {}
 
     const unchanged = (outcome = 'unchanged', note = 'No smaller valid output was found at this setting. The original file is unchanged.') => ({
       blob: file.type === IMAGE_MIME[header.format] ? file : new Blob([file], { type: IMAGE_MIME[header.format] }),
@@ -82,6 +113,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
         inputFormat: header.format, outputFormat: header.format,
         elapsedMs: Math.max(0, Math.round(now() - started)),
         encoder: 'Original file',
+        ...automaticInspection(),
         metadataNote: 'Original bytes and metadata retained. EXIF orientation, when present, is reflected in the displayed dimensions.',
         inputHasAlpha: decoded.hasAlpha, outputHasAlpha: decoded.hasAlpha,
         ...(header.format === 'png' ? { compressionKind: 'original' } : {}),
@@ -98,7 +130,10 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
       stage(outputFormat === 'png' ? `Optimizing PNG without changing pixels (effort ${pngEncodingEffort})…` : mode === 'target'
         ? `Encoding trial ${attempts} of at most ${TARGET_MAX_ENCODES} at ${Math.round(quality * 100)}% quality…`
         : `Encoding at ${Math.round(quality * 100)}% quality…`)
-      const candidate = await decoded.encode(outputFormat, quality, outputFormat === 'png' ? pngEncodingEffort : MODES[mode].effort)
+      const effort = outputFormat === 'png' ? pngEncodingEffort : MODES[mode].effort
+      const candidate = automaticPolicy?.preserveChroma
+        ? await decoded.encode(outputFormat, quality, effort, { preserveChroma: true })
+        : await decoded.encode(outputFormat, quality, effort)
       assertActive()
       if (!candidate?.blob || candidate.blob.size <= 0)
         throw new ImagePipelineError('The image encoder produced no valid output.', 'invalid-output')
@@ -136,7 +171,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
         const stronger = await encode(undefined, 4)
         if (stronger.blob.size < lossless.blob.size) lossless = stronger
       }
-      candidate = await choosePngCandidate(lossless, { mode: pngMode, targetBytes, allowLosslessColorTrial: !header.hasProfile && !decoded.hasAlpha && header.orientation === 1 }, {
+      candidate = await choosePngCandidate(lossless, { mode: pngMode, targetBytes, structure: automaticPolicy?.structure, allowLosslessColorTrial: !header.hasProfile && !decoded.hasAlpha && header.orientation === 1 }, {
         // Cheap trial optimization happens before selection. The expensive
         // refinement below is performed only once for the chosen lossy file.
         quantize: header.bitDepth !== 16 && !decoded.pngQuantizationUnavailableNote && typeof decoded.quantizePng === 'function' ? colorLimit => decoded.quantizePng(colorLimit, 1) : undefined,
@@ -186,10 +221,20 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
         }
       }
     } else {
-      candidate = await encode(qualityFor(mode, options.quality))
+      // Recognized low-quality JPEGs are not blindly decoded/re-encoded
+      // again in Automatic. Metadata-only cleanup keeps their image scans exact.
+      // Unknown/custom tables do not acquire a fabricated source percentage.
+      const scanQualityCeiling = Math.max(80, Math.round((automaticPolicy?.quality ?? MODES.recommended.quality) * 100))
+      const keepJpegScans = imageMode === 'recommended' && typeof options.quality !== 'number' && !converted && header.format === 'jpeg' && header.jpegQualityEstimate !== undefined && header.jpegQualityEstimate <= scanQualityCeiling
+      if (keepJpegScans) {
+        candidate = typeof decoded.losslessCandidate === 'function' ? await decoded.losslessCandidate() : null
+        assertActive()
+        if (!candidate?.blob?.size) return unchanged('unchanged', `The JPEG already uses a recognized quantization setting of ${scanQualityCeiling} or below. Its original image scans were kept to avoid another lossy generation.`)
+        candidate.note = `The JPEG already uses a recognized quantization setting of ${scanQualityCeiling} or below. Only metadata was removed; its encoded image scans were preserved.`
+      } else candidate = await encode(typeof options.quality === 'number' ? qualityFor(mode, options.quality) : automaticPolicy?.quality ?? qualityFor(mode, options.quality))
       // A metadata-only alternative can preserve JPEG fidelity when a lossy
       // re-encode gives no useful reduction. It is never used for conversions.
-      if (!converted && decoded.losslessCandidate) {
+      if (!keepJpegScans && !converted && decoded.losslessCandidate) {
         const lossless = await decoded.losslessCandidate()
         assertActive()
         if (lossless?.blob?.size > 0 && lossless.blob.size < candidate.blob.size) candidate = lossless
@@ -200,9 +245,9 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
       const smallest = !converted ? Math.min(file.size, candidate.blob.size) : candidate.blob.size
       throw new ImagePipelineError(`Target not met. No tested ${outputFormat === 'jpeg' ? 'JPG' : outputFormat.toUpperCase()} output fits the ${targetBytes.toLocaleString('en-US')}-byte limit while preserving the original dimensions${outputFormat === 'png' ? ', alpha and sample precision' : ''}. The smallest available candidate is ${smallest.toLocaleString('en-US')} bytes. ${candidate.note ? `${candidate.note} ` : ''}Choose another format or use a larger limit. Your original file is unchanged; no above-limit result was saved.`, 'target-unreachable')
     }
-    if (!converted && candidate.blob.size >= file.size) {
+    if (!converted && (candidate.blob.size >= file.size || imageMode === 'recommended' && typeof options.quality !== 'number' && candidate.quality !== undefined && candidate.blob.size > file.size * 0.98)) {
       hooks.progress?.(100, 'Original retained')
-      return unchanged('unchanged', `${candidate.note ? `${candidate.note} ` : ''}No smaller valid output was found at this setting. The original file is unchanged.`)
+      return unchanged('unchanged', `${candidate.note ? `${candidate.note} ` : ''}No meaningful size saving was found at this setting. The original file is unchanged.`)
     }
     stage('Verifying the encoded bytes, dimensions and transparency…')
     const actual = await inspectImageHeader(candidate.blob, cancelled)
@@ -219,8 +264,8 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
       throw new ImagePipelineError('The encoded image lost transparency. No flattened output was returned.', 'transparency')
     if (outputFormat === 'png' && candidate.compressionKind !== 'lossy' && !verified.pixelsEqual)
       throw new ImagePipelineError('The PNG encoder changed pixel values. No output was labeled as lossless.', 'pixel-mismatch')
-    if (outputFormat === 'png' && verified.alphaEqual === false)
-      throw new ImagePipelineError('The PNG encoder changed transparency. No output with altered alpha was returned.', 'transparency')
+    if (outputFormat !== 'jpeg' && verified.alphaEqual === false)
+      throw new ImagePipelineError('The image encoder changed transparency. No output with altered alpha was returned.', 'transparency')
     if (mode === 'target' && candidate.blob.size > targetBytes) throw new ImagePipelineError('Target not met. The final encoded file exceeds the maximum-byte limit. No result was saved.', 'target-unreachable')
     hooks.progress?.(100, 'Verified')
     return {
@@ -238,6 +283,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
         inputFormat: header.format, outputFormat,
         elapsedMs: Math.max(0, Math.round(now() - started)),
         encoder: candidate.encoder,
+        ...automaticInspection(),
         metadataNote: candidate.metadataNote ?? 'EXIF orientation normalized. Browser-managed colors rendered to sRGB; source EXIF, GPS and ICC metadata are not copied.',
         qualityUsed: candidate.quality,
         inputHasAlpha: decoded.hasAlpha, outputHasAlpha: verified.hasAlpha,
