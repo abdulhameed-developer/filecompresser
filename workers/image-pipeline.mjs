@@ -77,12 +77,17 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
       const measured = decoded.analyze()
       assertActive()
       const protectEdges = measured.structure === 'flat-edges'
+      // A conservative, measured fidelity floor for small or very large JPEG
+      // rasters. Middle-size photos retain the smaller 78 setting. These bounds
+      // are corpus-calibrated heuristics, not semantic or universal guarantees.
+      const jpegResolutionFloor = outputFormat === 'jpeg' && measured.structure === 'continuous-tone' &&
+        (geometry.width * geometry.height <= 1_200_000 || geometry.width * geometry.height >= 8_000_000)
       automaticPolicy = {
         structure: measured.structure,
         protectEdges,
         preserveChroma: outputFormat === 'jpeg' && measured.structure === 'mixed-detail',
-        quality: outputFormat === 'webp' ? protectEdges ? 0.82 : 0.75 : protectEdges ? 0.82 : measured.structure === 'mixed-detail' ? 0.88 : 0.78,
-        note: measured.structure === 'mixed-detail' && outputFormat === 'jpeg' ? 'Automatic compression preserved full color detail in sampled dense textures.' : protectEdges ? 'Automatic compression protected sampled flat areas and sharp edges.' : 'Automatic compression used sampled image detail to select a quality/size balance.',
+        quality: outputFormat === 'webp' ? protectEdges ? 0.82 : 0.75 : protectEdges ? 0.82 : measured.structure === 'mixed-detail' ? 0.88 : jpegResolutionFloor ? 0.80 : 0.78,
+        note: measured.structure === 'mixed-detail' && outputFormat === 'jpeg' ? 'Automatic compression preserved full color detail in sampled dense textures.' : protectEdges ? 'Automatic compression protected sampled flat areas and sharp edges.' : outputFormat === 'jpeg' ? 'Automatic compression used sampled image detail and original resolution to select a quality/size balance.' : 'Automatic compression used sampled image detail to select a quality/size balance.',
       }
     }
     const automaticInspection = () => imageMode === 'recommended' ? {
@@ -217,12 +222,13 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
       // Recognized low-quality JPEGs are not blindly decoded/re-encoded
       // again in Automatic. Metadata-only cleanup keeps their image scans exact.
       // Unknown/custom tables do not acquire a fabricated source percentage.
-      const keepJpegScans = imageMode === 'recommended' && typeof options.quality !== 'number' && !converted && header.format === 'jpeg' && header.jpegQualityEstimate !== undefined && header.jpegQualityEstimate <= 80
+      const scanQualityCeiling = Math.max(80, Math.round((automaticPolicy?.quality ?? MODES.recommended.quality) * 100))
+      const keepJpegScans = imageMode === 'recommended' && typeof options.quality !== 'number' && !converted && header.format === 'jpeg' && header.jpegQualityEstimate !== undefined && header.jpegQualityEstimate <= scanQualityCeiling
       if (keepJpegScans) {
         candidate = typeof decoded.losslessCandidate === 'function' ? await decoded.losslessCandidate() : null
         assertActive()
-        if (!candidate?.blob?.size) return unchanged('unchanged', 'The JPEG already uses a recognized quantization setting of 80 or below. Its original image scans were kept to avoid another lossy generation.')
-        candidate.note = 'The JPEG already uses a recognized quantization setting of 80 or below. Only metadata was removed; its encoded image scans were preserved.'
+        if (!candidate?.blob?.size) return unchanged('unchanged', `The JPEG already uses a recognized quantization setting of ${scanQualityCeiling} or below. Its original image scans were kept to avoid another lossy generation.`)
+        candidate.note = `The JPEG already uses a recognized quantization setting of ${scanQualityCeiling} or below. Only metadata was removed; its encoded image scans were preserved.`
       } else candidate = await encode(typeof options.quality === 'number' ? qualityFor(mode, options.quality) : automaticPolicy?.quality ?? qualityFor(mode, options.quality))
       // A metadata-only alternative can preserve JPEG fidelity when a lossy
       // re-encode gives no useful reduction. It is never used for conversions.
