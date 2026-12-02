@@ -15,6 +15,10 @@
 - **Recovery PASS:** f3a9b7c bundle, independent clone/fsck and all 728 source-archive file comparisons; paired codec/source hash preserved. Separate 348-file benchmark archive independently extracted and hash-verified, excluding private candidates/accounts/environment files. Local artifacts remain in `.qa-results/phase5/`; full hashes are in the report.
 - **BLOCKED:** exact owner's1.9MB/270KB/1.5MB three-file set remains unconfirmed; private candidates were not uploaded or committed. Normal GitHub merge requires independent approval of the last push, but the author is the only collaborator and cannot self-approve. No protection bypass, main push, production deployment, CMS main write or indexing notification has occurred. Live default/output/CMS-copy verification awaits that normal publication gate. Physical-device certification and broad independent-scene superiority are not claimed.
 
+## Single-owner release procedure — proposal only (2 December 2026)
+
+PR 8 remains open at 8ef03ff; current protection and production are unchanged. The owner has no trusted reviewer available; do not request a username again or manufacture an approval. An isolated local documentation branch proposes keeping required PRs, strict App-pinned CI and resolved conversations, changing required approvals 1→0 and latest-push approval true→false, and strengthening administrator enforcement false→true. Exact before/after requests, invariants and an authorization-gated rollback are prepared in [the proposal](docs/SINGLE-OWNER-RELEASE-PROPOSAL.md). No settings change, merge or deployment has been authorized or performed. Optional Cloudflare-check enforcement and a separately wired owner-approved deployment job remain outside the minimum proposal. Fresh security/readiness evidence is recorded privately against the unchanged candidate; benchmark limitations are not converted into full market-superiority claims.
+
 ## Phase 4 — CMS, indexing and monetization operations (1 December 2026)
 
 ### Verified release and handover — 1 December 2026

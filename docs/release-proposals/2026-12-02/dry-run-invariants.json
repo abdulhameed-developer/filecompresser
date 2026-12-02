@@ -1,0 +1,35 @@
+{
+  "status": "PASS_STATIC_PROPOSAL_ONLY_NOT_APPLIED",
+  "changedFields": [
+    {
+      "path": "/enforce_admins/enabled",
+      "before": false,
+      "proposed": true
+    },
+    {
+      "path": "/required_pull_request_reviews/require_last_push_approval",
+      "before": true,
+      "proposed": false
+    },
+    {
+      "path": "/required_pull_request_reviews/required_approving_review_count",
+      "before": 1,
+      "proposed": 0
+    }
+  ],
+  "retainedChecks": {
+    "url": "https://api.github.com/repos/abdulhameed-developer/filecompresser/branches/main/protection/required_status_checks",
+    "strict": true,
+    "contexts": [
+      "check"
+    ],
+    "contexts_url": "https://api.github.com/repos/abdulhameed-developer/filecompresser/branches/main/protection/required_status_checks/contexts",
+    "checks": [
+      {
+        "context": "check",
+        "app_id": 15368
+      }
+    ]
+  },
+  "liveMutationTested": false
+}
