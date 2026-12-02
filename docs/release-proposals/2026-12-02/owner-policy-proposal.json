@@ -1,0 +1,126 @@
+{
+  "status": "PROPOSED_NOT_APPLIED",
+  "repository": "abdulhameed-developer/filecompresser",
+  "branch": "main",
+  "verifiedCandidate": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+  "beforeCanonicalSha256": "ebc09440b24289cfc887fcac4efd7f2a85e24eb8fb79c66b0bd7d12b8a43ed70",
+  "preconditions": [
+    "Explicit owner approval for this policy-only change",
+    "Re-fetch and match the complete before snapshot; stop on drift",
+    "Keep PR8 open at the verified SHA; no merge or production authorization implied"
+  ],
+  "recommendedRequests": [
+    {
+      "order": 1,
+      "method": "POST",
+      "endpoint": "repos/abdulhameed-developer/filecompresser/branches/main/protection/enforce_admins",
+      "body": null,
+      "readback": "enforce_admins.enabled must be true"
+    },
+    {
+      "order": 2,
+      "method": "PATCH",
+      "endpoint": "repos/abdulhameed-developer/filecompresser/branches/main/protection/required_pull_request_reviews",
+      "body": {
+        "required_approving_review_count": 0,
+        "require_last_push_approval": false
+      },
+      "readback": "Existing non-null PR protection remains; all other review fields unchanged"
+    }
+  ],
+  "expectedAfter": {
+    "url": "https://api.github.com/repos/abdulhameed-developer/filecompresser/branches/main/protection",
+    "required_status_checks": {
+      "url": "https://api.github.com/repos/abdulhameed-developer/filecompresser/branches/main/protection/required_status_checks",
+      "strict": true,
+      "contexts": [
+        "check"
+      ],
+      "contexts_url": "https://api.github.com/repos/abdulhameed-developer/filecompresser/branches/main/protection/required_status_checks/contexts",
+      "checks": [
+        {
+          "context": "check",
+          "app_id": 15368
+        }
+      ]
+    },
+    "required_pull_request_reviews": {
+      "url": "https://api.github.com/repos/abdulhameed-developer/filecompresser/branches/main/protection/required_pull_request_reviews",
+      "dismiss_stale_reviews": true,
+      "require_code_owner_reviews": false,
+      "require_last_push_approval": false,
+      "required_approving_review_count": 0
+    },
+    "required_signatures": {
+      "url": "https://api.github.com/repos/abdulhameed-developer/filecompresser/branches/main/protection/required_signatures",
+      "enabled": false
+    },
+    "enforce_admins": {
+      "url": "https://api.github.com/repos/abdulhameed-developer/filecompresser/branches/main/protection/enforce_admins",
+      "enabled": true
+    },
+    "required_linear_history": {
+      "enabled": false
+    },
+    "allow_force_pushes": {
+      "enabled": false
+    },
+    "allow_deletions": {
+      "enabled": false
+    },
+    "block_creations": {
+      "enabled": false
+    },
+    "required_conversation_resolution": {
+      "enabled": true
+    },
+    "lock_branch": {
+      "enabled": false
+    },
+    "allow_fork_syncing": {
+      "enabled": false
+    }
+  },
+  "optionalNotIncludedInApproval": {
+    "description": "Require verified Cloudflare check additionally, only by separate decision; absent preview branches can block, and neutral/skipped is not real-deployment proof.",
+    "method": "PATCH",
+    "endpoint": "repos/abdulhameed-developer/filecompresser/branches/main/protection/required_status_checks",
+    "body": {
+      "strict": true,
+      "checks": [
+        {
+          "context": "check",
+          "app_id": 15368
+        },
+        {
+          "context": "Cloudflare Pages",
+          "app_id": 85455
+        }
+      ]
+    }
+  },
+  "rollbackRequiresSeparateAuthorization": [
+    {
+      "method": "PATCH",
+      "endpoint": "repos/abdulhameed-developer/filecompresser/branches/main/protection/required_pull_request_reviews",
+      "body": {
+        "required_approving_review_count": 1,
+        "require_last_push_approval": true
+      }
+    },
+    {
+      "method": "DELETE",
+      "endpoint": "repos/abdulhameed-developer/filecompresser/branches/main/protection/enforce_admins",
+      "body": null
+    }
+  ],
+  "noChangesAuthorizedByThisProposal": [
+    "Merge",
+    "Production deploy",
+    "Cloudflare configuration",
+    "Accounts or repository access",
+    "Credentials",
+    "Compression implementation",
+    "CI workflow"
+  ]
+}

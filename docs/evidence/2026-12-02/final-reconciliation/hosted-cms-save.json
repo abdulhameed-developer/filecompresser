@@ -1,0 +1,18 @@
+{
+  "status": "PASS_HOSTED_SAVE_RELOAD_REOPEN_GIT_DIFF_AND_DRAFT_EXCLUSION",
+  "branch": "qa/cms-release-20261202",
+  "source": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0",
+  "savedCommit": "22893df73885548132dcb9d4d3932ec8f047163a",
+  "changedFileCount": 1,
+  "ownedUnpublishedPath": "content/posts/release-verification-20261202.json",
+  "published": false,
+  "nativeReopenNoUnsavedChanges": true,
+  "existing29ContentRecordsUnchanged": true,
+  "saveGuardStillReviewBranchOnly": true,
+  "draftPublicHttpStatus": 404,
+  "recoveryTag": "recovery/2026-12-02-cms-save-22893df",
+  "archiveRemoteReadback": true,
+  "fileSha256": "2082f542cc89bfd914b5bded6889ace8a0b76a52eff9749e37b6189010c03af0",
+  "publicationMeaning": "Save on a review branch is not production publication; PR8 publication verified independently.",
+  "time": "2026-12-02T11:45:47.225217+00:00"
+}

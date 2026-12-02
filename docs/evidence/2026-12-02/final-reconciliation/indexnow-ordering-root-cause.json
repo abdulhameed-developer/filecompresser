@@ -1,0 +1,48 @@
+{
+  "status": "ROOT_CAUSE_CONFIRMED_READ_ONLY_NO_NOTIFICATION_SENT",
+  "observedAt": "2026-12-02T11:52:09.038069+00:00",
+  "failedRun": 46873511369,
+  "failedSource": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0",
+  "failureRequestCount": 0,
+  "priorRun": 46602072862,
+  "priorRunSource": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+  "incorrectlySelectedPrepared": {
+    "artifactId": 15463479345,
+    "createdAt": "2026-12-01T07:54:39Z",
+    "sha256": "3a96a443de0d5ad7a000b9f95f8e834d6041c56b9e017246b6b2192006635bc0"
+  },
+  "authoritativeLaterFinal": {
+    "artifactId": 15463349929,
+    "createdAt": "2026-12-01T07:54:42Z",
+    "sha256": "d46b7913b042316024efbca8ded43372fbe2d2bd0e4048a9cfbfc7f5c1879ee6",
+    "matchesEvidenceLedger": true,
+    "sameAttemptAndPlanAsPrepared": true,
+    "httpStatus": 202,
+    "state": "key-validation-pending",
+    "baselineRevision": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b"
+  },
+  "priorReceipt": {
+    "planId": "a00fde00cfa14e34d4c784e197747ec914e378bca9bcf882b0eea75c65318b68",
+    "checkpointArtifactId": "15463479345",
+    "httpStatus": 202,
+    "status": "RECEIVED_KEY_VALIDATION_PENDING_NOT_INDEXING_PROOF",
+    "urlCount": 1,
+    "urlList": [
+      "https://filecompresser.com/compress"
+    ],
+    "requestRetries": 0,
+    "finishedAt": "2026-12-01T07:54:41.491Z"
+  },
+  "rootCause": "Numeric GitHub artifact IDs are not chronological. A higher-ID earlier checkpoint incorrectly superseded the same-run later final receipt. The unresolved guard itself correctly refused further POSTs.",
+  "safeFix": "Select newest trusted main IndexNow workflow run by creation time (workflow sequence breaks equal-time run ties), then newest artifact creation time inside that run; same-time final receipt wins only within that same run. Verify artifact repository/branch/head-SHA binding. Unknown final or newer prepared receipt still blocks; never skip to an older accepted final.",
+  "notPerformed": [
+    "POST",
+    "dispatch",
+    "rerun",
+    "ledger editing",
+    "artifact deletion",
+    "state reseed",
+    "provider outcome inference"
+  ],
+  "remainingExternalLimit": "The prior HTTP202 is received/key-validation-pending, not completed key validation, crawling, indexing or ranking proof."
+}

@@ -1,0 +1,17 @@
+{
+  "candidate": "98a6081026d6beaf4d530fd32bcaf08a96f84449",
+  "deployment": "ae8f54a2-ee5d-4b9b-809e-aeafc98fd1e5",
+  "markerMatches": true,
+  "defaultUiNoSettings": true,
+  "actualDownload": {
+    "bytes": 120666,
+    "sha256": "2d7ab8bbba0df19c02033836d4f3c6ce0574a41f9b236154824b62168d59bcef",
+    "format": "WEBP",
+    "dimensions": [
+      1280,
+      575
+    ],
+    "acceptedHashMatch": true
+  },
+  "excludedAttempt": "First file-chooser call used incorrect local fixture path; received empty input and correctly rejected it. Cleared, verified correct original362206B path, retried normalchooser. This is a QA path error, not a compression failure."
+}

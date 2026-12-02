@@ -1,0 +1,404 @@
+{
+  "version": 1,
+  "at": "2026-12-02T11:50:06.789Z",
+  "status": "PASS_ALL14_TOOLS_WITH_IMAGE_SUITE_AND_NONIMAGE_OUTPUTS",
+  "source": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0",
+  "scope": "11 actual UI checks with independent native output decoding. Short generated fixtures, no universal performance or quality claim.",
+  "browser": "156.0.8078.47",
+  "tests": [
+    {
+      "ordinal": 34,
+      "name": "GIF animation and finite loop preservation",
+      "pass": true
+    },
+    {
+      "ordinal": 35,
+      "name": "/wav-compressor .wav genuine audio source/output",
+      "pass": true
+    },
+    {
+      "ordinal": 36,
+      "name": "/wav-to-mp3 .wav genuine audio source/output",
+      "pass": true
+    },
+    {
+      "ordinal": 37,
+      "name": "/mp3-compressor .mp3 genuine audio source/output",
+      "pass": true
+    },
+    {
+      "ordinal": 46,
+      "name": "H264/AAC MP4 input produces decoded H264/AAC MP4",
+      "pass": true,
+      "detail": {
+        "sourceVideoCodec": "h264",
+        "sourceAudioCodec": "aac",
+        "outputCodecs": [
+          "h264",
+          "aac"
+        ],
+        "width": 320,
+        "height": 240
+      }
+    },
+    {
+      "ordinal": 51,
+      "name": "WebM converter downloads a valid H264/AAC MP4 with original duration and dimensions",
+      "pass": true,
+      "detail": {
+        "codecs": [
+          "h264",
+          "aac"
+        ],
+        "duration": "1.030000"
+      }
+    },
+    {
+      "ordinal": 52,
+      "name": "PDF readable content and page count",
+      "pass": true
+    },
+    {
+      "ordinal": 53,
+      "name": "ZIP batch round trip and full original total",
+      "pass": true
+    },
+    {
+      "ordinal": 54,
+      "name": "Extraction downloads every file without compression claims",
+      "pass": true
+    },
+    {
+      "ordinal": 72,
+      "name": "Mixed generic batch dispatch",
+      "pass": true
+    },
+    {
+      "ordinal": 79,
+      "name": "No file-upload requests or unhandled browser exceptions",
+      "pass": true
+    }
+  ],
+  "outputs": [
+    {
+      "case": "GIF animation and finite loop preservation",
+      "filename": "001-animation.gif",
+      "bytes": 16010,
+      "sha256": "056e28401c5cd5fb98bcdfb9881a504ed40c101d33584f776a768cf6344a4034",
+      "streams": [
+        {
+          "codec": "gif",
+          "type": "video",
+          "width": 160,
+          "height": 120,
+          "frames": "8"
+        }
+      ],
+      "nativeDecode": true,
+      "loop": 2,
+      "originalRetainedExact": true
+    },
+    {
+      "case": "/wav-compressor .wav genuine audio source/output",
+      "filename": "002-tone.mp3",
+      "bytes": 50157,
+      "sha256": "a51af823394215ae291e5030281922e0d7d0db832c7592d6248a18adcf685076",
+      "streams": [
+        {
+          "codec": "mp3",
+          "type": "audio",
+          "frames": "57",
+          "channels": 1,
+          "sampleRate": "32000"
+        }
+      ],
+      "duration": "2.052000",
+      "nativeDecode": true,
+      "meanAbsolutePcm": 2528.669390625,
+      "pcmSamples": 64000
+    },
+    {
+      "case": "/wav-to-mp3 .wav genuine audio source/output",
+      "filename": "003-tone.mp3",
+      "bytes": 50157,
+      "sha256": "a51af823394215ae291e5030281922e0d7d0db832c7592d6248a18adcf685076",
+      "streams": [
+        {
+          "codec": "mp3",
+          "type": "audio",
+          "frames": "57",
+          "channels": 1,
+          "sampleRate": "32000"
+        }
+      ],
+      "duration": "2.052000",
+      "nativeDecode": true,
+      "meanAbsolutePcm": 2528.669390625,
+      "pcmSamples": 64000
+    },
+    {
+      "case": "/mp3-compressor .mp3 genuine audio source/output",
+      "filename": "004-tone.mp3",
+      "bytes": 41840,
+      "sha256": "37a02740181be595785f3fe6e0b54ef420bad928d83e7a9e4974e0de051388ab",
+      "streams": [
+        {
+          "codec": "mp3",
+          "type": "audio",
+          "frames": "78",
+          "channels": 1,
+          "sampleRate": "22050"
+        }
+      ],
+      "duration": "2.063673",
+      "nativeDecode": true,
+      "meanAbsolutePcm": 2476.506439909297,
+      "pcmSamples": 44100
+    },
+    {
+      "case": "H264/AAC MP4 input produces decoded H264/AAC MP4",
+      "filename": "005-video.mp4",
+      "bytes": 17238,
+      "sha256": "88d437440f33f0e6d3296e8f2f81ad873b15132766f0b3b40ce521dfb5df61bd",
+      "streams": [
+        {
+          "codec": "h264",
+          "type": "video",
+          "width": 320,
+          "height": 240,
+          "frames": "10"
+        },
+        {
+          "codec": "aac",
+          "type": "audio",
+          "frames": "44",
+          "channels": 1,
+          "sampleRate": "44100"
+        }
+      ],
+      "duration": "1.000000",
+      "nativeDecode": true,
+      "meanAbsolutePcm": 2541.568270596591,
+      "pcmSamples": 45056
+    },
+    {
+      "case": "WebM converter downloads a valid H264/AAC MP4 with original duration and dimensions",
+      "filename": "006-video.mp4",
+      "bytes": 37369,
+      "sha256": "6dbdffe343bc736bca3e0f672188c471b9d3059449d4ad28f2162cb4481025be",
+      "streams": [
+        {
+          "codec": "h264",
+          "type": "video",
+          "width": 320,
+          "height": 240,
+          "frames": "10"
+        },
+        {
+          "codec": "aac",
+          "type": "audio",
+          "frames": "49",
+          "channels": 1,
+          "sampleRate": "48000"
+        }
+      ],
+      "duration": "1.030000",
+      "nativeDecode": true,
+      "meanAbsolutePcm": 2516.505758971872,
+      "pcmSamples": 49488
+    },
+    {
+      "case": "PDF readable content and page count",
+      "filename": "007-misnamed-compressed.pdf",
+      "bytes": 731,
+      "sha256": "2aa15ddf72bf2a17bb4d276ed3a1e482738ed732365a15c4d7f8261dc64ba72a",
+      "nativeExtractedExpectedText": true
+    },
+    {
+      "case": "ZIP batch round trip and full original total",
+      "filename": "008-archive.zip",
+      "bytes": 13833,
+      "sha256": "d58d187390e91a6ddc3992b855fd94cd032128b54bfc9e849ebf4520fdd93574",
+      "nativeZipCrc": true,
+      "entries": [
+        {
+          "name": "image.jpg",
+          "bytes": 16876,
+          "sha256": "fd9d57be62459a151153e0bee92a745f37a44efd1debcfd03b9a5ae18205d263"
+        },
+        {
+          "name": "sample.pdf",
+          "bytes": 895,
+          "sha256": "5e56c35543229ab81cb2a6d84bfd4fbc39a0c066a3dd906d3fd6bb22d197d8d0"
+        },
+        {
+          "name": "fake.mp3",
+          "bytes": 1,
+          "sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+        }
+      ]
+    },
+    {
+      "case": "Extraction downloads every file without compression claims",
+      "filename": "009-filecompresser-archive-compressor.zip",
+      "bytes": 233,
+      "sha256": "8b993e260a8ed9cb69dcd96f6911725f0e4b03ff18d9d4033df6aea1078a9c39",
+      "nativeZipCrc": true,
+      "entries": [
+        {
+          "name": "one.txt",
+          "bytes": 5,
+          "sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e"
+        },
+        {
+          "name": "folder__two.txt",
+          "bytes": 6,
+          "sha256": "16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4"
+        }
+      ]
+    },
+    {
+      "case": "Extraction downloads every file without compression claims",
+      "filename": "010-one.txt",
+      "bytes": 5,
+      "sha256": "a7937b64b8caa58f03721bb6bacf5c78cb235febe0e70b1b84cd99541461a08e"
+    },
+    {
+      "case": "Mixed generic batch dispatch",
+      "filename": "011-filecompresser-compress.zip",
+      "bytes": 33838,
+      "sha256": "3614377ff109e60aadb596809346a6ef6e0f596db084cdf7c4e55b88714b34d4",
+      "nativeZipCrc": true,
+      "entries": [
+        {
+          "name": "image-compressed.jpg",
+          "bytes": 12010,
+          "sha256": "2a5cd351327709a09bdaf31fcda7082fde6c4a5501fe2bef499f96b47d1073e6"
+        },
+        {
+          "name": "tone.mp3",
+          "bytes": 50157,
+          "sha256": "a51af823394215ae291e5030281922e0d7d0db832c7592d6248a18adcf685076"
+        },
+        {
+          "name": "sample-compressed.pdf",
+          "bytes": 731,
+          "sha256": "2aa15ddf72bf2a17bb4d276ed3a1e482738ed732365a15c4d7f8261dc64ba72a"
+        }
+      ]
+    }
+  ],
+  "zipCrc": [
+    {
+      "filename": "008-archive.zip",
+      "entries": 3,
+      "crcPassed": true
+    },
+    {
+      "filename": "009-filecompresser-archive-compressor.zip",
+      "entries": 2,
+      "crcPassed": true
+    },
+    {
+      "filename": "011-filecompresser-compress.zip",
+      "entries": 3,
+      "crcPassed": true
+    }
+  ],
+  "sourceFixtures": [
+    {
+      "file": "animation.gif",
+      "bytes": 16010,
+      "sha256": "056e28401c5cd5fb98bcdfb9881a504ed40c101d33584f776a768cf6344a4034"
+    },
+    {
+      "file": "animation.bin",
+      "bytes": 16010,
+      "sha256": "056e28401c5cd5fb98bcdfb9881a504ed40c101d33584f776a768cf6344a4034"
+    },
+    {
+      "file": "tone.wav",
+      "bytes": 88278,
+      "sha256": "8c9a5ebd788581aebfda64599a879fbc77889929c860c34787cba95c589da15d"
+    },
+    {
+      "file": "tone.mp3",
+      "bytes": 41840,
+      "sha256": "37a02740181be595785f3fe6e0b54ef420bad928d83e7a9e4974e0de051388ab"
+    },
+    {
+      "file": "video.mp4",
+      "bytes": 17238,
+      "sha256": "88d437440f33f0e6d3296e8f2f81ad873b15132766f0b3b40ce521dfb5df61bd"
+    },
+    {
+      "file": "video.webm",
+      "bytes": 19921,
+      "sha256": "b8c904265fc6822d209c5914486933f1c7a10291a4cf5c1a914cf5b0bcb80b3d"
+    },
+    {
+      "file": "sample.pdf",
+      "bytes": 895,
+      "sha256": "5e56c35543229ab81cb2a6d84bfd4fbc39a0c066a3dd906d3fd6bb22d197d8d0"
+    },
+    {
+      "file": "misnamed.jpg",
+      "bytes": 895,
+      "sha256": "5e56c35543229ab81cb2a6d84bfd4fbc39a0c066a3dd906d3fd6bb22d197d8d0"
+    },
+    {
+      "file": "image.jpg",
+      "bytes": 16876,
+      "sha256": "fd9d57be62459a151153e0bee92a745f37a44efd1debcfd03b9a5ae18205d263"
+    },
+    {
+      "file": "fake.mp3",
+      "bytes": 1,
+      "sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89"
+    },
+    {
+      "file": "normal.zip",
+      "bytes": 231,
+      "sha256": "d7ef721a96047f36ef9f1d6ba41f72919a6dac641f2878ac917eef0b7c19ed00"
+    }
+  ],
+  "limitations": [
+    "GIF,MP3 and compatiblevideo samples retained original bytes when candidate didnotreduce; these are validretentionpasses, notclaimedcompressiongains.",
+    "WebMconversioncanenlarge(19921→37369B) becauseformat/codec changes; originaldimensions/duration/audio verified.",
+    "Samehost had othereditor/releasework; durations notquietbenchmarks orp95.",
+    "Doesnotretestall media settings, allcodecs orfaultpaths inthisscopedproductionpass."
+  ],
+  "publicAfter": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0",
+  "workerPins": [
+    {
+      "name": "image-pipeline.mjs",
+      "expected": "a4b9dc1fa8de7aa7fa126b5d0d929c25ce6e8d6e8dd2ff7090f3da68da9aaa35",
+      "actual": "a4b9dc1fa8de7aa7fa126b5d0d929c25ce6e8d6e8dd2ff7090f3da68da9aaa35",
+      "status": 200
+    },
+    {
+      "name": "image-png.mjs",
+      "expected": "7013265d5adbc28309f8650b17834002eb5b83f205ef7c3924fe9001593f6a5a",
+      "actual": "7013265d5adbc28309f8650b17834002eb5b83f205ef7c3924fe9001593f6a5a",
+      "status": 200
+    },
+    {
+      "name": "image-canvas.mjs",
+      "expected": "8ddca37069f70aa33701acaa4efd28616d0d0e714be85deb239f3034d787cc95",
+      "actual": "8ddca37069f70aa33701acaa4efd28616d0d0e714be85deb239f3034d787cc95",
+      "status": 200
+    },
+    {
+      "name": "image-metadata.mjs",
+      "expected": "43b321c87ca11f1076e98cda80fb90ce4bca1644d5b7f84ffc8b974beaf5606e",
+      "actual": "43b321c87ca11f1076e98cda80fb90ce4bca1644d5b7f84ffc8b974beaf5606e",
+      "status": 200
+    },
+    {
+      "name": "image-engine.mjs",
+      "expected": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a",
+      "actual": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a",
+      "status": 200
+    }
+  ]
+}

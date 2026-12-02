@@ -1,0 +1,1200 @@
+{
+  "schemaVersion": 1,
+  "repository": "abdulhameed-developer/filecompresser",
+  "status": "VERIFIED_PRE_RECONCILIATION_HISTORY_AND_RECOVERY_NOT_FINAL_RELEASE_RESULT",
+  "observedAt": "2026-12-02T11:33:04.362716+00:00",
+  "scopeNote": "Immutable original baseline, history integration and recoverability evidence. Later merge, production and branch retirement outcomes require separate exact-source receipts.",
+  "originalMain": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+  "originalPhase5Head": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+  "originalPhase5CommitCount": 11,
+  "originalPhase5Commits": [
+    {
+      "sha": "b521b8ce55de6307a071521de46b7f3648dda89a",
+      "subject": "docs: checkpoint Phase 4 verification before office close [skip ci]",
+      "tree": "f6583db15ebe9acbee4a6693c4e4b2c1457b57df",
+      "parents": [
+        "e8c53e0dc06b42e08da68fafdfacfe74e3239dfb"
+      ]
+    },
+    {
+      "sha": "01cfa5e9ffbc0caabf68692843d723486b7507b1",
+      "subject": "Merge commit 'f0d3f5913bdd399a8bb26e399ee431f9bd306ea8' into checkpoint/2026-11-30-phase4-evening",
+      "tree": "5ab4d247f862eccfea5dc7e5e120c95b7cd29f6c",
+      "parents": [
+        "b521b8ce55de6307a071521de46b7f3648dda89a",
+        "f0d3f5913bdd399a8bb26e399ee431f9bd306ea8"
+      ]
+    },
+    {
+      "sha": "2c1ed0bba3a2755e55f3414d80609ff805a8bbc2",
+      "subject": "Align authored article blocks with the shared reading column",
+      "tree": "4a1d3b9300d1d80787c345a6a307aa87dbbb5f84",
+      "parents": [
+        "01cfa5e9ffbc0caabf68692843d723486b7507b1"
+      ]
+    },
+    {
+      "sha": "d2b194c79ded3500d0ab6e441e80eb0dba890831",
+      "subject": "Merge commit '329f13e81c2574e17b5cb2ea6452e5f14f822a4b' into checkpoint/2026-11-30-phase4-evening",
+      "tree": "c4767db71dd3a74cccf06603d6fffd01451b8e33",
+      "parents": [
+        "2c1ed0bba3a2755e55f3414d80609ff805a8bbc2",
+        "329f13e81c2574e17b5cb2ea6452e5f14f822a4b"
+      ]
+    },
+    {
+      "sha": "78beec468a5ac27fb99b3ac77b3699651d4eaed4",
+      "subject": "Record verified Phase 4 release and operational handover",
+      "tree": "c7e075beb280df0ecdd301bb7b72aecbcf53e9e2",
+      "parents": [
+        "d2b194c79ded3500d0ab6e441e80eb0dba890831"
+      ]
+    },
+    {
+      "sha": "dd32cf9cc57fccff47325c7b599fac9a310d97fb",
+      "subject": "Choose adaptive image compression by default",
+      "tree": "79a3891914802a8daf913679071f5d273fc9c85d",
+      "parents": [
+        "78beec468a5ac27fb99b3ac77b3699651d4eaed4"
+      ]
+    },
+    {
+      "sha": "9eb1ceb648b76667e08345f2692affda5599358d",
+      "subject": "Verify automatic PNG explanations and optional conversion guidance",
+      "tree": "310a7dce803b516d659eb7d89aab1ab4925b4298",
+      "parents": [
+        "dd32cf9cc57fccff47325c7b599fac9a310d97fb"
+      ]
+    },
+    {
+      "sha": "c7b7dd299897a4f44f30c428963f22fe47ebe99c",
+      "subject": "Preserve repeat-image quality and patch the CMS websocket dependency",
+      "tree": "8567b35227a23f9c5710e3f5f649392f484a658a",
+      "parents": [
+        "9eb1ceb648b76667e08345f2692affda5599358d"
+      ]
+    },
+    {
+      "sha": "9df0f2c62696ef9e89e8c2e6550b6bd9bc44ed54",
+      "subject": "Record compression benchmarks and verified cross-browser workflows",
+      "tree": "6c288b0108999f48b36f970c3908e1a6c9067350",
+      "parents": [
+        "c7b7dd299897a4f44f30c428963f22fe47ebe99c"
+      ]
+    },
+    {
+      "sha": "f3a9b7c38f9e509c8ba5a55f5f0ffa6de8e22de6",
+      "subject": "Record exact benchmark scope and successful candidate checks",
+      "tree": "c1ccfcda2ed513c612cd6e4552f384a742e5616b",
+      "parents": [
+        "9df0f2c62696ef9e89e8c2e6550b6bd9bc44ed54"
+      ]
+    },
+    {
+      "sha": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+      "subject": "Record protected preview output and verified recovery evidence",
+      "tree": "ad9c5aa4b1328f442357dadca161061da0a66d8a",
+      "parents": [
+        "f3a9b7c38f9e509c8ba5a55f5f0ffa6de8e22de6"
+      ]
+    }
+  ],
+  "originalBranches": [
+    {
+      "name": "checkpoint/2026-12-01-phase4-final",
+      "sha": "78beec468a5ac27fb99b3ac77b3699651d4eaed4",
+      "tree": "c7e075beb280df0ecdd301bb7b72aecbcf53e9e2",
+      "mergeBaseWithOriginalMain": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+      "uniqueCommitsVsOriginalMain": [
+        "78beec468a5ac27fb99b3ac77b3699651d4eaed4",
+        "d2b194c79ded3500d0ab6e441e80eb0dba890831",
+        "2c1ed0bba3a2755e55f3414d80609ff805a8bbc2",
+        "01cfa5e9ffbc0caabf68692843d723486b7507b1",
+        "b521b8ce55de6307a071521de46b7f3648dda89a"
+      ],
+      "originalMainAncestor": false,
+      "originalPr8Ancestor": true,
+      "recommendedDisposition": "DOCS_ALREADY_IN_PR8_WAIT_FOR_MAIN_INTEGRATION_THEN_RETIRE_ARCHIVED_REF"
+    },
+    {
+      "name": "content-review",
+      "sha": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+      "tree": "b2d2b6014c00c922b3efb12cfda1d0fd6556cf4b",
+      "mergeBaseWithOriginalMain": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+      "uniqueCommitsVsOriginalMain": [],
+      "originalMainAncestor": true,
+      "originalPr8Ancestor": true,
+      "recommendedDisposition": "KEEP_ACTIVE_TINACMS_SYNC_SAFELY"
+    },
+    {
+      "name": "fix/bing-site-scan-20261123",
+      "sha": "0970be4c9670c0e4c980747c25b767bca01c4d68",
+      "tree": "075e24ab8d790f68478a077895cc7f3380018fd5",
+      "mergeBaseWithOriginalMain": "4c3a95cbde6209beb91a1c04d6aaf97a61718cfd",
+      "uniqueCommitsVsOriginalMain": [
+        "0970be4c9670c0e4c980747c25b767bca01c4d68",
+        "86081786c323d85ae153a4852e10c1c4aef47884",
+        "0d1315b9aa42e6f48194684ae28284c49f8680b4",
+        "3fc34ca1d13b85d416046f66abb42f445dfbc91e",
+        "42dad14b3a54640d9bb38a15ecd72cdf71d86eea"
+      ],
+      "originalMainAncestor": false,
+      "originalPr8Ancestor": false,
+      "recommendedDisposition": "RETIRE_SAFE_BY_PROVEN_SQUASH_INTEGRATION_AFTER_ARCHIVE"
+    },
+    {
+      "name": "main",
+      "sha": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+      "tree": "b2d2b6014c00c922b3efb12cfda1d0fd6556cf4b",
+      "mergeBaseWithOriginalMain": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+      "uniqueCommitsVsOriginalMain": [],
+      "originalMainAncestor": true,
+      "originalPr8Ancestor": true,
+      "recommendedDisposition": "KEEP_PRODUCTION"
+    },
+    {
+      "name": "phase4/cms-indexing-20261130",
+      "sha": "329ef8b7c8973abfbcb878b7458752fead05647a",
+      "tree": "90758ea651340dd0e366e207f03621c75d3af50d",
+      "mergeBaseWithOriginalMain": "329ef8b7c8973abfbcb878b7458752fead05647a",
+      "uniqueCommitsVsOriginalMain": [],
+      "originalMainAncestor": true,
+      "originalPr8Ancestor": true,
+      "recommendedDisposition": "RETIRE_SAFE_BY_FULL_ANCESTRY_AFTER_ARCHIVE"
+    },
+    {
+      "name": "phase4/indexnow-workflow-context-20261130",
+      "sha": "fdc6616b66fa3fdf46ae8bbf5ccb2d4af5322c15",
+      "tree": "b2d2b6014c00c922b3efb12cfda1d0fd6556cf4b",
+      "mergeBaseWithOriginalMain": "fdc6616b66fa3fdf46ae8bbf5ccb2d4af5322c15",
+      "uniqueCommitsVsOriginalMain": [],
+      "originalMainAncestor": true,
+      "originalPr8Ancestor": true,
+      "recommendedDisposition": "RETIRE_SAFE_BY_FULL_ANCESTRY_AFTER_ARCHIVE"
+    },
+    {
+      "name": "phase5/default-images-20261202",
+      "sha": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+      "tree": "ad9c5aa4b1328f442357dadca161061da0a66d8a",
+      "mergeBaseWithOriginalMain": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+      "uniqueCommitsVsOriginalMain": [
+        "8ef03ffddfb855445886ed490ceab4f73e154b29",
+        "f3a9b7c38f9e509c8ba5a55f5f0ffa6de8e22de6",
+        "9df0f2c62696ef9e89e8c2e6550b6bd9bc44ed54",
+        "c7b7dd299897a4f44f30c428963f22fe47ebe99c",
+        "9eb1ceb648b76667e08345f2692affda5599358d",
+        "dd32cf9cc57fccff47325c7b599fac9a310d97fb",
+        "78beec468a5ac27fb99b3ac77b3699651d4eaed4",
+        "d2b194c79ded3500d0ab6e441e80eb0dba890831",
+        "2c1ed0bba3a2755e55f3414d80609ff805a8bbc2",
+        "01cfa5e9ffbc0caabf68692843d723486b7507b1",
+        "b521b8ce55de6307a071521de46b7f3648dda89a"
+      ],
+      "originalMainAncestor": false,
+      "originalPr8Ancestor": true,
+      "recommendedDisposition": "KEEP_UNTIL_CURRENT_PR8_RELEASE_VERIFIED"
+    },
+    {
+      "name": "release/approved-workspace-20261124",
+      "sha": "5e082ce7b86909c6e2af49a651285f3ba6213231",
+      "tree": "7f5fe4bfec952f818d48346edabe3b1befb06430",
+      "mergeBaseWithOriginalMain": "4d01a556414b6dd42a8564e63a2dc031e92973ed",
+      "uniqueCommitsVsOriginalMain": [
+        "5e082ce7b86909c6e2af49a651285f3ba6213231",
+        "697dbab9e48ff0d730d7dbaa4eeff5ebab4eb107",
+        "7ad751bcd148c603cafaa1ce18f40ae888fc509a",
+        "0602c7b0e5d3def66443107f152f59dbb49f200f",
+        "dbf35c68b9f5ebe3b0d14f7cede931c04dc5c70f",
+        "fe104d06484b19bf21a08ea81b94c800d744ea82",
+        "596a6dd8b920e240c1df6ef9e6c969cb9e812e4e",
+        "c246d66d6b6b6b75c5d5cd77bb3bcaff3c148b28",
+        "57f64c3369b10b9a05364ada0f64be611c81fcfb",
+        "13cf5e5b30a9e4a9a39f97a536b77e0e4711fe90",
+        "897fb83b079e45ef2aec7a0c42644b35f43d95b0",
+        "0816f05f55908bccc171445346d6dd9cc07fe4cb",
+        "a1a4fe7db908698dd5de48501bd971a04096dfa8",
+        "d3e7fdf4a813feeb1829ff6a8394840c5f9484b0",
+        "5030e75e5f531637510d13554304abdb5235c93f",
+        "6462496bb630aa5aa1f3de8299e3a724c6c7d92e",
+        "12912b5529ec098dfdeda69a1c181ef837b039d4",
+        "897ed4f4bf525b40c61dccd6c6422d132b8a9176",
+        "4a38b2eacacfc21ad044454e68d949ec6d9e2fbd",
+        "3500f08280658bbdeae68c2fca852331d520784a",
+        "47865086cac450b77807449abb97bde683887cbe",
+        "05edc15a45c6feb31349e7b971c25548f2d44da7"
+      ],
+      "originalMainAncestor": false,
+      "originalPr8Ancestor": false,
+      "recommendedDisposition": "RETIRE_SAFE_BY_PROVEN_SQUASH_INTEGRATION_AFTER_ARCHIVE"
+    },
+    {
+      "name": "work/codec-source-rebuild-20261121",
+      "sha": "8834c97516c24b930c9d5d1c7cba8141661612b1",
+      "tree": "694677ce1b5698e6c20bb191c7a5d4b1d3f9403a",
+      "mergeBaseWithOriginalMain": "a5a25be82dfe71b1f3cbe6327d3d20a68451e736",
+      "uniqueCommitsVsOriginalMain": [
+        "8834c97516c24b930c9d5d1c7cba8141661612b1",
+        "a45ea2b45c495430513c46920920803cfbdde593",
+        "99c3311f522e2ac241f5db1233e0328026c50b35",
+        "e8bbcf04097079eb63470b42d4100335a18ee76b",
+        "7e90cbe51b4368619616507f11947ed081d54c98"
+      ],
+      "originalMainAncestor": false,
+      "originalPr8Ancestor": false,
+      "recommendedDisposition": "PRESERVE_UNIQUE_WORKFLOW_HISTORY_CURATE_OR_ARCHIVE_BEFORE_RETIRE"
+    },
+    {
+      "name": "work/filecompresser-live-smoke-20261121",
+      "sha": "275d82231a5031861ad6d3865b1ce47d92e08875",
+      "tree": "8c5d419f93177dd18827f91f916aabedafe94e1c",
+      "mergeBaseWithOriginalMain": "716d06b7432f1ec5200f8a77b6c60b1747bc0a5e",
+      "uniqueCommitsVsOriginalMain": [
+        "275d82231a5031861ad6d3865b1ce47d92e08875",
+        "93e6630fb5c20231dc97c7dd118d082e3787d564"
+      ],
+      "originalMainAncestor": false,
+      "originalPr8Ancestor": false,
+      "recommendedDisposition": "PRESERVE_OBSOLETE_WORKFLOW_HISTORY_DO_NOT_MERGE_AS_IS"
+    },
+    {
+      "name": "work/filecompresser-production-20261121",
+      "sha": "29b7763aabf1396e07ed25593760302fd84b4eeb",
+      "tree": "a158cbcbdd5541aab163f4f5f4471ddbeda084c0",
+      "mergeBaseWithOriginalMain": "29b7763aabf1396e07ed25593760302fd84b4eeb",
+      "uniqueCommitsVsOriginalMain": [],
+      "originalMainAncestor": true,
+      "originalPr8Ancestor": true,
+      "recommendedDisposition": "RETIRE_SAFE_BY_FULL_ANCESTRY_AFTER_ARCHIVE"
+    }
+  ],
+  "retainedMainPolicy": {
+    "requiredPullRequestObjectPresent": true,
+    "requiredApprovals": 0,
+    "requireLastPushApproval": false,
+    "dismissStaleVoluntaryApprovals": true,
+    "requireCodeOwnerReviews": false,
+    "strictChecks": true,
+    "requiredChecks": [
+      {
+        "context": "check",
+        "app_id": 15368
+      }
+    ],
+    "enforceAdministrators": true,
+    "requireConversationResolution": true,
+    "allowForcePushes": false,
+    "allowBranchDeletion": false,
+    "mutatedDuringAudit": false
+  },
+  "mergedPRs1to7": [
+    {
+      "number": 1,
+      "url": "https://github.com/abdulhameed-developer/filecompresser/pull/1",
+      "merged": true,
+      "mergedAt": "2026-11-21T13:12:08Z",
+      "headRef": "work/filecompresser-production-20261121",
+      "headSha": "29b7763aabf1396e07ed25593760302fd84b4eeb",
+      "mergeSha": "8b1a9439cf1d1f981f169691d280794173e255ac",
+      "commitCount": 28,
+      "changedFiles": 225,
+      "mergeCommitParents": [
+        "a5a25be82dfe71b1f3cbe6327d3d20a68451e736",
+        "29b7763aabf1396e07ed25593760302fd84b4eeb"
+      ],
+      "mergeCommitInMainAncestry": true,
+      "headInMainAncestry": true,
+      "integrationKind": "merge_commit"
+    },
+    {
+      "number": 2,
+      "url": "https://github.com/abdulhameed-developer/filecompresser/pull/2",
+      "merged": true,
+      "mergedAt": "2026-11-23T07:01:46Z",
+      "headRef": "fix/bing-site-scan-20261123",
+      "headSha": "0970be4c9670c0e4c980747c25b767bca01c4d68",
+      "mergeSha": "4d01a556414b6dd42a8564e63a2dc031e92973ed",
+      "commitCount": 5,
+      "changedFiles": 7,
+      "mergeCommitParents": [
+        "4c3a95cbde6209beb91a1c04d6aaf97a61718cfd"
+      ],
+      "mergeCommitInMainAncestry": true,
+      "headInMainAncestry": false,
+      "integrationKind": "squash_or_single_parent"
+    },
+    {
+      "number": 3,
+      "url": "https://github.com/abdulhameed-developer/filecompresser/pull/3",
+      "merged": true,
+      "mergedAt": "2026-11-24T07:43:23Z",
+      "headRef": "release/approved-workspace-20261124",
+      "headSha": "5e082ce7b86909c6e2af49a651285f3ba6213231",
+      "mergeSha": "a69a45c329d682c91b710fdf88b468729c323cfc",
+      "commitCount": 22,
+      "changedFiles": 104,
+      "mergeCommitParents": [
+        "4d01a556414b6dd42a8564e63a2dc031e92973ed"
+      ],
+      "mergeCommitInMainAncestry": true,
+      "headInMainAncestry": false,
+      "integrationKind": "squash_or_single_parent"
+    },
+    {
+      "number": 4,
+      "url": "https://github.com/abdulhameed-developer/filecompresser/pull/4",
+      "merged": true,
+      "mergedAt": "2026-11-30T11:48:16Z",
+      "headRef": "phase4/cms-indexing-20261130",
+      "headSha": "329ef8b7c8973abfbcb878b7458752fead05647a",
+      "mergeSha": "aab353063b2e177c59b4fc192e7f58cf95c14507",
+      "commitCount": 3,
+      "changedFiles": 88,
+      "mergeCommitParents": [
+        "4a87d96e72d6079aadb48112213f93c2c3613a9d",
+        "329ef8b7c8973abfbcb878b7458752fead05647a"
+      ],
+      "mergeCommitInMainAncestry": true,
+      "headInMainAncestry": true,
+      "integrationKind": "merge_commit"
+    },
+    {
+      "number": 5,
+      "url": "https://github.com/abdulhameed-developer/filecompresser/pull/5",
+      "merged": true,
+      "mergedAt": "2026-12-01T05:35:48Z",
+      "headRef": "phase4/indexnow-workflow-context-20261130",
+      "headSha": "c4b353e25203ecf13114b5fe53d946afdd3cc4e5",
+      "mergeSha": "6c706e6de61f34735bef654099816aacab3f5583",
+      "commitCount": 5,
+      "changedFiles": 10,
+      "mergeCommitParents": [
+        "aab353063b2e177c59b4fc192e7f58cf95c14507",
+        "c4b353e25203ecf13114b5fe53d946afdd3cc4e5"
+      ],
+      "mergeCommitInMainAncestry": true,
+      "headInMainAncestry": true,
+      "integrationKind": "merge_commit"
+    },
+    {
+      "number": 6,
+      "url": "https://github.com/abdulhameed-developer/filecompresser/pull/6",
+      "merged": true,
+      "mergedAt": "2026-12-01T06:20:14Z",
+      "headRef": "phase4/indexnow-workflow-context-20261130",
+      "headSha": "7bba5a9e763081e6320fac03a47dce8c12669f3f",
+      "mergeSha": "f0d3f5913bdd399a8bb26e399ee431f9bd306ea8",
+      "commitCount": 2,
+      "changedFiles": 4,
+      "mergeCommitParents": [
+        "6c706e6de61f34735bef654099816aacab3f5583",
+        "7bba5a9e763081e6320fac03a47dce8c12669f3f"
+      ],
+      "mergeCommitInMainAncestry": true,
+      "headInMainAncestry": true,
+      "integrationKind": "merge_commit"
+    },
+    {
+      "number": 7,
+      "url": "https://github.com/abdulhameed-developer/filecompresser/pull/7",
+      "merged": true,
+      "mergedAt": "2026-12-01T07:48:49Z",
+      "headRef": "phase4/indexnow-workflow-context-20261130",
+      "headSha": "fdc6616b66fa3fdf46ae8bbf5ccb2d4af5322c15",
+      "mergeSha": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+      "commitCount": 22,
+      "changedFiles": 11,
+      "mergeCommitParents": [
+        "f0d3f5913bdd399a8bb26e399ee431f9bd306ea8",
+        "fdc6616b66fa3fdf46ae8bbf5ccb2d4af5322c15"
+      ],
+      "mergeCommitInMainAncestry": true,
+      "headInMainAncestry": true,
+      "integrationKind": "merge_commit"
+    }
+  ],
+  "squashIndependentRecheck": [
+    {
+      "pr": 2,
+      "originalHead": "0970be4c9670c0e4c980747c25b767bca01c4d68",
+      "squashMerge": "4d01a556414b6dd42a8564e63a2dc031e92973ed",
+      "mergeMainAncestor": true,
+      "changedPathCount": 7,
+      "allChangedBlobsMatchAtMerge": true,
+      "wholeTreeEqual": true,
+      "aggregatePatchId": "68998661d5f54940adbb4c09cfe845aa0b261b87",
+      "squashPatchId": "68998661d5f54940adbb4c09cfe845aa0b261b87",
+      "fileBlobs": [
+        {
+          "path": "app/contact/page.tsx",
+          "head": "58d8ebd3eadf9c543a443f1d50511a979f8d967d",
+          "merge": "58d8ebd3eadf9c543a443f1d50511a979f8d967d"
+        },
+        {
+          "path": "components/SiteFooter.tsx",
+          "head": "235c5c8f0127a4b502cd937da3442bd52cefa736",
+          "merge": "235c5c8f0127a4b502cd937da3442bd52cefa736"
+        },
+        {
+          "path": "components/SiteHeader.tsx",
+          "head": "789c49b0ca05c82ce078084bcb216f7827598cd6",
+          "merge": "789c49b0ca05c82ce078084bcb216f7827598cd6"
+        },
+        {
+          "path": "components/SupportEmailLink.tsx",
+          "head": "7d36af8d02f0a0d99c803fa83bf70bda7a707241",
+          "merge": "7d36af8d02f0a0d99c803fa83bf70bda7a707241"
+        },
+        {
+          "path": "content/home/home.json",
+          "head": "4b60bad9fc9f5513efcd946a067b718fa4ac19a6",
+          "merge": "4b60bad9fc9f5513efcd946a067b718fa4ac19a6"
+        },
+        {
+          "path": "content/posts/what-privacy-claim-really-means.json",
+          "head": "df54d7abf856e86df75228f360062a3ad81b5880",
+          "merge": "df54d7abf856e86df75228f360062a3ad81b5880"
+        },
+        {
+          "path": "tests/support-contact.test.tsx",
+          "head": "6b5afc8a13fb6fb2a3d34eb595fd6cd0dff8d879",
+          "merge": "6b5afc8a13fb6fb2a3d34eb595fd6cd0dff8d879"
+        }
+      ]
+    },
+    {
+      "pr": 3,
+      "originalHead": "5e082ce7b86909c6e2af49a651285f3ba6213231",
+      "squashMerge": "a69a45c329d682c91b710fdf88b468729c323cfc",
+      "mergeMainAncestor": true,
+      "changedPathCount": 104,
+      "allChangedBlobsMatchAtMerge": true,
+      "wholeTreeEqual": true,
+      "aggregatePatchId": "e5d5a98dfad045683bd6261afc126a0510f94e80",
+      "squashPatchId": "e5d5a98dfad045683bd6261afc126a0510f94e80",
+      "fileBlobs": [
+        {
+          "path": "README.md",
+          "head": "c4ad475c7d84a70b09ff949aea9c20a4dc8593c5",
+          "merge": "c4ad475c7d84a70b09ff949aea9c20a4dc8593c5"
+        },
+        {
+          "path": "app/[tool]/page.tsx",
+          "head": "640d7c48a23a76754d9d9dff787652bffa533bec",
+          "merge": "640d7c48a23a76754d9d9dff787652bffa533bec"
+        },
+        {
+          "path": "app/about/page.tsx",
+          "head": "62ae36e7fc07318dfdfef68ad532c5566ecf0caa",
+          "merge": "62ae36e7fc07318dfdfef68ad532c5566ecf0caa"
+        },
+        {
+          "path": "app/blog/page.tsx",
+          "head": "5c5faa26247747d1c515b70fc7a05508c083c710",
+          "merge": "5c5faa26247747d1c515b70fc7a05508c083c710"
+        },
+        {
+          "path": "app/contact/page.tsx",
+          "head": "990d8101d5e41d7622c895169481b6f9da204f1b",
+          "merge": "990d8101d5e41d7622c895169481b6f9da204f1b"
+        },
+        {
+          "path": "app/disclaimer/page.tsx",
+          "head": "1ca3671c502724edf978c83a77a4f136d6fbb9f5",
+          "merge": "1ca3671c502724edf978c83a77a4f136d6fbb9f5"
+        },
+        {
+          "path": "app/error.tsx",
+          "head": "d0dca43ecbc5b26dcf30a55bfbab645fc154fc13",
+          "merge": "d0dca43ecbc5b26dcf30a55bfbab645fc154fc13"
+        },
+        {
+          "path": "app/layout.tsx",
+          "head": "1f57ee10354aeb661b82f3c6c67ced4527ebac0b",
+          "merge": "1f57ee10354aeb661b82f3c6c67ced4527ebac0b"
+        },
+        {
+          "path": "app/page.tsx",
+          "head": "0500342e6074fa42a9fdb7c2d9d1539fcef73934",
+          "merge": "0500342e6074fa42a9fdb7c2d9d1539fcef73934"
+        },
+        {
+          "path": "app/privacy/page.tsx",
+          "head": "6f4207856d10946049c9dc3e8f859c060408d330",
+          "merge": "6f4207856d10946049c9dc3e8f859c060408d330"
+        },
+        {
+          "path": "app/product-system.css",
+          "head": "461d3d6f510ee5aeeedc26f5a82e77d04a58e31f",
+          "merge": "461d3d6f510ee5aeeedc26f5a82e77d04a58e31f"
+        },
+        {
+          "path": "app/sitemap.xml/route.ts",
+          "head": "b84e772ede0bcfc1938b24dae00c3bfde0b427e3",
+          "merge": "b84e772ede0bcfc1938b24dae00c3bfde0b427e3"
+        },
+        {
+          "path": "app/sitemap/page.tsx",
+          "head": "f6cb53944562694a606e967f95d2b9cfc4907a39",
+          "merge": "f6cb53944562694a606e967f95d2b9cfc4907a39"
+        },
+        {
+          "path": "app/terms/page.tsx",
+          "head": "70d3ffaf661c24f5ad7c240c8a244511f121e759",
+          "merge": "70d3ffaf661c24f5ad7c240c8a244511f121e759"
+        },
+        {
+          "path": "components/BlogFigure.tsx",
+          "head": "5c20b039bc784fa41049f475d80b497353395cf1",
+          "merge": "5c20b039bc784fa41049f475d80b497353395cf1"
+        },
+        {
+          "path": "components/CompressionSettings.tsx",
+          "head": "ff35bbf7fa94dc1cf9ca0ab9cf1e4471d8a6df94",
+          "merge": "ff35bbf7fa94dc1cf9ca0ab9cf1e4471d8a6df94"
+        },
+        {
+          "path": "components/DownloadActions.tsx",
+          "head": "f22aeb1cac717172737c7ba93b4bcdb44a115d0f",
+          "merge": "f22aeb1cac717172737c7ba93b4bcdb44a115d0f"
+        },
+        {
+          "path": "components/FeaturedGuides.tsx",
+          "head": "2780d96e4c6c2c0b224d45b0b1486a17956a11c3",
+          "merge": "2780d96e4c6c2c0b224d45b0b1486a17956a11c3"
+        },
+        {
+          "path": "components/FileItem.tsx",
+          "head": "d261de2856c123576dc42448d1895d1996e6b948",
+          "merge": "d261de2856c123576dc42448d1895d1996e6b948"
+        },
+        {
+          "path": "components/FilePreview.tsx",
+          "head": "0697ee67404333627d1ce4c57e9e2f4c3bb00cdf",
+          "merge": "0697ee67404333627d1ce4c57e9e2f4c3bb00cdf"
+        },
+        {
+          "path": "components/Icon.tsx",
+          "head": "e62b59c591710d154a5d1e81a0c7dda1ab0becfe",
+          "merge": "e62b59c591710d154a5d1e81a0c7dda1ab0becfe"
+        },
+        {
+          "path": "components/ImageComparison.tsx",
+          "head": "46599ac5835356e390ef61f6f6b3e47218bd0963",
+          "merge": "46599ac5835356e390ef61f6f6b3e47218bd0963"
+        },
+        {
+          "path": "components/OutputFormatPicker.tsx",
+          "head": "aac6dc356ae04db5e8e07711b4b4568d23691b86",
+          "merge": "aac6dc356ae04db5e8e07711b4b4568d23691b86"
+        },
+        {
+          "path": "components/ProcessingStory.tsx",
+          "head": "850e3eb771e6db6e718df96082bd870b315781e8",
+          "merge": "850e3eb771e6db6e718df96082bd870b315781e8"
+        },
+        {
+          "path": "components/SiteHeader.tsx",
+          "head": "d3427d041711b6ac4b7fb71b07dca1ed12866646",
+          "merge": "d3427d041711b6ac4b7fb71b07dca1ed12866646"
+        },
+        {
+          "path": "components/ToolGuide.tsx",
+          "head": "59ed959362a173f4a3d2d66553d429f385ca7a35",
+          "merge": "59ed959362a173f4a3d2d66553d429f385ca7a35"
+        },
+        {
+          "path": "components/ToolWorkspace.tsx",
+          "head": "455cea53246e9af6a8c7e8e8fc705448113ab450",
+          "merge": "455cea53246e9af6a8c7e8e8fc705448113ab450"
+        },
+        {
+          "path": "components/WorkflowSummary.tsx",
+          "head": "232189d68216d6919b51f03f27ceb571395b0fb7",
+          "merge": "232189d68216d6919b51f03f27ceb571395b0fb7"
+        },
+        {
+          "path": "content/home/home.json",
+          "head": "5568e466dd45b2e0c9478cb062a318d23afc0c6d",
+          "merge": "5568e466dd45b2e0c9478cb062a318d23afc0c6d"
+        },
+        {
+          "path": "content/pages/contact.json",
+          "head": "37eefbdd0009ce910e8f521731badfab8c13e374",
+          "merge": "37eefbdd0009ce910e8f521731badfab8c13e374"
+        },
+        {
+          "path": "content/pages/disclaimer.json",
+          "head": "b9a7b54679e58ba89b2909c34d45e5d6a0215588",
+          "merge": "b9a7b54679e58ba89b2909c34d45e5d6a0215588"
+        },
+        {
+          "path": "content/pages/terms.json",
+          "head": "84afbf52f1f0eddfc4fc1ff9f13172c71f13d210",
+          "merge": "84afbf52f1f0eddfc4fc1ff9f13172c71f13d210"
+        },
+        {
+          "path": "content/posts/choosing-a-compression-mode.json",
+          "head": "0dcbf461a7e21447868a71d4b8e09266e61c8e77",
+          "merge": "0dcbf461a7e21447868a71d4b8e09266e61c8e77"
+        },
+        {
+          "path": "content/posts/compressing-files-for-the-web.json",
+          "head": "68ed5650a933e679ec9d8af532beaf8f9c5f2fcc",
+          "merge": "68ed5650a933e679ec9d8af532beaf8f9c5f2fcc"
+        },
+        {
+          "path": "content/posts/honest-file-size-reporting.json",
+          "head": "5680b616a5ad2d40bc930194e787b54c3793d1c7",
+          "merge": "5680b616a5ad2d40bc930194e787b54c3793d1c7"
+        },
+        {
+          "path": "content/posts/how-browser-compression-works.json",
+          "head": "6f53c53a0eed18515d764fa2d02c0db671bf369b",
+          "merge": "6f53c53a0eed18515d764fa2d02c0db671bf369b"
+        },
+        {
+          "path": "content/tools/compress.json",
+          "head": "905c92203ed1cf674d2b29d50f9e697f6f9dbfbc",
+          "merge": "905c92203ed1cf674d2b29d50f9e697f6f9dbfbc"
+        },
+        {
+          "path": "content/tools/gif-compressor.json",
+          "head": "5f5d91f0d2491ce2ede9dd8792d4f05bdc11c492",
+          "merge": "5f5d91f0d2491ce2ede9dd8792d4f05bdc11c492"
+        },
+        {
+          "path": "content/tools/image-compressor.json",
+          "head": "7a4d2993e6c76dd38b49df5b2c7541f584eba149",
+          "merge": "7a4d2993e6c76dd38b49df5b2c7541f584eba149"
+        },
+        {
+          "path": "content/tools/jpeg-compressor.json",
+          "head": "1b9c5257ad43e57db5c27f3e985d6b1c3862a4b7",
+          "merge": "1b9c5257ad43e57db5c27f3e985d6b1c3862a4b7"
+        },
+        {
+          "path": "content/tools/jpg-compressor.json",
+          "head": "1c22a1b2ebf7f5e2ca1fefa7a0f891cc46107bb6",
+          "merge": "1c22a1b2ebf7f5e2ca1fefa7a0f891cc46107bb6"
+        },
+        {
+          "path": "content/tools/pdf-compressor.json",
+          "head": "41fa8f3e224bca9b5d534b559b21bb05467926aa",
+          "merge": "41fa8f3e224bca9b5d534b559b21bb05467926aa"
+        },
+        {
+          "path": "content/tools/png-compressor.json",
+          "head": "c58410356cc7136990366218948c9b6687b8d402",
+          "merge": "c58410356cc7136990366218948c9b6687b8d402"
+        },
+        {
+          "path": "content/tools/video-compressor.json",
+          "head": "3ffabfee356312adb37dad6a7b9ded14be3a8c71",
+          "merge": "3ffabfee356312adb37dad6a7b9ded14be3a8c71"
+        },
+        {
+          "path": "content/tools/webp-compressor.json",
+          "head": "964737fdc52585b49f8914324bf0497ffae7ab6c",
+          "merge": "964737fdc52585b49f8914324bf0497ffae7ab6c"
+        },
+        {
+          "path": "docs/DEPENDENCY-LICENSES.md",
+          "head": "833b3dc073d2c7bcf5cc3c2d3e0485622a9e5774",
+          "merge": "833b3dc073d2c7bcf5cc3c2d3e0485622a9e5774"
+        },
+        {
+          "path": "eslint.config.mjs",
+          "head": "2d1895eee8290a77d7db2a8b7dbde349a7d46069",
+          "merge": "2d1895eee8290a77d7db2a8b7dbde349a7d46069"
+        },
+        {
+          "path": "lib/blog.ts",
+          "head": "199290191b22d79e11070590692f763a6cd583cc",
+          "merge": "199290191b22d79e11070590692f763a6cd583cc"
+        },
+        {
+          "path": "lib/content.ts",
+          "head": "9a1a79f01ad218694f30a9376eb6ca1d75990c7d",
+          "merge": "9a1a79f01ad218694f30a9376eb6ca1d75990c7d"
+        },
+        {
+          "path": "lib/downloads.ts",
+          "head": "be4b9fa6b85761eafa95029d167ca470cc09b071",
+          "merge": "be4b9fa6b85761eafa95029d167ca470cc09b071"
+        },
+        {
+          "path": "lib/engines/audio.ts",
+          "head": "8d86cc84b1620ade040a59a99cdad5c3ecfef9b4",
+          "merge": "8d86cc84b1620ade040a59a99cdad5c3ecfef9b4"
+        },
+        {
+          "path": "lib/engines/gif-inspection.ts",
+          "head": "40aa3dfab074859637bfe898aefb16d13a04bd48",
+          "merge": "40aa3dfab074859637bfe898aefb16d13a04bd48"
+        },
+        {
+          "path": "lib/engines/gif.ts",
+          "head": "8193ed81bbdcbdd920cb0c351638999e5e2b2822",
+          "merge": "8193ed81bbdcbdd920cb0c351638999e5e2b2822"
+        },
+        {
+          "path": "lib/engines/image.ts",
+          "head": "9a0edd5e51bf14d81b3c07374f2712272b097b92",
+          "merge": "9a0edd5e51bf14d81b3c07374f2712272b097b92"
+        },
+        {
+          "path": "lib/engines/media-inspection.ts",
+          "head": "d357fe45cd3e04d179422c81c1a5b47e3fc5dd61",
+          "merge": "d357fe45cd3e04d179422c81c1a5b47e3fc5dd61"
+        },
+        {
+          "path": "lib/engines/pdf.ts",
+          "head": "5a56feba366556d31fe7ff0d9dc22f123692edb4",
+          "merge": "5a56feba366556d31fe7ff0d9dc22f123692edb4"
+        },
+        {
+          "path": "lib/engines/video.ts",
+          "head": "fa471687038078b652c6a83ff6b56483ab279f32",
+          "merge": "fa471687038078b652c6a83ff6b56483ab279f32"
+        },
+        {
+          "path": "lib/format.ts",
+          "head": "9af155faa867b9008b0bf85eea8965c33a2936b3",
+          "merge": "9af155faa867b9008b0bf85eea8965c33a2936b3"
+        },
+        {
+          "path": "lib/image-settings.ts",
+          "head": "7fbf441b8ccd8cd2124925bd30a6fa78f7ff0a9f",
+          "merge": "7fbf441b8ccd8cd2124925bd30a6fa78f7ff0a9f"
+        },
+        {
+          "path": "lib/managed-pages.ts",
+          "head": "b29e3361fb88d05d73c1c26e0205d5dc3bfbc1ed",
+          "merge": "b29e3361fb88d05d73c1c26e0205d5dc3bfbc1ed"
+        },
+        {
+          "path": "lib/process.ts",
+          "head": "1024fb6de46432b98820f6d53c40c048034501e1",
+          "merge": "1024fb6de46432b98820f6d53c40c048034501e1"
+        },
+        {
+          "path": "lib/result-policy.ts",
+          "head": "e861e11c2e78a22727aa1e61cc9be3f8f46e9fb8",
+          "merge": "e861e11c2e78a22727aa1e61cc9be3f8f46e9fb8"
+        },
+        {
+          "path": "lib/tool-guides.ts",
+          "head": "1a5f6d6ccf96fe8ddaf81cddb8c8e71d4cc72cc2",
+          "merge": "1a5f6d6ccf96fe8ddaf81cddb8c8e71d4cc72cc2"
+        },
+        {
+          "path": "lib/tools.ts",
+          "head": "79034455c1e4031aff952280146580f761766b76",
+          "merge": "79034455c1e4031aff952280146580f761766b76"
+        },
+        {
+          "path": "lib/types.ts",
+          "head": "ead9fdf7721c729eb47d97f1adff24fdf97e114b",
+          "merge": "ead9fdf7721c729eb47d97f1adff24fdf97e114b"
+        },
+        {
+          "path": "lib/useFileQueue.ts",
+          "head": "72cbc4c1c419d2e4bec950f3c32315d4e5ef629a",
+          "merge": "72cbc4c1c419d2e4bec950f3c32315d4e5ef629a"
+        },
+        {
+          "path": "lib/workflow-config.ts",
+          "head": "7cba683cb9cefb38019b19dcb4b5da2950be12d8",
+          "merge": "7cba683cb9cefb38019b19dcb4b5da2950be12d8"
+        },
+        {
+          "path": "package-lock.json",
+          "head": "baddd912899db6042e9bf7e2fc44dfaae50afceb",
+          "merge": "baddd912899db6042e9bf7e2fc44dfaae50afceb"
+        },
+        {
+          "path": "package.json",
+          "head": "744e9b1d4b531c94da407969a675a932edf15abd",
+          "merge": "744e9b1d4b531c94da407969a675a932edf15abd"
+        },
+        {
+          "path": "scripts/check-export.mjs",
+          "head": "b9232c536891826541682136f6d3fe107cfa67f6",
+          "merge": "b9232c536891826541682136f6d3fe107cfa67f6"
+        },
+        {
+          "path": "scripts/check-image-codecs.mjs",
+          "head": "2a4787ca1413f2e1e958e1d1192215fca6a74375",
+          "merge": "2a4787ca1413f2e1e958e1d1192215fca6a74375"
+        },
+        {
+          "path": "scripts/check-public.mjs",
+          "head": "87572c6e5ae0acf2b3b19d187f8f4f8a064e2076",
+          "merge": "87572c6e5ae0acf2b3b19d187f8f4f8a064e2076"
+        },
+        {
+          "path": "scripts/codec-assets.mjs",
+          "head": "6def3b9b3f2da646ed962f31d12ad7c4f723be5e",
+          "merge": "6def3b9b3f2da646ed962f31d12ad7c4f723be5e"
+        },
+        {
+          "path": "scripts/package-site.mjs",
+          "head": "24562b169c831e15134b5680dbcedea0f7f6bc45",
+          "merge": "24562b169c831e15134b5680dbcedea0f7f6bc45"
+        },
+        {
+          "path": "scripts/prepare-image-codecs.mjs",
+          "head": "d4c4c483bf4916c4fd7708e7189610ede2d1785b",
+          "merge": "d4c4c483bf4916c4fd7708e7189610ede2d1785b"
+        },
+        {
+          "path": "scripts/prepare-static-assets.mjs",
+          "head": "80031b75302e8ae0f4f36e784f2e31dc6e8af560",
+          "merge": "80031b75302e8ae0f4f36e784f2e31dc6e8af560"
+        },
+        {
+          "path": "scripts/role-audit.mjs",
+          "head": "b0f1aa59906dc618ed4193801abf089b45cf9d9f",
+          "merge": "b0f1aa59906dc618ed4193801abf089b45cf9d9f"
+        },
+        {
+          "path": "scripts/serve-static.mjs",
+          "head": "b55bd1d7c217f918c5a89dcc38b7685194dac797",
+          "merge": "b55bd1d7c217f918c5a89dcc38b7685194dac797"
+        },
+        {
+          "path": "tests/blog-catalog-freshness.test.ts",
+          "head": "60b41819a7e9fc4670afa0193138a6560daef603",
+          "merge": "60b41819a7e9fc4670afa0193138a6560daef603"
+        },
+        {
+          "path": "tests/codec-release.test.ts",
+          "head": "9abd996f2c7c696bbb76dd83c23b5268fd4c9397",
+          "merge": "9abd996f2c7c696bbb76dd83c23b5268fd4c9397"
+        },
+        {
+          "path": "tests/download-filenames.test.ts",
+          "head": "ae90e17a01ad1f413691d24ab9899687ab30f923",
+          "merge": "ae90e17a01ad1f413691d24ab9899687ab30f923"
+        },
+        {
+          "path": "tests/file-preview.test.tsx",
+          "head": "3e3fd042e5776b0fb9cc6b1cf947a83d3a5cc87a",
+          "merge": "3e3fd042e5776b0fb9cc6b1cf947a83d3a5cc87a"
+        },
+        {
+          "path": "tests/gif-inspection.test.ts",
+          "head": "996b777e19a9c602a3826c896fc1a85977d6f66f",
+          "merge": "996b777e19a9c602a3826c896fc1a85977d6f66f"
+        },
+        {
+          "path": "tests/image-codec-assets.test.ts",
+          "head": "cdf083e9b98fbb360a2f738b6ee0801114cbf0af",
+          "merge": "cdf083e9b98fbb360a2f738b6ee0801114cbf0af"
+        },
+        {
+          "path": "tests/image-recovery.test.ts",
+          "head": "c0bb2c622cd7cc90ffd81964e6ae364d7578230b",
+          "merge": "c0bb2c622cd7cc90ffd81964e6ae364d7578230b"
+        },
+        {
+          "path": "tests/image-worker-lifecycle.test.ts",
+          "head": "2bde42494b33ef5451fc4d31b2811817f6f0e1c5",
+          "merge": "2bde42494b33ef5451fc4d31b2811817f6f0e1c5"
+        },
+        {
+          "path": "tests/media-engine-policy.test.ts",
+          "head": "44bc8f1552436ebbcd604dfa6ba9ed3ea7ae20c0",
+          "merge": "44bc8f1552436ebbcd604dfa6ba9ed3ea7ae20c0"
+        },
+        {
+          "path": "tests/navigation.test.ts",
+          "head": "2ba0580bbbba68a8fa7283f21946fed338d2ae6e",
+          "merge": "2ba0580bbbba68a8fa7283f21946fed338d2ae6e"
+        },
+        {
+          "path": "tests/pdf-complex.test.ts",
+          "head": "0cd145f575d638bdaeb2b1d8c1de5d04f9cd699f",
+          "merge": "0cd145f575d638bdaeb2b1d8c1de5d04f9cd699f"
+        },
+        {
+          "path": "tests/png-strategy.test.ts",
+          "head": "dd61b1a39f2be659b7d6af37d8187cb0c3e0f6f9",
+          "merge": "dd61b1a39f2be659b7d6af37d8187cb0c3e0f6f9"
+        },
+        {
+          "path": "tests/prepared-downloads.test.tsx",
+          "head": "722adefd98eb73485720464be8ece1b01435d644",
+          "merge": "722adefd98eb73485720464be8ece1b01435d644"
+        },
+        {
+          "path": "tests/queue.test.tsx",
+          "head": "e71ea1d5178b9197f7359b53634527415979bdd6",
+          "merge": "e71ea1d5178b9197f7359b53634527415979bdd6"
+        },
+        {
+          "path": "tests/recovery-ui.test.tsx",
+          "head": "247982fa8c6238df14464469d218c36f9a851a71",
+          "merge": "247982fa8c6238df14464469d218c36f9a851a71"
+        },
+        {
+          "path": "tests/result-policy.test.ts",
+          "head": "0dab3f589ca9e45cc9c491f02e9f96e547b969ba",
+          "merge": "0dab3f589ca9e45cc9c491f02e9f96e547b969ba"
+        },
+        {
+          "path": "tests/sitewide-editorial.test.tsx",
+          "head": "529f90d92b4f63668a3ba3d4a327ccc446eef8be",
+          "merge": "529f90d92b4f63668a3ba3d4a327ccc446eef8be"
+        },
+        {
+          "path": "tests/static-hosting.test.ts",
+          "head": "841339b73d5a5f5b5f151f294d03f1770041e589",
+          "merge": "841339b73d5a5f5b5f151f294d03f1770041e589"
+        },
+        {
+          "path": "tests/validation.test.ts",
+          "head": "c75219342103891863d2618e4ad4d11135f67a68",
+          "merge": "c75219342103891863d2618e4ad4d11135f67a68"
+        },
+        {
+          "path": "tests/workflow-config.test.ts",
+          "head": "bccd6d788bb8eb52c80c549008cae9a93c5f684f",
+          "merge": "bccd6d788bb8eb52c80c549008cae9a93c5f684f"
+        },
+        {
+          "path": "tests/workflow-ui.test.tsx",
+          "head": "0cc57032070a138276d7ddc5ac21b8462ebfa40b",
+          "merge": "0cc57032070a138276d7ddc5ac21b8462ebfa40b"
+        },
+        {
+          "path": "workers/image-canvas.mjs",
+          "head": "9fdb8b0ee717fa6265b23b01b656c1df00fb5ef6",
+          "merge": "9fdb8b0ee717fa6265b23b01b656c1df00fb5ef6"
+        },
+        {
+          "path": "workers/image-engine.mjs",
+          "head": "b6fc9f0b335844b378530df4dc6768abcca59bed",
+          "merge": "b6fc9f0b335844b378530df4dc6768abcca59bed"
+        },
+        {
+          "path": "workers/image-metadata.mjs",
+          "head": "0045310bbea60f3b7028cf6682ec5b7cffc17a1a",
+          "merge": "0045310bbea60f3b7028cf6682ec5b7cffc17a1a"
+        },
+        {
+          "path": "workers/image-pipeline.mjs",
+          "head": "c34f53a85fa2f7c29febd354765a93653314cfef",
+          "merge": "c34f53a85fa2f7c29febd354765a93653314cfef"
+        },
+        {
+          "path": "workers/image-png.mjs",
+          "head": "74e91347f41268c68f1a650f960d21275547bd85",
+          "merge": "74e91347f41268c68f1a650f960d21275547bd85"
+        }
+      ]
+    }
+  ],
+  "recovery": {
+    "fullAllRefsBundleSha256": "641691c5a176c33ed6655342c149df8e767eb6de17154656ba25598088c56fbf",
+    "independentMirrorFsckExitCode": 0,
+    "independentCommitAndArchiveVerificationAllEleven": true,
+    "originalHeads": [
+      {
+        "sha": "78beec468a5ac27fb99b3ac77b3699651d4eaed4",
+        "ref": "refs/heads/checkpoint/2026-12-01-phase4-final",
+        "tree": "c7e075beb280df0ecdd301bb7b72aecbcf53e9e2",
+        "commitObjectSha256": "8b515da71219bda008b54c0f5bc0ea8d19bfd66413483f148b2040774c2e2334",
+        "sourceTarSha256": "569a2c5626fb9acd45e99c124967ec509809940783623152f92acfbf931d2e5f",
+        "independentCloneCommitPresent": true,
+        "independentArchiveHashMatches": true
+      },
+      {
+        "sha": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+        "ref": "refs/heads/content-review",
+        "tree": "b2d2b6014c00c922b3efb12cfda1d0fd6556cf4b",
+        "commitObjectSha256": "fa0acdbba5576b0e9ab4d37521bb2e29836b0f2da39fc5a5437f6bf7c773c406",
+        "sourceTarSha256": "1951b5d6a68ea3ce5bdbdb5614fe059d3dadf460e478550b1671f19a5c7eef83",
+        "independentCloneCommitPresent": true,
+        "independentArchiveHashMatches": true
+      },
+      {
+        "sha": "0970be4c9670c0e4c980747c25b767bca01c4d68",
+        "ref": "refs/heads/fix/bing-site-scan-20261123",
+        "tree": "075e24ab8d790f68478a077895cc7f3380018fd5",
+        "commitObjectSha256": "78861e41c9792ca57c78a739c25f284234fd13b26023188d689a0bee177805f8",
+        "sourceTarSha256": "3b3b7d8f48ea880c6e9f278ed32f67ca64269648de370706f16400c519d23000",
+        "independentCloneCommitPresent": true,
+        "independentArchiveHashMatches": true
+      },
+      {
+        "sha": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+        "ref": "refs/heads/main",
+        "tree": "b2d2b6014c00c922b3efb12cfda1d0fd6556cf4b",
+        "commitObjectSha256": "fa0acdbba5576b0e9ab4d37521bb2e29836b0f2da39fc5a5437f6bf7c773c406",
+        "sourceTarSha256": "1951b5d6a68ea3ce5bdbdb5614fe059d3dadf460e478550b1671f19a5c7eef83",
+        "independentCloneCommitPresent": true,
+        "independentArchiveHashMatches": true
+      },
+      {
+        "sha": "329ef8b7c8973abfbcb878b7458752fead05647a",
+        "ref": "refs/heads/phase4/cms-indexing-20261130",
+        "tree": "90758ea651340dd0e366e207f03621c75d3af50d",
+        "commitObjectSha256": "cf87788e275a8f9a100d90d3faf8889518abd0df85601f4bb9876e71ef7f4cbb",
+        "sourceTarSha256": "6d0048413c48e3244b6783d0c9212ea2e60e119395481f9665e121102c2a1340",
+        "independentCloneCommitPresent": true,
+        "independentArchiveHashMatches": true
+      },
+      {
+        "sha": "fdc6616b66fa3fdf46ae8bbf5ccb2d4af5322c15",
+        "ref": "refs/heads/phase4/indexnow-workflow-context-20261130",
+        "tree": "b2d2b6014c00c922b3efb12cfda1d0fd6556cf4b",
+        "commitObjectSha256": "cf274462d9e0a377accfeb89fe5fba89d0fa685b3d24c18d0dd90620d76ebe58",
+        "sourceTarSha256": "0c123a6f6a04eb58214083da2e3711fcc6b9660f674cf46d5ac217897df99da0",
+        "independentCloneCommitPresent": true,
+        "independentArchiveHashMatches": true
+      },
+      {
+        "sha": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+        "ref": "refs/heads/phase5/default-images-20261202",
+        "tree": "ad9c5aa4b1328f442357dadca161061da0a66d8a",
+        "commitObjectSha256": "0eb8283ee2850853b88d7cd94a5df4eb3c2c725d659d1a11645657077f46be41",
+        "sourceTarSha256": "422e3abaac108afb318972e5bb544fe21c90664ad76e19e35fe6e7f6ea8cbf00",
+        "independentCloneCommitPresent": true,
+        "independentArchiveHashMatches": true
+      },
+      {
+        "sha": "5e082ce7b86909c6e2af49a651285f3ba6213231",
+        "ref": "refs/heads/release/approved-workspace-20261124",
+        "tree": "7f5fe4bfec952f818d48346edabe3b1befb06430",
+        "commitObjectSha256": "4ac8d4e141efba1ff355fe56224b797f66b7c6222e4ddab74acc4316259d3746",
+        "sourceTarSha256": "8566dcdd31fd62f9eee5b40d3c85b22930a306c6453885f4bb083d9df59538f8",
+        "independentCloneCommitPresent": true,
+        "independentArchiveHashMatches": true
+      },
+      {
+        "sha": "8834c97516c24b930c9d5d1c7cba8141661612b1",
+        "ref": "refs/heads/work/codec-source-rebuild-20261121",
+        "tree": "694677ce1b5698e6c20bb191c7a5d4b1d3f9403a",
+        "commitObjectSha256": "4b056ff6b6714af8da2fc0d27c05e3e50818794f161c7474e906c1ad5c4cf4b4",
+        "sourceTarSha256": "c36948c635837d696233aad4d0f3fbfb36f1c2ff869facd8433211ac01257dcb",
+        "independentCloneCommitPresent": true,
+        "independentArchiveHashMatches": true
+      },
+      {
+        "sha": "275d82231a5031861ad6d3865b1ce47d92e08875",
+        "ref": "refs/heads/work/filecompresser-live-smoke-20261121",
+        "tree": "8c5d419f93177dd18827f91f916aabedafe94e1c",
+        "commitObjectSha256": "0d1db9fe1dcd6ee9f38b82dd7d243255c07f6e24ea0855a3339f2a2f95cc681d",
+        "sourceTarSha256": "92d75996492b4d37f3eb42846c6eda6a1a66dd308fb2900f20b0ed017d55ec71",
+        "independentCloneCommitPresent": true,
+        "independentArchiveHashMatches": true
+      },
+      {
+        "sha": "29b7763aabf1396e07ed25593760302fd84b4eeb",
+        "ref": "refs/heads/work/filecompresser-production-20261121",
+        "tree": "a158cbcbdd5541aab163f4f5f4471ddbeda084c0",
+        "commitObjectSha256": "380e7394f7331286fc4eab6e49f3b8fbff34f1558b080f3e816893c29fd1c87f",
+        "sourceTarSha256": "70a8d7354b8564ffbd91a8cc93f61d4121c1d8e196d7fbb7b37aaeaa46f08798",
+        "independentCloneCommitPresent": true,
+        "independentArchiveHashMatches": true
+      }
+    ],
+    "annotatedRemoteRecoveryTags": [
+      {
+        "branch": "checkpoint/2026-12-01-phase4-final",
+        "source": "78beec468a5ac27fb99b3ac77b3699651d4eaed4",
+        "tag": "recovery/2026-12-02-pre-reconciliation/checkpoint/2026-12-01-phase4-final",
+        "tagObject": "223e11706eed3d9aaea5d77d8448aa961b185f23"
+      },
+      {
+        "branch": "content-review",
+        "source": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+        "tag": "recovery/2026-12-02-pre-reconciliation/content-review",
+        "tagObject": "41ae4fede1dffe92c7e21be11f07f30039e06da3"
+      },
+      {
+        "branch": "fix/bing-site-scan-20261123",
+        "source": "0970be4c9670c0e4c980747c25b767bca01c4d68",
+        "tag": "recovery/2026-12-02-pre-reconciliation/fix/bing-site-scan-20261123",
+        "tagObject": "ff3796567509b84f71197eb0cbf6160a5d926c66"
+      },
+      {
+        "branch": "main",
+        "source": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+        "tag": "recovery/2026-12-02-pre-reconciliation/main",
+        "tagObject": "20a6bbd9e5bd451f50efdb6334aa14cf556a83c2"
+      },
+      {
+        "branch": "phase4/cms-indexing-20261130",
+        "source": "329ef8b7c8973abfbcb878b7458752fead05647a",
+        "tag": "recovery/2026-12-02-pre-reconciliation/phase4/cms-indexing-20261130",
+        "tagObject": "076ea6d65fa9d4340bbce95f68fbf7d58db07df4"
+      },
+      {
+        "branch": "phase4/indexnow-workflow-context-20261130",
+        "source": "fdc6616b66fa3fdf46ae8bbf5ccb2d4af5322c15",
+        "tag": "recovery/2026-12-02-pre-reconciliation/phase4/indexnow-workflow-context-20261130",
+        "tagObject": "f7e938daa8cfce836b2b9e2edbfe56a3c0b52609"
+      },
+      {
+        "branch": "phase5/default-images-20261202",
+        "source": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+        "tag": "recovery/2026-12-02-pre-reconciliation/phase5/default-images-20261202",
+        "tagObject": "906e520d213a6e034f0f0c09b9b85c4017573fa8"
+      },
+      {
+        "branch": "release/approved-workspace-20261124",
+        "source": "5e082ce7b86909c6e2af49a651285f3ba6213231",
+        "tag": "recovery/2026-12-02-pre-reconciliation/release/approved-workspace-20261124",
+        "tagObject": "7de107bb55b5f274c7a6c5423ef0819257ab048f"
+      },
+      {
+        "branch": "work/codec-source-rebuild-20261121",
+        "source": "8834c97516c24b930c9d5d1c7cba8141661612b1",
+        "tag": "recovery/2026-12-02-pre-reconciliation/work/codec-source-rebuild-20261121",
+        "tagObject": "7444050bdfb9901ddb66cee388453e84c95b2f3e"
+      },
+      {
+        "branch": "work/filecompresser-live-smoke-20261121",
+        "source": "275d82231a5031861ad6d3865b1ce47d92e08875",
+        "tag": "recovery/2026-12-02-pre-reconciliation/work/filecompresser-live-smoke-20261121",
+        "tagObject": "2cfaece2b3bfa6d35650744c914623f2840c5229"
+      },
+      {
+        "branch": "work/filecompresser-production-20261121",
+        "source": "29b7763aabf1396e07ed25593760302fd84b4eeb",
+        "tag": "recovery/2026-12-02-pre-reconciliation/work/filecompresser-production-20261121",
+        "tagObject": "b70baa3f4c38870dc56a4a770f13bb2b4c8c2824"
+      }
+    ],
+    "allElevenTagObjectsAndPeeledCommitsIndependentlyReadBack": true,
+    "tagReadbackAt": "2026-12-02T11:33:04.362902+00:00",
+    "companionDocumentationCommit": "af67b7776c87c6fb504696006428dc1de1fe42e8",
+    "companionDocumentationBundleSha256": "30b616ceea919f51992dedd7d405a057e5074a8ba7bf7ddb12e9de2a73dbfe92"
+  },
+  "previousProduction": {
+    "source": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+    "cloudflareDeployment": "43d2462c-afff-42b1-bc97-f303e9b3a3e9"
+  },
+  "uniqueHistoricalWorkflows": [
+    {
+      "branch": "work/codec-source-rebuild-20261121",
+      "originalCommit": "8834c97516c24b930c9d5d1c7cba8141661612b1",
+      "path": ".github/workflows/codec-source-rebuild.yml",
+      "blob": "529bd47af98603754329696df73f9bcf560bc651",
+      "sha256": "08ee5749efb417038fa420b85ce92504f771acc0a30536f4cbcb3f9fecd335ce",
+      "notActivatedOrExecuted": true,
+      "disposition": "RETAIN_HISTORICAL_BRANCH_EXCLUDED_FROM_ACTIVE_MAIN_WORKFLOWS"
+    },
+    {
+      "branch": "work/filecompresser-live-smoke-20261121",
+      "originalCommit": "275d82231a5031861ad6d3865b1ce47d92e08875",
+      "path": ".github/workflows/verify-live-site.yml",
+      "blob": "39a9679aac072f0fad38ac307c07d3fcc3196ae9",
+      "sha256": "889209755dee67fb6921a848e0f811491ecba792d8be2dbd4552126f35bba444",
+      "notActivatedOrExecuted": true,
+      "disposition": "RETAIN_HISTORICAL_BRANCH_EXCLUDED_FROM_ACTIVE_MAIN_WORKFLOWS"
+    }
+  ]
+}

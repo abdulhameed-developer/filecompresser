@@ -1,0 +1,24 @@
+# Final reconciliation evidence —2 December 2026
+
+These separate records preserve their exact evidence scope. The application release is`dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0` (M). The later documentation release is a separate identity that needs its own CI, public source and output verification.
+
+- `baseline-recovery.json`: original 11 remote branch heads, every original branch-only commit, merged PRs/squash patch-and-blob verification, independently verified recovery bundle, and all 11 remote recovery-tag readbacks.
+- `pr8-merge-ancestry.json`: normal merge parents, all 11 original commits plus the authorized follow-ups, approved-head tree equality and closed/merged PR 8.
+- `candidate-local-gates.json` and `candidate-preview-output.json`: fresh exact-candidate local gates and actual protected native WebP download before merge.
+- `application-production-publication.json`: compact exact M CI/Cloudflare/public marker,28 served views/27 canonicals, sitemap/robots/draft parity; binds the full saved CI publication artifact by SHA-256.
+- `application-production-all-tools.json` and `application-production-nonimage-outputs.json`: actual file processing/download coverage for all14 canonical tools plus WAV alias, including independent native media/PDF/GIF checks and three ZIP CRC/entry-hash verifications. Short efficient originals may be retained, while WebM conversion may grow.
+- `application-production-output-qa.json`: actual 33-file batch ZIP plus five individual default downloads, nine explicit Target Size UI cases, independently decoded output hashes/geometry/alpha/precision, and five worker-module source pins before/after. Six Target outputs meet the byte limits; three 1-byte requests truthfully report unreachable. Zero false over-limit successes.
+- `native-production-outputs.json` and `native-production-results.png`: separate built-in-browser five-file default mixed batch and actual ZIP download, with independent decoded exact accepted hashes. Settings were not opened.
+- `hosted-cms-save.json`: one owned unpublished article Save, reload/reopen, exact one-file Git diff, all 29 original records unchanged, public 404 and independently verified archive tag. A review-branch Save is not a production publication.
+
+## Screenshot image provenance
+
+The native public screenshot contains only the controlled licensed/generated benchmark fixtures. Photographic portrait source: Pete Souza's official **President Barack Obama** photograph, [source](https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg), public-domain US federal employee work. Landscape source: **Fronalpstock, Switzerland**, Hannes Röst, [source](https://commons.wikimedia.org/wiki/File:Fronalpstock_big.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Changes include benchmark resizing/re-encoding, compression and screenshot composition. The derived screenshot is distributed under CC BY-SA 3.0; generated alpha/UI fixtures are CC 0. Per-fixture original/output hashes and complete provenance remain in the [Phase 5 benchmark summary](../phase5-webp80/benchmark-summary.json). No private owner images were uploaded or included.
+
+## Limits
+
+The exact owner 1.9MB comparison remains unconfirmed. Metrics are bound to production only by exact original/output hashes; this is not a fresh SSIM calculation. One Chromium environment and native built-in-browser checks do not certify physical phones or every browser/assistive technology. First automated upload failed before queue population because the harness injected the input before hydration; the original failure remains private and the corrected visible-control/file-chooser run preserved the original assertions. Runtime timings are single observed UI runs, not controlled medians/p95. Every canonical tool and the WAV alias now has bounded actualM processing/download evidence. The short generated non-image fixtures do not repeat every setting/codec/fault path; broader old matrices retain their original source scope. Final documentation source D needs new checks. A separate non-required IndexNow workflow failure is recorded in the main report rather than described as passed.
+
+## Independent IndexNow regression
+
+`indexnow-ordering-root-cause.json` preserves the failed M notification(requestCount0), actual prior run/artifact chronology, authoritative202 ledger and no-notification investigation boundary. `indexnow-real-receipt-fix-proof.json` binds the corrected helper source, real-metadata offline selection and0 requests. `integration-source-regression-checkpoint.json` records focused34/34, fresh full1,673/87, lint/types and the then-in-progress build. It is a historical source checkpoint, not a later CI or production receipt. New exact-head release results are separately bound by the final annotated completion tag.

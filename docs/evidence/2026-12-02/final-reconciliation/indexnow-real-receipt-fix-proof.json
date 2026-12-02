@@ -1,0 +1,20 @@
+{
+  "status": "PASS_OFFLINE_REAL_API_METADATA_AND_DOWNLOADED_LEDGER",
+  "selectedArtifact": 15463349929,
+  "selectedRun": 46602072862,
+  "preparedArtifactId": 15463479345,
+  "selectedFinalLowerId": true,
+  "allActualReceiptAttempts": [
+    {
+      "status": "key-validation-pending",
+      "httpStatus": 202,
+      "url": "https://filecompresser.com/compress",
+      "planId": "a00fde00cfa14e34d4c784e197747ec914e378bca9bcf882b0eea75c65318b68"
+    }
+  ],
+  "unchangedPlanUrls": 0,
+  "requestsPerformed": 0,
+  "sourceSha256": "70a6b963551331b3a57ae3b1bf0b00ddf41f358a0f329c8e2687b34d38b720bb",
+  "tests": "34/34 tests/indexnow.test.ts; typecheck PASS; diff check PASS",
+  "note": "Offline actual receipt selection only. No dispatch, external POST, ledger rewrite or provider indexing claim."
+}

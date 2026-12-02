@@ -1,0 +1,60 @@
+{
+  "time": "2026-12-02T11:36:57.547814+00:00",
+  "merge": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0",
+  "parents": [
+    "329f13e81c2574e17b5cb2ea6452e5f14f822a4b",
+    "98a6081026d6beaf4d530fd32bcaf08a96f84449"
+  ],
+  "head": "98a6081026d6beaf4d530fd32bcaf08a96f84449",
+  "tree": "c57f7cadf420dc409d94065a4249e3349c09e775",
+  "treeEqualsApprovedHead": true,
+  "original11": [
+    {
+      "sha": "b521b8ce55de6307a071521de46b7f3648dda89a",
+      "ancestor": true
+    },
+    {
+      "sha": "01cfa5e9ffbc0caabf68692843d723486b7507b1",
+      "ancestor": true
+    },
+    {
+      "sha": "2c1ed0bba3a2755e55f3414d80609ff805a8bbc2",
+      "ancestor": true
+    },
+    {
+      "sha": "d2b194c79ded3500d0ab6e441e80eb0dba890831",
+      "ancestor": true
+    },
+    {
+      "sha": "78beec468a5ac27fb99b3ac77b3699651d4eaed4",
+      "ancestor": true
+    },
+    {
+      "sha": "dd32cf9cc57fccff47325c7b599fac9a310d97fb",
+      "ancestor": true
+    },
+    {
+      "sha": "9eb1ceb648b76667e08345f2692affda5599358d",
+      "ancestor": true
+    },
+    {
+      "sha": "c7b7dd299897a4f44f30c428963f22fe47ebe99c",
+      "ancestor": true
+    },
+    {
+      "sha": "9df0f2c62696ef9e89e8c2e6550b6bd9bc44ed54",
+      "ancestor": true
+    },
+    {
+      "sha": "f3a9b7c38f9e509c8ba5a55f5f0ffa6de8e22de6",
+      "ancestor": true
+    },
+    {
+      "sha": "8ef03ffddfb855445886ed490ceab4f73e154b29",
+      "ancestor": true
+    }
+  ],
+  "additionalCorrectionAndCheckpointAncestry": true,
+  "prMergedClosed": true,
+  "mainReadback": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0"
+}

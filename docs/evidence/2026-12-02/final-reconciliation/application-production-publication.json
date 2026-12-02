@@ -1,0 +1,225 @@
+{
+  "status": "PASS_EXACT_APPLICATION_MAIN_PUBLICATION_AND_ROUTE_PARITY",
+  "applicationMerge": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0",
+  "candidate": "98a6081026d6beaf4d530fd32bcaf08a96f84449",
+  "ciRun": 46872894068,
+  "ciConclusion": "success",
+  "ciArtifact": 15597389616,
+  "cloudflareProductionDeployment": "f31296dd-4c76-44f0-bbf3-6308833df2d7",
+  "cloudflareConclusion": "success",
+  "publicOrigin": "https://filecompresser.com",
+  "publicReleaseIdentityBefore": {
+    "passed": true,
+    "expectedCommit": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0",
+    "base": "https://filecompresser.com",
+    "attempts": [
+      {
+        "at": "2026-12-02T11:39:24.002Z",
+        "status": 200,
+        "observedCommit": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b"
+      },
+      {
+        "at": "2026-12-02T11:39:39.309Z",
+        "status": 200,
+        "observedCommit": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b"
+      },
+      {
+        "at": "2026-12-02T11:39:54.396Z",
+        "status": 200,
+        "observedCommit": "329f13e81c2574e17b5cb2ea6452e5f14f822a4b"
+      },
+      {
+        "at": "2026-12-02T11:40:09.476Z",
+        "status": 200,
+        "observedCommit": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0"
+      }
+    ],
+    "elapsedMs": 45688
+  },
+  "publicReleaseIdentityAfter": {
+    "passed": true,
+    "expectedCommit": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0",
+    "base": "https://filecompresser.com",
+    "attempts": [
+      {
+        "at": "2026-12-02T11:40:17.642Z",
+        "status": 200,
+        "observedCommit": "dab8efa0eceff8b3fc19ad096a3dfcb9c04ce3d0"
+      }
+    ],
+    "elapsedMs": 23
+  },
+  "publicationReceiptSha256": "2cffb76ccdc825187c62aa44417fda8a0a5eea956df3f62c78ae99dea014185e",
+  "publicationReceiptBytes": 2747473,
+  "passed": true,
+  "sourceStable": true,
+  "sourceContentMatchesMerge": true,
+  "servedPageCount": 28,
+  "canonicalCount": 27,
+  "canonicalRoutes": [
+    "/",
+    "/compress",
+    "/image-compressor",
+    "/jpg-compressor",
+    "/jpeg-compressor",
+    "/png-compressor",
+    "/webp-compressor",
+    "/gif-compressor",
+    "/video-compressor",
+    "/webm-to-mp4",
+    "/mp3-compressor",
+    "/wav-compressor",
+    "/pdf-compressor",
+    "/zip-compressor",
+    "/archive-compressor",
+    "/about",
+    "/contact",
+    "/privacy",
+    "/terms",
+    "/disclaimer",
+    "/blog",
+    "/blog/compressing-files-for-the-web",
+    "/blog/what-privacy-claim-really-means",
+    "/blog/choosing-a-compression-mode",
+    "/blog/honest-file-size-reporting",
+    "/blog/how-browser-compression-works",
+    "/sitemap"
+  ],
+  "robots": {
+    "indexable": true,
+    "follow": true
+  },
+  "pages": [
+    {
+      "route": "/",
+      "passed": true
+    },
+    {
+      "route": "/compress",
+      "passed": true
+    },
+    {
+      "route": "/image-compressor",
+      "passed": true
+    },
+    {
+      "route": "/jpg-compressor",
+      "passed": true
+    },
+    {
+      "route": "/jpeg-compressor",
+      "passed": true
+    },
+    {
+      "route": "/png-compressor",
+      "passed": true
+    },
+    {
+      "route": "/webp-compressor",
+      "passed": true
+    },
+    {
+      "route": "/gif-compressor",
+      "passed": true
+    },
+    {
+      "route": "/video-compressor",
+      "passed": true
+    },
+    {
+      "route": "/webm-to-mp4",
+      "passed": true
+    },
+    {
+      "route": "/mp3-compressor",
+      "passed": true
+    },
+    {
+      "route": "/wav-compressor",
+      "passed": true
+    },
+    {
+      "route": "/pdf-compressor",
+      "passed": true
+    },
+    {
+      "route": "/zip-compressor",
+      "passed": true
+    },
+    {
+      "route": "/archive-compressor",
+      "passed": true
+    },
+    {
+      "route": "/wav-to-mp3",
+      "passed": true
+    },
+    {
+      "route": "/about",
+      "passed": true
+    },
+    {
+      "route": "/contact",
+      "passed": true
+    },
+    {
+      "route": "/privacy",
+      "passed": true
+    },
+    {
+      "route": "/terms",
+      "passed": true
+    },
+    {
+      "route": "/disclaimer",
+      "passed": true
+    },
+    {
+      "route": "/blog",
+      "passed": true
+    },
+    {
+      "route": "/blog/compressing-files-for-the-web",
+      "passed": true
+    },
+    {
+      "route": "/blog/what-privacy-claim-really-means",
+      "passed": true
+    },
+    {
+      "route": "/blog/choosing-a-compression-mode",
+      "passed": true
+    },
+    {
+      "route": "/blog/honest-file-size-reporting",
+      "passed": true
+    },
+    {
+      "route": "/blog/how-browser-compression-works",
+      "passed": true
+    },
+    {
+      "route": "/sitemap",
+      "passed": true
+    }
+  ],
+  "drafts": [
+    {
+      "route": "/blog/png-lossless-smart-maximum-measured",
+      "expected": "ABSENT_OR_404",
+      "actual": "ABSENT_OR_404",
+      "passed": true
+    }
+  ],
+  "redirects": [],
+  "sitemapPassed": true,
+  "limitations": [
+    "The hosted Tina editor/index is a separate native-account verification; Git JSON is not proof of its current indexed state.",
+    "This checker reads static HTML DOM and schemas, not screenshot quality, CSS visibility or runtime file processing.",
+    "Source-ref pins data/registry; the checks enforce Phase 3 display requirements and do not emulate a historical component implementation.",
+    "Multiple field mismatches from an inserted or reordered block can be cascading evidence, not separate independent product defects.",
+    "No build/deployment/indexing request or production content mutation is performed.",
+    "Missing public access and transport errors remain failures; no content/date assertions are waived."
+  ],
+  "scope": "Actual saved CI publication artifact proves exact public source/content/metadata/canonical/sitemap/draft boundaries. It does not itself prove rendered visual quality, file processing or current hosted Tina state. Actual UI/default/target/CMS outcomes are separate receipts."
+}
