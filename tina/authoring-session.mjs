@@ -1,3 +1,5 @@
+import { stableSaveJson } from './save-lifecycle.mjs'
+
 export const AUTHORING_BRANCH = 'content-review'
 const sessions = new WeakMap()
 
@@ -20,16 +22,21 @@ export class AuthoringBranchError extends Error {
 }
 
 const registeredForms = cms => (cms?.state?.forms || []).map(row => row.tinaForm).filter(Boolean)
+const sameValue = (left, right) => {
+  if (left === right) return true
+  try { return stableSaveJson(left) === stableSaveJson(right) } catch { return false }
+}
+const formValuesDirty = state => state?.dirty === true || state?.values !== undefined && state?.initialValues !== undefined && !sameValue(state.values, state.initialValues)
 export function hasUnsavedEditorChanges(cms) {
   return registeredForms(cms).some(form => {
     const state = form.finalForm?.getState?.()
-    return state?.dirty === true || state?.submitting === true
+    return formValuesDirty(state) || state?.submitting === true
   })
 }
 export const editorMediaPending = cms => (sessions.get(cms)?.uploads || 0) > 0
 
 export function downloadUnsavedDraft(cms) {
-  const records = registeredForms(cms).filter(form => form.finalForm?.getState?.().dirty).map(form => ({ path: form.path || form.id, branch: activeEditorBranch(cms), values: form.finalForm.getState().values }))
+  const records = registeredForms(cms).filter(form => formValuesDirty(form.finalForm?.getState?.())).map(form => ({ path: form.path || form.id, branch: activeEditorBranch(cms), values: form.finalForm.getState().values }))
   const url = URL.createObjectURL(new Blob([JSON.stringify({ kind: 'UNSAVED_EDITOR_BACKUP_NOT_PUBLICATION', records }, null, 2)], { type: 'application/json' }))
   const link = document.createElement('a'); link.href = url; link.download = 'filecompresser-unsaved-draft.json'; link.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
@@ -95,8 +102,22 @@ export function installAuthoringSession(cms, { reload = () => window.location.re
   cms.events.subscribe(['media:upload:success', 'media:upload:failure'], finish)
   session.observeForms = () => {
     const current = new Set(registeredForms(cms))
-    for (const [form, unsubscribe] of session.forms) if (!current.has(form)) { unsubscribe(); session.forms.delete(form) }
-    for (const form of current) if (!session.forms.has(form) && form.finalForm?.subscribe) session.forms.set(form, form.finalForm.subscribe(refresh, { dirty: true, submitting: true }))
+    for (const [form, observation] of session.forms) if (!current.has(form)) {
+      observation.unsubscribe?.()
+      for (const unregister of observation.fields.values()) unregister()
+      session.forms.delete(form)
+    }
+    for (const form of current) if (form.finalForm?.subscribe) {
+      let observation = session.forms.get(form)
+      if (!observation) { observation = { fields: new Map(), unsubscribe: null }; session.forms.set(form, observation) }
+      // Native groups unmount their leaf fields. Retain only existing schema
+      // roots so Final Form's own toolbar still sees edits in hidden groups.
+      // No initial/default values, validators or serialized fields are added.
+      for (const field of form.fields || []) if (typeof field.name === 'string' && /^[A-Za-z_][A-Za-z0-9_]*$/.test(field.name) && !observation.fields.has(field.name) && form.finalForm.registerField) {
+        observation.fields.set(field.name, form.finalForm.registerField(field.name, () => {}, {}, { isEqual: sameValue }))
+      }
+      if (!observation.unsubscribe) observation.unsubscribe = form.finalForm.subscribe(refresh, { dirty: true, submitting: true, values: true, initialValues: true })
+    }
     refresh()
   }
   wire()

@@ -2,7 +2,7 @@ import { File } from 'node:buffer'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { editorialMediaManager, editorialMediaMessage } from '../tina/media-policy.mjs'
 import { MAX_EDITORIAL_IMAGE_BYTES } from '../lib/editorial-upload.mjs'
-import { sanitizeFilename, MediaManager, EventBus } from 'tinacms'
+import { sanitizeFilename, MediaManager, EventBus, TinaMediaStore } from 'tinacms'
 import { installAuthoringSession, editorMediaPending } from '../tina/authoring-session.mjs'
 import { cmsSaveCapability } from '../tina/publication-preflight.mjs'
 
@@ -22,7 +22,7 @@ vi.mock('tinacms', async () => {
 
 const png = () => { const bytes = new Uint8Array(32); bytes.set([137, 80, 78, 71, 13, 10, 26, 10]); bytes.set([73, 72, 68, 82], 12); return bytes }
 const image = () => new File([png()], 'proof.png', { type: 'image/png' })
-afterEach(() => vi.restoreAllMocks())
+afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks() })
 type Upload = { directory: string; file: File }
 function fixture(local = false) {
   let branch = 'content-review'
@@ -282,6 +282,37 @@ describe('shared public media policy for every native upload route', () => {
     await expect(uploading).resolves.toMatchObject([{ src: '/uploads/proof.png' }])
     expect(editorMediaPending(nativeCms)).toBe(false)
     expect(cmsSaveCapability(nativeCms).branch).toBe('content-review')
+  })
+
+  it('bounds a hung actual installed TinaMediaStore PUT and reports uncertainty without retry or stale selection', async () => {
+    vi.useFakeTimers()
+    const { cms } = fixture(), events = new EventBus(), flags = new Map<string, boolean>()
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const provider = { isAuthenticated: vi.fn(async () => true), fetchWithToken: vi.fn(async (input: string) => {
+      if (input.includes('/list/')) return new Response(JSON.stringify({ files: [], directories: [], cursor: null }))
+      if (input.includes('/upload_url/')) return new Response(JSON.stringify({ signedUrl: 'https://upload.invalid/owned-fixture', requestId: 'owned-request' }))
+      throw new Error('Unexpected mocked media route')
+    }) }
+    Object.assign(cms.api.tina, { clientId: 'owned-project', branch: 'content-review', contentApiUrl: 'https://content.tinajs.io/v1/content/owned-project/github/content-review', contentApiBase: 'https://content.tinajs.io', assetsApiUrl: 'https://assets.tinajs.io', identityApiUrl: 'https://identity.tinajs.io', usingProtectedBranch: () => false, authProvider: provider })
+    const store = new TinaMediaStore(cms as unknown as ConstructorParameters<typeof TinaMediaStore>[0])
+    const put = vi.fn((_input: RequestInfo, _init?: RequestInit) => new Promise<Response>(() => {}))
+    store.fetchFunction = put
+    const nativeCms = { ...cms, media: new MediaManager(store, events), events, screens: { find: () => undefined }, flags: { get: (name: string) => flags.get(name), set: (name: string, value: boolean) => flags.set(name, value) } }
+    nativeCms.media = editorialMediaManager(nativeCms); installAuthoringSession(nativeCms)
+    const file = image() as unknown as Parameters<MediaManager['persist']>[0][number]['file']
+    const result = nativeCms.media.persist([{ directory: '/', file }]).catch(error => error)
+    expect(editorMediaPending(nativeCms)).toBe(true)
+    await vi.advanceTimersByTimeAsync(60010)
+    const error = await result
+    expect(error.code).toBe('MEDIA_PROVIDER_FAILURE')
+    expect(error.cause.code).toBe('MEDIA_TRANSPORT_TIMEOUT')
+    expect(error.editorialMediaDiagnostic).toMatchObject({ stage: 'PROVIDER_WRITE', category: 'TIMEOUT', providerCode: 'MEDIA_TRANSPORT_TIMEOUT' })
+    expect(editorialMediaMessage(error)).toContain('may already have been saved')
+    expect(put).toHaveBeenCalledOnce(); expect(put.mock.calls[0][1]?.signal?.aborted).toBe(true)
+    expect(provider.isAuthenticated).toHaveBeenCalledOnce()
+    expect(editorMediaPending(nativeCms)).toBe(false)
+    expect(vi.getTimerCount()).toBe(0)
+    expect(log.mock.calls.filter(call => call[0] === 'EDITORIAL_MEDIA_FAILURE')).toHaveLength(1)
   })
 
   it('classifies public error states without leaking raw provider messages', () => {

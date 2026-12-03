@@ -5,11 +5,12 @@ import { tinaEditorialImagePath } from './media-paths.mjs'
 import { CMS_CONTENT_LIMITS, cmsRecordPublicationError } from '../lib/cms-content-limits.mjs'
 import { editorialReferences } from '../lib/editorial-graph.mjs'
 import { AuthoringBranchError } from './authoring-session.mjs'
+import { withEditorialMediaTransport } from './media-transport.mjs'
 
 const installed = new WeakMap()
 const writes = new Set(['persist', 'delete', 'rename'])
 const safeFailure = (message, code = 'MEDIA_CHECK_FAILED', cause) => Object.assign(new Error(message, cause === undefined ? undefined : { cause }), { code, editorialMediaSafe: true })
-const diagnosticCodes = new Set(['UNAUTHORIZED', 'NOT_FOUND', 'NAME_COLLISION', 'BACKEND_FAILURE', 'UNSUPPORTED', 'INVALID_PATH', 'NETWORK_ERROR', 'ERR_NETWORK', 'ECONNRESET', 'ETIMEDOUT', 'ABORT_ERR', 'MEDIA_READ_TIMEOUT', 'MEDIA_UNCONFIRMED', 'MEDIA_CHECK_FAILED'])
+const diagnosticCodes = new Set(['UNAUTHORIZED', 'NOT_FOUND', 'NAME_COLLISION', 'BACKEND_FAILURE', 'UNSUPPORTED', 'INVALID_PATH', 'NETWORK_ERROR', 'ERR_NETWORK', 'ECONNRESET', 'ETIMEDOUT', 'ABORT_ERR', 'MEDIA_READ_TIMEOUT', 'MEDIA_TRANSPORT_TIMEOUT', 'MEDIA_UNCONFIRMED', 'MEDIA_CHECK_FAILED'])
 const diagnosticTypes = new Set(['Error', 'TypeError', 'SyntaxError', 'AbortError', 'TimeoutError', 'NetworkError', 'MediaListError', 'MediaRenameError'])
 function failureMetadata(error) {
   const status = Number(error?.status ?? error?.response?.status)
@@ -21,7 +22,7 @@ function failureMetadata(error) {
   const category = httpStatus === 401 || httpStatus === 403 || providerCode === 'UNAUTHORIZED' ? 'AUTHENTICATION'
     : httpStatus === 429 ? 'RATE_LIMIT'
       : httpStatus === 409 || providerCode === 'NAME_COLLISION' ? 'COLLISION'
-        : providerCode === 'MEDIA_READ_TIMEOUT' || providerCode === 'ETIMEDOUT' || type === 'TimeoutError' ? 'TIMEOUT'
+        : providerCode === 'MEDIA_READ_TIMEOUT' || providerCode === 'MEDIA_TRANSPORT_TIMEOUT' || providerCode === 'ETIMEDOUT' || type === 'TimeoutError' ? 'TIMEOUT'
           : providerCode === 'MEDIA_UNCONFIRMED' ? 'UNCONFIRMED_RESULT'
             : httpStatus ? 'HTTP_ERROR' : type === 'TypeError' ? 'TYPE_ERROR' : 'UNKNOWN'
   return { category, httpStatus, providerCode, errorType: type }
@@ -231,7 +232,7 @@ export function editorialMediaManager(cms) {
             }
           }
           assertBranch(); sent = true; stage = 'PROVIDER_WRITE'
-          const result = await Reflect.apply(value, object, args)
+          const result = await withEditorialMediaTransport(cms, object, () => Reflect.apply(value, object, args))
           assertBranch()
           if (key === 'persist') {
             stage = 'READBACK'

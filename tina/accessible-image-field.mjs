@@ -1,5 +1,6 @@
-import { createElement as h, useRef, useState } from 'react'
+import { createElement as h, useEffect, useRef, useState } from 'react'
 import { useCMS, wrapFieldsWithMeta } from 'tinacms'
+import { getIn } from 'final-form'
 import { EDITORIAL_IMAGE_ACCEPT, validateEditorialUpload } from '../lib/editorial-upload.mjs'
 import { tinaEditorialImagePath } from './media-paths.mjs'
 import { editorialMediaMessage } from './media-policy.mjs'
@@ -9,36 +10,47 @@ import { editorialMediaMessage } from './media-policy.mjs'
  */
 export function accessibleImagePlugin(plugin) {
   const Component = wrapFieldsWithMeta(function AccessibleImageField({ input, field, form }) {
-    const cms = useCMS(), picker = useRef(null), busy = useRef(false)
+    const cms = useCMS(), picker = useRef(null), busy = useRef(false), mounted = useRef(true), current = useRef({ input, form })
+    current.current = { input, form }
+    useEffect(() => { mounted.current = true; return () => { mounted.current = false } }, [])
     const [uploading, setUploading] = useState(false), [error, setError] = useState(''), [notice, setNotice] = useState('')
     const label = typeof field.label === 'string' ? field.label : 'Image'
-    const select = media => {
+    const selection = () => ({ form: current.current.form, name: current.current.input.name, value: getIn(current.current.form.getState().values, current.current.input.name) })
+    const select = (media, expected) => {
+      if (!mounted.current) return
       const item = Array.isArray(media) ? media[0] : media
       let value
       try { value = typeof cms.media.store?.parse === 'function' ? cms.media.store.parse(item) : item?.src }
       catch { setError('The image library returned an incomplete selection. Refresh it and choose an existing image; your current selection is unchanged.'); return }
       try {
         tinaEditorialImagePath(value)
-        input.onChange(value); setError(''); setNotice('Image selected. Save this record to keep its image reference.')
+        if (expected) {
+          const actual = selection()
+          if (actual.form !== expected.form || actual.name !== expected.name || !Object.is(actual.value, expected.value)) {
+            setError(''); setNotice('Uploaded to the image library. Your current image selection was kept. Choose the uploaded image from the library if needed.'); return
+          }
+        }
+        current.current.input.onChange(value); setError(''); setNotice('Image selected. Save this record to keep its image reference.')
       } catch (failure) { setError(failure.message) }
     }
     const open = () => {
-      try { cms.media.open({ allowDelete: true, directory: field.uploadDir?.(form.getState().values) || '', accept: field.accept, onSelect: select }) }
+      try { const expected = selection(); cms.media.open({ allowDelete: true, directory: field.uploadDir?.(form.getState().values) || '', accept: field.accept, onSelect: media => select(media, expected) }) }
       catch { setError('The image library could not be opened. Reload the editor and sign in again if asked; your current selection is unchanged.') }
     }
     const upload = async files => {
       if (busy.current) return
       if (files.length !== 1) { setError('Choose one image at a time.'); return }
       busy.current = true; setUploading(true); setError(''); setNotice('')
-      let file
-      try { file = await validateEditorialUpload(files[0]) }
-      catch (failure) { setError(failure.message); busy.current = false; setUploading(false); if (picker.current) picker.current.value = ''; return }
+      let file, expected
+      try { expected = selection(); file = await validateEditorialUpload(files[0]) }
+      catch (failure) { if (mounted.current) { setError(failure.message); setUploading(false) }; busy.current = false; if (picker.current) picker.current.value = ''; return }
+      if (!mounted.current) { busy.current = false; return }
       try {
         const [media] = await cms.media.persist([{ directory: field.uploadDir?.(form.getState().values) || '', file }])
         if (!media) throw new Error('The upload result is unknown.')
-        select(media)
-      } catch (failure) { setError(editorialMediaMessage(failure)) }
-      finally { busy.current = false; setUploading(false); if (picker.current) picker.current.value = '' }
+        select(media, expected)
+      } catch (failure) { if (mounted.current) setError(editorialMediaMessage(failure)) }
+      finally { busy.current = false; if (mounted.current) setUploading(false); if (picker.current) picker.current.value = '' }
     }
     const buttonStyle = { minHeight: 36, padding: '6px 12px', border: '1px solid #cbd5e1', borderRadius: 6, background: '#fff', color: '#1e293b', cursor: 'pointer' }
     const errorId = `${input.name}-upload-error`

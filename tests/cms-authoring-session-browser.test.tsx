@@ -4,7 +4,7 @@ import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import * as Tina from 'tinacms'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { activeEditorBranch, editorBranchTransitionPending, installAuthoringSession, showAuthoringWarning } from '../tina/authoring-session.mjs'
+import { activeEditorBranch, editorBranchTransitionPending, installAuthoringSession, showAuthoringWarning, hasUnsavedEditorChanges, switchToContentReview } from '../tina/authoring-session.mjs'
 import { authoringSessionFieldPlugin, firstAuthoringControlPath } from '../tina/authoring-session-ui.mjs'
 import { prepareVerifiedSave } from '../tina/save-lifecycle.mjs'
 
@@ -264,5 +264,76 @@ describe('supported field-panel placement and pending-Save action', () => {
     expect(request.mock.calls.filter(([query]) => !query.includes('mutation'))).toHaveLength(1)
     expect(host.textContent).toMatch(/earlier Save is now verified in Content Review/)
     expect(form.finalForm.getState().dirty).toBe(true)
+  })
+})
+
+describe('native nested-group dirty state and retained schema roots', () => {
+  it('reproduces native hidden-edit pristine state, then retains existing roots without changing serialized values or permitting a branch switch', () => {
+    const f = fixture({ branch: 'content-review' }), form = f.addForm()
+    form.updateFields([{ name: 'title', type: 'string', component: 'text' }, { name: 'body', type: 'object', list: true, component: 'blocks', fields: [{ name: 'text', type: 'string', component: 'textarea' }] }])
+    form.finalForm.initialize({ title: 'Original title', body: [{ text: 'Original paragraph' }] })
+    const unmountEditedLeaf = form.finalForm.registerField('body.0.text', () => {}, { value: true, dirty: true })
+    form.finalForm.change('body.0.text', 'Keep the unsaved heading')
+    expect(form.finalForm.getState().dirty).toBe(true)
+    unmountEditedLeaf()
+    // The actual Final Form considers only mounted fields. Its hidden body
+    // still differs from initialValues even though the native toolbar is clean.
+    expect(form.finalForm.getState().dirty).toBe(false)
+    expect(hasUnsavedEditorChanges(f.cms)).toBe(true)
+    const before = JSON.stringify(form.finalForm.getState().values)
+    f.register(); const session = f.install()!
+    const register = vi.spyOn(form.finalForm, 'registerField')
+    act(() => session.observeForms!())
+    expect(form.finalForm.getState().dirty).toBe(true)
+    expect(f.cms.flags.get('branch-switcher')).toBe(false)
+    expect(JSON.stringify(form.finalForm.getState().values)).toBe(before)
+    expect(register).toHaveBeenCalledTimes(2)
+    act(() => session.observeForms!()); expect(register).toHaveBeenCalledTimes(2)
+    f.setBranch('main')
+    expect(switchToContentReview(f.cms)).toBe(false)
+    expect(f.chooseBranch).not.toHaveBeenCalled()
+    expect(form.finalForm.getState().values.body).toEqual([{ text: 'Keep the unsaved heading' }])
+  })
+  it('keeps hidden nested edits dirty across group remounts and becomes pristine only after a verified native Save', async () => {
+    const f = fixture({ branch: 'content-review' }), form = f.addForm()
+    form.updateFields([{ name: 'title', type: 'string', component: 'text' }, { name: 'body', type: 'object', list: true, component: 'blocks', fields: [{ name: 'text', type: 'string', component: 'textarea' }] }])
+    form.finalForm.initialize({ title: 'Original title', body: [{ text: 'Original paragraph' }, { text: '' }] })
+    f.register(); const session = f.install()!; act(() => session.observeForms!())
+    const oldGroup = form.finalForm.registerField('body.0.text', () => {}, { value: true, dirty: true })
+    form.finalForm.change('body.0.text', 'Previously edited heading')
+    oldGroup()
+    const newGroup = form.finalForm.registerField('body.1.text', () => {}, { value: true, dirty: true })
+    expect(form.finalForm.getState().dirty).toBe(true)
+    newGroup()
+    expect(form.finalForm.getState().dirty).toBe(true)
+    let stored: object = {}
+    const request = vi.fn(async (query: string, options?: { variables: { params: { post: object } } }) => {
+      if (query.includes('mutation')) { stored = options!.variables.params.post; return { updateDocument: { __typename: 'Post' } } }
+      return { document: { _values: stored, _sys: { path: 'content/posts/owned.json', relativePath: 'owned.json' } } }
+    })
+    Object.assign(f.cms.api.tina!, { request, schema: { transformPayload: (_collection: string, input: object) => ({ post: input }) } })
+    const schema = { name: 'post', path: 'content/posts', fields: form.fields }
+    form.onSubmit = async input => { await f.cms.api.tina!.request('mutation Save { updateDocument(collection:$collection,relativePath:$relativePath,params:$params){__typename} }', { variables: { collection: 'post', relativePath: 'owned.json', params: { post: input } } }) }
+    form.beforeSubmit = async input => { prepareVerifiedSave({ cms: f.cms, form, collection: schema, values: input, originalValues: input }); return input }
+    const before = JSON.stringify(form.finalForm.getState().values)
+    await act(async () => { await form.finalForm.submit() })
+    expect(form.finalForm.getState().dirty).toBe(false)
+    expect(hasUnsavedEditorChanges(f.cms)).toBe(false)
+    expect(f.cms.flags.get('branch-switcher')).toBe(true)
+    expect(JSON.stringify(form.finalForm.getState().values)).toBe(before)
+    expect(request.mock.calls.filter(([query]) => query.includes('mutation'))).toHaveLength(1)
+  })
+  it('releases the retained root registrations when a Form is removed and preserves its values', () => {
+    const f = fixture({ branch: 'content-review' }), form = f.addForm()
+    form.updateFields([{ name: 'title', type: 'string', component: 'text' }, { name: 'body', type: 'string', component: 'textarea' }])
+    form.finalForm.initialize({ title: 'Original title', body: 'Keep this body' })
+    f.register(); const session = f.install()!; act(() => session.observeForms!())
+    expect(form.finalForm.getRegisteredFields()).toContain('body')
+    const before = JSON.stringify(form.finalForm.getState().values)
+    act(() => { f.cms.dispatch({ type: 'forms:remove', value: form.id }) })
+    act(() => session.observeForms!())
+    expect(form.finalForm.getRegisteredFields()).not.toContain('body')
+    expect(JSON.stringify(form.finalForm.getState().values)).toBe(before)
+    expect(session.forms.size).toBe(0)
   })
 })
