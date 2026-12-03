@@ -2,7 +2,7 @@
   "published": false,
   "archived": false,
   "title": "CMS batch verification draft 20261203",
-  "description": "Owned acceptance-test draft, revision two. Keep unpublished; this marker verifies that draft-only saves do not trigger a release.",
+  "description": "Owned acceptance-test draft. Final released-editor Save verification passed; keep this fixture excluded from publication.",
   "date": "",
   "readingTime": "",
   "figure": "pipeline",
