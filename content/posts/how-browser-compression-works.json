@@ -9,9 +9,9 @@
   "featuredImage": {
     "src": "/uploads/pipeline.webp",
     "alt": "Folders pass through a green press inside a browser-shaped frame.",
-    "caption": "Selected tool files stay on your device; processing code loads when needed."
+    "caption": "Compression happens on your device. The browser downloads processing code when a tool needs it."
   },
-  "seoDescription": "A walkthrough of the real client-side compression pipeline: magic-byte validation, worker and WebAssembly engines, and why no step needs a server.",
+  "seoDescription": "Understand file validation, browser workers and WebAssembly. Learn what stays on your device, which code downloads, and how to check the result.",
   "body": [
     {
       "text": "FileCompresser reads and processes selected files in your browser tab. The page downloads its interface and processing code, while the file itself stays on your device during processing.",
