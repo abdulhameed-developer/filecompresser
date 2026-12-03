@@ -77,4 +77,58 @@ describe('supported accessible image-plugin replacement', () => {
     expect(host.querySelector('[role=alert]')!.textContent).not.toContain('Private')
     expect(input.onChange).not.toHaveBeenCalled()
   })
+
+  it('preserves the selection when the native parser or library-open operation fails', () => {
+    const { input } = view()
+    const choose = host.querySelector('button[aria-label="Choose Featured image"]') as HTMLButtonElement
+    act(() => choose.click())
+    state.cms.media.store.parse = () => { throw new Error('Private parser response') }
+    expect(() => act(() => state.cms.media.open.mock.calls[0][0].onSelect(undefined))).not.toThrow()
+    expect(host.querySelector('[role=alert]')!.textContent).toContain('incomplete selection')
+    expect(host.textContent).not.toContain('Private')
+    expect(input.onChange).not.toHaveBeenCalled()
+    state.cms.media.open.mockImplementation(() => { throw new Error('Private session detail') })
+    expect(() => act(() => choose.click())).not.toThrow()
+    expect(host.querySelector('[role=alert]')!.textContent).toContain('could not be opened')
+    expect(host.textContent).not.toContain('Private')
+  })
+
+  it('rejects same-tick duplicate uploads and only confirms after the native result arrives', async () => {
+    let complete!: (items: { src: string }[]) => void
+    state.cms.media.persist.mockImplementation(() => new Promise(resolve => { complete = resolve }))
+    const { input } = view('')
+    const picker = host.querySelector<HTMLInputElement>('input[type=file]')!
+    Object.defineProperty(picker, 'files', { configurable: true, value: [new File([png()], 'diagram.png', { type: 'image/png' })] })
+    act(() => { picker.dispatchEvent(new Event('change', { bubbles: true })); picker.dispatchEvent(new Event('change', { bubbles: true })) })
+    await tick()
+    expect(state.cms.media.persist).toHaveBeenCalledOnce()
+    expect(input.onChange).not.toHaveBeenCalled()
+    expect(host.querySelector('[role=status]')!.textContent).toContain('Uploading and checking')
+    expect([...host.querySelectorAll('button')].every(button => button.disabled)).toBe(true)
+    await act(async () => { complete([{ src: '/uploads/confirmed.png' }]); await Promise.resolve() })
+    expect(input.onChange).toHaveBeenCalledExactlyOnceWith('/uploads/confirmed.png')
+    expect(host.querySelector('[role=status]')!.textContent).toContain('Save this record')
+    expect(host.textContent).not.toContain('Published')
+  })
+
+  it('does not retry or claim success when Tina returns no confirmed image', async () => {
+    state.cms.media.persist.mockResolvedValue([])
+    const { input } = view()
+    await chooseFile(new File([png()], 'diagram.png', { type: 'image/png' }))
+    expect(state.cms.media.persist).toHaveBeenCalledOnce()
+    expect(input.onChange).not.toHaveBeenCalled()
+    expect(host.querySelector('[role=alert]')!.textContent).toContain('may already have been saved')
+    expect(host.querySelector('[role=status]')!.textContent).toBe('')
+  })
+
+  it('handles missing drag data and the native array-like drag types safely', () => {
+    view()
+    const area = host.querySelector('[aria-busy]')!
+    expect(() => act(() => area.dispatchEvent(new Event('drop', { bubbles: true, cancelable: true })))).not.toThrow()
+    const drag = new Event('dragover', { bubbles: true, cancelable: true })
+    Object.defineProperty(drag, 'dataTransfer', { value: { types: { 0: 'Files', length: 1 } } })
+    act(() => area.dispatchEvent(drag))
+    expect(drag.defaultPrevented).toBe(true)
+    expect(state.cms.media.persist).not.toHaveBeenCalled()
+  })
 })

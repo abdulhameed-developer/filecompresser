@@ -46,7 +46,7 @@ describe('fresh branch-aware CMS publication preflight', () => {
   })
   it('blocks cloud main before reading or writing but permits an explicit local editor', async () => {
     const env = environment(); env.setBranch('main')
-    await expect(checkCmsSubmission({ cms: env.cms, form, collection: schema, values })).rejects.toThrow(/main branch.*review branch/i)
+    await expect(checkCmsSubmission({ cms: env.cms, form, collection: schema, values })).rejects.toThrow(/live production branch.*content-review/i)
     expect(env.request).not.toHaveBeenCalled()
     env.client.isLocalMode = true; env.setBranch('')
     await expect(checkCmsSubmission({ cms: env.cms, form, collection: schema, values })).resolves.toMatchObject({ status: 'LOCAL_EDITOR_PREFLIGHT', graphChecked: true, assetsChecked: false })
@@ -102,6 +102,7 @@ describe('fresh branch-aware CMS publication preflight', () => {
     const env = environment(), original = env.request.getMockImplementation()!
     env.request.mockImplementation(async (query, options) => { env.setBranch('another-review'); return original(query, options) })
     await expect(checkCmsSubmission({ cms: env.cms, form, collection: schema, values })).rejects.toThrow(/branch changed/)
+    env.setBranch('content-review')
     env.request.mockRejectedValue(new Error('Private token or draft error'))
     await expect(checkCmsSubmission({ cms: env.cms, form, collection: schema, values })).rejects.toThrow(/branch could not be read completely/)
     await expect(checkCmsSubmission({ cms: env.cms, form, collection: schema, values })).rejects.not.toThrow('Private token')
@@ -115,11 +116,12 @@ describe('fresh branch-aware CMS publication preflight', () => {
     expect(env.request).toHaveBeenCalledTimes(1)
   })
   it('opens the actual current invalid group after a graph rejection, without changing its content', async () => {
-    const env = environment(), actions: { value: { fieldName: string } }[] = [], alerts = { error: vi.fn() }
+    const env = environment(), actions: { value: { fieldName: string } }[] = [], alerts = { warn: vi.fn(), error: vi.fn() }
     const incoming = { ...values, body: [{ _template: 'link', text: 'Read', href: '/missing-guide' }] }
     await expect(schema.ui.beforeSubmit({ cms: { ...env.cms, alerts, dispatch: (action: { value: { fieldName: string } }) => actions.push(action) }, form, values: incoming })).rejects.toThrow(/body\[0\]\.href/)
-    expect(alerts.error).toHaveBeenCalledOnce()
-    expect(alerts.error).toHaveBeenCalledWith(expect.stringMatching(/body\[0\]\.href/))
+    expect(alerts.warn).toHaveBeenCalledOnce()
+    expect(alerts.error).not.toHaveBeenCalled()
+    expect(alerts.warn).toHaveBeenCalledWith(expect.stringMatching(/body\[0\]\.href/))
     expect(actions.at(-1)?.value.fieldName).toBe('body.0')
     expect(incoming.body[0].href).toBe('/missing-guide')
   })
@@ -139,9 +141,9 @@ describe('fresh branch-aware CMS publication preflight', () => {
     other.values = { ...other.values, faq: [{ q: 'Where?', a: '' }] }
     const env = environment(records)
     await expect(checkCmsSubmission({ cms: env.cms, form, collection: schema, values })).rejects.toThrow(/png-compressor\.json: faq/)
-    const alerts = { error: vi.fn() }
+    const alerts = { warn: vi.fn(), error: vi.fn() }
     await expect(schema.ui.beforeSubmit({ cms: { ...env.cms, alerts }, form, values })).rejects.toThrow(/png-compressor\.json: faq/)
-    expect(alerts.error).toHaveBeenCalledWith(expect.stringMatching(/png-compressor\.json: faq/))
+    expect(alerts.warn).toHaveBeenCalledWith(expect.stringMatching(/png-compressor\.json: faq/))
     const safe = environment([...initial, { collection: 'post', path: 'content/posts/unfinished.json', values: { published: false, title: 'Unfinished guide', date: '', readingTime: '', figure: '', body: [{ _template: 'p', text: '' }] } }])
     await expect(checkCmsSubmission({ cms: safe.cms, form, collection: schema, values })).resolves.toMatchObject({ graphChecked: true })
     const unsafeDraft = environment([...initial, { collection: 'post', path: 'content/posts/unfinished.json', values: { published: false, title: 'Unfinished guide', body: [{ _template: 'ol', items: ['Read [this](javascript:alert(1))'] }] } }])

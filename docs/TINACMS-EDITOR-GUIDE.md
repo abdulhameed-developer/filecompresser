@@ -2,6 +2,17 @@
 
 Updated 3 December 2026. Use **content-review** for ordinary TinaCMS editing. Save stores valid changes in Git immediately. Publication is a separate, validated operation; a successful Save does not mean the content is already on filecompresser.com. The [batching operating guide](TINACMS-BATCHED-PUBLISHING.md) records the exact activation and hosted acceptance status.
 
+## Phase 6 editor candidate — not released yet
+
+The reliability changes on `feat/phase6-cms-reliability-20261203` are being tested locally. Production remains `b4b655655d63c21e722d9668a47824dfcf877296` at this checkpoint. These instructions describe the candidate; they are not a claim that the hosted editor already has the new controls. Fresh hosted Save, upload, reopen and final publication tests remain pending. See the [reliability audit](TINACMS-SAVE-RELIABILITY-AUDIT.md) for exact evidence.
+
+- Opening the candidate editor selects **Content Review** through Tina's supported branch mechanism, including when an older session remembered `main`. It reloads the confirmed branch before allowing Save. The public application's build branch stays `main`.
+- A panel above the first text field identifies the active branch. On another branch, **Switch to Content Review** is available when the form is clean. Unsaved edits, an active Save or an upload prevent branch switching. Preserve text before Reset/reload; **Download unsaved draft** offers a local JSON backup on the wrong branch. The backup is neither a saved CMS record nor a publication.
+- The wrong-branch message is a plain-language warning, with actions in the field panel. It does not permit writing to production. If a transition cannot safely finish, preserve edits and reopen the editor; do not continue editing a stale record under a different branch.
+- Save confirmation waits for a content mutation and exact record readback. **Saved to Content Review** means stored, not live; draft/archive wording reflects the actual saved flags. An expired session cannot silently clear unsaved form state without a confirmed write.
+- An uncertain request is not automatically resent. Use **Check saved content** in the panel. If it confirms the earlier Save, submitting the same unchanged values can clear the pending form state without a second content mutation. Preserve any newer edits and compare the saved record before retrying; never repeatedly click Save to resolve an unknown outcome.
+- Uploads retain the current selection on failure. Wait for upload verification before Save; use a fresh filename when a collision is reported. Referenced images are protected against ordinary library deletion/rename, including saved drafts and open forms. These are client checks, not a remote lock against simultaneous edits from another browser.
+
 ## Save and publication are different steps
 
 The automatic publication path checks eligible public content every two hours at **00:17, 02:17, 04:17, …, 22:17 Asia/Karachi**. GitHub can delay scheduled runs; this is a cadence, not an exact delivery-time guarantee. Several Saves are captured together in one content batch, checked through a protected GitHub pull request, then deployed to production after the normal checks pass. A later Save while a batch is processing stays pending for the next batch.

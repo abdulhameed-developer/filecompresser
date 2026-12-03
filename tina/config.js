@@ -4,6 +4,8 @@ import { accessibleImagePlugin } from './accessible-image-field.mjs'
 import { accessibleListPlugin } from './accessible-list-field.mjs'
 import { editorialMediaManager } from './media-policy.mjs'
 import { accessibleTextPlugin } from './accessible-fields.mjs'
+import { installAuthoringSession } from './authoring-session.mjs'
+import { authoringSessionFieldPlugin } from './authoring-session-ui.mjs'
 
 // Content is built from Git. Visitors never need a Tina account or API request.
 export default defineConfig({
@@ -13,10 +15,11 @@ export default defineConfig({
   build: { publicFolder: 'public', outputFolder: 'admin' },
   telemetry: 'disabled',
   cmsCallback: cms => {
-    cms.media = editorialMediaManager(cms)
     cms.flags.set('branch-switcher', true)
-    cms.fields.add(accessibleTextPlugin(TextFieldPlugin))
-    cms.fields.add(accessibleTextPlugin(TextareaFieldPlugin))
+    installAuthoringSession(cms)
+    cms.media = editorialMediaManager(cms)
+    cms.fields.add(authoringSessionFieldPlugin(accessibleTextPlugin(TextFieldPlugin)))
+    cms.fields.add(authoringSessionFieldPlugin(accessibleTextPlugin(TextareaFieldPlugin)))
     cms.fields.add(accessibleImagePlugin(ImageFieldPlugin))
     cms.fields.add(accessibleListPlugin(ListFieldPlugin))
     return cms

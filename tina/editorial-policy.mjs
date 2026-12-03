@@ -1,7 +1,9 @@
+import { showAuthoringWarning } from './authoring-session.mjs'
 import { editorialVocabularyError, NON_EDITORIAL_KEYS } from '../lib/editorial-vocabulary.mjs'
 import { cmsRecordPublicationError } from '../lib/cms-content-limits.mjs'
 import { normalizeTinaImageValues } from './media-paths.mjs'
 import { checkCmsSubmission } from './publication-preflight.mjs'
+import { prepareVerifiedSave } from './save-lifecycle.mjs'
 import { EDITORIAL_SEO_LIMITS, editorialSeoText } from '../lib/editorial-metadata.mjs'
 
 const decorated = new WeakSet()
@@ -178,6 +180,7 @@ function decorate(schema) {
         if (error) throw new Error(error)
         const normalized = normalizeTinaImageValues(result, values)
         await checkCmsSubmission({ ...args, collection: result, values: normalized, schemas: [...publicationCollections.values()], validateRecord: editorialPublicationError })
+        prepareVerifiedSave({ cms: args.cms, form: args.form, collection: result, values: normalized })
         return normalized
       } catch (error) {
         const message = error instanceof Error ? error.message : 'The content could not be checked. Your edits remain in this form; reopen the review branch and try again.'
@@ -186,7 +189,8 @@ function decorate(schema) {
         // Tina's form submission catches beforeSubmit exceptions as FORM_ERROR
         // without displaying them. Use its supported alert API as well, so a
         // blocked Save explains the exact field or other record to repair.
-        args.cms?.alerts?.error?.(message)
+        if (error?.code === 'AUTHORING_BRANCH_REQUIRED') showAuthoringWarning(args.cms, message)
+        else args.cms?.alerts?.warn?.(message)
         throw error
       }
     } }

@@ -1,0 +1,230 @@
+// @vitest-environment jsdom
+import * as React from 'react'
+import { act } from 'react'
+import { createRoot, type Root } from 'react-dom/client'
+import * as Tina from 'tinacms'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { activeEditorBranch, editorBranchTransitionPending, installAuthoringSession, showAuthoringWarning } from '../tina/authoring-session.mjs'
+import { authoringSessionFieldPlugin } from '../tina/authoring-session-ui.mjs'
+import { prepareVerifiedSave } from '../tina/save-lifecycle.mjs'
+
+vi.mock('tinacms', async () => {
+  const { createRequire } = await import('node:module')
+  const { readFile } = await import('node:fs/promises')
+  const { runInThisContext } = await import('node:vm')
+  const { transpileModule, ModuleKind, ScriptTarget } = await import('typescript')
+  const entry = createRequire(import.meta.url).resolve('tinacms'), require = createRequire(entry)
+  const source = await readFile(entry, 'utf8')
+  const { outputText } = transpileModule(`${source}\nexport { Alerts2 as NativeAlertMessages };`, { compilerOptions: { module: ModuleKind.CommonJS, target: ScriptTarget.ES2022, esModuleInterop: true } })
+  const vendorModule = { exports: {} }
+  runInThisContext(`(function(require, module, exports) { ${outputText}\n})`)(require, vendorModule, vendorModule.exports)
+  return vendorModule.exports
+})
+
+let host: HTMLDivElement, root: Root
+const { NativeAlertMessages } = Tina as typeof Tina & { NativeAlertMessages: React.ComponentType<{ alerts: Tina.TinaCMS['alerts'] }> }
+beforeEach(() => {
+  (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
+  host = document.createElement('div'); document.body.append(host); root = createRoot(host)
+})
+afterEach(() => { act(() => root.unmount()); host.remove(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers() })
+
+function fixture({ branch = 'main', persist = true, local = false } = {}) {
+  let selected = branch
+  const callbacks: Array<() => void> = [], reload = vi.fn()
+  const cms = new Tina.TinaCMS({ enabled: true, sidebar: false, isLocalClient: true })
+  cms.registerApi('tina', { isLocalMode: local, getBranch: () => encodeURIComponent(selected) })
+  function ObserveCMS() { Tina.useCMS(); return null }
+  act(() => root.render(<Tina.TinaCMSProvider cms={cms}><ObserveCMS /></Tina.TinaCMSProvider>))
+  const chooseBranch = vi.fn((value: string) => { if (persist) selected = value })
+  const plugin = new Tina.BranchSwitcherPlugin({ chooseBranch, listBranches: async () => [], createBranch: async () => '' })
+  const install = () => installAuthoringSession(cms, { reload, schedule: (callback: () => void) => { callbacks.push(callback); return 0 as unknown as ReturnType<typeof setTimeout> } })
+  const register = () => cms.plugins.add(plugin)
+  const addForm = (name = 'owned', title = 'Original title') => {
+    const form = new Tina.Form({ id: `content/posts/${name}.json`, label: 'Owned test form', fields: [{ type: 'string', name: 'title', label: 'Title', component: 'text' }], initialValues: { title }, onSubmit: async () => {} })
+    form.finalForm.registerField('title', () => {}, { dirty: true, value: true })
+    act(() => { cms.dispatch({ type: 'forms:add', value: form }); cms.dispatch({ type: 'forms:set-active-form-id', value: form.id }) })
+    return form
+  }
+  return { cms, chooseBranch, plugin, callbacks, reload, install, register, addForm, setBranch: (value: string) => { selected = value } }
+}
+
+function warning(cms: Tina.TinaCMS) {
+  const alert = cms.alerts.all.filter(row => row.level === 'warn').at(-1)
+  expect(alert).toBeDefined()
+  expect(typeof alert!.message).toBe('string')
+  panel(cms)
+  return { switchButton: [...host.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === 'Switch to Content Review' || button.textContent === 'Load Content Review')!, backupButton: [...host.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === 'Download unsaved draft') }
+}
+
+function panel(cms: Tina.TinaCMS, name = 'title') {
+  const original = { name: 'text', Component: ({ input }: { input: { name: string } }) => <label htmlFor="native-test-input">Title<input id="native-test-input" name={input.name} readOnly /></label> }
+  const Wrapped = authoringSessionFieldPlugin(original).Component
+  act(() => root.render(<Tina.TinaCMSProvider cms={cms}><NativeAlertMessages alerts={cms.alerts} /><Wrapped input={{ name }} /></Tina.TinaCMSProvider>))
+}
+
+describe('actual supported branch plugin and scheduled browser reload', () => {
+  it('detects native plugin registration after initialization, persists through chooseBranch and reloads only in its scheduled callback', () => {
+    const f = fixture(); const session = f.install()
+    expect(f.cms.screens.find('Select Branch')).toBeUndefined()
+    expect(f.chooseBranch).not.toHaveBeenCalled()
+    f.register()
+    expect(f.cms.screens.find('Select Branch')).toBe(f.plugin)
+    expect(f.chooseBranch).toHaveBeenCalledExactlyOnceWith('content-review')
+    expect(activeEditorBranch(f.cms)).toBe('content-review')
+    expect(editorBranchTransitionPending(f.cms)).toBe(true)
+    expect(f.callbacks).toHaveLength(1)
+    expect(f.reload).not.toHaveBeenCalled()
+    f.callbacks[0]()
+    expect(f.reload).toHaveBeenCalledOnce()
+    expect(f.install()).toBe(session)
+    expect(f.chooseBranch).toHaveBeenCalledOnce()
+  })
+  it('does not reload or alter an already correct authoring branch', () => {
+    const f = fixture({ branch: 'content-review' }); f.register(); f.install()
+    expect(f.chooseBranch).not.toHaveBeenCalled()
+    expect(f.callbacks).toHaveLength(0)
+    expect(f.reload).not.toHaveBeenCalled()
+    expect(editorBranchTransitionPending(f.cms)).toBe(false)
+  })
+  it('waits instead of reloading when the supported setter has not confirmed its selected branch', () => {
+    const f = fixture({ persist: false }); f.addForm(); f.register(); f.install(); f.callbacks[0]()
+    expect(activeEditorBranch(f.cms)).toBe('main')
+    expect(f.reload).not.toHaveBeenCalled()
+    warning(f.cms)
+    expect(host.textContent).toMatch(/branch change is waiting/)
+  })
+  it('refuses the deferred reload if a real registered form becomes dirty after switching', () => {
+    const f = fixture(), form = f.addForm(); f.register(); f.install()
+    form.finalForm.change('title', 'Entered during branch transition')
+    f.callbacks[0]()
+    expect(f.reload).not.toHaveBeenCalled()
+    expect(form.finalForm.getState().values.title).toBe('Entered during branch transition')
+    const rendered = warning(f.cms)
+    expect(rendered.switchButton.disabled).toBe(true)
+    expect(rendered.backupButton).toBeDefined()
+    expect(host.textContent).toMatch(/unsaved text remains/)
+  })
+  it('refuses the deferred reload while a native media-upload event is active', () => {
+    const f = fixture(); f.addForm(); f.register(); f.install()
+    f.cms.events.dispatch({ type: 'media:upload:start' })
+    f.callbacks[0]()
+    expect(f.reload).not.toHaveBeenCalled()
+    const rendered = warning(f.cms)
+    expect(rendered.switchButton.disabled).toBe(true)
+    expect(host.textContent).toMatch(/branch change is waiting/)
+    f.cms.events.dispatch({ type: 'media:upload:success' })
+  })
+  it('preserves dirty text when the actual plugin is registered late, then offers an actionable switch after the form is safely reset', () => {
+    const f = fixture(), form = f.addForm()
+    form.finalForm.change('title', 'Keep my entered heading')
+    f.install(); f.register()
+    expect(f.chooseBranch).not.toHaveBeenCalled()
+    expect(f.callbacks).toHaveLength(0)
+    const first = warning(f.cms)
+    expect(first.switchButton.disabled).toBe(true)
+    expect(form.finalForm.getState().values.title).toBe('Keep my entered heading')
+    form.finalForm.reset()
+    const second = warning(f.cms)
+    expect(second.switchButton.disabled).toBe(false)
+    expect(second.backupButton).toBeUndefined()
+    act(() => second.switchButton.click())
+    expect(f.chooseBranch).toHaveBeenCalledExactlyOnceWith('content-review')
+    expect(f.callbacks).toHaveLength(1)
+    f.callbacks[0](); expect(f.reload).toHaveBeenCalledOnce()
+  })
+  it('renders readable native warning text and safely refuses an unavailable switcher', () => {
+    const f = fixture(); f.addForm(); f.install(); showAuthoringWarning(f.cms)
+    const rendered = warning(f.cms)
+    expect(host.textContent).toMatch(/viewing the live production branch/)
+    expect(rendered.switchButton.getAttribute('type')).toBe('button')
+    act(() => rendered.switchButton.click())
+    expect(f.chooseBranch).not.toHaveBeenCalled()
+    expect(f.callbacks).toHaveLength(0)
+  })
+  it('does not initialize a production branch session for the local filesystem client', () => {
+    const f = fixture({ local: true }); f.register()
+    expect(f.install()).toBeNull()
+    expect(f.chooseBranch).not.toHaveBeenCalled()
+    expect(f.callbacks).toHaveLength(0)
+  })
+})
+
+describe('rendered local unsaved-content backup', () => {
+  it('downloads only dirty registered records, retains exact text and revokes the local object URL', async () => {
+    vi.useFakeTimers()
+    const f = fixture(), form = f.addForm()
+    f.addForm('untouched', 'Unchanged record must not be copied')
+    act(() => f.cms.dispatch({ type: 'forms:set-active-form-id', value: form.id }))
+    form.finalForm.change('title', 'Unsaved <heading> & exact characters')
+    f.install(); f.register()
+    let downloaded: Blob | undefined
+    const revoke = vi.fn(), create = vi.fn((blob: Blob) => { downloaded = blob; return 'blob:owned-local-backup' })
+    const OriginalURL = URL
+    vi.stubGlobal('URL', class extends OriginalURL { static createObjectURL = create; static revokeObjectURL = revoke })
+    const clicked: Array<{ href: string; download: string }> = []
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function(this: HTMLAnchorElement) { clicked.push({ href: this.href, download: this.download }) })
+    const rendered = warning(f.cms)
+    act(() => rendered.backupButton!.click())
+    expect(create).toHaveBeenCalledOnce()
+    expect(downloaded!.type).toBe('application/json')
+    expect(clicked).toEqual([{ href: 'blob:owned-local-backup', download: 'filecompresser-unsaved-draft.json' }])
+    vi.useRealTimers()
+    const text = await new Promise<string>((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result)); reader.onerror = reject; reader.readAsText(downloaded!) })
+    const backup = JSON.parse(text)
+    expect(backup).toEqual({ kind: 'UNSAVED_EDITOR_BACKUP_NOT_PUBLICATION', records: [{ path: 'content/posts/owned.json', branch: 'main', values: { title: 'Unsaved <heading> & exact characters' } }] })
+    expect(form.finalForm.getState().dirty).toBe(true)
+    expect(f.chooseBranch).not.toHaveBeenCalled()
+    expect(f.reload).not.toHaveBeenCalled()
+    // Backup is an object URL created in this browser, never a CMS write.
+    expect(backup.kind).not.toBe('PUBLISHED')
+    // Its timeout was installed while fake timers were active; keep exact
+    // timer verification in the independent synchronous case below.
+  })
+  it('cleans up its temporary object URL after the documented delay', () => {
+    vi.useFakeTimers()
+    const f = fixture(), form = f.addForm(); form.finalForm.change('title', 'Temporary backup'); f.install(); f.register()
+    const revoke = vi.fn(), OriginalURL = URL
+    vi.stubGlobal('URL', class extends OriginalURL { static createObjectURL = vi.fn(() => 'blob:cleanup'); static revokeObjectURL = revoke })
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+    const rendered = warning(f.cms)
+    act(() => rendered.backupButton!.click())
+    vi.advanceTimersByTime(999); expect(revoke).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(1); expect(revoke).toHaveBeenCalledExactlyOnceWith('blob:cleanup')
+  })
+})
+
+describe('supported field-panel placement and pending-Save action', () => {
+  it('shows branch instructions only at the active Form first text field and preserves the native input', () => {
+    const f = fixture({ branch: 'content-review' }); f.addForm(); f.register(); f.install()
+    panel(f.cms, 'other')
+    expect(host.querySelector('[role="status"]')).toBeNull()
+    expect(host.querySelector('input')!.name).toBe('other')
+    panel(f.cms, 'title')
+    expect(host.querySelector('[role="status"]')!.textContent).toMatch(/Content Review.*Save stores edits immediately/)
+    expect(host.querySelector('input')!.name).toBe('title')
+  })
+  it('renders the Check saved content action and performs read-only confirmation of the actual active Form pending Save', async () => {
+    const f = fixture({ branch: 'content-review' }), form = f.addForm()
+    const saved = { title: 'Stored despite uncertain response' }
+    form.finalForm.change('title', saved.title)
+    const request = vi.fn(async (query: string) => {
+      if (query.includes('mutation')) throw new Error('Unknown network response after remote storage')
+      return { document: { _values: saved, _sys: { path: 'content/posts/owned.json', relativePath: 'owned.json' } } }
+    })
+    Object.assign(f.cms.api.tina!, { request, schema: { transformPayload: (_collection: string, input: object) => ({ post: input }) } })
+    form.onSubmit = async (input: object) => { await f.cms.api.tina!.request('mutation Save { updateDocument(collection:$collection,relativePath:$relativePath,params:$params){__typename} }', { variables: { collection: 'post', relativePath: 'owned.json', params: { post: input } } }) }
+    f.register(); f.install()
+    prepareVerifiedSave({ cms: f.cms, form, collection: { name: 'post', path: 'content/posts' }, values: saved })
+    await expect(form.onSubmit(saved, form.finalForm, () => {})).rejects.toMatchObject({ code: 'SAVE_UNCERTAIN' })
+    panel(f.cms)
+    const button = [...host.querySelectorAll<HTMLButtonElement>('button')].find(row => row.textContent === 'Check saved content')!
+    expect(button).toBeDefined()
+    expect(host.textContent).toMatch(/current edits are preserved/)
+    await act(async () => { button.click(); await Promise.resolve() })
+    expect(request.mock.calls.filter(([query]) => query.includes('mutation'))).toHaveLength(1)
+    expect(request.mock.calls.filter(([query]) => !query.includes('mutation'))).toHaveLength(1)
+    expect(host.textContent).toMatch(/earlier Save is now verified in Content Review/)
+    expect(form.finalForm.getState().dirty).toBe(true)
+  })
+})

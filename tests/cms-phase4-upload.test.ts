@@ -25,4 +25,9 @@ describe('editor uploads share the existing production media boundary', () => {
     await expect(validateEditorialUpload(new File([], 'empty.png', { type: 'image/png' }))).rejects.toThrow(/non-empty/)
     await expect(validateEditorialUpload(new File([new Uint8Array(MAX_UPLOAD_BYTES + 1)], 'large.png', { type: 'image/png' }))).rejects.toThrow(/10 MiB/)
   })
+  it('explains unreadable device files without exposing raw file errors', async () => {
+    const file = new File([png()], 'diagram.png', { type: 'image/png' })
+    Object.defineProperty(file, 'slice', { value: () => { throw new Error('Private device path') } })
+    await expect(validateEditorialUpload(file)).rejects.toThrow('The image could not be read from your device. Select the original file again; nothing was uploaded.')
+  })
 })
