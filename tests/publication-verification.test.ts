@@ -1,6 +1,19 @@
 import { describe, expect, it, vi } from 'vitest'
 import { waitForPublishedCommit } from '../scripts/verify-publication.mjs'
 
+it('can require exactly one identity observation without a timer-dependent second request', async () => {
+  let calls = 0, delayed = false
+  const result = await waitForPublishedCommit({ expectedCommit: 'a'.repeat(40), maxAttempts: 1, timeoutMs: 100, intervalMs: 1, now: () => 0, delay: async () => { delayed = true }, fetcher: async () => { calls++; return Response.json({ sha: 'b'.repeat(40) }) } })
+  expect(result.passed).toBe(false); expect(result.attempts).toHaveLength(1)
+  expect(calls).toBe(1); expect(delayed).toBe(false)
+})
+
+it('rejects invalid observation limits before any network request', async () => {
+  let calls = 0
+  for (const maxAttempts of [0, -1, 1.5, Infinity, NaN, 100001]) await expect(waitForPublishedCommit({ expectedCommit: 'a'.repeat(40), maxAttempts, fetcher: async () => { calls++; return Response.json({}) } })).rejects.toThrow(/attempt limit/)
+  expect(calls).toBe(0)
+})
+
 const commit = 'a'.repeat(40)
 function clock() {
   let time = 0

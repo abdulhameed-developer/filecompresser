@@ -206,3 +206,19 @@ A real owned-article preview revealed that H3, numbered-list and Safe HTML prose
 ## Planned two-hour publication batching — not active
 
 A separate implementation is in progress. Current Save and publication behavior is unchanged; per-Save protected preview builds are still enabled. Do not assume saving schedules or publishes a batch. See [the implementation checkpoint](TINACMS-BATCHED-PUBLISHING.md) for design, safety boundaries and remaining hosted tests.
+
+## Two-hour publication system — 3 December 2026 review checkpoint
+
+The new batched publisher is **implemented for review, not active**. `CMS_BATCH_ENABLED` is unset. The `content-review` automatic-preview exclusion was saved and read back on 3 December; production `main` and the other preview rules remain unchanged. Until activation and hosted verification are recorded, the existing protected publication process remains authoritative. Save continues immediately on the authoring branch.
+
+The intended editor experience separates **Save** from **Publish**. Save retains your work immediately on `content-review`. After activation, eligible public edits are checked every two hours at even hours, minute 17, Asia/Karachi. Several Saves become one protected publishing PR and one verified production release. A successful Save never means the content is already live. Draft-only edits and uploads stay outside that public batch; existing FAQ display, lists, links, HTML and publication validation still apply.
+
+Keep editing on the review branch. Do not switch to `main` for an urgent Save or reset the authoring branch to synchronize it. A maintainer must preserve saved edits when reconciling code changes. A later Save while a batch is running belongs to the next batch.
+
+After activation, an urgent check is available in **GitHub → Actions → Batched CMS publishing → Run workflow → main → operation: check**. It follows the same validation and normal protected publication gates. **Seed** is a restricted one-time initialization operation, not an editor publish button. No terminal command is needed for the normal manual check.
+
+Check the workflow's `PUBLISHED` result, recorded PR, main CI and Cloudflare production identity, then open the actual canonical page to verify text, links, images and metadata. `NO_CHANGES` can be correct for formatting-only Saves or inactive FAQ rows; select the intended display mode before expecting custom rows to render. Failed or pending publication retains your saved content and the previous successful watermark; do not delete history, make duplicate PRs or bypass checks to retry.
+
+See [the batching operating guide](TINACMS-BATCHED-PUBLISHING.md) for current activation status, schedule limits, draft safety, troubleshooting and the hosted acceptance checklist. At this checkpoint, the new hosted batching tests and first real batched production publication are not yet certified.
+
+The first hosted Save tests passed on 3 December: four edits remained saved while Cloudflare skipped their preview builds. During supervised acceptance, checks can prepare one PR while automatic merging remains separately disabled with `CMS_BATCH_AUTOMERGE_ENABLED` unset. This maintainer safeguard does not delay Save. Automatic publication becomes operational only after its normal protected release and actual live verification are recorded; the source-review checkpoint is not a publication announcement.
