@@ -15,6 +15,13 @@
     {
       "text": "Read [the privacy guide](/privacy) and keep **the original file**. This is an unpublished verification paragraph.",
       "_template": "p"
+    },
+    {
+      "items": [
+        "Keep the original file.",
+        "Read [privacy](/privacy) before sharing."
+      ],
+      "_template": "ul"
     }
   ]
 }
