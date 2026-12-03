@@ -1,5 +1,5 @@
 import { File } from 'node:buffer'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { editorialMediaManager, editorialMediaMessage } from '../tina/media-policy.mjs'
 import { MAX_EDITORIAL_IMAGE_BYTES } from '../lib/editorial-upload.mjs'
 import { sanitizeFilename, MediaManager, EventBus } from 'tinacms'
@@ -22,6 +22,7 @@ vi.mock('tinacms', async () => {
 
 const png = () => { const bytes = new Uint8Array(32); bytes.set([137, 80, 78, 71, 13, 10, 26, 10]); bytes.set([73, 72, 68, 82], 12); return bytes }
 const image = () => new File([png()], 'proof.png', { type: 'image/png' })
+afterEach(() => vi.restoreAllMocks())
 type Upload = { directory: string; file: File }
 function fixture(local = false) {
   let branch = 'content-review'
@@ -289,5 +290,37 @@ describe('shared public media policy for every native upload route', () => {
     expect(editorialMediaMessage({ status: 409, message: 'private token' })).toContain('already uses')
     expect(editorialMediaMessage(new Error('private token'))).toContain('may already have been saved')
     expect(editorialMediaMessage(new Error('private token'), { writeStarted: false })).toContain('No image was uploaded')
+    expect(editorialMediaMessage({ ERR_TYPE: 'MediaListError', title: 'Unauthorized', message: "You don't have access to this resource." })).toContain('session or permission')
+  })
+
+  it('retains the original provider cause while logging only allowlisted collision-check metadata', async () => {
+    const { cms, raw } = fixture(), log = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const original = Object.assign(new Error('private-account secret-filename https://invalid.example/?token=private-token'), { status: 502, code: 'private-provider-code' })
+    raw.list.mockRejectedValueOnce(original)
+    const failure = await cms.media.persist([{ directory: '', file: image() }]).catch(error => error)
+    expect(failure.cause).toBe(original)
+    expect(failure.editorialMediaDiagnostic).toEqual({ component: 'EDITORIAL_MEDIA', operation: 'persist', stage: 'COLLISION_CHECK', category: 'HTTP_ERROR', httpStatus: 502, providerCode: 'UNKNOWN', errorType: 'Error' })
+    expect(log).toHaveBeenCalledExactlyOnceWith('EDITORIAL_MEDIA_FAILURE', JSON.stringify(failure.editorialMediaDiagnostic))
+    expect(JSON.stringify(log.mock.calls)).not.toMatch(/private|secret|invalid\.example|token=/)
+    expect(String(failure)).not.toMatch(/private|secret|invalid\.example|token=/)
+    expect(editorialMediaMessage(failure)).toContain('No image was uploaded')
+    expect(raw.persist).not.toHaveBeenCalled()
+  })
+
+  it.each(['PROVIDER_WRITE', 'READBACK'] as const)('identifies %s failure and retains safe retry semantics without a second write', async stage => {
+    const { cms, raw } = fixture(), log = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const original = new SyntaxError('sensitive provider response')
+    if (stage === 'PROVIDER_WRITE') raw.persist.mockRejectedValueOnce(original)
+    else {
+      raw.persist.mockResolvedValueOnce([])
+      raw.list.mockResolvedValueOnce({ items: [], nextOffset: 0, branch: 'content-review', receiver: raw }).mockRejectedValueOnce(original)
+    }
+    const failure = await cms.media.persist([{ directory: '', file: image() }]).catch(error => error)
+    expect(failure.cause).toBe(original)
+    expect(failure.editorialMediaDiagnostic.stage).toBe(stage)
+    expect(failure.editorialMediaDiagnostic.errorType).toBe('SyntaxError')
+    expect(raw.persist).toHaveBeenCalledOnce()
+    expect(editorialMediaMessage(failure)).toContain('may already have been saved')
+    expect(JSON.stringify(log.mock.calls)).not.toContain('sensitive')
   })
 })

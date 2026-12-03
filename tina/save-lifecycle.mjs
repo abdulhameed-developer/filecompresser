@@ -1,3 +1,4 @@
+import { normalizeTinaImageValues } from './media-paths.mjs'
 const forms = new WeakMap()
 const clients = new WeakMap()
 const REVIEW = 'content-review'
@@ -58,7 +59,10 @@ async function readback(state, operation) {
       const saved = result?.document
       const expectedPath = `${state.collection.path}/${operation.relativePath}`.replace(/\/+/g, '/')
       if (saved?._values && relative(saved._sys?.relativePath) === operation.relativePath && relative(saved._sys?.path) === relative(expectedPath)) {
-        const actual = state.client.schema.transformPayload(state.collection.name, saved._values)
+        // Tina projects this project's Git-backed image paths through its CDN.
+        // Compare the same schema-scoped canonical representation as Save;
+        // foreign origins, different assets and all non-image values stay exact.
+        const actual = state.client.schema.transformPayload(state.collection.name, normalizeTinaImageValues(state.collection, saved._values))
         if (stableSaveJson(actual) === operation.paramsJson) { operation.confirmed = true; return true }
       }
     } catch (error) {
@@ -114,6 +118,38 @@ function confirmedMessage(values) {
   return 'Saved to Content Review. Your changes are stored and will be considered in the next validated publishing batch; they are not live yet.'
 }
 
+/** Native Tina initializes its ORIGINAL pre-hook snapshot before Final Form
+ * ends submitting. Finalize through the public subscription/API afterwards,
+ * using the verified canonical snapshot as the new baseline. Capture newer
+ * edits first, including a change back to the old initial value (which ordinary
+ * keepDirtyOnReinitialize cannot distinguish). No timer or method patch. */
+function finalizeConfirmedForm(state, submitted) {
+  const api = state.form.finalForm
+  if (!api?.getState || !api.subscribe || !api.batch || !api.initialize || !api.change || !api.setConfig || api.getState().submitting !== true) return
+  const canonical = normalizeTinaImageValues(state.collection, submitted)
+  let latest = api.getState().values
+  try { latest = normalizeTinaImageValues(state.collection, latest) } catch { /* Preserve invalid newer input too; the next Save must validate it. */ }
+  const changes = Object.keys({ ...canonical, ...latest }).filter(key => stableSaveJson(canonical?.[key]) !== stableSaveJson(latest?.[key])).map(key => [key, latest?.[key]])
+  state.finalizeUnsubscribe?.()
+  let armed = false
+  const unsubscribe = api.subscribe(({ submitting }) => {
+    if (!armed || submitting !== false) return
+    state.finalizeUnsubscribe?.()
+    state.finalizeUnsubscribe = null
+    // The native completion notification is synchronous. No new browser input
+    // can arrive between the capture above and this finalization callback.
+    api.batch(() => {
+      api.setConfig('keepDirtyOnReinitialize', false)
+      try {
+        api.initialize(canonical)
+        for (const [key, value] of changes) api.change(key, value)
+      } finally { api.setConfig('keepDirtyOnReinitialize', true) }
+    })
+  }, { submitting: true })
+  state.finalizeUnsubscribe = unsubscribe
+  armed = true
+}
+
 function showFailure(state, error) {
   state.dismissWarning?.()
   // Installed Tina's non-error alert renderer treats messages as strings.
@@ -124,12 +160,16 @@ function showFailure(state, error) {
 /** Install on the public Form.onSubmit capability from the collection's
  * beforeSubmit hook. Local filesystem editing deliberately keeps Tina's path.
  * No mutation, auth endpoint, vendor implementation or console is replaced. */
-export function prepareVerifiedSave({ cms, form, collection, values }, options = {}) {
+export function prepareVerifiedSave({ cms, form, collection, values, originalValues = /** @type {object | undefined} */ (undefined) }, options = {}) {
   const client = cms?.api?.tina
   if (!cms || !form || typeof form.onSubmit !== 'function') return { status: 'NO_RUNTIME_FORM' }
   if (client?.isLocalMode === true) return { status: 'LOCAL_FILESYSTEM' }
   if (!client || typeof client.request !== 'function' || typeof client.schema?.transformPayload !== 'function') fail('SAVE_UNAVAILABLE', 'The editor cannot verify content saves. Your edits remain in this form. Reload and sign in before saving.')
   assertBranch(client)
+  // Async publication checks can outlive another keystroke. Native Tina next
+  // applies its returned overrides, so stop BEFORE it can overwrite newer text.
+  // Compare the original raw snapshot, never a deliberately normalized override.
+  if (originalValues !== undefined && typeof form.finalForm?.getState === 'function' && stableSaveJson(form.finalForm.getState().values) !== stableSaveJson(originalValues)) fail('FORM_CHANGED_DURING_CHECKS', 'Your content changed while Save was being checked. Your latest edits remain in this form; no content request was submitted. Save again once the checks finish.')
   // Native Tina initializes its submitted snapshot after awaiting onSubmit.
   // Final Form's supported option preserves text entered during that await;
   // unchanged submitted fields still become pristine against the new snapshot.
@@ -149,6 +189,7 @@ export function prepareVerifiedSave({ cms, form, collection, values }, options =
           if (!state.pending.confirmed || state.pending.intentJson !== state.intentJson) fail('SAVE_UNCERTAIN', 'An earlier Save still needs confirmation. Your entered content remains in this form. Check saved content before another Save.')
           state.pending = null
           state.status = 'CONFIRMED'
+          finalizeConfirmedForm(state, args[0])
           cms.alerts?.success?.(confirmedMessage(args[0]))
           return
         }
@@ -167,6 +208,7 @@ export function prepareVerifiedSave({ cms, form, collection, values }, options =
           if (!state.operation.confirmed) fail('SAVE_UNCERTAIN', 'Save could not be verified. Your edits remain in this form. Check saved content before another Save.')
           state.status = 'CONFIRMED'
           state.dismissWarning?.()
+          finalizeConfirmedForm(state, args[0])
           success?.call(alerts, confirmedMessage(args[0]))
           return response
         } catch (caught) {
@@ -176,6 +218,7 @@ export function prepareVerifiedSave({ cms, form, collection, values }, options =
           if (state.operation?.confirmed && branch(client) === REVIEW) {
             state.status = 'CONFIRMED'
             state.dismissWarning?.()
+            finalizeConfirmedForm(state, args[0])
             success?.call(alerts, confirmedMessage(args[0]))
             alerts?.warn?.('Your content Save was verified, but an additional editor refresh failed. Reopen the saved record if needed; you do not need to submit the same content again.')
             return
@@ -199,7 +242,7 @@ export function prepareVerifiedSave({ cms, form, collection, values }, options =
       return state.flight
     }
   }
-  state.intentJson = stableSaveJson(client.schema.transformPayload(collection.name, values))
+  state.intentJson = stableSaveJson(client.schema.transformPayload(collection.name, normalizeTinaImageValues(collection, values)))
   return { status: state.status }
 }
 

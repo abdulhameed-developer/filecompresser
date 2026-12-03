@@ -1,11 +1,14 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { prepareVerifiedSave, confirmPendingSave, getSaveStatus, stableSaveJson, classifySaveError } from '../tina/save-lifecycle.mjs'
+import { normalizeTinaImageValues } from '../tina/media-paths.mjs'
 
 const UPDATE = 'mutation($collection: String!, $relativePath: String!, $params: DocumentUpdateMutation!) { updateDocument(collection:$collection,relativePath:$relativePath,params:$params){__typename} }'
 const CREATE = UPDATE.replaceAll('updateDocument', 'createDocument')
 const values = { title: 'Saved title', published: true, archived: false, list: ['one', 'two'], faq: [{ question: 'Why?', answer: 'Because.' }], date: '2026-12-03T00:00:00.000Z', nested: { empty: [], flag: false } }
-type Values = typeof values
+type Values = typeof values & { featuredImage?: { src: string; alt: string; caption: string } }
+type FixtureResponse = { updateDocument?: { __typename: string }; createDocument?: { __typename: string }; document?: { _values: Values; _sys: { path: string; relativePath: string } } }
 const collection = { name: 'post', path: 'content/posts' }
+afterEach(() => vi.unstubAllEnvs())
 
 function fixture(options: { mode?: 'success' | 'auth-false' | 'network' | 'mismatch' | 'create' | 'slow' | 'wrong-path' | 'server' | 'post-write-failure'; published?: boolean; local?: boolean } = {}) {
   let activeBranch = 'content-review', stored: Values = structuredClone(values), writes = 0, reads = 0
@@ -13,7 +16,7 @@ function fixture(options: { mode?: 'success' | 'auth-false' | 'network' | 'misma
   const gate = new Promise<void>(resolve => { release = resolve })
   const alerts = { success: vi.fn((_message: unknown, _options?: unknown) => () => {}), error: vi.fn((_message: unknown, _options?: unknown) => () => {}), warn: vi.fn((_message: unknown, _options?: unknown) => () => {}) }
   const transformPayload = vi.fn((_name: string, input: object) => ({ post: input }))
-  const request = vi.fn(async function(this: unknown, query: string, args?: { variables: { collection: string; relativePath: string; params?: { post: Values } } }) {
+  const request = vi.fn(async function(this: unknown, query: string, args?: { variables: { collection: string; relativePath: string; params?: { post: Values } } }): Promise<FixtureResponse> {
     expect(this).toBe(client)
     if (query.includes('mutation')) {
       writes++
@@ -21,14 +24,14 @@ function fixture(options: { mode?: 'success' | 'auth-false' | 'network' | 'misma
       if (options.mode === 'server') throw Object.assign(new Error('private provider details'), { status: 503 })
       if (options.mode !== 'mismatch') stored = structuredClone(args!.variables.params!.post)
       if (options.mode === 'network') throw new Error('Network failed after remote commit: secret token must not appear')
-      return { [options.mode === 'create' ? 'createDocument' : 'updateDocument']: { __typename: 'Post' } }
+      return options.mode === 'create' ? { createDocument: { __typename: 'Post' } } : { updateDocument: { __typename: 'Post' } }
     }
     reads++
     return { document: { _values: options.mode === 'mismatch' ? { ...stored, title: 'Older title' } : stored, _sys: { path: options.mode === 'wrong-path' ? 'content/posts/unrelated.json' : 'content/posts/example.json', relativePath: 'example.json' } } }
   })
   const client = { request, schema: { transformPayload }, isLocalMode: options.local === true, getBranch: () => encodeURIComponent(activeBranch) }
   const cms = { api: { tina: client }, alerts }
-  const currentValues = { ...structuredClone(values), published: options.published ?? true }
+  const currentValues: Values = { ...structuredClone(values), published: options.published ?? true }
   const form = {
     path: options.mode === 'create' ? undefined : 'content/posts/example.json',
     values: currentValues,
@@ -156,6 +159,29 @@ describe('verified hosted Save lifecycle', () => {
     expect(await f.handleSubmit()).toBe(false)
     expect(getSaveStatus(f.form).pending).toBe(true)
   })
+  it.each(['owned.png', '__staging/content-review/__file/owned.png'])('confirms this project CDN projection (%s) of the exact schema-declared image', async projection => {
+    vi.stubEnv('NEXT_PUBLIC_TINA_CLIENT_ID', 'owned-project')
+    const f = fixture(), imageCollection = { ...collection, fields: [{ type: 'object', name: 'featuredImage', fields: [{ type: 'image', name: 'src' }, { type: 'string', name: 'alt' }, { type: 'string', name: 'caption' }] }] }
+    f.currentValues.featuredImage = { src: '/uploads/owned.png', alt: 'Exact alt', caption: 'Exact caption' }
+    const projected = { ...f.currentValues, featuredImage: { ...f.currentValues.featuredImage, src: `https://assets.tina.io/owned-project/${projection}` } }
+    f.request.mockImplementationOnce(async () => ({ updateDocument: { __typename: 'Post' } }))
+    f.request.mockImplementationOnce(async () => ({ document: { _values: projected, _sys: { path: 'content/posts/example.json', relativePath: 'example.json' } } }))
+    prepareVerifiedSave({ cms: f.cms, form: f.form, collection: imageCollection, values: f.currentValues })
+    expect(await f.handleSubmit()).toBe(true)
+    expect(f.request.mock.calls.filter(([query]) => query.includes('mutation'))).toHaveLength(1)
+    expect(f.form.initialize).toHaveBeenCalledOnce()
+  })
+  it.each(['foreign-project/owned.png', 'owned-project/different.png'])('never confirms a foreign or different CDN image (%s)', async suffix => {
+    vi.stubEnv('NEXT_PUBLIC_TINA_CLIENT_ID', 'owned-project')
+    const f = fixture(), imageCollection = { ...collection, fields: [{ type: 'object', name: 'featuredImage', fields: [{ type: 'image', name: 'src' }, { type: 'string', name: 'alt' }, { type: 'string', name: 'caption' }] }] }
+    f.currentValues.featuredImage = { src: '/uploads/owned.png', alt: 'Exact alt', caption: 'Exact caption' }
+    const projected = { ...f.currentValues, featuredImage: { ...f.currentValues.featuredImage, src: `https://assets.tina.io/${suffix}` } }
+    f.request.mockImplementation(async query => query.includes('mutation') ? { updateDocument: { __typename: 'Post' } } : { document: { _values: projected, _sys: { path: 'content/posts/example.json', relativePath: 'example.json' } } })
+    prepareVerifiedSave({ cms: f.cms, form: f.form, collection: imageCollection, values: f.currentValues }, { attempts: 1, timeoutMs: 100 })
+    expect(await f.handleSubmit()).toBe(false)
+    expect(f.form.initialize).not.toHaveBeenCalled()
+    expect(getSaveStatus(f.form).pending).toBe(true)
+  })
   it('verifies newly created records with Tina leading-slash relative paths', async () => {
     const f = fixture({ mode: 'create' }); f.prepare()
     expect(await f.handleSubmit()).toBe(true)
@@ -207,7 +233,7 @@ describe('verified hosted Save lifecycle', () => {
 type InstalledForm = {
   onSubmit: (input: Values) => Promise<void>
   beforeSubmit?: (input: Values) => Promise<Values>
-  finalForm: { registerField: (field: string, subscriber: () => void, subscription: object) => () => void; change: (field: string, value: unknown) => void; submit: () => Promise<unknown>; getState: () => { dirty: boolean; values: Values; submitError?: unknown } }
+  finalForm: { registerField: (field: string, subscriber: () => void, subscription: object) => () => void; change: (field: string, value: unknown) => void; submit: () => Promise<unknown>; getState: () => { dirty: boolean; values: Values; initialValues: Values; submitError?: unknown } }
 }
 let installedForm: Promise<new (options: object) => InstalledForm> | undefined
 function actualInstalledForm() {
@@ -268,6 +294,88 @@ describe('actual installed Tina Form submission regression', () => {
     expect(f.counts()).toEqual({ writes: 1, reads: 1 })
     const mutation = f.request.mock.calls.find(([query]) => query.includes('mutation'))
     expect(mutation?.[1]?.variables.params?.post.title).toBe('Captured Save B')
+  })
+  it('preserves a later edit reverting to the OLD initial value, rather than losing it when the captured Save completes', async () => {
+    const Form = await actualInstalledForm(), f = fixture({ mode: 'slow' })
+    const form = new Form({ id: 'content/posts/example.json', label: 'Fixture', fields: [], initialValues: values, onSubmit: f.form.onSubmit })
+    form.beforeSubmit = async input => { prepareVerifiedSave({ cms: f.cms, form, collection, values: input }); return input }
+    form.finalForm.registerField('title', () => {}, { value: true, dirty: true })
+    form.finalForm.change('title', 'Captured new title B')
+    const saving = form.finalForm.submit()
+    await vi.waitFor(() => expect(f.counts().writes).toBe(1), { interval: 1 })
+    form.finalForm.change('title', values.title)
+    f.release(); await saving
+    expect(form.finalForm.getState().values.title).toBe(values.title)
+    expect(form.finalForm.getState().initialValues.title).toBe('Captured new title B')
+    expect(form.finalForm.getState().dirty).toBe(true)
+  })
+  it('makes a verified canonical image Save pristine using public completion subscription, without mutating its original CDN snapshot', async () => {
+    vi.stubEnv('NEXT_PUBLIC_TINA_CLIENT_ID', 'owned-project')
+    const Form = await actualInstalledForm(), f = fixture()
+    const imageCollection = { ...collection, fields: [{ name: 'featuredImage', type: 'object', fields: [{ name: 'src', type: 'image' }, { name: 'alt', type: 'string' }, { name: 'caption', type: 'string' }] }] }
+    const original: Values = { ...structuredClone(values), featuredImage: { src: 'https://assets.tina.io/owned-project/__staging/content-review/__file/owned.png', alt: 'Exact alt', caption: 'Original caption' } }
+    const form = new Form({ id: 'content/posts/example.json', label: 'Fixture', fields: [], initialValues: original, onSubmit: f.form.onSubmit })
+    form.beforeSubmit = async input => { const normalized = normalizeTinaImageValues(imageCollection, input); prepareVerifiedSave({ cms: f.cms, form, collection: imageCollection, values: normalized, originalValues: input }); return normalized }
+    form.finalForm.registerField('featuredImage.src', () => {}, { value: true, dirty: true })
+    form.finalForm.registerField('featuredImage.caption', () => {}, { value: true, dirty: true })
+    form.finalForm.change('featuredImage.caption', 'Saved canonical caption')
+    await form.finalForm.submit()
+    expect(form.finalForm.getState().values.featuredImage).toEqual({ src: '/uploads/owned.png', alt: 'Exact alt', caption: 'Saved canonical caption' })
+    expect(form.finalForm.getState().initialValues.featuredImage?.src).toBe('/uploads/owned.png')
+    expect(form.finalForm.getState().dirty).toBe(false)
+    expect(original.featuredImage?.src).toContain('https://assets.tina.io/')
+    expect(f.counts()).toEqual({ writes: 1, reads: 1 })
+  })
+  it('preserves a newer nested image caption against the verified canonical baseline', async () => {
+    vi.stubEnv('NEXT_PUBLIC_TINA_CLIENT_ID', 'owned-project')
+    const Form = await actualInstalledForm(), f = fixture({ mode: 'slow' })
+    const imageCollection = { ...collection, fields: [{ name: 'featuredImage', type: 'object', fields: [{ name: 'src', type: 'image' }, { name: 'alt', type: 'string' }, { name: 'caption', type: 'string' }] }] }
+    const original: Values = { ...structuredClone(values), featuredImage: { src: 'https://assets.tina.io/owned-project/owned.png', alt: 'Alt stays exact', caption: 'Old caption A' } }
+    const form = new Form({ id: 'content/posts/example.json', label: 'Fixture', fields: [], initialValues: original, onSubmit: f.form.onSubmit })
+    form.beforeSubmit = async input => { const normalized = normalizeTinaImageValues(imageCollection, input); prepareVerifiedSave({ cms: f.cms, form, collection: imageCollection, values: normalized }); return normalized }
+    form.finalForm.registerField('featuredImage.src', () => {}, { value: true, dirty: true })
+    form.finalForm.registerField('featuredImage.caption', () => {}, { value: true, dirty: true })
+    form.finalForm.change('featuredImage.caption', 'Captured caption B')
+    const saving = form.finalForm.submit()
+    await vi.waitFor(() => expect(f.counts().writes).toBe(1), { interval: 1 })
+    form.finalForm.change('featuredImage.caption', 'Later unsaved caption C')
+    f.release(); await saving
+    expect(form.finalForm.getState().values.featuredImage).toEqual({ src: '/uploads/owned.png', alt: 'Alt stays exact', caption: 'Later unsaved caption C' })
+    expect(form.finalForm.getState().initialValues.featuredImage?.caption).toBe('Captured caption B')
+    expect(form.finalForm.getState().dirty).toBe(true)
+  })
+  it('does not finalize uncertain native Saves, then clears confirmed recovery without another mutation', async () => {
+    const Form = await actualInstalledForm(), f = fixture({ mode: 'network' })
+    const form = new Form({ id: 'content/posts/example.json', label: 'Fixture', fields: [], initialValues: values, onSubmit: f.form.onSubmit })
+    form.beforeSubmit = async input => { prepareVerifiedSave({ cms: f.cms, form, collection, values: input }); return input }
+    form.finalForm.registerField('title', () => {}, { value: true, dirty: true })
+    form.finalForm.change('title', 'Uncertain captured B')
+    await form.finalForm.submit()
+    expect(form.finalForm.getState().dirty).toBe(true)
+    expect(form.finalForm.getState().initialValues.title).toBe(values.title)
+    await confirmPendingSave({ cms: f.cms, form })
+    expect(form.finalForm.getState().dirty).toBe(true)
+    await form.finalForm.submit()
+    expect(form.finalForm.getState().dirty).toBe(false)
+    expect(form.finalForm.getState().initialValues.title).toBe('Uncertain captured B')
+    expect(f.counts().writes).toBe(1)
+  })
+  it.each(['Later entered title C', values.title])('refuses native overrides when newer text arrives during async preflight (%s)', async later => {
+    const Form = await actualInstalledForm(), f = fixture()
+    let release = () => {}
+    const checks = new Promise<void>(resolve => { release = resolve })
+    const form = new Form({ id: 'content/posts/example.json', label: 'Fixture', fields: [], initialValues: values, onSubmit: f.form.onSubmit })
+    form.beforeSubmit = async input => { await checks; prepareVerifiedSave({ cms: f.cms, form, collection, values: { ...input, title: 'Deliberate override B' }, originalValues: input }); return { ...input, title: 'Deliberate override B' } }
+    form.finalForm.registerField('title', () => {}, { value: true, dirty: true })
+    form.finalForm.change('title', 'Submitted snapshot B')
+    const saving = form.finalForm.submit()
+    form.finalForm.change('title', later)
+    release(); await saving
+    expect(form.finalForm.getState().values.title).toBe(later)
+    expect(form.finalForm.getState().initialValues.title).toBe(values.title)
+    expect(form.finalForm.getState().submitError).toMatchObject({ code: 'FORM_CHANGED_DURING_CHECKS' })
+    expect(f.counts()).toEqual({ writes: 0, reads: 0 })
+    expect(f.alerts.success).not.toHaveBeenCalled()
   })
 })
 

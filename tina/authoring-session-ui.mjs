@@ -3,15 +3,24 @@ import { useCMS } from 'tinacms'
 import { getSaveStatus, confirmPendingSave } from './save-lifecycle.mjs'
 import { activeEditorBranch, observeAuthoringForms, AUTHORING_BRANCH, switchToContentReview, downloadUnsavedDraft, hasUnsavedEditorChanges, editorMediaPending, editorBranchTransitionPending } from './authoring-session.mjs'
 
-function firstTextPath(fields, prefix = '') {
-  for (const field of fields || []) {
-    const name = prefix + field.name
-    if (field.type === 'string' && !field.list && !field.options) return name
-    if (field.type === 'object' && field.fields) {
-      const nested = firstTextPath(field.fields, `${name}${field.list ? '.0' : ''}.`)
-      if (nested) return nested
-    }
-  }
+const normalizedPath = name => typeof name === 'string' ? name.replace(/\[(\d+)\]/g, '.$1') : ''
+const wrappedControl = field => {
+  if (typeof field.component === 'string') return ['text', 'textarea', 'image', 'list'].includes(field.component)
+  if (field.component || field.ui?.component) return false
+  return field.type === 'image' || field.type === 'string' && !field.options
+}
+
+/** Use the same supported group resolver as Tina's FormBuilder. It reads the
+ * current Final Form values to resolve object-list indices and _template rows,
+ * and supplies the full paths actually rendered in that visible group. Never
+ * recurse into a collapsed group to choose an invisible control. */
+export function firstAuthoringControlPath(form, activeFieldName = '') {
+  if (!form) return null
+  let group
+  try { group = typeof form.getActiveField === 'function' ? form.getActiveField(normalizedPath(activeFieldName)) : activeFieldName ? null : form }
+  catch { return null }
+  const first = group?.fields?.find(wrappedControl)
+  return first ? normalizedPath(first.name) : null
 }
 
 /** A supported field-plugin wrapper observes the real Final Form instances.
@@ -21,9 +30,10 @@ export function authoringSessionFieldPlugin(plugin) {
   function AuthoringSessionField(props) {
     const cms = useCMS()
     useEffect(() => { observeAuthoringForms(cms) })
-    const form = cms.state.forms.find(row => row.tinaForm.id === cms.state.activeFormId)?.tinaForm
-    const name = props.input?.name?.replace(/\[(\d+)\]/g, '.$1')
-    const first = name && name === firstTextPath(form?.fields)
+    const active = cms.state.forms.find(row => row.tinaForm.id === cms.state.activeFormId)
+    const form = active?.tinaForm
+    const name = normalizedPath(props.input?.name)
+    const first = name && name === firstAuthoringControlPath(form, active?.activeFieldName)
     const branch = activeEditorBranch(cms)
     const dirty = hasUnsavedEditorChanges(cms)
     const transitioning = editorBranchTransitionPending(cms)

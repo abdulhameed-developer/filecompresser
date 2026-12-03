@@ -8,13 +8,38 @@ import { AuthoringBranchError } from './authoring-session.mjs'
 
 const installed = new WeakMap()
 const writes = new Set(['persist', 'delete', 'rename'])
-const safeFailure = (message, code = 'MEDIA_CHECK_FAILED') => Object.assign(new Error(message), { code, editorialMediaSafe: true })
+const safeFailure = (message, code = 'MEDIA_CHECK_FAILED', cause) => Object.assign(new Error(message, cause === undefined ? undefined : { cause }), { code, editorialMediaSafe: true })
+const diagnosticCodes = new Set(['UNAUTHORIZED', 'NOT_FOUND', 'NAME_COLLISION', 'BACKEND_FAILURE', 'UNSUPPORTED', 'INVALID_PATH', 'NETWORK_ERROR', 'ERR_NETWORK', 'ECONNRESET', 'ETIMEDOUT', 'ABORT_ERR', 'MEDIA_READ_TIMEOUT', 'MEDIA_UNCONFIRMED', 'MEDIA_CHECK_FAILED'])
+const diagnosticTypes = new Set(['Error', 'TypeError', 'SyntaxError', 'AbortError', 'TimeoutError', 'NetworkError', 'MediaListError', 'MediaRenameError'])
+function failureMetadata(error) {
+  const status = Number(error?.status ?? error?.response?.status)
+  const httpStatus = Number.isInteger(status) && status >= 100 && status <= 599 ? status : null
+  // These two titles are fixed values in installed Tina's MediaListError.
+  const knownListCode = error?.ERR_TYPE === 'MediaListError' ? error.title === 'Unauthorized' ? 'UNAUTHORIZED' : error.title === 'Bad Route' ? 'NOT_FOUND' : null : null
+  const providerCode = diagnosticCodes.has(error?.code) ? error.code : knownListCode || 'UNKNOWN'
+  const type = diagnosticTypes.has(error?.ERR_TYPE) ? error.ERR_TYPE : diagnosticTypes.has(error?.name) ? error.name : 'UNKNOWN'
+  const category = httpStatus === 401 || httpStatus === 403 || providerCode === 'UNAUTHORIZED' ? 'AUTHENTICATION'
+    : httpStatus === 429 ? 'RATE_LIMIT'
+      : httpStatus === 409 || providerCode === 'NAME_COLLISION' ? 'COLLISION'
+        : providerCode === 'MEDIA_READ_TIMEOUT' || providerCode === 'ETIMEDOUT' || type === 'TimeoutError' ? 'TIMEOUT'
+          : providerCode === 'MEDIA_UNCONFIRMED' ? 'UNCONFIRMED_RESULT'
+            : httpStatus ? 'HTTP_ERROR' : type === 'TypeError' ? 'TYPE_ERROR' : 'UNKNOWN'
+  return { category, httpStatus, providerCode, errorType: type }
+}
+
+/** Local diagnostics only. Never include raw error strings, media paths,
+ * filenames, payloads, URLs, account identifiers or authentication material. */
+function logMediaFailure(error, operation, stage) {
+  const diagnostic = { component: 'EDITORIAL_MEDIA', operation, stage, ...failureMetadata(error) }
+  console.error('EDITORIAL_MEDIA_FAILURE', JSON.stringify(diagnostic))
+  return diagnostic
+}
 
 /** Never expose a provider response, account identifier or signed upload URL. */
 export function editorialMediaMessage(error, { writeStarted = true } = {}) {
   if (error?.editorialMediaSafe === true || error instanceof AuthoringBranchError) return error.message
-  const status = Number(error?.status ?? error?.response?.status)
-  if (status === 401 || status === 403 || /unauthori[sz]ed|not authenticated|permission denied/i.test(error?.message || '')) return 'Your image-library session or permission has expired. Sign in again, then check the library before retrying. Your current image selection is unchanged.'
+  const { httpStatus: status, providerCode } = failureMetadata(error)
+  if (status === 401 || status === 403 || providerCode === 'UNAUTHORIZED' || /unauthori[sz]ed|not authenticated|permission denied/i.test(error?.message || '')) return 'Your image-library session or permission has expired. Sign in again, then check the library before retrying. Your current image selection is unchanged.'
   if (status === 429) return 'The image library is temporarily rate limited. Wait, refresh the library and check whether the image arrived before retrying.'
   if (status === 409) return 'An image already uses that filename. Choose a new filename so existing images remain unchanged.'
   if (!writeStarted) return 'The image library could not be checked. No image was uploaded, deleted or renamed. Check your connection or sign in again, then retry.'
@@ -41,7 +66,7 @@ const relativeMediaPath = value => {
 }
 async function readMedia(promise) {
   let timer
-  try { return await Promise.race([promise, new Promise((_, reject) => { timer = setTimeout(() => reject(safeFailure('The image-library check took too long. Refresh the library before retrying; no image change was confirmed.')), 15000) })]) }
+  try { return await Promise.race([promise, new Promise((_, reject) => { timer = setTimeout(() => reject(safeFailure('The image-library check took too long. Refresh the library before retrying; no image change was confirmed.', 'MEDIA_READ_TIMEOUT')), 15000) })]) }
   finally { clearTimeout(timer) }
 }
 
@@ -158,7 +183,7 @@ export function editorialMediaManager(cms) {
         const bound = !isManager && writes.has(key) ? async (...args) => {
           if (writing) throw safeFailure('An image operation is already running. Wait for its result before starting another.', 'MEDIA_BUSY')
           writing = true
-          let sent = false
+          let sent = false, stage = 'BRANCH_CHECK'
           try {
           const capabilityOf = () => {
             try { return cmsSaveCapability(cms, { allowMediaOperation: true }) }
@@ -178,6 +203,7 @@ export function editorialMediaManager(cms) {
           }
           let expected
           if (key === 'persist') {
+            stage = 'VALIDATION'
             const files = args[0]
             if (!Array.isArray(files) || !files.length) throw safeFailure('Choose image files from the library upload control.')
             // Finish the whole batch check before the first network write.
@@ -189,22 +215,26 @@ export function editorialMediaManager(cms) {
             const paths = expected.map(item => mediaPath(item.directory, item.filename))
             if (new Set(paths).size !== paths.length) throw safeFailure('Two selected images use the same stored filename. Rename one before uploading; nothing was uploaded.', 'MEDIA_COLLISION')
             for (const directory of new Set(expected.map(item => item.directory))) {
+              stage = 'COLLISION_CHECK'
               const listed = await listDirectory(object, directory, assertBranch)
               if (expected.some(item => item.directory === directory && listed.some(existing => existing.filename === item.filename))) throw safeFailure('An image already uses that filename. Choose a new filename instead of overwriting a shared image; nothing was uploaded.', 'MEDIA_COLLISION')
             }
           } else {
+            stage = 'REFERENCE_CHECK'
             const source = key === 'delete' ? mediaPath(args[0]?.directory, args[0]?.filename) : relativeMediaPath(args[0])
             await assertUnreferenced(cms, source, assertBranch)
             if (key === 'rename') {
+              stage = 'COLLISION_CHECK'
               const parts = String(args[1]).split('/'), filename = parts.pop(), directory = directoryName(parts.join('/'))
               mediaPath(directory, filename)
               if ((await listDirectory(object, directory, assertBranch)).some(item => item.filename === filename)) throw safeFailure('An image already uses the new filename. Choose another name; nothing was renamed.', 'MEDIA_COLLISION')
             }
           }
-          assertBranch(); sent = true
+          assertBranch(); sent = true; stage = 'PROVIDER_WRITE'
           const result = await Reflect.apply(value, object, args)
           assertBranch()
           if (key === 'persist') {
+            stage = 'READBACK'
             const entries = Array.isArray(result) ? result : []
             const found = []
             for (const item of expected) {
@@ -217,8 +247,15 @@ export function editorialMediaManager(cms) {
           }
           return result
           } catch (error) {
+            // Keep the original exception for an explicit local debug session;
+            // only the sanitized message is ever passed to editor feedback.
+            if (error?.code === 'MEDIA_READ_TIMEOUT' || error?.code === 'MEDIA_UNCONFIRMED') {
+              error.editorialMediaDiagnostic = logMediaFailure(error, key, stage)
+            }
             if (error?.editorialMediaSafe || error instanceof AuthoringBranchError) throw error
-            throw safeFailure(editorialMediaMessage(error, { writeStarted: sent }), 'MEDIA_PROVIDER_FAILURE')
+            const wrapped = safeFailure(editorialMediaMessage(error, { writeStarted: sent }), 'MEDIA_PROVIDER_FAILURE', error)
+            wrapped.editorialMediaDiagnostic = logMediaFailure(error, key, stage)
+            throw wrapped
           } finally { writing = false }
         } : value.bind(object)
         methods.set(key, { original: value, bound })

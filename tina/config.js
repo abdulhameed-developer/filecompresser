@@ -20,8 +20,8 @@ export default defineConfig({
     cms.media = editorialMediaManager(cms)
     cms.fields.add(authoringSessionFieldPlugin(accessibleTextPlugin(TextFieldPlugin)))
     cms.fields.add(authoringSessionFieldPlugin(accessibleTextPlugin(TextareaFieldPlugin)))
-    cms.fields.add(accessibleImagePlugin(ImageFieldPlugin))
-    cms.fields.add(accessibleListPlugin(ListFieldPlugin))
+    cms.fields.add(authoringSessionFieldPlugin(accessibleImagePlugin(ImageFieldPlugin)))
+    cms.fields.add(authoringSessionFieldPlugin(accessibleListPlugin(ListFieldPlugin)))
     return cms
   },
   media: {

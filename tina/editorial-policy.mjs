@@ -180,7 +180,7 @@ function decorate(schema) {
         if (error) throw new Error(error)
         const normalized = normalizeTinaImageValues(result, values)
         await checkCmsSubmission({ ...args, collection: result, values: normalized, schemas: [...publicationCollections.values()], validateRecord: editorialPublicationError })
-        prepareVerifiedSave({ cms: args.cms, form: args.form, collection: result, values: normalized })
+        prepareVerifiedSave({ cms: args.cms, form: args.form, collection: result, values: normalized, originalValues: args.values })
         return normalized
       } catch (error) {
         const message = error instanceof Error ? error.message : 'The content could not be checked. Your edits remain in this form; reopen the review branch and try again.'

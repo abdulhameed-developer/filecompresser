@@ -5,7 +5,7 @@ import { createRoot, type Root } from 'react-dom/client'
 import * as Tina from 'tinacms'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { activeEditorBranch, editorBranchTransitionPending, installAuthoringSession, showAuthoringWarning } from '../tina/authoring-session.mjs'
-import { authoringSessionFieldPlugin } from '../tina/authoring-session-ui.mjs'
+import { authoringSessionFieldPlugin, firstAuthoringControlPath } from '../tina/authoring-session-ui.mjs'
 import { prepareVerifiedSave } from '../tina/save-lifecycle.mjs'
 
 vi.mock('tinacms', async () => {
@@ -41,7 +41,7 @@ function fixture({ branch = 'main', persist = true, local = false } = {}) {
   const install = () => installAuthoringSession(cms, { reload, schedule: (callback: () => void) => { callbacks.push(callback); return 0 as unknown as ReturnType<typeof setTimeout> } })
   const register = () => cms.plugins.add(plugin)
   const addForm = (name = 'owned', title = 'Original title') => {
-    const form = new Tina.Form({ id: `content/posts/${name}.json`, label: 'Owned test form', fields: [{ type: 'string', name: 'title', label: 'Title', component: 'text' }], initialValues: { title }, onSubmit: async () => {} })
+    const form = new Tina.Form<Record<string, unknown>>({ id: `content/posts/${name}.json`, label: 'Owned test form', fields: [{ type: 'string', name: 'title', label: 'Title', component: 'text' }], initialValues: { title }, onSubmit: async () => {} })
     form.finalForm.registerField('title', () => {}, { dirty: true, value: true })
     act(() => { cms.dispatch({ type: 'forms:add', value: form }); cms.dispatch({ type: 'forms:set-active-form-id', value: form.id }) })
     return form
@@ -57,10 +57,11 @@ function warning(cms: Tina.TinaCMS) {
   return { switchButton: [...host.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === 'Switch to Content Review' || button.textContent === 'Load Content Review')!, backupButton: [...host.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === 'Download unsaved draft') }
 }
 
-function panel(cms: Tina.TinaCMS, name = 'title') {
+function panel(cms: Tina.TinaCMS, name: string | string[] = 'title') {
   const original = { name: 'text', Component: ({ input }: { input: { name: string } }) => <label htmlFor="native-test-input">Title<input id="native-test-input" name={input.name} readOnly /></label> }
   const Wrapped = authoringSessionFieldPlugin(original).Component
-  act(() => root.render(<Tina.TinaCMSProvider cms={cms}><NativeAlertMessages alerts={cms.alerts} /><Wrapped input={{ name }} /></Tina.TinaCMSProvider>))
+  const names = Array.isArray(name) ? name : [name]
+  act(() => root.render(<Tina.TinaCMSProvider cms={cms}><NativeAlertMessages alerts={cms.alerts} />{names.map(fieldName => <Wrapped key={fieldName} input={{ name: fieldName }} />)}</Tina.TinaCMSProvider>))
 }
 
 describe('actual supported branch plugin and scheduled browser reload', () => {
@@ -203,6 +204,43 @@ describe('supported field-panel placement and pending-Save action', () => {
     panel(f.cms, 'title')
     expect(host.querySelector('[role="status"]')!.textContent).toMatch(/Content Review.*Save stores edits immediately/)
     expect(host.querySelector('input')!.name).toBe('title')
+  })
+  it('places one panel at the image control in the actual active nested image group, rather than the hidden root title', () => {
+    const f = fixture({ branch: 'content-review' }), form = f.addForm()
+    form.updateFields([{ name: 'title', type: 'string', component: 'text' }, { name: 'featuredImage', type: 'object', component: 'group', fields: [{ name: 'src', type: 'image', component: 'image' }, { name: 'alt', type: 'string', component: 'text' }, { name: 'caption', type: 'string', component: 'textarea' }] }])
+    form.finalForm.change('featuredImage', { src: '/uploads/owned.png', alt: 'Keep this alt', caption: 'Keep this caption' })
+    act(() => f.cms.dispatch({ type: 'forms:set-active-field-name', value: { formId: form.id, fieldName: 'featuredImage' } }))
+    expect(firstAuthoringControlPath(form, 'featuredImage')).toBe('featuredImage.src')
+    panel(f.cms, ['featuredImage.src', 'featuredImage.alt', 'featuredImage.caption'])
+    expect(host.querySelectorAll('[role="status"]')).toHaveLength(1)
+    expect(host.querySelectorAll('input')).toHaveLength(3)
+    expect(host.querySelector('[role="status"]')!.parentElement!.querySelector('input')!.name).toBe('featuredImage.src')
+  })
+  it('selects a visible scalar-list control and never recurses into a collapsed image group', () => {
+    const f = fixture({ branch: 'content-review' }), form = f.addForm()
+    form.updateFields([{ name: 'published', type: 'boolean', component: 'toggle' }, { name: 'featuredImage', type: 'object', component: 'group', fields: [{ name: 'src', type: 'image', component: 'image' }] }, { name: 'keywords', type: 'string', list: true, component: 'list' }, { name: 'title', type: 'string', component: 'text' }])
+    expect(firstAuthoringControlPath(form)).toBe('keywords')
+    panel(f.cms, ['keywords', 'title'])
+    expect(host.querySelectorAll('[role="status"]')).toHaveLength(1)
+    expect(host.querySelector('[role="status"]')!.parentElement!.querySelector('input')!.name).toBe('keywords')
+  })
+  it('resolves object-list indices and the current native template row before choosing its first image or list field', () => {
+    const f = fixture({ branch: 'content-review' }), form = f.addForm()
+    const templates = {
+      image: { name: 'image', label: 'Image', fields: [{ name: 'src', type: 'image', component: 'image' }, { name: 'caption', type: 'string', component: 'text' }] },
+      links: { name: 'links', label: 'Links', fields: [{ name: 'items', type: 'string', list: true, component: 'list' }, { name: 'title', type: 'string', component: 'text' }] }
+    }
+    form.updateFields([{ name: 'title', type: 'string', component: 'text' }, { name: 'blocks', type: 'object', list: true, component: 'blocks', templates }])
+    form.finalForm.change('blocks', [{ _template: 'image', src: '/uploads/owned.png', caption: 'Image caption' }, { _template: 'links', items: ['One', 'Two'], title: 'Links' }])
+    act(() => f.cms.dispatch({ type: 'forms:set-active-field-name', value: { formId: form.id, fieldName: 'blocks.0' } }))
+    expect(firstAuthoringControlPath(form, 'blocks[0]')).toBe('blocks.0.src')
+    panel(f.cms, ['blocks[0].src', 'blocks[0].caption'])
+    expect(host.querySelectorAll('[role="status"]')).toHaveLength(1)
+    act(() => f.cms.dispatch({ type: 'forms:set-active-field-name', value: { formId: form.id, fieldName: 'blocks.1' } }))
+    expect(firstAuthoringControlPath(form, 'blocks.1')).toBe('blocks.1.items')
+    panel(f.cms, ['blocks[1].items', 'blocks[1].title'])
+    expect(host.querySelectorAll('[role="status"]')).toHaveLength(1)
+    expect(host.querySelector('[role="status"]')!.parentElement!.querySelector('input')!.name).toBe('blocks[1].items')
   })
   it('renders the Check saved content action and performs read-only confirmation of the actual active Form pending Save', async () => {
     const f = fixture({ branch: 'content-review' }), form = f.addForm()
