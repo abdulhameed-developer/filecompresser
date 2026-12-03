@@ -6,11 +6,12 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { auditContentParity } from './content-parity.mjs'
 
-export async function waitForPublishedCommit({ expectedCommit, base = 'https://filecompresser.com', timeoutMs = 900_000, intervalMs = 15_000, fetcher = fetch, now = Date.now, delay = ms => new Promise(resolve => setTimeout(resolve, ms)) }) {
+export async function waitForPublishedCommit({ expectedCommit, base = 'https://filecompresser.com', timeoutMs = 900_000, intervalMs = 15_000, maxAttempts = /** @type {number | undefined} */ (undefined), fetcher = fetch, now = Date.now, delay = ms => new Promise(resolve => setTimeout(resolve, ms)) }) {
   if (!/^[a-f0-9]{40}$/.test(expectedCommit ?? '')) throw new Error('Expected publication must be a full Git commit.')
   const origin = new URL(base)
   if (origin.origin !== base || origin.username || origin.password || !['https://filecompresser.com', 'http://127.0.0.1:3323'].includes(base)) throw new Error('Publication checks are restricted to the product domain or the explicit local acceptance preview.')
   if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 1_200_000 || !Number.isSafeInteger(intervalMs) || intervalMs < 1 || intervalMs > 60_000) throw new Error('Invalid bounded publication wait.')
+  if (maxAttempts !== undefined && (!Number.isSafeInteger(maxAttempts) || maxAttempts < 1 || maxAttempts > 100000)) throw new Error('Invalid publication attempt limit.')
   const started = now()
   /** @type {{ at: string, status?: number, observedCommit?: string | null, error?: string }[]} */
   const attempts = []
@@ -32,6 +33,7 @@ export async function waitForPublishedCommit({ expectedCommit, base = 'https://f
       }
     } catch (error) { attempt.error = error instanceof Error ? error.message : String(error) }
     attempts.push(attempt)
+    if (maxAttempts !== undefined && attempts.length >= maxAttempts) break
     await delay(Math.min(intervalMs, Math.max(0, timeoutMs - (now() - started))))
   }
   return { passed: false, expectedCommit, base, attempts, elapsedMs: now() - started, error: 'The intended commit did not reach the custom domain within the bounded wait. Saving or pushing alone is not publication.' }

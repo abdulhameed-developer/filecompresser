@@ -1,0 +1,79 @@
+name: Batched CMS publishing
+on:
+  # UTC odd hours :17 = Asia/Karachi even hours :17 (UTC+05, no DST).
+  # GitHub may delay scheduled jobs; this is a cadence, not a wall-clock SLA.
+  schedule:
+    - cron: '17 1-23/2 * * *'
+  workflow_dispatch:
+    inputs:
+      operation:
+        type: choice
+        options: [check, seed]
+        default: check
+        required: true
+        description: Check eligible content, or explicitly initialize verified state once
+      baseline_authoring_revision:
+        type: string
+        required: false
+        description: Full last successfully integrated authoring SHA; seed only
+      publication_run_id:
+        type: string
+        required: false
+        description: Successful current main publication CI run; seed only
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: filecompresser-cms-production-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: >-
+      vars.CMS_BATCH_ENABLED == 'true' &&
+      github.repository == 'abdulhameed-developer/filecompresser' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.head_repository.full_name == github.repository &&
+        (github.event.workflow_run.head_branch == 'main' ||
+         startsWith(github.event.workflow_run.head_branch, 'cms-publish/'))))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: '22.22.1'
+          package-manager-cache: false
+      - run: npm ci
+      - name: Create a short-lived repository-only publishing identity
+        id: app
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        with:
+          app-id: ${{ vars.CMS_BATCH_APP_ID }}
+          private-key: ${{ secrets.CMS_BATCH_APP_PRIVATE_KEY }}
+          owner: abdulhameed-developer
+          repositories: filecompresser
+          permission-contents: write
+          permission-pull-requests: write
+          permission-actions: read
+          permission-checks: read
+          permission-statuses: read
+      - name: Check or reconcile one captured protected batch
+        run: node scripts/cms-batch/run.mjs
+        env:
+          CMS_BATCH_ENABLED: ${{ vars.CMS_BATCH_ENABLED }}
+          CMS_BATCH_AUTOMERGE_ENABLED: ${{ vars.CMS_BATCH_AUTOMERGE_ENABLED }}
+          CMS_BATCH_APP_TOKEN: ${{ steps.app.outputs.token }}
+      - name: Retain successful, failed and no-change decisions
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: cms-publishing-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .qa-results/cms-publishing/*.json
+          if-no-files-found: warn
+          retention-days: 90
