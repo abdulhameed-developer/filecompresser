@@ -6,7 +6,7 @@
   "updated": "2026-12-03",
   "readingTime": "5 min",
   "figure": "sizebars",
-  "seoDescription": "Understand real file-size savings, original-retained 0% results, and why an explicit format conversion may produce a larger output.",
+  "seoDescription": "Compare actual byte sizes, understand unchanged originals, and see why format conversions can produce larger files. Check quality before replacing your source.",
   "body": [
     {
       "text": "A file may already be efficiently encoded for the quality you need. Re-encoding it can produce little benefit or a larger candidate. A smaller file is useful only if its dimensions, format and visible quality still suit the job.",
