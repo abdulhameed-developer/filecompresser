@@ -22,6 +22,13 @@
         "Read [privacy](/privacy) before sharing."
       ],
       "_template": "ul"
+    },
+    {
+      "items": [
+        "Choose a supported file.",
+        "Review the result before downloading."
+      ],
+      "_template": "ol"
     }
   ]
 }
