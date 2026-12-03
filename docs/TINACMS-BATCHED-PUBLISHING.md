@@ -2,9 +2,13 @@
 
 Operating and review guide, 3 December 2026.
 
-**Implementation review checkpoint; automatic publication not active.** Both `CMS_BATCH_ENABLED` and `CMS_BATCH_AUTOMERGE_ENABLED` are unset. On 3 December the narrowly scoped Cloudflare change was saved and reopened: `content-review` is excluded from automatic previews; the three other preview includes, production `main` and automatic production deployment remain unchanged. The dedicated implementation branch was separately included for its protected review preview under existing Access rules. Saving still uses the existing hosted TinaCMS workflow. Final activation and publication evidence must be recorded separately from this source-review checkpoint.
+**Active operating configuration, 3 December 2026:** `CMS_BATCH_ENABLED=true` and `CMS_BATCH_AUTOMERGE_ENABLED=true`. Save retains content immediately on `content-review`; the separate publisher prepares one protected batch and uses the normal merge process after strict CI passes. Both the supervised four-record batch and the later automatically merged article batch reached production and acknowledged only their captured source. An actual newer draft-only Save produced `NO_CHANGES`, with no PR, build, commit or watermark advance. Full identities and limitations are in the [acceptance ledger](TINACMS-BATCHED-PUBLISHING-ACCEPTANCE-20261203.md).
 
-## Current verified baseline
+**Timer verification boundary:** the active workflow contains the two-hour UTC schedule below. As of 12:50 Asia/Karachi on 3 December, GitHub had not delivered its first scheduled event. Manual checks and CI-completion reconciliation are proven on the hosted system; they are not relabeled as scheduled runs. Check Actions history for actual provider delivery; no exact-time guarantee is made.
+
+Cloudflare excludes only the dedicated `content-review` authoring branch from automatic previews. The three original preview includes, production `main` and automatic production deployment remain unchanged. The implementation and operating-guidance review branches were separately included behind existing Access protection. Individual saves create skipped provider history records, not full builds. DNS, domains, Access, security headers, existing secrets, RUM and advertising settings were not changed.
+
+## Historical initial audit baseline, before activation
 
 | Item | Observed identity or state |
 | --- | --- |
@@ -35,11 +39,11 @@ TinaCMS Save → Git commit on content-review
 
 Production is a separate path: a protected PR merges into `main`, and Cloudflare builds the production branch. The repeated per-Save builds observed in this audit are previews, not automatic production merges. GitHub's existing CI runs for PRs targeting `main` and pushes to `main`. IndexNow runs after verified publication; it is not the CMS publisher.
 
-The narrow hosting change planned after verification is to exclude **only `content-review`** from automatic preview builds. It must preserve legitimate protected release/feature previews. Dedicated publisher state and batch branches also must not be included by a broad automatic preview rule. No production branch, DNS, domain, Access policy, header, secret, advertising decision or analytics configuration is changed by this implementation.
+The applied narrow hosting change excludes **only `content-review`** from automatic preview builds while preserving legitimate protected release/feature previews. Dedicated publisher state and batch branches are also outside the preview includes. No production branch, DNS, domain, Access policy, header, existing environment secret, advertising decision or analytics configuration was changed by this implementation.
 
 ## Save and publish are separate operations
 
-After activation, **Save** will immediately retain a Git-backed change on `content-review`; it will not wait for the next publishing window. A successful Save means the edit is stored, not that it is live. The publisher will use this path:
+**Save** immediately retains a Git-backed change on `content-review`; it does not wait for the next publishing window. A successful Save means the edit is stored, not that it is live. The publisher uses this path:
 
 ```text
 Immediate authoring Save on content-review
@@ -70,7 +74,7 @@ This explicit UTC schedule is **00:17, 02:17, …, 22:17 Asia/Karachi**, with UT
 
 This is a two-hour cadence, not an exact wall-clock guarantee. GitHub may delay or drop scheduled events under load; public-repository schedules may be disabled after 60 days of inactivity. Scheduled workflows execute from the default branch. Review run history if a window is missed.
 
-After activation, the owner can open **GitHub → Actions → Batched CMS publishing → Run workflow**, select `main`, and use **operation: `check`** for an urgent check. This performs the same eligibility, validation, concurrency, CI and production-proof gates. Tina Save never invokes that manual path. **`seed` is initialization, not a shortcut for publishing or recovery.**
+The owner can open **GitHub → Actions → Batched CMS publishing → Run workflow**, select `main`, and use **operation: `check`** for an urgent check. This performs the same eligibility, validation, concurrency, CI and production-proof gates. Tina Save never invokes that manual path. **`seed` is initialization, not a shortcut for publishing or recovery.** The verified baseline was seeded once by run `47056568401`; do not repeat it or seed an unpublished authoring head.
 
 ## Branch and module responsibilities
 
@@ -145,7 +149,7 @@ Main retains required PRs, strict required `check` from App 15368, zero required
 
 ## Logs and owner verification
 
-Each workflow attempt writes `.qa-results/cms-publishing/check.json`, a readable Actions summary and a `cms-publishing-<run>-<attempt>` artifact retained for 90 days. Records include the available UTC/Karachi times, captured authoring/main identities, changed/eligible/draft-only paths, validation, batch/PR/check/deployment identities and outcome. The recognized statuses are:
+Once the publishing runtime is reached, each attempt writes `.qa-results/cms-publishing/check.json`, a readable Actions summary and a `cms-publishing-<run>-<attempt>` artifact retained for 90 days. Earlier checkout/installation failures remain in the Actions job logs and may have no JSON artifact; they cannot advance the publishing watermark. Records include the available UTC/Karachi times, captured authoring/main identities, changed/eligible/draft-only paths, validation, batch/PR/check/deployment identities and outcome. The recognized statuses are:
 
 `NO_CHANGES`, `CHANGES_DETECTED`, `VALIDATION_FAILED`, `BATCH_CREATED`, `AWAITING_CHECKS`, `PUBLISHED`, `DEPLOYMENT_FAILED`, `RETRY_PENDING`.
 
