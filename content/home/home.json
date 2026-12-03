@@ -15,7 +15,7 @@
     },
     {
       "title": "Review and download",
-      "description": "Check quality and size before replacing an original."
+      "description": "Download, open and inspect the result before replacing an original."
     }
   ],
   "heading": "Free Online File Compressor for Images, Videos, Audio and Documents",
@@ -95,7 +95,7 @@
     },
     {
       "q": "Why is my compressed file not smaller?",
-      "a": "Your original file may already be efficiently compressed. The tool may retain the original if a new version does not provide a smaller result."
+      "a": "Some files are already efficiently encoded. Compare the actual output size and quality; same-format compression can retain the original when a smaller result is unavailable."
     }
   ],
   "seoTitle": "Free Online File Compressor – Compress Files Privately",
