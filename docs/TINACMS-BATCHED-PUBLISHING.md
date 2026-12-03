@@ -4,9 +4,19 @@ Operating and review guide, 3 December 2026.
 
 **Active operating configuration, 3 December 2026:** `CMS_BATCH_ENABLED=true` and `CMS_BATCH_AUTOMERGE_ENABLED=true`. Save retains content immediately on `content-review`; the separate publisher prepares one protected batch and uses the normal merge process after strict CI passes. Both the supervised four-record batch and the later automatically merged article batch reached production and acknowledged only their captured source. An actual newer draft-only Save produced `NO_CHANGES`, with no PR, build, commit or watermark advance. Full identities and limitations are in the [acceptance ledger](TINACMS-BATCHED-PUBLISHING-ACCEPTANCE-20261203.md).
 
-**Timer verification boundary:** the active workflow contains the two-hour UTC schedule below. As of 12:50 Asia/Karachi on 3 December, GitHub had not delivered its first scheduled event. Manual checks and CI-completion reconciliation are proven on the hosted system; they are not relabeled as scheduled runs. Check Actions history for actual provider delivery; no exact-time guarantee is made.
+**Timer verification boundary:** the latest 3 December check at 16:18 Asia/Karachi still found zero actual `schedule` events. Manual checks and CI-completion reconciliation are proven on the hosted system; they are not relabeled as scheduled runs. The Phase 6 candidate makes the equivalent UTC hour list explicit, but provider delivery remains unverified. Check Actions history for a real scheduled event; no exact-time guarantee is made.
 
 Cloudflare excludes only the dedicated `content-review` authoring branch from automatic previews. The three original preview includes, production `main` and automatic production deployment remain unchanged. The implementation and operating-guidance review branches were separately included behind existing Access protection. Individual saves create skipped provider history records, not full builds. DNS, domains, Access, security headers, existing secrets, RUM and advertising settings were not changed.
+
+## Phase 6 reliability candidate — release pending
+
+Production remains `b4b655655d63c21e722d9668a47824dfcf877296`; starting authoring/state baselines were `80b8361e614283768d76cd14cdd4b366481a8be9` / `315494e6d789c729a0046321ff3690d42100f924`. Later real candidate tests intentionally saved only the owned archived/unpublished fixture and its generated media. Main remains protected and the active publisher flags are unchanged.
+
+The editor candidate selects Content Review safely, verifies Save with exact readback and preserves uncertain requests for explicit read-only confirmation. Its media safeguards protect collisions/references and keep Save blocked during an upload. These changes do not merge authoring code into production or change captured-batch/watermark semantics. The exact feature branch `feat/phase6-cms-reliability-20261203` was narrowly added to the existing protected preview includes; `content-review` stays excluded and automatic production on `main` stays enabled. A preview include is not a successful hosted test or a production release.
+
+Source checkpoint `9321511823807531d9a97cf1642393caa67fcaa2` passed 1,879 tests / 98 files, local gates, GitHub CI `47093423472` and protected Cloudflare preview `21f42fad-8839-4266-81f9-9b083e0e40e4` for PR 14. New image-projection and native-form finalization fixes are uncommitted and supersede those checks; they require fresh exact-head gates. Fifty focused Save/browser tests passed after the URL-projection correction, but the subsequent confirmed-Save dirty-state defect is still being repaired. One JPG upload failure also remains under investigation.
+
+All 30 current hosted authoring records opened cleanly. Actual cloud-connected local-candidate commits `dbe4d81`, `aa39584`, `f7589e3` and `c85de85` are independently retained; Cloudflare's real deployment history shows all four **skipped / No deployment available**, with production still on `b4b6556`. The generated transparent PNG is exactly 3,565 bytes and decodes as 320×240 RGBA. Save and native form feedback had distinct outcomes, detailed in the [reliability ledger](TINACMS-SAVE-RELIABILITY-AUDIT.md). Manual draft-only check `47095226222` is in progress at this checkpoint; do not infer a no-op or watermark result before its final evidence. No Phase 6 production release or genuine timer-delivery pass is claimed.
 
 ## Historical initial audit baseline, before activation
 
@@ -63,14 +73,14 @@ The ordinary application release workflow stays independent. Application PRs sti
 
 ## Schedule and manual checks
 
-`.github/workflows/cms-publishing.yml` uses:
+The Phase 6 candidate `.github/workflows/cms-publishing.yml` uses:
 
 ```yaml
 schedule:
-  - cron: '17 1-23/2 * * *'
+  - cron: '17 1,3,5,7,9,11,13,15,17,19,21,23 * * *'
 ```
 
-This explicit UTC schedule is **00:17, 02:17, …, 22:17 Asia/Karachi**, with UTC+05 applied across the date boundary. The minute offset avoids deliberately adding load at the top of each hour. GitHub's current documentation also supports an IANA schedule timezone; the committed workflow uses an explicit UTC expression compatible with the repository's pinned workflow checks.
+This explicit UTC schedule is **00:17, 02:17, …, 22:17 Asia/Karachi**, with UTC+05 applied across the date boundary. It is equivalent to the production baseline's `17 1-23/2 * * *`; this diagnostic spelling change is not a proven scheduler fix. The minute offset avoids deliberately adding load at the top of each hour. The workflow uses explicit UTC compatible with the repository's pinned workflow checks.
 
 This is a two-hour cadence, not an exact wall-clock guarantee. GitHub may delay or drop scheduled events under load; public-repository schedules may be disabled after 60 days of inactivity. Scheduled workflows execute from the default branch. Review run history if a window is missed.
 

@@ -1,6 +1,7 @@
 import { CMS_CONTENT_LIMITS, cmsRecordPublicationError } from '../lib/cms-content-limits.mjs'
 import { inspectEditorialGraph, expectedEditorialRecords } from '../lib/editorial-graph.mjs'
 import { normalizeTinaImageValues, tinaEditorialImagePath } from './media-paths.mjs'
+import { AUTHORING_BRANCH, AuthoringBranchError, editorMediaPending, editorBranchTransitionPending } from './authoring-session.mjs'
 
 export const CMS_PRODUCTION_BRANCH = 'main'
 const failure = message => { throw new Error(`Before Save: ${message}`) }
@@ -17,12 +18,14 @@ const branchOf = client => {
 }
 
 /** A helpful editor guard; repository protection remains the publication boundary. */
-export function cmsSaveCapability(cms) {
+export function cmsSaveCapability(cms, { allowMediaOperation = false } = {}) {
   if (!cms) return { status: 'PURE_VALIDATION_ONLY_NO_CMS_API', graphChecked: false }
   const client = cms.api?.tina
   if (!client || typeof client.request !== 'function') return failure('Content checks are unavailable. Reconnect to TinaCMS; no content was submitted.')
   const branch = branchOf(client)
-  if (client.isLocalMode !== true && branch === CMS_PRODUCTION_BRANCH) return failure('The main branch is the live site. Choose the content-review branch with the branch switcher. Save stores edits immediately; eligible content is published separately in a validated two-hour batch. No live edit was submitted.')
+  if (client.isLocalMode !== true && branch !== AUTHORING_BRANCH) throw new AuthoringBranchError(branch)
+  if (editorBranchTransitionPending(cms)) return failure('Content Review is being opened. Wait for the editor to reload before saving; your current form has not been submitted.')
+  if (!allowMediaOperation && editorMediaPending(cms)) return failure('An image upload is still running. Wait for it to finish before saving. Your edits remain in this form; no content was submitted.')
   return { status: client.isLocalMode === true ? 'LOCAL_EDITOR_PREFLIGHT' : 'REVIEW_BRANCH_PREFLIGHT', branch, graphChecked: false }
 }
 

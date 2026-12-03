@@ -3,7 +3,7 @@ on:
   # UTC odd hours :17 = Asia/Karachi even hours :17 (UTC+05, no DST).
   # GitHub may delay scheduled jobs; this is a cadence, not a wall-clock SLA.
   schedule:
-    - cron: '17 1-23/2 * * *'
+    - cron: '17 1,3,5,7,9,11,13,15,17,19,21,23 * * *'
   workflow_dispatch:
     inputs:
       operation:
