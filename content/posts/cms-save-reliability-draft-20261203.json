@@ -29,6 +29,10 @@
         "Review the result before downloading."
       ],
       "_template": "ol"
+    },
+    {
+      "html": "<p>A <strong>verified</strong> note. Read <a href=\"/privacy\">privacy</a>.</p><ul><li>First item</li><li>Second item</li></ul>",
+      "_template": "html"
     }
   ]
 }
