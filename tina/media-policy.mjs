@@ -39,10 +39,13 @@ function logMediaFailure(error, operation, stage) {
 /** Never expose a provider response, account identifier or signed upload URL. */
 export function editorialMediaMessage(error, { writeStarted = true } = {}) {
   if (error?.editorialMediaSafe === true || error instanceof AuthoringBranchError) return error.message
-  const { httpStatus: status, providerCode } = failureMetadata(error)
+  const { httpStatus: status, providerCode, category } = failureMetadata(error)
   if (status === 401 || status === 403 || providerCode === 'UNAUTHORIZED' || /unauthori[sz]ed|not authenticated|permission denied/i.test(error?.message || '')) return 'Your image-library session or permission has expired. Sign in again, then check the library before retrying. Your current image selection is unchanged.'
   if (status === 429) return 'The image library is temporarily rate limited. Wait, refresh the library and check whether the image arrived before retrying.'
   if (status === 409) return 'An image already uses that filename. Choose a new filename so existing images remain unchanged.'
+  if (category === 'TIMEOUT') return writeStarted
+    ? 'The image connection timed out. Your current image selection is unchanged. Refresh the image library and look for the filename before retrying; the upload may already have been saved.'
+    : 'The image connection timed out before any change was submitted. Your current image selection is unchanged. No image was uploaded, deleted or renamed. Check your connection, then retry.'
   if (!writeStarted) return 'The image library could not be checked. No image was uploaded, deleted or renamed. Check your connection or sign in again, then retry.'
   return 'The image operation could not be confirmed. Your current image selection is unchanged. Refresh the library and look for the filename before retrying; the upload may already have been saved.'
 }

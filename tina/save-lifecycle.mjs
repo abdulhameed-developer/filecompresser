@@ -90,7 +90,7 @@ function installClient(client) {
     if (variables?.collection !== state.collection.name || !safePath(relativePath) || !variables.params || typeof variables.params !== 'object') fail('SAVE_IDENTITY', 'The editor could not confirm the record being saved. Your edits remain in this form. Reopen the record before retrying.')
     const formPath = relative(state.form.path)
     if (formPath?.startsWith(`${state.collection.path}/`) && formPath !== `${state.collection.path}/${relativePath}`) fail('SAVE_IDENTITY', 'The editor selected a different record for Save. Your edits remain in this form; no request was sent.')
-    const operation = { collection: variables.collection, relativePath, paramsJson: stableSaveJson(variables.params), intentJson: state.intentJson, attempted: true, confirmed: false }
+    const operation = { kind, collection: variables.collection, relativePath, paramsJson: stableSaveJson(variables.params), intentJson: state.intentJson, attempted: true, confirmed: false }
     state.operation = operation
     let response
     try {
@@ -113,8 +113,8 @@ function installClient(client) {
 }
 
 function confirmedMessage(values) {
-  if (values?.archived === true) return 'Saved to Content Review. The archive change is stored and awaits the next validated publishing batch; it is not live yet.'
   if (values?.published === false) return 'Saved as a draft to Content Review. The draft is stored and remains unpublished.'
+  if (values?.archived === true) return 'Saved to Content Review. The archive change is stored and awaits the next validated publishing batch; it is not live yet.'
   return 'Saved to Content Review. Your changes are stored and will be considered in the next validated publishing batch; they are not live yet.'
 }
 
@@ -176,16 +176,27 @@ export function prepareVerifiedSave({ cms, form, collection, values, originalVal
   form.finalForm?.setConfig?.('keepDirtyOnReinitialize', true)
   let state = forms.get(form)
   if (!state) {
-    state = { cms, form, collection, client, scope: installClient(client), originalSubmit: form.onSubmit, options: { ...defaults, ...options }, pending: null, operation: null, flight: null, status: 'READY' }
+    state = { cms, form, collection, client, scope: installClient(client), originalSubmit: form.onSubmit, nativeHandleSubmit: typeof form.handleSubmit === 'function' ? form.handleSubmit.bind(form) : null, options: { ...defaults, ...options }, pending: null, operation: null, flight: null, entryFlight: null, prepared: false, status: 'READY' }
     forms.set(form, state)
     form.onSubmit = function verifiedSubmit(...args) {
       if (state.flight) return state.flight
+      // React Final Form can adopt this public callback after a parent render,
+      // replacing the initially configured native handleSubmit. Re-enter that
+      // unchanged native handler unless this submission JUST passed its hook;
+      // it supplies validation, overrides and FORM_ERROR behavior itself.
+      const ready = state.prepared && state.prepared === stableSaveJson(client.schema.transformPayload(collection.name, normalizeTinaImageValues(collection, args[0])))
+      if (!ready && state.nativeHandleSubmit) {
+        if (!state.entryFlight) state.entryFlight = Promise.resolve().then(() => state.nativeHandleSubmit(...args)).finally(() => { state.entryFlight = null })
+        return state.entryFlight
+      }
+      state.prepared = false
       // Schedule the body after assigning flight, so two same-tick calls cannot
       // both enter the native callback before its first await.
       state.flight = Promise.resolve().then(async () => {
         assertBranch(client)
         if (state.scope.active) fail('SAVE_BUSY', 'Another content Save is being verified. Your edits remain in this form. Wait for that Save to finish.')
         if (state.pending) {
+          if (relative(form.path) !== relative(`${state.collection.path}/${state.pending.relativePath}`)) fail('SAVE_IDENTITY', 'Your earlier Save belongs to a different filename. Your newly entered content and filename remain in this form; no new content request was sent. Download an unsaved draft, reopen the original saved record, then start a separate new record if needed.')
           if (!state.pending.confirmed || state.pending.intentJson !== state.intentJson) fail('SAVE_UNCERTAIN', 'An earlier Save still needs confirmation. Your entered content remains in this form. Check saved content before another Save.')
           state.pending = null
           state.status = 'CONFIRMED'
@@ -243,6 +254,7 @@ export function prepareVerifiedSave({ cms, form, collection, values, originalVal
     }
   }
   state.intentJson = stableSaveJson(client.schema.transformPayload(collection.name, normalizeTinaImageValues(collection, values)))
+  state.prepared = state.intentJson
   return { status: state.status }
 }
 
@@ -260,7 +272,9 @@ export async function confirmPendingSave({ cms, form }) {
     if (!await readback(state, state.pending)) fail('SAVE_UNCERTAIN', 'The saved record does not yet match the pending Save. Your edits remain in this form. Reconnect or compare the saved record before retrying; no duplicate request was sent.')
     state.status = 'CONFIRMED_PENDING_FORM'
     state.dismissWarning?.()
-    cms.alerts?.success?.('Your earlier Save is now verified in Content Review. Your current form values have been preserved. Save the same values again to clear the pending form state without sending another content request.')
+    cms.alerts?.success?.(state.pending.kind === 'createDocument'
+      ? 'Your new record is now verified in Content Review. Your current form values have been preserved. Open the saved record from its collection to continue editing; do not create it again.'
+      : 'Your earlier Save is now verified in Content Review. Your current form values have been preserved. Save the same values again to clear the pending form state without sending another content request.')
     return { status: 'CONFIRMED', relativePath: state.pending.relativePath }
   } catch (caught) { const error = classifySaveError(caught, true); showFailure(state, error); throw error }
   finally { state.checking = false }

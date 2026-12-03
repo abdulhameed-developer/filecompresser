@@ -3,10 +3,12 @@ import * as React from 'react'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import * as Tina from 'tinacms'
+import { Form as ReactFinalForm } from 'react-final-form'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { activeEditorBranch, editorBranchTransitionPending, installAuthoringSession, showAuthoringWarning, hasUnsavedEditorChanges, switchToContentReview } from '../tina/authoring-session.mjs'
 import { authoringSessionFieldPlugin, firstAuthoringControlPath } from '../tina/authoring-session-ui.mjs'
 import { prepareVerifiedSave } from '../tina/save-lifecycle.mjs'
+import { assertCmsRecordCurrent } from '../tina/publication-preflight.mjs'
 
 vi.mock('tinacms', async () => {
   const { createRequire } = await import('node:module')
@@ -335,5 +337,37 @@ describe('native nested-group dirty state and retained schema roots', () => {
     expect(form.finalForm.getRegisteredFields()).not.toContain('body')
     expect(JSON.stringify(form.finalForm.getState().values)).toBe(before)
     expect(session.forms.size).toBe(0)
+  })
+})
+
+describe('native React Final Form callback continuity', () => {
+  it.each([false, true])('rechecks native preflight after a parent rerender and preserves native error handling (remote conflict: %s)', async conflict => {
+    const f = fixture({ branch: 'content-review' }), form = f.addForm()
+    let saved: object = { title: 'Original title' }
+    const request = vi.fn(async (query: string, options?: { variables: { params: { post: object } } }) => {
+      if (query.includes('mutation')) { saved = options!.variables.params.post; return { updateDocument: { __typename: 'Post' } } }
+      return { document: { _values: saved, _sys: { path: 'content/posts/owned.json', relativePath: 'owned.json' } } }
+    })
+    Object.assign(f.cms.api.tina!, { request, schema: { transformPayload: (_collection: string, input: object) => ({ post: input }) } })
+    form.onSubmit = async input => { await f.cms.api.tina!.request('mutation Save { updateDocument(collection:$collection,relativePath:$relativePath,params:$params){__typename} }', { variables: { collection: 'post', relativePath: 'owned.json', params: { post: input } } }) }
+    const definition = { name: 'post', path: 'content/posts' }
+    const before = vi.fn(async (input: Record<string, unknown>) => {
+      assertCmsRecordCurrent({ client: f.cms.api.tina, form, collection: definition, remote: saved, values: input })
+      prepareVerifiedSave({ cms: f.cms, form, collection: definition, values: input, originalValues: input }); return input
+    })
+    form.beforeSubmit = before
+    function NativeBridge() { return <ReactFinalForm form={form.finalForm} onSubmit={form.onSubmit}>{() => <span>Native callback bridge</span>}</ReactFinalForm> }
+    act(() => root.render(<NativeBridge />))
+    act(() => form.finalForm.change('title', 'First saved title'))
+    await act(async () => { await form.finalForm.submit() })
+    if (conflict) saved = { title: 'Remote title saved by another editor' }
+    // Native parents rerender after pristine/active-field/context changes.
+    act(() => root.render(<NativeBridge />))
+    act(() => form.finalForm.change('title', 'Second saved title'))
+    await act(async () => { await form.finalForm.submit() })
+    expect(before).toHaveBeenCalledTimes(2)
+    expect(request.mock.calls.filter(([query]) => query.includes('mutation'))).toHaveLength(conflict ? 1 : 2)
+    expect(form.finalForm.getState().dirty).toBe(conflict)
+    if (conflict) expect(form.finalForm.getState().submitError).toMatchObject({ code: 'CONFLICT' })
   })
 })
