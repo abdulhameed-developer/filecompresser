@@ -7,5 +7,14 @@
   "updated": "2026-12-03",
   "readingTime": "3 min",
   "figure": "pipeline",
-  "body": []
+  "body": [
+    {
+      "text": "Saved headings and links",
+      "_template": "h2"
+    },
+    {
+      "text": "Read [the privacy guide](/privacy) and keep **the original file**. This is an unpublished verification paragraph.",
+      "_template": "p"
+    }
+  ]
 }
