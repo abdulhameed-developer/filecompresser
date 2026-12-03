@@ -6,5 +6,10 @@
   "date": "",
   "readingTime": "",
   "figure": "pipeline",
+  "featuredImage": {
+    "src": "/uploads/phase6-20261203-editor-transparent.png",
+    "alt": "Generated transparent color blocks used only for editor verification.",
+    "caption": "Owned Phase 6 transparency fixture; unpublished."
+  },
   "body": []
 }
