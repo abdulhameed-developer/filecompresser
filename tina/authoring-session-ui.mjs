@@ -1,4 +1,4 @@
-import { createElement, useEffect } from 'react'
+import { createElement, useCallback, useEffect, useSyncExternalStore } from 'react'
 import { useCMS } from 'tinacms'
 import { getSaveStatus, confirmPendingSave } from './save-lifecycle.mjs'
 import { activeEditorBranch, observeAuthoringForms, AUTHORING_BRANCH, switchToContentReview, downloadUnsavedDraft, hasUnsavedEditorChanges, editorMediaPending, editorBranchTransitionPending } from './authoring-session.mjs'
@@ -32,6 +32,11 @@ export function authoringSessionFieldPlugin(plugin) {
     useEffect(() => { observeAuthoringForms(cms) })
     const active = cms.state.forms.find(row => row.tinaForm.id === cms.state.activeFormId)
     const form = active?.tinaForm
+    const submitError = useSyncExternalStore(
+      useCallback(notify => form?.finalForm?.subscribe ? form.finalForm.subscribe(notify, { submitError: true }) : () => {}, [form]),
+      useCallback(() => form?.finalForm?.getState?.().submitError, [form]),
+      () => undefined)
+    const errorMessage = typeof submitError === 'string' ? submitError : typeof submitError?.message === 'string' ? submitError.message : submitError ? 'Save did not complete. Your current edits remain in this form; preserve them before reopening the saved record.' : null
     const name = normalizedPath(props.input?.name)
     const first = name && name === firstAuthoringControlPath(form, active?.activeFieldName)
     const branch = activeEditorBranch(cms)
@@ -45,6 +50,7 @@ export function authoringSessionFieldPlugin(plugin) {
         createElement('p', { style: { margin: '4px 0 0' } }, transitioning ? 'The authoring branch is selected, but this record must reload before Save. Preserve any unsaved text first.' : branch === AUTHORING_BRANCH ? 'Save stores edits immediately. Eligible changes go live after a validated publishing batch; drafts stay unpublished.' : 'Choose Content Review before editing. Preserve unsaved text before switching branches.'),
         (branch !== AUTHORING_BRANCH || transitioning) && createElement('button', { type: 'button', disabled: dirty || editorMediaPending(cms), onClick: () => switchToContentReview(cms), style: { minHeight: 44, padding: '8px 0', textDecoration: 'underline' } }, transitioning ? 'Load Content Review' : 'Switch to Content Review'),
         dirty && createElement('button', { type: 'button', onClick: () => downloadUnsavedDraft(cms), style: { minHeight: 44, padding: '8px 12px', textDecoration: 'underline' } }, 'Download unsaved draft'),
+        errorMessage && createElement('div', { role: 'alert', style: { marginTop: 8, padding: 10, border: '1px solid #d9b96c', borderRadius: 6, color: '#563c12', background: '#fff9e7' } }, createElement('strong', null, 'Save needs attention'), createElement('p', { style: { margin: '4px 0 0' } }, errorMessage)),
         save.pending && createElement('div', null, createElement('p', null, 'An earlier Save needs confirmation. Your current edits are preserved.'), createElement('button', { type: 'button', onClick: () => confirmPendingSave({ cms, form }).catch(() => {}), style: { minHeight: 44, textDecoration: 'underline' } }, 'Check saved content'))),
       createElement(Field, props))
   }

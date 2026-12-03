@@ -341,6 +341,24 @@ describe('native nested-group dirty state and retained schema roots', () => {
 })
 
 describe('native React Final Form callback continuity', () => {
+  it('shows the public native submit error persistently in the field panel without any toast and clears it after success', async () => {
+    const f = fixture({ branch: 'content-review' }), form = f.addForm()
+    form.beforeSubmit = async () => { throw new Error('A newer saved record exists. Your entered content remains in this form; download it before reopening.') }
+    form.finalForm.change('title', 'Preserved local heading')
+    panel(f.cms)
+    await act(async () => { await form.finalForm.submit() })
+    expect(f.cms.alerts.all).toHaveLength(0)
+    expect(host.querySelector('[role="alert"]')!.textContent).toMatch(/Save needs attention.*newer saved record/)
+    expect(host.textContent).toContain('Download unsaved draft')
+    vi.useFakeTimers(); await act(async () => { vi.advanceTimersByTime(10000) })
+    expect(host.querySelector('[role="alert"]')!.textContent).toContain('entered content remains')
+    expect(form.finalForm.getState().values.title).toBe('Preserved local heading')
+    vi.useRealTimers()
+    form.beforeSubmit = async input => input
+    act(() => form.finalForm.change('title', 'Checked latest heading'))
+    await act(async () => { await form.finalForm.submit() })
+    expect(host.querySelector('[role="alert"]')).toBeNull()
+  })
   it.each([false, true])('rechecks native preflight after a parent rerender and preserves native error handling (remote conflict: %s)', async conflict => {
     const f = fixture({ branch: 'content-review' }), form = f.addForm()
     let saved: object = { title: 'Original title' }
