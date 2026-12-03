@@ -1,6 +1,6 @@
 {
   "published": false,
-  "archived": false,
+  "archived": true,
   "title": "CMS batch verification draft 20261203",
   "description": "Owned acceptance-test draft. Final released-editor Save verification passed; keep this fixture excluded from publication.",
   "date": "",
