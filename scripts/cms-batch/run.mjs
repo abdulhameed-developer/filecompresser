@@ -57,7 +57,11 @@ export function createRequest(token, fetcher = fetch) {
   }
   const headers = { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json', 'x-github-api-version': '2022-11-28', 'content-type': 'application/json' }
   const apiPath = value => {
-    if (typeof value !== 'string' || !value.startsWith(`/repos/${REPOSITORY}/`) || /[\r\n\\]/.test(value) || value.includes('..')) throw new Error('GitHub request is outside the original repository.')
+    if (typeof value !== 'string' || !value.startsWith(`/repos/${REPOSITORY}/`) || /[\r\n\\]/.test(value)) throw new Error('GitHub request is outside the original repository.')
+    const rawPath = value.split(/[?#]/, 1)[0]
+    // GitHub's legitimate commit comparison is M...P. Reject traversal
+    // segments/encoded paths, rather than every occurrence of two dots.
+    if (rawPath.includes('%') || rawPath.split('/').some(part => part === '.' || part === '..')) throw new Error('GitHub request is outside the original repository.')
     const url = new URL(`https://api.github.com${value}`)
     let decoded
     try { decoded = decodeURIComponent(url.pathname) } catch { throw new Error('Invalid GitHub API path encoding.') }

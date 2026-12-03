@@ -25,6 +25,12 @@ describe('two-hour Asia/Karachi publishing windows', () => {
 })
 
 describe('publishing API authentication and bounds', () => {
+  it('accepts the actual Git comparison and state routes used by recovery without accepting traversal', async () => {
+    const fetch = fetcher(), { request } = createRequest(token, fetch)
+    const endpoints = [`${prefix}/compare/${'a'.repeat(40)}...${'b'.repeat(40)}`, `${prefix}/git/ref/heads/cms-publish/${'a'.repeat(24)}`, `${prefix}/git/refs/heads/cms-publishing-state`, `${prefix}/actions/workflows/ci.yml/runs?event=push&branch=main&head_sha=${'b'.repeat(40)}`]
+    for (const endpoint of endpoints) await expect(request('GET', endpoint)).resolves.toEqual({ verified: true })
+    expect(fetch.mock.calls.map(call => call[0])).toEqual(endpoints.map(endpoint => `https://api.github.com${endpoint}`))
+  })
   it('authenticates only fixed original-repository GitHub API requests', async () => {
     const fetch = fetcher(), { request } = createRequest(token, fetch)
     await expect(request('GET', `${prefix}/pulls?head=abdulhameed-developer%3Acms-publish%2Fexample`)).resolves.toEqual({ verified: true })
