@@ -1,82 +1,82 @@
 {
+  "published": true,
   "title": "Why compressed files sometimes get bigger",
-  "description": "An efficient file may have little room to shrink. Learn why compression can retain the original, and why format conversion can produce a larger file.",
+  "description": "Compare original and processed byte sizes, understand when the original is retained, and see why changing format can increase file size.",
   "date": "2026-09-08",
-  "updated": "2026-11-28",
+  "updated": "2026-12-03",
   "readingTime": "5 min",
   "figure": "sizebars",
   "seoDescription": "Understand real file-size savings, original-retained 0% results, and why an explicit format conversion may produce a larger output.",
   "body": [
     {
-      "_template": "p",
-      "text": "A file may already be efficiently encoded for the quality you need. Re-encoding it can produce little benefit or a larger candidate. A smaller file is useful only if its dimensions, format and visible quality still suit the job."
+      "text": "A file may already be efficiently encoded for the quality you need. Re-encoding it can produce little benefit or a larger candidate. A smaller file is useful only if its dimensions, format and visible quality still suit the job.",
+      "_template": "p"
     },
     {
-      "_template": "p",
-      "text": "A percentage alone can be confusing. Compare actual byte counts and the result label: smaller, original retained, larger transformation, or target not met."
+      "text": "A percentage alone can be confusing. Compare actual byte counts and the result label: smaller, original retained, larger transformation, or target not met.",
+      "_template": "p"
     },
     {
-      "_template": "figure",
       "figure": "sizebars",
-      "caption": "Illustrative size outcomes, not measured benchmarks. Ordinary compression retains the original when no smaller candidate is found."
+      "caption": "Illustrative size outcomes, not measured benchmarks. Ordinary compression retains the original when no smaller candidate is found.",
+      "_template": "figure"
     },
     {
-      "_template": "h2",
-      "text": "Three size outcomes"
+      "text": "Three size outcomes",
+      "_template": "h2"
     },
     {
-      "_template": "p",
-      "text": "The following examples illustrate reporting rather than product performance. Savings are calculated from the actual input and output bytes, not a promised compression percentage."
+      "text": "The following examples illustrate reporting rather than product performance. Savings are calculated from the actual input and output bytes, not a promised compression percentage.",
+      "_template": "p"
     },
     {
-      "_template": "ul",
       "items": [
         "Smaller: an output below the original size provides a real, measurable reduction. Inspect quality as well as bytes before keeping it.",
         "Original retained: an ordinary compression candidate that is not smaller is discarded. The unchanged original has 0% reduction and retains its existing metadata.",
         "Larger transformation: a requested format conversion or new ZIP archive can increase bytes. Growth is labelled larger rather than as a saving."
-      ]
+      ],
+      "_template": "ul"
     },
     {
-      "_template": "h2",
-      "text": "Compression and conversion have different goals"
+      "text": "Compression and conversion have different goals",
+      "_template": "h2"
     },
     {
-      "_template": "p",
-      "text": "For still images, ordinary same-format compression tries to reduce file size while keeping the format and original display dimensions. FileCompresser keeps the original if the candidate is not smaller. Explicitly choosing another format is a conversion, and a different encoding can require more bytes."
+      "text": "For still images, ordinary same-format compression tries to reduce file size while keeping the format and original display dimensions. FileCompresser keeps the original if the candidate is not smaller. Explicitly choosing another format is a conversion, and a different encoding can require more bytes.",
+      "_template": "p"
     },
     {
-      "_template": "p",
-      "text": "Image dimensions are preserved by the image tools. Preparing a smaller image in another editor can reduce bytes by containing fewer pixels, but this is a separate operation and is not offered as a compression preset here."
+      "text": "Image dimensions are preserved by the image tools. Preparing a smaller image in another editor can reduce bytes by containing fewer pixels, but this is a separate operation and is not offered as a compression preset here.",
+      "_template": "p"
     },
     {
-      "_template": "h2",
-      "text": "A maximum-size target is a separate requirement"
+      "text": "A maximum-size target is a separate requirement",
+      "_template": "h2"
     },
     {
-      "_template": "p",
-      "text": "Target size verifies the actual byte count against your maximum. If no supported encoding fits, the run reports Target not met instead of saving a new above-limit result. A previous successful download may remain available and is still labelled with its own settings. A target does not authorize silent resizing, and valid file bytes alone do not mean the limit was achieved."
+      "text": "Target size verifies the actual byte count against your maximum. If no supported encoding fits, the run reports Target not met instead of saving a new above-limit result. A previous successful download may remain available and is still labelled with its own settings. A target does not authorize silent resizing, and valid file bytes alone do not mean the limit was achieved.",
+      "_template": "p"
     },
     {
-      "_template": "callout",
       "title": "The rule",
-      "text": "Never present growth as a saving. Keep the original when ordinary compression cannot reduce it, and clearly describe larger transformations or an unmet target."
+      "text": "Never present growth as a saving. Keep the original when ordinary compression cannot reduce it, and clearly describe larger transformations or an unmet target.",
+      "_template": "callout"
     },
     {
-      "_template": "h2",
-      "text": "Check the actual download"
+      "text": "Check the actual download",
+      "_template": "h2"
     },
     {
-      "_template": "p",
-      "text": "Review the downloaded file, not just a thumbnail or a percentage. Check dimensions, format, transparency, text readability, playback and byte counts. A retained original is unchanged, including its metadata; an encoded result can remove metadata or normalize color. Keep your source until you have verified the result."
+      "text": "Review the downloaded file, not just a thumbnail or a percentage. Check dimensions, format, transparency, text readability, playback and byte counts. A retained original is unchanged, including its metadata; an encoded result can remove metadata or normalize color. Keep your source until you have verified the result.",
+      "_template": "p"
     },
     {
-      "_template": "h2",
-      "text": "Read bytes as well as rounded labels"
+      "text": "Read bytes as well as rounded labels",
+      "_template": "h2"
     },
     {
-      "_template": "p",
-      "text": "A rounded display can hide a few bytes near an upload limit. For example, a 100,001-byte file exceeds a decimal 100 KB maximum even if a compact label rounds it to 100 KB. The comparison must use the actual integer byte count. Try a maximum-byte target in the [image compressor](/image-compressor), then check the saved file before submitting it elsewhere."
+      "text": "A rounded display can hide a few bytes near an upload limit. For example, a 100,001-byte file exceeds a decimal 100 KB maximum even if a compact label rounds it to 100 KB. The comparison must use the actual integer byte count. Try a maximum-byte target in the [image compressor](/image-compressor), then check the saved file before submitting it elsewhere.",
+      "_template": "p"
     }
-  ],
-  "published": true
+  ]
 }
