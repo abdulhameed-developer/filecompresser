@@ -1,9 +1,9 @@
 {
   "published": true,
   "title": "How browser-based file compression works",
-  "description": "From the moment you drop a file to the moment you download the result, every step runs on your own device. Here is the real pipeline, without the marketing.",
+  "description": "See how files are checked, processed and downloaded in your browser, with clear limits and steps for checking the result.",
   "date": "2026-09-04",
-  "updated": "2026-11-28",
+  "updated": "2026-12-03",
   "readingTime": "6 min",
   "figure": "pipeline",
   "featuredImage": {
