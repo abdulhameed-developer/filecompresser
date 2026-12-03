@@ -12,7 +12,7 @@ export const relatedToolsField = (description = 'Leave empty to use existing rel
 const text = (name, label, multiline = false, required = true) => ({ type: 'string', name, label, required, ...(multiline ? { ui: { component: 'textarea' } } : {}) })
 const formattedText = (name, label, validate = inlineValidation) => ({ ...text(name, label, true), ui: { component: 'textarea', validate } })
 const faqFields = () => [
-  { type: 'string', name: 'faqMode', label: 'FAQ display', options: [{ value: 'default', label: 'Use existing FAQs' }, { value: 'custom', label: 'Use the questions below' }, { value: 'hidden', label: 'Hide FAQs' }], description: 'Choose Use the questions below to publish your edited list. Use existing FAQs shows the built-in fallback, even if custom rows are saved. Visible questions and their structured data always match.' },
+  { type: 'string', name: 'faqMode', label: 'FAQ display', options: [{ value: 'default', label: 'Use existing FAQs' }, { value: 'custom', label: 'Use the questions below' }, { value: 'hidden', label: 'Hide FAQs' }], description: 'Choose Use the questions below to include your edited list in the next successful content batch. Use existing FAQs shows the built-in fallback, even if custom rows are saved. Visible questions and their structured data always match.' },
   { type: 'object', name: 'faq', label: 'Questions and answers', list: true,
     fields: [text('q', 'Question', false, false), { ...text('a', 'Answer', true, false), ui: { component: 'textarea', validate(value) {
       if (value === undefined || value === null || typeof value === 'string' && !value.trim()) return

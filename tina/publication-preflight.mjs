@@ -16,13 +16,13 @@ const branchOf = client => {
   } catch { return failure('The editor cannot confirm its branch. Reopen the editor and choose a review branch before saving.') }
 }
 
-/** A helpful editor guard; repository protection remains the approval boundary. */
+/** A helpful editor guard; repository protection remains the publication boundary. */
 export function cmsSaveCapability(cms) {
   if (!cms) return { status: 'PURE_VALIDATION_ONLY_NO_CMS_API', graphChecked: false }
   const client = cms.api?.tina
   if (!client || typeof client.request !== 'function') return failure('Content checks are unavailable. Reconnect to TinaCMS; no content was submitted.')
   const branch = branchOf(client)
-  if (client.isLocalMode !== true && branch === CMS_PRODUCTION_BRANCH) return failure('The main branch is the live site. Choose a content-review branch with the branch switcher, save and preview there, then ask the owner to approve a GitHub pull request. No live edit was submitted.')
+  if (client.isLocalMode !== true && branch === CMS_PRODUCTION_BRANCH) return failure('The main branch is the live site. Choose the content-review branch with the branch switcher. Save stores edits immediately; eligible content is published separately in a validated two-hour batch. No live edit was submitted.')
   return { status: client.isLocalMode === true ? 'LOCAL_EDITOR_PREFLIGHT' : 'REVIEW_BRANCH_PREFLIGHT', branch, graphChecked: false }
 }
 

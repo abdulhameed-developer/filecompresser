@@ -4,7 +4,7 @@ export const redirectCollection = {
   ui: { allowedActions: { create: false, delete: false, createNestedFolder: false } },
   fields: [{
     type: 'object', name: 'rules', label: 'Permanent redirects', list: true,
-    description: 'After renaming or archiving an indexed article, add its old address and the final published replacement. Redirects become live after a successful hosting build. Do not redirect an address that still has a published page.',
+    description: 'After renaming or archiving an indexed article, add its old address and the final published replacement. Saved redirects become live after a successful validated content batch. Do not redirect an address that still has a published page.',
     ui: { itemProps: item => ({ label: item?.from ? `${item.from} → ${item.to || 'choose destination'}` : 'New redirect' }) },
     fields: [
       {
