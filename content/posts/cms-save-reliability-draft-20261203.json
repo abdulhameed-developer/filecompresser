@@ -10,7 +10,7 @@
   "featuredImage": {
     "src": "/uploads/phase6-20261203-editor-jpg.jpg",
     "alt": "Generated colored shapes used only for editor upload verification.",
-    "caption": "Owned preview remains visible after Save and reopening the image group; unpublished."
+    "caption": "Verified in the hosted editor after production release; this owned draft stays unpublished."
   },
   "category": "Owned hosted CMS acceptance on 4 December",
   "seoTitle": "Owned concurrent-save verification",
