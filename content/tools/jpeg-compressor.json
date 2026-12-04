@@ -4,7 +4,7 @@
   "sections": [
     {
       "heading": "JPEG Compressor Online for Smaller and Optimized Photos",
-      "body": "JPEG is widely used for camera exports, product photos and everyday sharing. The JPEG Compressor re-encodes a photograph with quality controls or searches a maximum-byte target while preserving original display dimensions. Selected photographs are processed on your device."
+      "body": "JPEG is widely used for camera exports, product photos and everyday sharing. The JPEG Compressor re-encodes a photograph with quality controls or searches a maximum-byte target while preserving original display dimensions. Selected photographs are processed on your device. This jpeg image compressor provides a convenient way to optimize photographs without installing additional software."
     },
     {
       "heading": "What Is a JPEG Compressor?",
@@ -93,6 +93,7 @@
       "href": "/blog/choosing-a-compression-mode"
     }
   ],
+  "faqMode": "custom",
   "faq": [
     {
       "q": "Is JPEG different from JPG?",
@@ -120,6 +121,5 @@
     }
   ],
   "seoTitle": "JPEG Compressor — Optimize Camera Exports",
-  "seoDescription": "Optimize JPEG photographs with browser-based quality controls and preserved dimensions. JPG and JPEG use the same format; review each result.",
-  "faqMode": "custom"
+  "seoDescription": "Optimize JPEG photographs with browser-based quality controls and preserved dimensions. JPG and JPEG use the same format; review each result."
 }
