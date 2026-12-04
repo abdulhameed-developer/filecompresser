@@ -1,23 +1,38 @@
 # FileCompresser content editor guide
 
-Updated 3 December 2026. Use **content-review** for ordinary TinaCMS editing. Save stores valid changes in Git immediately. Publication is a separate, validated operation; a successful Save does not mean the content is already on filecompresser.com. The [batching operating guide](TINACMS-BATCHED-PUBLISHING.md) records the exact activation and hosted acceptance status.
+Updated 4 December 2026. Use **content-review** for ordinary TinaCMS editing. Save stores valid changes in Git immediately. Publication is a separate, validated operation; a successful Save does not mean the content is already on filecompresser.com. The [batching operating guide](TINACMS-BATCHED-PUBLISHING.md) records the exact activation and hosted acceptance status.
 
-## Phase 6 editor candidate — not released yet
+## Editor release status — 4 December 2026
 
-The reliability changes on `feat/phase6-cms-reliability-20261203` remain under test. Production is still `b4b655655d63c21e722d9668a47824dfcf877296`. All 30 existing authoring records were individually opened in the current hosted editor without rewriting them. A locally served, cloud-connected candidate made real Tina/Git saves and one real transparent PNG upload on an owned unpublished fixture; this does not certify the final hosted candidate. PR 14's initial checks passed, but new fixes supersede that tested source and the PR is not merged. See the [reliability audit](TINACMS-SAVE-RELIABILITY-AUDIT.md) for exact evidence.
+The normal hosted editor saves to **Content Review**. Saving and making a change live are separate steps. Persistent Save confirmation and protection against older open forms are released and have been exercised in the hosted editor. A further correction for a cold image-preview timing defect has been merged; its actual hosted cold-preview sequence and exact production-provider/source verification now pass.
 
-Actual cloud testing exposed two additional image-Save issues: same-project Tina image URLs caused a false uncertain-save message despite a correct Git commit; schema-specific path normalization now has focused passing tests. A later confirmed caption Save still left the native form marked dirty, and that finalization fix is in progress. One JPG upload failed without creating a Git asset and retained the previous PNG selection; its cause is under investigation. Do not use repeated Save/upload clicks to work around these open candidate defects. The failed attempts remain recorded; no final Save/media acceptance is claimed yet.
+Use the recovery steps below when a Save cannot be confirmed, and preserve entered text before resetting or reopening. Detailed source/build status is in the [reliability audit](TINACMS-SAVE-RELIABILITY-AUDIT.md) and the maintainer evidence at the end of this guide. The actual scheduled publication event is not yet verified; a manual check is a separate operation with the same safety gates. The maintainer has opened an [official Actions Community question](https://github.com/orgs/community/discussions/214729) about missing timer runs. For an urgent eligible update, use the documented safe manual check; it still follows normal validation and protected publishing.
 
-- Opening the candidate editor selects **Content Review** through Tina's supported branch mechanism, including when an older session remembered `main`. It reloads the confirmed branch before allowing Save. The public application's build branch stays `main`.
-- A panel above the first text field identifies the active branch. On another branch, **Switch to Content Review** is available when the form is clean. Unsaved edits, an active Save or an upload prevent branch switching. Preserve text before Reset/reload; **Download unsaved draft** offers a local JSON backup on the wrong branch. The backup is neither a saved CMS record nor a publication.
-- The wrong-branch message is a plain-language warning, with actions in the field panel. It does not permit writing to production. If a transition cannot safely finish, preserve edits and reopen the editor; do not continue editing a stale record under a different branch.
-- Save confirmation waits for a content mutation and exact record readback. **Saved to Content Review** means stored, not live; draft/archive wording reflects the actual saved flags. An expired session cannot silently clear unsaved form state without a confirmed write.
-- An uncertain request is not automatically resent. Use **Check saved content** in the panel. If it confirms the earlier Save, submitting the same unchanged values can clear the pending form state without a second content mutation. Preserve any newer edits and compare the saved record before retrying; never repeatedly click Save to resolve an unknown outcome.
-- Uploads retain the current selection on failure. Wait for upload verification before Save; use a fresh filename when a collision is reported. Referenced images are protected against ordinary library deletion/rename, including saved drafts and open forms. These are client checks, not a remote lock against simultaneous edits from another browser.
+## Everyday editing and Save recovery
+
+Open the hosted editor normally. It should select **Content Review** (`content-review`) before you start. The branch panel identifies the actual branch; `main` is the live application branch and remains viewing-only for CMS writes. The public build and Cloudflare production branch stay `main`.
+
+If you deliberately view another branch, **Switch to Content Review** is available when the form is clean. Save, upload and unsaved changes prevent branch switching. Do not reset or reload entered text merely to change branches. **Download unsaved draft**, when present, saves a local JSON backup; it does not save a CMS record or publish content. The backup action is also available for dirty forms on Content Review.
+
+The editor checks fields, links and the current content inventory before writing. A Save is confirmed only after one identified content request and exact record readback. The editor keeps **Save needs attention** and verified Save messages in the field panel, so their meaning does not depend on a temporary notification.
+
+| Message/state | What to do |
+| --- | --- |
+| Saved to Content Review | The record is stored. Eligible changes still await a validated publishing batch. |
+| Saved as a draft | The record is stored and stays out of normal public pages. |
+| Save needs attention / invalid field | Read the exact field or record named, correct it and Save again. Entered content stays in the form. |
+| Another edit was saved after you opened the record | Preserve your unsaved draft, reopen the latest saved record, compare and reapply your intended edits. Repeated Save does not overwrite that newer record. |
+| Earlier Save needs confirmation | Do not send the same write again. Use **Check saved content** for a read-only check. |
+| Earlier Save is verified | The earlier request is stored. Any newer entered text is still separate; preserve it, then open the saved record to continue. This is not a second Save or a publication. |
+| Upload/Save timeout | A timeout does not prove the server did nothing. Keep entered content and the selected image; inspect the saved record/library before a controlled retry. |
+
+**If an image preview is unavailable:** the image can be correctly stored even when its preview cannot be loaded. Do not upload the same image again merely to repair the preview. Preserve the saved reference and inspect the library. The display-only fix resolves verified review media without changing the stored path; the final hosted cold-preview check passed separately and is recorded in the maintainer evidence.
+
+The stale-record check reads the saved version before an update. Tina does not expose atomic version locking between two independent editors, so this reduces old-form overwrites without claiming a server-side lock.
 
 ## Save and publication are different steps
 
-The automatic publication path checks eligible public content every two hours at **00:17, 02:17, 04:17, …, 22:17 Asia/Karachi**. GitHub can delay scheduled runs; this is a cadence, not an exact delivery-time guarantee. Several Saves are captured together in one content batch, checked through a protected GitHub pull request, then deployed to production after the normal checks pass. A later Save while a batch is processing stays pending for the next batch.
+The automatic publication path is configured to check eligible public content every two hours at **00:17, 02:17, 04:17, …, 22:17 Asia/Karachi**. GitHub can delay scheduled runs; this is a cadence, not an exact delivery-time guarantee. Several Saves are captured together in one content batch, checked through a protected GitHub pull request, then deployed to production after the normal checks pass. A later Save while a batch is processing stays pending for the next batch.
 
 The account's Free-plan limits do not provide Tina's paid Editorial Workflow. This project uses ordinary Git branches, protected pull requests and verified production deployments instead. The branch switcher is enabled. No separate Draft/Ready/Approved workflow buttons or approval booleans have been invented.
 
@@ -34,14 +49,16 @@ The editor refuses Save and media writes on **main**. Main protection retains re
 ## Start an editing session
 
 1. Open the site's `/admin/` editor and sign in through the normal Tina login. Never put a password or token in a content field or chat.
-2. Use the branch switcher to select the owner-prepared **content-review** branch. Confirm its name before typing or uploading. If it is unavailable or not indexed in TinaCloud, ask the maintainer to prepare/index it; do not switch to main to get around the problem.
+2. Confirm the panel shows **Content Review** and `content-review`. It is the normal default. If another branch is shown, preserve unsaved text and use **Switch to Content Review** when the form is clean. If the authoring branch is unavailable, do not edit main as a workaround.
 3. Open the correct collection and existing record. Keep article filenames stable once published. Homepage, tools, information pages and settings are fixed records; adding a section does not create a new tool or route.
 4. Make a small, purposeful change. Keep a copy of unsaved text before resetting, reloading or switching branches. Check the selected branch again before Save.
 5. Read any named validation error and repair that field. The editor also checks the current branch's other records and links, so an error can name another page. A rejected Save does not submit the pending content.
 
-## Creating a new article after the fixed release
+## Creating a new article
 
-The list/New File fixes passed actual hosted checks on N1, including a complete owned draft create. N2’s character-key filename correction is now public and actual per-key typing passed. Select **Blog posts → Add File**. Use a stable lowercase hyphenated filename; punctuation/dots/path separators are normalized visibly. An empty normalized name cannot be Saved. Inspect the displayed name, and keep a deliberately entered filename when changing the title. Fill the whole valid unpublished article before its first Save, then verify its actual Git diff, reload, navigate away and reopen. Test only an owned new draft; do not change a published record or the protected PNG draft to exercise controls.
+Choose **Blog posts → Add File**. Use a stable lowercase hyphenated filename and inspect its displayed value. Keep published filenames stable. Fill the title and all fields required for your current draft/publication state; an unfinished draft may omit publication-only fields but must still pass general validation. Leave **Include in approved publication** off until the whole article is ready for public release.
+
+Click Save once, read its confirmation and reopen the saved article. If a new-article request has an uncertain result, check saved content and look for the existing article before creating another one. Changing a filename cannot confirm the earlier request. Test-only experiments belong in owned unpublished fixtures, never an existing owner draft or published article.
 
 ## Where content appears
 
@@ -116,6 +133,8 @@ The article **Featured image (optional)** and **Uploaded image** block use the s
 
 Hosted N2 also verified missing featured-image alt text at actual Save: “Choose an image and add alternative text, or clear all fields...” refused the write; confirmed Reset restored the original alt and clean form with no Git change. An initially blank alt field alone left Save enabled, so do not treat every invalid field as inline-disabled: BeforeSubmit may provide the actual refusal. The main-branch guard likewise refused BeforeSubmit with no backend write; confirmed Reset restored clean state and the editor returned to review. Settled native evidence: `featured-image-final-settled.png` and `owned-final-native.png`.
 
+The current native media-library overlay has an upstream keyboard limitation: Escape does not close it, focus is not trapped, and its close icon is not named. Do not reload the page with entered text to close that overlay; preserve an unsaved draft before restarting an editing session. This limitation is recorded rather than described as an accessibility pass.
+
 Upload errors keep the previous selection. Read the message, choose a corrected file and try once more. A file appearing in the media picker is not proof that its page is saved, deployed or visually correct; verify the saved record and eventual public page; ask for a deliberate protected preview when visual review is needed.
 
 ## FAQs: choose what visitors should see
@@ -161,8 +180,8 @@ This GitHub repository is public. Access protects a rendered preview, not draft 
 | --- | --- |
 | Custom FAQ saved but old questions shown | Confirm **Use the questions below**, then the batch result, published commit and production deployment. |
 | A section/link/list is missing | Confirm the right record and branch, completed fields, saved reopen, batch result and exact production commit. Tool guide sections appear below the workspace. |
-| Save/Reset disabled | There may be no unsaved change, or a field is invalid. Read the visible error; do not repeatedly click. |
-| Save says main is live | Select **content-review**. Do not bypass the safeguard. |
+| Save/Reset disabled | There may be no unsaved change, an active operation or a failed submission awaiting a correction. Read the visible panel. After a conflict, preserve the draft and reopen the latest record rather than changing a character to retry blindly. |
+| Save says main is live | Preserve unsaved text, then use **Switch to Content Review** when clean. Do not bypass the safeguard. |
 | Save succeeded but the site is unchanged | Check whether a scheduled batch has captured the edit and reached **PUBLISHED**. A pending/failed batch, draft-only edit or no public-source change does not produce a new deployment. |
 | A branch/content-read check fails | Keep the text in the form, confirm the branch is indexed/reachable in TinaCloud, and let the maintainer investigate. No partial inventory is approved. |
 | Another page/link is named | The branch-wide check found a missing published destination, duplicate/bad path, alias or related issue. Repair the named reference; a draft is not a published link target. |
@@ -172,7 +191,7 @@ This GitHub repository is public. Access protects a rendered preview, not draft 
 
 Content has a **2 MiB per-record** safety limit; oversized material must be shortened or split into meaningful separate articles. The final build also checks inventory/resource bounds, media existence and redirect/link graphs. These checks do not replace owner review, legal accuracy, screen-reader testing or reviewing the downloaded tool output.
 
-See [SEO operations](FILECOMPRESSER-SEO-OPERATIONS-HANDBOOK.md), [formatting details](CMS-CONTENT-FORMATTING.md) and the final Phase 4 release record for actual verification status.
+See [SEO operations](FILECOMPRESSER-SEO-OPERATIONS-HANDBOOK.md), [formatting details](CMS-CONTENT-FORMATTING.md) and the current [Save audit](TINACMS-SAVE-RELIABILITY-AUDIT.md). The historical Phase 4 records retain their original scope.
 
 ## Maintainer reference: preparing the review preview
 
@@ -186,7 +205,7 @@ For remote review, actual Cloudflare branch/SHA metadata and a clean committed c
 
 For a new access setup, the first remote deployment can use the explicit **published-only bootstrap**: it renders no selected drafts and includes no editor. Use it to verify anonymous denial and the owner's actual login before attesting Access protection. A successful bootstrap build alone does not prove that a protected draft preview works. Keep draft output disabled until those access checks pass.
 
-## Owned article prose checkpoint
+## Historical owned article prose checkpoint
 
 A real owned-article preview revealed that H3, numbered-list and Safe HTML prose did not share the 680-pixel reading column. The two-file fix `2c1ed0b` passed a private actual-source `6c0163` plus fix build: 31 HTML views, all noindex, owned article rendered, protected existing PNG route absent and admin absent. Actual geometry at 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920 pixels confirms matching left/width for H2/H3/UL/OL/HTML with no overflow; desktop/phone before-and-after images were read. This is local after-fix proof, not final hosted release proof or full-site keyboard/WCAG certification. Setup attempts stopped by the symlink guard and an incomplete-copy build are retained as local setup failures. Evidence basenames: `prose-after-nine-width-geometry.json`, `prose-after-desktop.png`, `prose-after-phone.png`, `owned-preview-desktop-formatting.png`. Final candidate fdc passed its eight local gates, exact protected preview and final main publication; remote review/native cleanup readback passed; the official six PageSpeed samples measured earlier M before this CSS change.
 
@@ -253,3 +272,20 @@ The later optional Related tools field has five separately passing native scenar
 When another session has saved a newer version, the editor refuses to overwrite it with an older open form. Your text remains in the current form. Use **Download unsaved draft** to preserve a local JSON copy, open the saved record separately, compare the changes, and apply your intended edits to the current copy. Repeated Save does not override the conflict. This is a read-before-write safeguard; Tina does not expose atomic version locking between independent editors.
 
 An uncertain new-article creation may already exist. Use **Check saved content**, then open that saved article from Blog posts. Changing its filename does not confirm a second creation. A connection timeout is not proof that an image was never stored: inspect the library before retrying and use a new filename when an existing image must stay intact.
+
+## Maintainer release evidence — 4 December 2026
+
+This section supersedes earlier candidate/pending labels retained in the historical evidence below. It is a source-bound checkpoint, not a claim of complete acceptance.
+
+| Area | Verified status at this checkpoint |
+| --- | --- |
+| Confirmed production follow-up | Normal PR 15 merged exact head `c5e366f7978a4ab781e348779922a4059d774508` as `6f9817f2db250f702c6c9e6cc5928bb6dd66d280`. All five PR commits are ancestors and the final tree matches the verified head. Candidate CI `47277387842` passed 1,951 tests / 102 files; main CI `47278891969`, Cloudflare production `227c8237-ad0e-4aac-be6b-44d3d1bb0a2a` and public source identity passed. |
+| Latest verified production fix | Normal PR 16 merged exact head `c63115b090741850f282a4cca6472644de82b198` as `d52971a6546f7fc80ff18b22a9b207b12e6d54e3`; ancestry and identical candidate/main tree are verified. Candidate CI `47281803282` passed 1,955 tests / 103 files and protected preview `117504c7-8895-4eb1-b4bb-a52fef00c54e` succeeded. Main CI `47282627287` passed. The actual hosted cold-preview sequence passed at 11:44 Asia/Karachi: category Save `86cce9fc00824010a021f4651a7d2a5743662b0f` with image group closed, then image-group open and immediate caption Save `7f5b1787c453095d1c2f3b0b91256b98535d8557`. Stored-draft confirmation, clean form and decoded 480×320 CDN preview passed; canonical JSON and the protected owner draft stayed unchanged. Independent provider/source readback passes: Cloudflare official App check identifies deployment `947b74dc-7298-4df9-9b9a-9ac762eeea33`; separate GitHub production receipt `8278812317` confirms exact `d52971a`; publication artifact `15816560502` passes all 29 source records / 28 served views / 27 canonicals with stable HTTP 200 public identity. Reload/reopen retains the exact caption and decoded 480×320 image. |
+| Actual hosted Save | On the confirmed PR 15 release, owned category Save `16285e67741b9886a9ec3a597e45c90a7d729b65` and image-caption Save `9582b2cd7bae0caff43ae5bef287622dd0ba625f` both showed stored-draft confirmation and clean form state, with exact Git readback. The later cold-preview defect did not lose the saved fields. |
+| Verified content publication | Manual check `47283856126` captured B `7f5b1787c453095d1c2f3b0b91256b98535d8557`, batch `be28d04afd0c745fa773865336809142d1e861ec1ce62e38f05b44d013ba986a`. One protected PR 17 / candidate `b6e5d15672ba6aa75f630dd7cbb3f46e47caaee0` consolidated eleven eligible public records; two unpublished QA posts and six unused uploads were excluded. After candidate CI `47284093602`, the App normally merged it as `aa664ade46a64d81bbb8b01c354e26d6e1d52f90`, with two parents and exact candidate tree. Main CI `47284707937`, Cloudflare production `68143b43-f2d8-4f01-9528-7f42ca7d92a3`, stable HTTP 200 release identity and all 28 served views / 27 canonicals passed. |
+| Concurrent C and B-only acknowledgement | Hosted later Save C `18b9a74d144517f0a08b714505ad610c89b2b2a7` changes only owned QA `archived:false→true`, retaining `published:false`. Overlap run `47284298633` observes C but reuses B and PR 17. Reconciliation `47285359870` records `PUBLISHED`; state `1f51f184d36dadf0793781123ef2468ee847c127` is generation 3, pending null, with successful watermark B only. It does not acknowledge C. |
+| Fresh draft-only no-op | Manual check `47285722449` sees later C and returns `NO_CHANGES`, eligible paths empty. No PR, application CI/commit, deployment or watermark advance; main/authoring/state refs are exactly unchanged, as is the official Cloudflare check. W remains B and generation remains 3. This manual result is separate from actual cron delivery. |
+| Actual scheduled delivery | **NOT VERIFIED.** At the 11:40 Asia/Karachi checkpoint, zero genuine GitHub `schedule` events followed nine elapsed intended slots, despite an active workflow, active personal repository/owner and correct default branch. The next intended slot at that observation was 12:17. Manual checks and CI-completion reconciliation are separate evidence. No provider cause is established. |
+| Large image upload | **PASSED RETRY, HOSTED SCOPE:** the generated 2,360,919-byte PNG is stored byte-for-byte; SHA-256 `1c60145c1515f1052bca2ef687491a6365d49b82fce59c90c6b0b0880bcbe252`, 1024×768 RGB, decoded pixels match. Completion was observed by the first follow-up at 22 seconds, an upper bound rather than exact transfer timing. Earlier timeouts remain retained and their cause is unproven. |
+
+The application/content release `aa664ade46a64d81bbb8b01c354e26d6e1d52f90` is independently published and acknowledged. It is not the future final documentation-PR commit; that later release requires its own exact-source verification and retained manifest. Application releases do not automatically acknowledge CMS content.

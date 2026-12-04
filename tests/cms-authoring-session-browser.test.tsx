@@ -153,7 +153,7 @@ describe('actual supported branch plugin and scheduled browser reload', () => {
     const first = warning(f.cms)
     expect(first.switchButton.disabled).toBe(true)
     expect(form.finalForm.getState().values.title).toBe('Keep my entered heading')
-    form.finalForm.reset()
+    act(() => form.finalForm.reset())
     const second = warning(f.cms)
     expect(second.switchButton.disabled).toBe(false)
     expect(second.backupButton).toBeUndefined()
