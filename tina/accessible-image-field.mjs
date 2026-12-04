@@ -43,7 +43,7 @@ export function accessibleImagePlugin(plugin) {
             setError(''); setNotice('Uploaded to the image library. Your current image selection was kept. Choose the uploaded image from the library if needed.'); return
           }
         }
-        setLoadedPreview(null); current.current.input.onChange(value); setError(''); setNotice('Image selected. Save this record to keep its image reference.')
+        setLoadedPreview(null); current.current.input.onChange(value); setError(''); setNotice('Image selected.')
       } catch (failure) { setError(failure.message) }
     }
     const open = () => {

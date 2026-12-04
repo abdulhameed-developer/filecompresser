@@ -12,10 +12,12 @@ function previewContext(cms) {
   return { client, project, branch, store: cms.media?.store }
 }
 function previewCache(context) {
-  const store = context.store
-  if (!store || typeof store !== 'object') throw previewFailure()
-  let cache = previewEntries.get(store)
-  if (!cache) { cache = new Map(); previewEntries.set(store, cache) }
+  // TinaCloudProvider replaces its media-store instance on render. The
+  // authenticated client/project/branch scope remains stable across a Save.
+  const client = context.client
+  if (!client || typeof client !== 'object') throw previewFailure()
+  let cache = previewEntries.get(client)
+  if (!cache) { cache = new Map(); previewEntries.set(client, cache) }
   return cache
 }
 function rememberPreview(context, key, src) {
@@ -61,11 +63,11 @@ export async function resolveEditorialImagePreview(cms, value, { timeoutMs = 150
     let offset
     for (let page = 0; page < maxPages; page++) {
       const current = previewContext(cms)
-      if (current?.client !== context.client || current.branch !== context.branch || current.store !== context.store || typeof context.store.list !== 'function') throw previewFailure()
+      if (current?.client !== context.client || current.project !== context.project || current.branch !== context.branch || typeof context.store?.list !== 'function') throw previewFailure()
       let timer
       const listed = await Promise.race([context.store.list({ directory, search: filename, limit: 100, thumbnailSizes: [], ...(offset === undefined ? {} : { offset }) }), new Promise((_, reject) => { timer = setTimeout(() => reject(previewFailure()), Math.max(1, deadline - Date.now())) })]).finally(() => clearTimeout(timer))
       const after = previewContext(cms)
-      if (after?.client !== context.client || after.branch !== context.branch || after.store !== context.store || !Array.isArray(listed?.items)) throw previewFailure()
+      if (after?.client !== context.client || after.project !== context.project || after.branch !== context.branch || !Array.isArray(listed?.items)) throw previewFailure()
       for (const item of listed.items) if (item?.type === 'file' && item.filename === filename && typeof item.src === 'string' && item.src.startsWith('https://')) {
         try {
           if (tinaEditorialImagePath(item.src, context.project) !== canonical || stagedBranch(item.src, context.project) !== null && stagedBranch(item.src, context.project) !== context.branch) continue
