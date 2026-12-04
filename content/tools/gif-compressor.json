@@ -4,7 +4,7 @@
   "sections": [
     {
       "heading": "What Is a GIF Compressor?",
-      "body": "A GIF compressor is a tool that optimizes animated or static GIF files to reduce their storage size.\n\nGIF images use a limited color palette. Each frame can contain information about the colors and visual changes needed to display the animation.\n\nOne way to reduce the size of a GIF is to use fewer colors. This can reduce the amount of image information stored in the animation, but it may also affect gradients, edges and subtle color differences.\n\nFileCompresser provides two main modes for animated GIF optimization: Recommended and Maximum.\n\nThe tool attempts to maintain the animation dimensions, frame delays and loop count. It does not simply reduce the frame rate to make the file smaller."
+      "body": "A GIF compressor is a tool that optimizes animated or static GIF files to reduce their storage size. A gif size compressor can help make animations smaller while keeping their important visual and playback properties intact.\n\nGIF images use a limited color palette. Each frame can contain information about the colors and visual changes needed to display the animation.\n\nOne way to reduce the size of a GIF is to use fewer colors. This can reduce the amount of image information stored in the animation, but it may also affect gradients, edges and subtle color differences.\n\nFileCompresser provides two main modes for animated GIF optimization: Recommended and Maximum.\n\nThe tool attempts to maintain the animation dimensions, frame delays and loop count. It does not simply reduce the frame rate to make the file smaller."
     },
     {
       "heading": "How to Compress an Animated GIF Online",
@@ -73,6 +73,7 @@
       "href": "/blog/honest-file-size-reporting"
     }
   ],
+  "faqMode": "custom",
   "faq": [
     {
       "q": "Is the GIF Compressor free?",
@@ -100,6 +101,5 @@
     }
   ],
   "seoTitle": "GIF Compressor Online Free – Reduce Animated GIF Size",
-  "seoDescription": "Compress animated GIFs online for free. Reduce color palettes while preserving animation timing, dimensions and looping in your browser.",
-  "faqMode": "custom"
+  "seoDescription": "Compress animated GIFs online for free. Reduce color palettes while preserving animation timing, dimensions and looping in your browser."
 }
