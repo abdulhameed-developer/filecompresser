@@ -20,7 +20,7 @@
     },
     {
       "heading": "Maximum Mode",
-      "body": "Maximum uses a palette of up to 64 colors. This can help reduce the file size further, but more noticeable color changes may occur.\n\nFor example, an animation with smooth gradients or subtle shades may show visible differences after processing. Always compare the original and final versions before using the optimized GIF."
+      "body": "Maximum uses a palette of up to 64 colors. This can help reduce the file size further, but more noticeable color changes may occur.\n\nFor example, an animation with smooth gradients or subtle shades may show visible differences after processing. Always compare the original and final versions before using the optimized GIF. You can use this option when a smaller output is the priority, but always check the result after using the gif compressor online."
     },
     {
       "heading": "Why Do Animated GIFs Have Large File Sizes?",
