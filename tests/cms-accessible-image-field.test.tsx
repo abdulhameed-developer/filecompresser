@@ -169,7 +169,7 @@ describe('supported accessible image-plugin replacement', () => {
     expect([...host.querySelectorAll('button')].every(button => button.disabled)).toBe(true)
     await act(async () => { complete([{ src: '/uploads/confirmed.png' }]); await Promise.resolve() })
     expect(input.onChange).toHaveBeenCalledExactlyOnceWith('/uploads/confirmed.png')
-    expect(host.querySelector('[role=status]')!.textContent).toContain('Save this record')
+    expect(host.querySelector('[role=status]')!.textContent).toBe('Image selected.')
     expect(host.textContent).not.toContain('Published')
   })
 
@@ -213,7 +213,7 @@ describe('supported accessible image-plugin replacement', () => {
     await act(async () => { complete([{ src: '/uploads/late.png' }]); await Promise.resolve() })
     expect(input.onChange).not.toHaveBeenCalled()
     expect(host.querySelector('[role=status]')!.textContent).toContain('Your current image selection was kept')
-    expect(host.querySelector('[role=status]')!.textContent).not.toContain('Save this record')
+    expect(host.querySelector('[role=status]')!.textContent).not.toContain('Image selected.')
   })
 
   it('allows unrelated alt-text edits while awaiting an upload', async () => {
