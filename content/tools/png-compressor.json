@@ -16,7 +16,7 @@
     },
     {
       "heading": "Recommended: automatic PNG optimization",
-      "body": "Upload a PNG and choose Compress. Recommended uses measured image structure to choose a bounded color-reduction attempt, compares it with lossless optimization and keeps the smaller accepted output. Every checked alpha value and the original dimensions are preserved. Color-error checks reject unsuitable candidates, but accepted RGB colors may still change. Choose Lossless for exact decoded pixels. A photographic PNG may be better suited to WebP; changing format is a separate choice in Settings."
+      "body": "Upload a PNG and choose Compress. Recommended uses measured image structure to choose a bounded color-reduction attempt, compares it with lossless optimization and keeps the smaller accepted output. Every checked alpha value and the original dimensions are preserved. Color-error checks reject unsuitable candidates, but accepted RGB colors may still change. Choose Lossless for exact decoded pixels. FileCompresser works as an image compressor png solution for optimizing images while retaining checked transparency values. A photographic PNG may be better suited to WebP; changing format is a separate choice in Settings."
     },
     {
       "heading": "Maximum",
