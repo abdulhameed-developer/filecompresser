@@ -4,7 +4,7 @@
   "sections": [
     {
       "heading": "What Is a PNG Compressor?",
-      "body": "A PNG compressor is a tool that optimizes the way image data is stored in a PNG file. It can reduce unnecessary data and, depending on the selected method, reduce the number of colors used in the image.\n\nPNG uses lossless compression at the file-format level. However, a PNG optimization process can also use color reduction. These are two different approaches.\n\nLossless optimization preserves the decoded image pixels. Color reduction changes image colors to create a smaller file, although transparency can still be preserved. FileCompresser provides separate options so you can choose the approach that suits your image."
+      "body": "A PNG compressor is a tool that optimizes the way image data is stored in a PNG file. It works as a png optimizer by reducing unnecessary data and, depending on the selected method, reducing the number of colors used in the image.\n\nPNG uses lossless compression at the file-format level. However, a PNG optimization process can also use color reduction. These are two different approaches.\n\nLossless optimization preserves the decoded image pixels. Color reduction changes image colors to create a smaller file, although transparency can still be preserved. FileCompresser provides separate options so you can choose the approach that suits your image."
     },
     {
       "heading": "How to Compress PNG Images Online",
