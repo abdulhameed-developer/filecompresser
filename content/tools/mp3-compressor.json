@@ -4,7 +4,7 @@
   "sections": [
     {
       "heading": "What Is an MP3 Compressor?",
-      "body": "An MP3 compressor is a tool that reduces the storage size of an MP3 audio file by re-encoding it at a selected bitrate. Bitrate refers to the amount of audio data used for each second of sound. It is usually measured in kilobits per second (kbps).\n\nA higher bitrate generally keeps more audio detail but creates a larger file. A lower bitrate uses less data and can produce a smaller file, although some sound detail may be lost.\n\nFor example, an MP3 saved at 320 kbps usually takes up more space than the same audio encoded at 128 kbps. The exact size reduction depends on the original file, its duration, and the selected output setting.\n\nFileCompresser gives you bitrate options from 96 kbps to 320 kbps, so you can select a setting that suits your storage and listening needs."
+      "body": "An mp3 compressor is a tool that reduces the storage size of an MP3 audio file by re-encoding it at a selected bitrate. Bitrate refers to the amount of audio data used for each second of sound. It is usually measured in kilobits per second (kbps).\n\nA higher bitrate generally keeps more audio detail but creates a larger file. A lower bitrate uses less data and can produce a smaller file, although some sound detail may be lost.\n\nFor example, an MP3 saved at 320 kbps usually takes up more space than the same audio encoded at 128 kbps. The exact size reduction depends on the original file, its duration, and the selected output setting.\n\nFileCompresser gives you bitrate options from 96 kbps to 320 kbps, so you can select a setting that suits your storage and listening needs."
     },
     {
       "heading": "How to Compress an MP3 File Online",
@@ -57,6 +57,7 @@
       "href": "/blog/how-browser-compression-works"
     }
   ],
+  "faqMode": "custom",
   "faq": [
     {
       "q": "Is the MP3 Compressor free to use?",
@@ -80,6 +81,5 @@
     }
   ],
   "seoTitle": "MP3 Compressor Online Free – Reduce MP3 File Size",
-  "seoDescription": "Compress MP3 audio online by choosing a lower bitrate. Reduce file size, compare sound quality and process recordings privately in your browser.",
-  "faqMode": "custom"
+  "seoDescription": "Compress MP3 audio online by choosing a lower bitrate. Reduce file size, compare sound quality and process recordings privately in your browser."
 }
