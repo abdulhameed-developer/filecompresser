@@ -14,12 +14,15 @@ export class ClockError extends Error {
 
 export function slotFromController(controller, now = Date.now()) {
   const ms = controller?.scheduledTime
+  if (controller?.cron !== CRON || !Number.isSafeInteger(ms)) throw new ClockError('INVALID_SCHEDULE_SLOT')
   const date = new Date(ms)
-  if (controller?.cron !== CRON || !Number.isSafeInteger(ms) || !Number.isFinite(date.getTime()) ||
+  // The authenticated provider can report late seconds/milliseconds within the cron minute.
+  // Identify that minute before the freshness check, ledger key and GitHub dispatch.
+  const canonicalMs = Math.floor(ms / 60_000) * 60_000
+  if (!Number.isFinite(date.getTime()) ||
       date.getUTCMinutes() !== 17 || date.getUTCHours() % 2 !== 1 ||
-      date.getUTCSeconds() !== 0 || date.getUTCMilliseconds() !== 0 ||
-      ms > now || now - ms >= 2 * 60 * 60 * 1000) throw new ClockError('INVALID_SCHEDULE_SLOT')
-  return date.toISOString()
+      ms > now || now - canonicalMs >= 2 * 60 * 60 * 1000) throw new ClockError('INVALID_SCHEDULE_SLOT')
+  return new Date(canonicalMs).toISOString()
 }
 
 export function configuration(env) {

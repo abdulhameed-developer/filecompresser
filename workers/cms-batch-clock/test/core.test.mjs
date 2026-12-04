@@ -18,14 +18,38 @@ function provider(dispatch = () => json(receipt()), mint = () => json(installati
 }
 const options = p => ({ ...p, now: () => NOW })
 
-test('accepts only the canonical current UTC odd-hour :17 slot; rejects future/old/malformed controllers', () => {
+test('accepts the current UTC odd-hour :17 minute and returns its canonical slot; rejects future/old/malformed controllers', () => {
   const good = { cron: CRON, scheduledTime: Date.parse(SLOT) }
   assert.equal(slotFromController(good, NOW), SLOT)
   assert.equal(slotFromController(good, Date.parse(SLOT) + 7_199_999), SLOT)
+  assert.equal(slotFromController({ ...good, scheduledTime: Date.parse(SLOT) + 1 }, NOW), SLOT)
   for (const [event, now] of [[good, Date.parse(SLOT) - 1], [good, Date.parse(SLOT) + 7_200_000],
-    [{ ...good, cron: '* * * * *' }, NOW], [{ ...good, scheduledTime: Date.parse(SLOT) + 1 }, NOW],
+    [{ ...good, cron: '* * * * *' }, NOW], [{ ...good, scheduledTime: Date.parse(SLOT) + 60_000 }, NOW + 60_000],
     [{ ...good, scheduledTime: Date.parse(SLOT) - 3_600_000 }, NOW], [{ ...good, scheduledTime: NaN }, NOW],
     [{ ...good, scheduledTime: SLOT }, NOW]]) assert.throws(() => slotFromController(event, now), /INVALID_SCHEDULE_SLOT/)
+})
+
+test('observed Cloudflare scheduledTime 1796375875900 normalizes 09:17:55.900 to the 09:17 canonical slot', () => {
+  const observed = 1796375875900
+  assert.equal(new Date(observed).toISOString(), '2026-12-04T09:17:55.900Z')
+  assert.equal(slotFromController({ cron: CRON, scheduledTime: observed }, observed + 1000), SLOT)
+})
+
+test('different valid late seconds/milliseconds share one canonical slot while a future raw timestamp is rejected', () => {
+  const canonical = Date.parse(SLOT)
+  const timestamps = [canonical, canonical + 1, canonical + 900, canonical + 55_900, canonical + 59_999]
+  assert.deepEqual(timestamps.map(scheduledTime => slotFromController({ cron: CRON, scheduledTime }, canonical + 60_000)), timestamps.map(() => SLOT))
+  assert.throws(() => slotFromController({ cron: CRON, scheduledTime: canonical + 55_900 }, canonical + 55_899), /INVALID_SCHEDULE_SLOT/)
+  assert.throws(() => slotFromController({ cron: CRON, scheduledTime: canonical + 0.5 }, canonical + 60_000), /INVALID_SCHEDULE_SLOT/)
+})
+
+test('canonical two-hour expiry rejects a late provider timestamp even when its raw age is under two hours', () => {
+  const canonical = Date.parse(SLOT)
+  const event = { cron: CRON, scheduledTime: canonical + 55_900 }
+  assert.equal(slotFromController(event, canonical + 7_199_999), SLOT)
+  assert.equal(canonical + 7_200_000 - event.scheduledTime < 7_200_000, true)
+  assert.throws(() => slotFromController(event, canonical + 7_200_000), /INVALID_SCHEDULE_SLOT/)
+  assert.throws(() => slotFromController(event, canonical + 7_200_001), /INVALID_SCHEDULE_SLOT/)
 })
 
 test('fails closed for repository mismatch, nonnumeric App identity and unsupported private-key container', () => {

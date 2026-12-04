@@ -21,11 +21,12 @@ export class CmsClockLedger extends DurableObject {
 
   async tickSerial(scheduledTime) {
     const slot = slotFromController({ scheduledTime, cron: CRON })
+    const canonicalMs = Date.parse(slot)
     const sql = this.ctx.storage.sql
     sql.exec('DELETE FROM clock_slots WHERE scheduled_ms < ?', Date.now() - RETENTION_MS)
     const existing = sql.exec('SELECT outcome, run_id, http_status FROM clock_slots WHERE slot = ?', slot).toArray()[0]
     if (existing) return { slot, outcome: 'DUPLICATE_SLOT', runId: existing.run_id, status: existing.http_status }
-    sql.exec('INSERT INTO clock_slots(slot, scheduled_ms, outcome, updated_ms) VALUES (?, ?, ?, ?)', slot, scheduledTime, 'RESERVED', Date.now())
+    sql.exec('INSERT INTO clock_slots(slot, scheduled_ms, outcome, updated_ms) VALUES (?, ?, ?, ?)', slot, canonicalMs, 'RESERVED', Date.now())
     // Persist before any provider write. A crash/ambiguous response must never resend this slot.
     await this.ctx.storage.sync()
     let result
@@ -65,7 +66,7 @@ const clock = {
         logDecision({ slot, outcome: 'DISABLED' })
         return
       }
-      const result = await env.CLOCK_LEDGER.getByName('filecompresser-cms-production-clock-v1').tick(controller.scheduledTime)
+      const result = await env.CLOCK_LEDGER.getByName('filecompresser-cms-production-clock-v1').tick(Date.parse(slot))
       logDecision(result)
     } catch (error) {
       console.error(JSON.stringify({ slot, outcome: error instanceof ClockError ? error.code : 'CLOCK_INVOCATION_FAILED' }))
