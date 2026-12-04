@@ -41,6 +41,9 @@ jobs:
           node-version: '22.22.1'
           package-manager-cache: false
       - run: npm ci
+      - name: Verify the private CMS clock worker and SQLite single-flight ledger
+        working-directory: workers/cms-batch-clock
+        run: npm ci && npm run check
       - run: node scripts/check-source-secrets.mjs
       - run: npm run audit:dependencies -- --output-dir "${{ runner.temp }}/filecompresser-dependency-audit"
       - run: npm run lint

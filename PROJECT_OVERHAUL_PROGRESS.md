@@ -1,5 +1,11 @@
 # FileCompresser product overhaul — engineering progress
 
+## CMS batch scheduler trigger — 4 December 2026
+
+**IN PROGRESS; hosted automatic acceptance not yet passed.** Fresh read-only 13:33 Karachi evidence confirms default Main `eef6f9fd5d98403ccd7a005c9aa24b83bc56f894`, active workflow `439283620`, correct two-hour UTC/Karachi cadence, active owner/Actions and zero genuine native `schedule` runs. The 12:49 re-enable predates the next 14:17 slot; 14:17/16:17 are both future at this capture. Billing APIs return 404 (account limits unknown); one resolved Actions incident overlaps one old slot but is not an established cause.
+
+The isolated Cloudflare Cron clock adapter is implemented with the existing publisher/slot guard preserved: 82/82 focused cases, private Worker 16/16 including actual workerd/SQLite concurrency/restart, dependency audit 0, Wrangler 4.171.0 dry-run, root lint 0 warnings and type checks pass. These are local candidate checks, not fresh whole-CMS or hosted automatic results. Fresh 13:41 Karachi bootstrap readback passes HTTP 404, production/preview URLs off, no domains/routes/Cron/secrets/bindings; this is not the deployed fallback. Owner Confirm Access, explicit repository-only App/scoped Worker Editor permission approval and final fallback configuration remain pending; the proposed token expires 18:00 Karachi and has not been created. No automatic run/no-op/batch/deployment pass is claimed. Read [scheduler verification register](docs/TINACMS-BATCH-SCHEDULER-FINAL-VERIFICATION.md); final exact-source CI/merge/deployment/automatic identities still need evidence.
+
 ## Phase 6 — current verification checkpoint, 4 December 2026
 
 This section is authoritative for the current Phase 6 boundary. Every older dated section below is retained history; its then-current commit, counts or pending labels do not describe today's release.

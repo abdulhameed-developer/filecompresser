@@ -20,6 +20,10 @@ on:
         type: string
         required: false
         description: Successful current main publication CI run; seed only
+      scheduled_time:
+        type: string
+        required: false
+        description: Exact UTC slot from the authorized scheduler App; leave empty for an urgent manual check
   workflow_run:
     workflows: [CI]
     types: [completed]
@@ -49,6 +53,12 @@ jobs:
         with:
           node-version: '22.22.1'
           package-manager-cache: false
+      - name: Validate the trigger before creating publishing write credentials
+        run: node scripts/cms-batch/validate-trigger.mjs
+        env:
+          CMS_BATCH_ENABLED: ${{ vars.CMS_BATCH_ENABLED }}
+          CMS_DISPATCH_BOT_LOGIN: ${{ vars.CMS_DISPATCH_BOT_LOGIN }}
+          CMS_DISPATCH_BOT_ID: ${{ vars.CMS_DISPATCH_BOT_ID }}
       - run: npm ci
       - name: Create a short-lived repository-only publishing identity
         id: app
@@ -68,6 +78,8 @@ jobs:
         env:
           CMS_BATCH_ENABLED: ${{ vars.CMS_BATCH_ENABLED }}
           CMS_BATCH_AUTOMERGE_ENABLED: ${{ vars.CMS_BATCH_AUTOMERGE_ENABLED }}
+          CMS_DISPATCH_BOT_LOGIN: ${{ vars.CMS_DISPATCH_BOT_LOGIN }}
+          CMS_DISPATCH_BOT_ID: ${{ vars.CMS_DISPATCH_BOT_ID }}
           CMS_BATCH_APP_TOKEN: ${{ steps.app.outputs.token }}
       - name: Retain successful, failed and no-change decisions
         if: always()
