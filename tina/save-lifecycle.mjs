@@ -112,7 +112,7 @@ function installClient(client) {
   return scope
 }
 
-function confirmedMessage(values) {
+export function confirmedSaveMessage(values) {
   if (values?.published === false) return 'Saved as a draft to Content Review. The draft is stored and remains unpublished.'
   if (values?.archived === true) return 'Saved to Content Review. The archive change is stored and awaits the next validated publishing batch; it is not live yet.'
   return 'Saved to Content Review. Your changes are stored and will be considered in the next validated publishing batch; they are not live yet.'
@@ -176,6 +176,9 @@ export function prepareVerifiedSave({ cms, form, collection, values, originalVal
   form.finalForm?.setConfig?.('keepDirtyOnReinitialize', true)
   let state = forms.get(form)
   if (!state) {
+    // The pinned Tina Form declares handleSubmit private. This compatibility
+    // bridge re-enters its native preflight after React adopts onSubmit;
+    // installed Form/React regressions must pass before any SDK upgrade.
     state = { cms, form, collection, client, scope: installClient(client), originalSubmit: form.onSubmit, nativeHandleSubmit: typeof form.handleSubmit === 'function' ? form.handleSubmit.bind(form) : null, options: { ...defaults, ...options }, pending: null, operation: null, flight: null, entryFlight: null, prepared: false, status: 'READY' }
     forms.set(form, state)
     form.onSubmit = function verifiedSubmit(...args) {
@@ -201,7 +204,7 @@ export function prepareVerifiedSave({ cms, form, collection, values, originalVal
           state.pending = null
           state.status = 'CONFIRMED'
           finalizeConfirmedForm(state, args[0])
-          cms.alerts?.success?.(confirmedMessage(args[0]))
+          cms.alerts?.success?.(confirmedSaveMessage(args[0]))
           return
         }
         state.operation = null
@@ -220,7 +223,7 @@ export function prepareVerifiedSave({ cms, form, collection, values, originalVal
           state.status = 'CONFIRMED'
           state.dismissWarning?.()
           finalizeConfirmedForm(state, args[0])
-          success?.call(alerts, confirmedMessage(args[0]))
+          success?.call(alerts, confirmedSaveMessage(args[0]))
           return response
         } catch (caught) {
           // Tina can fail while updating its optional search index AFTER the
@@ -230,7 +233,7 @@ export function prepareVerifiedSave({ cms, form, collection, values, originalVal
             state.status = 'CONFIRMED'
             state.dismissWarning?.()
             finalizeConfirmedForm(state, args[0])
-            success?.call(alerts, confirmedMessage(args[0]))
+            success?.call(alerts, confirmedSaveMessage(args[0]))
             alerts?.warn?.('Your content Save was verified, but an additional editor refresh failed. Reopen the saved record if needed; you do not need to submit the same content again.')
             return
           }
