@@ -4,7 +4,7 @@
   "sections": [
     {
       "heading": "What Is a PDF Compressor?",
-      "body": "A PDF compressor is a tool that attempts to reduce or optimize the size of a PDF document. PDF files can contain text, images, fonts, links, forms, and document information. Some of this information may be unnecessary for a particular use.\n\nFileCompresser uses a structural rewrite to optimize supported PDF files. It can remove selected document information, including current document information and catalog XMP metadata when it is safe to do so.\n\nHowever, the tool does not downsample embedded photographs or scanned page images. This is important because images can make up a large part of a PDF's total file size. If a document contains high-resolution scans or photographs, a structural rewrite may not produce a significant reduction."
+      "body": "A PDF compressor is a tool that attempts to reduce or optimize the size of a PDF document. If you are wondering how to compress a pdf, the process usually involves optimizing unnecessary document data while keeping important content intact. PDF files can contain text, images, fonts, links, forms, and document information. Some of this information may be unnecessary for a particular use.\n\nFileCompresser uses a structural rewrite to optimize supported PDF files. It can remove selected document information, including current document information and catalog XMP metadata when it is safe to do so.\n\nHowever, the tool does not downsample embedded photographs or scanned page images. This is important because images can make up a large part of a PDF's total file size. If a document contains high-resolution scans or photographs, a structural rewrite may not produce a significant reduction."
     },
     {
       "heading": "How to Compress a PDF Online",
@@ -57,6 +57,7 @@
       "href": "/blog/what-privacy-claim-really-means"
     }
   ],
+  "faqMode": "custom",
   "faq": [
     {
       "q": "Is the PDF Compressor free to use?",
@@ -84,6 +85,5 @@
     }
   ],
   "seoTitle": "PDF Compressor Online Free – Optimize PDF Files",
-  "seoDescription": "Optimize PDF files online with a structural rewrite and selected metadata removal. Check actual file size and process privately in your browser.",
-  "faqMode": "custom"
+  "seoDescription": "Optimize PDF files online with a structural rewrite and selected metadata removal. Check actual file size and process privately in your browser."
 }
