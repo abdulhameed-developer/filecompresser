@@ -32,7 +32,7 @@
     },
     {
       "heading": "Why Does a PDF File Remain the Same Size?",
-      "body": "Not every PDF contains information that can be removed to produce a smaller file. A document made mostly of scanned pages or embedded photographs may remain almost the same size because the FileCompresser PDF tool does not downsample those images.\n\nThe tool also does not promise a fixed percentage reduction. The result depends on the document structure and the information that can safely be removed.\n\nIf the processed version is not smaller, FileCompresser keeps the original file. This helps avoid replacing a document with a version that takes up more space without providing a useful reduction."
+      "body": "Not every PDF contains information that can be removed to produce a smaller file. A document made mostly of scanned pages or embedded photographs may remain almost the same size because the FileCompresser PDF tool does not downsample those images. Therefore, online compress pdf tools may not produce the same results for every document.\n\nThe tool also does not promise a fixed percentage reduction. The result depends on the document structure and the information that can safely be removed.\n\nIf the processed version is not smaller, FileCompresser keeps the original file. This helps avoid replacing a document with a version that takes up more space without providing a useful reduction."
     },
     {
       "heading": "Important Things to Know Before Processing a PDF",
