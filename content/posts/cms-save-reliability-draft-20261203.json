@@ -10,7 +10,7 @@
   "featuredImage": {
     "src": "/uploads/phase6-20261203-editor-jpg.jpg",
     "alt": "Generated colored shapes used only for editor upload verification.",
-    "caption": "Owned cold preview remains visible during Save and media-store replacement; unpublished."
+    "caption": "Hosted cold preview verified after Save and media-store replacement; this owned draft remains unpublished."
   },
   "category": "Owned hosted cold-preview verification on 4 December",
   "seoTitle": "Owned concurrent-save verification",
