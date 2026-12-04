@@ -15,19 +15,13 @@ import { captureManifest } from './core.mjs'
 import { assertCloudflareProductionCheck } from './proof.mjs'
 import { decodePublicationArtifact } from './publication.mjs'
 import { waitForPublishedCommit } from '../verify-publication.mjs'
+import { publishingTrigger } from './trigger.mjs'
+export { publishingWindow } from './trigger.mjs'
 
 const REPOSITORY = 'abdulhameed-developer/filecompresser'
 const fullSha = value => { if (!/^[a-f0-9]{40}$/.test(value ?? '')) throw new Error('Use a full immutable Git revision.'); return value }
 const git = args => execFileSync('git', args, { encoding: 'utf8', maxBuffer: 10000000 }).trim()
 const gitBlob = bytes => createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')
-
-// Karachi has no DST. Bound the automatic slot to its even local hours at :17;
-// a repeated/delayed schedule cannot publish two successful batches in a slot.
-export function publishingWindow(date = new Date()) {
-  const time = date.getTime()
-  if (!Number.isFinite(time)) throw new Error('A valid publishing window timestamp is required.')
-  return String(Math.floor((time + 5 * 3600000 - 17 * 60000) / 7200000))
-}
 
 /** A retained CI receipt proves publication at CI time. Recheck the actual
  * custom domain before acknowledging B, so a later rollback/propagation delay
@@ -89,6 +83,7 @@ export async function runPublishing(environment = process.env) {
   const checkout = fullSha(git(['rev-parse', 'HEAD']))
   if (checkout !== fullSha(environment.GITHUB_SHA)) throw new Error('The publisher must execute the exact trusted workflow checkout.')
   const event = JSON.parse(readFileSync(environment.GITHUB_EVENT_PATH, 'utf8'))
+  const trigger = publishingTrigger(environment, event)
   if (environment.GITHUB_EVENT_NAME === 'workflow_run' && (event.workflow_run?.head_repository?.full_name !== REPOSITORY || event.workflow_run.path !== '.github/workflows/ci.yml' || event.workflow_run.status !== 'completed')) throw new Error('Untrusted CI completion event.')
   const operation = environment.GITHUB_EVENT_NAME === 'workflow_dispatch' ? event.inputs?.operation ?? 'check' : 'check'
   if (!['check', 'seed'].includes(operation)) throw new Error('Unsupported publishing operation.')
@@ -136,9 +131,10 @@ export async function runPublishing(environment = process.env) {
     if (!cloudflare.length) throw new Error('Current production Cloudflare deployment must be independently identified.')
     const record = { status: 'PUBLISHED', kind: 'EXPLICIT_VERIFIED_INITIAL_BASELINE', timestamp: new Date().toISOString(), mainRevision, authoringRevision: sourceRevision, publishedSourceRevision: baseline, ciRunId: run.id, cloudflareDeploymentId: cloudflare[0].deploymentId }
     await store.seed({ state: { core: seedBatchState(capture), pending: null, lastPublication: record }, record })
-    return record
+    return { ...record, trigger }
   }
-  return publishingCheck({ store, ports: { ...github, observe, prepare, expectedPaths: prepared => prepared.changes.map(change => ({ path: change.path, oid: change.content === null ? null : gitBlob(Buffer.from(change.content, 'base64')) })), publication: async pending => verifyLivePublication(await collectBatchPublication({ request, downloadArtifact, pending })) }, allowNewBatch: environment.GITHUB_EVENT_NAME !== 'workflow_run', allowMerge: environment.CMS_BATCH_AUTOMERGE_ENABLED === 'true', scheduledWindow: environment.GITHUB_EVENT_NAME === 'schedule' ? publishingWindow() : null, runId: `${environment.GITHUB_RUN_ID}-${environment.GITHUB_RUN_ATTEMPT}` })
+  const result = await publishingCheck({ store, ports: { ...github, observe, prepare, expectedPaths: prepared => prepared.changes.map(change => ({ path: change.path, oid: change.content === null ? null : gitBlob(Buffer.from(change.content, 'base64')) })), publication: async pending => verifyLivePublication(await collectBatchPublication({ request, downloadArtifact, pending })) }, allowNewBatch: environment.GITHUB_EVENT_NAME !== 'workflow_run', allowMerge: environment.CMS_BATCH_AUTOMERGE_ENABLED === 'true', scheduledWindow: trigger.scheduledWindow, runId: `${environment.GITHUB_RUN_ID}-${environment.GITHUB_RUN_ATTEMPT}` })
+  return { ...result, trigger }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

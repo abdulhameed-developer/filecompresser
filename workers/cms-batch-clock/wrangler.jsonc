@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "filecompresser-cms-clock",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-12-04",
+  "send_metrics": false,
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [],
+  "triggers": {
+    "crons": ["17 1,3,5,7,9,11,13,15,17,19,21,23 * * *"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "CLOCK_LEDGER", "class_name": "CmsClockLedger" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CmsClockLedger"] }],
+  "vars": {
+    "CMS_CRON_ENABLED": "false",
+    "CMS_CRON_REPOSITORY_ID": "1402802401"
+  },
+  "observability": { "enabled": true }
+}
