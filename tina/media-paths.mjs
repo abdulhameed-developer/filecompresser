@@ -1,5 +1,89 @@
 import { safeEditorialImagePath } from '../lib/editorial-constraints.mjs'
 
+const previewEntries = new WeakMap()
+const previewFailure = () => new Error('The image preview could not be loaded. Your image reference is unchanged. Open the image library to check the saved image.')
+function previewContext(cms) {
+  const client = cms?.api?.tina
+  if (!client || client.isLocalMode === true) return null
+  const project = client.clientId || process.env.NEXT_PUBLIC_TINA_CLIENT_ID
+  if (typeof project !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(project)) throw previewFailure()
+  let branch
+  try { branch = decodeURIComponent(client.getBranch()) } catch { throw previewFailure() }
+  return { client, project, branch, store: cms.media?.store }
+}
+function previewCache(context) {
+  const store = context.store
+  if (!store || typeof store !== 'object') throw previewFailure()
+  let cache = previewEntries.get(store)
+  if (!cache) { cache = new Map(); previewEntries.set(store, cache) }
+  return cache
+}
+function rememberPreview(context, key, src) {
+  const cache = previewCache(context)
+  cache.set(key, { src })
+  if (cache.size > 256) cache.delete(cache.keys().next().value)
+}
+const stagedBranch = (src, project) => {
+  const relative = src.slice(`https://assets.tina.io/${project}/`.length)
+  return relative.startsWith('__staging/') ? decodeURIComponent(/^__staging\/(.+?)\/__file\//.exec(relative)?.[1] || '') : null
+}
+
+/** Display only: remember SDK-provided CDN URLs, never synthesize staging
+ * routes or replace the canonical image value persisted by the form. */
+export function editorialImagePreview(cms, value) {
+  if (!value) return { src: '', key: '', lookup: false }
+  const context = previewContext(cms)
+  const canonical = tinaEditorialImagePath(value, context?.project)
+  if (!context) return { src: canonical, key: canonical, lookup: false }
+  const key = `${context.project}\0${context.branch}\0${canonical}`
+  const remote = value.startsWith('https://')
+  if (remote && (stagedBranch(value, context.project) === null || stagedBranch(value, context.project) === context.branch)) {
+    if (context.branch === 'content-review') rememberPreview(context, key, value)
+    return { src: value, key, lookup: false }
+  }
+  if (context.branch !== 'content-review') return { src: canonical, key, lookup: false }
+  return { src: previewCache(context).get(key)?.src || '', key, lookup: true }
+}
+
+/** The public media listing is Tina's source of truth for CDN host and branch
+ * projection. Resolve only this exact raster path, read-only and bounded. */
+export async function resolveEditorialImagePreview(cms, value, { timeoutMs = 15000, maxPages = 100 } = {}) {
+  const view = editorialImagePreview(cms, value)
+  if (view.src || !view.lookup) return view.src
+  const context = previewContext(cms), cache = previewCache(context)
+  const existing = cache.get(view.key)
+  if (existing?.pending) return existing.pending
+  const pending = (async () => {
+    const canonical = tinaEditorialImagePath(value, context.project)
+    const relative = canonical.slice('/uploads/'.length), slash = relative.lastIndexOf('/')
+    const directory = slash < 0 ? '' : relative.slice(0, slash), filename = decodeURIComponent(relative.slice(slash + 1))
+    const deadline = Date.now() + timeoutMs, offsets = new Set()
+    let offset
+    for (let page = 0; page < maxPages; page++) {
+      const current = previewContext(cms)
+      if (current?.client !== context.client || current.branch !== context.branch || current.store !== context.store || typeof context.store.list !== 'function') throw previewFailure()
+      let timer
+      const listed = await Promise.race([context.store.list({ directory, search: filename, limit: 100, thumbnailSizes: [], ...(offset === undefined ? {} : { offset }) }), new Promise((_, reject) => { timer = setTimeout(() => reject(previewFailure()), Math.max(1, deadline - Date.now())) })]).finally(() => clearTimeout(timer))
+      const after = previewContext(cms)
+      if (after?.client !== context.client || after.branch !== context.branch || after.store !== context.store || !Array.isArray(listed?.items)) throw previewFailure()
+      for (const item of listed.items) if (item?.type === 'file' && item.filename === filename && typeof item.src === 'string' && item.src.startsWith('https://')) {
+        try {
+          if (tinaEditorialImagePath(item.src, context.project) !== canonical || stagedBranch(item.src, context.project) !== null && stagedBranch(item.src, context.project) !== context.branch) continue
+          rememberPreview(context, view.key, item.src); return item.src
+        } catch { /* Unrelated/unsafe library entries never become image URLs. */ }
+      }
+      const next = listed.nextOffset
+      if (next === undefined || next === null || next === '' || next === 0) break
+      if (!['string', 'number'].includes(typeof next) || offsets.has(String(next)) || Date.now() >= deadline) throw previewFailure()
+      offsets.add(String(next)); offset = next
+    }
+    throw previewFailure()
+  })().catch(() => { throw previewFailure() }).finally(() => { if (cache.get(view.key)?.pending === pending) cache.delete(view.key) })
+  cache.set(view.key, { pending })
+  if (cache.size > 256) cache.delete(cache.keys().next().value)
+  return pending
+}
+
 /** Tina projects repo images to their own CDN URLs in editor form values.
  * Keep that editor representation separate from the strict public reader.
  * Only this configured project's exact HTTPS asset origin can map to uploads.

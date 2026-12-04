@@ -18,8 +18,9 @@ function view(value = '/uploads/pipeline.webp') {
   const original = { name: 'image', parse: vi.fn(), validate: vi.fn(), Component: () => null }
   const plugin = accessibleImagePlugin(original)
   const Component = plugin.Component as React.ComponentType<Record<string, unknown>>
-  act(() => root.render(<Component input={input} field={{ label: 'Featured image', clearable: true }} form={form} />))
-  return { input, original, plugin, values }
+  const refresh = () => act(() => root.render(<Component input={input} field={{ label: 'Featured image', clearable: true }} form={form} />))
+  refresh()
+  return { input, original, plugin, values, refresh }
 }
 const tick = async () => { await act(async () => { await new Promise(resolve => setTimeout(resolve, 0)) }) }
 async function chooseFile(file: File) {
@@ -35,6 +36,65 @@ beforeEach(() => {
 afterEach(() => { act(() => root.unmount()); host.remove(); vi.unstubAllEnvs() })
 
 describe('supported accessible image-plugin replacement', () => {
+  it('keeps the authoring image visible after confirmed Save canonicalization and field remount, without changing its value', () => {
+    const cdn = 'https://assets.tina.io/preview-project/__staging/content-review/__file/owned.png'
+    Object.assign(state.cms, { api: { tina: { clientId: 'preview-project', isLocalMode: false, getBranch: () => 'content-review' } } })
+    view(cdn)
+    expect(host.querySelector('img')!.getAttribute('src')).toBe(cdn)
+    const saved = view('/uploads/owned.png')
+    expect(host.querySelector('img')!.getAttribute('src')).toBe(cdn)
+    expect(saved.values.featuredImage.src).toBe('/uploads/owned.png')
+    expect(saved.input.onChange).not.toHaveBeenCalled()
+  })
+  it('resolves an unseen authoring-only image through the library after Save and reports preview failures separately', async () => {
+    const cdn = 'https://assets.tina.io/preview-project/__staging/content-review/__file/only-on-review.png'
+    Object.assign(state.cms, { api: { tina: { clientId: 'preview-project', isLocalMode: false, getBranch: () => 'content-review' } } })
+    const list = vi.fn().mockResolvedValue({ items: [{ type: 'file', filename: 'only-on-review.png', src: cdn }] })
+    Object.assign(state.cms.media.store, { list })
+    const saved = view('/uploads/only-on-review.png')
+    expect(host.querySelector('img')).toBeNull()
+    await tick()
+    expect(host.querySelector('img')!.getAttribute('src')).toBe(cdn)
+    expect(saved.input.onChange).not.toHaveBeenCalled()
+    list.mockRejectedValue(new Error('Private provider details'))
+    const failed = view('/uploads/missing.png'); await tick()
+    expect(host.querySelector('img')).toBeNull()
+    expect(host.textContent).toContain('image preview could not be loaded')
+    expect(host.textContent).not.toContain('Private provider details')
+    expect(failed.input.onChange).not.toHaveBeenCalled()
+  })
+  it('preserves a newer image selection when an earlier library lookup finishes late', async () => {
+    const cdn = 'https://assets.tina.io/preview-project/__staging/content-review/__file/'
+    Object.assign(state.cms, { api: { tina: { clientId: 'preview-project', isLocalMode: false, getBranch: () => 'content-review' } } })
+    let finish!: (value: object) => void
+    const first = new Promise(resolve => { finish = resolve })
+    const list = vi.fn(({ search }) => search === 'first.png' ? first : Promise.resolve({ items: [{ type: 'file', filename: 'second.png', src: `${cdn}second.png` }] }))
+    Object.assign(state.cms.media.store, { list })
+    const rendered = view('/uploads/first.png')
+    rendered.input.value = '/uploads/second.png'; rendered.values.featuredImage.src = '/uploads/second.png'; rendered.refresh()
+    await tick()
+    expect(host.querySelector('img')!.getAttribute('src')).toBe(`${cdn}second.png`)
+    await act(async () => { finish({ items: [{ type: 'file', filename: 'first.png', src: `${cdn}first.png` }] }); await Promise.resolve() })
+    expect(host.querySelector('img')!.getAttribute('src')).toBe(`${cdn}second.png`)
+    expect(rendered.input.onChange).not.toHaveBeenCalled()
+    expect(rendered.values.featuredImage.src).toBe('/uploads/second.png')
+  })
+  it('keeps the reference after an image request fails and retries its preview when the same library image is selected', () => {
+    const rendered = view('/uploads/pipeline.webp')
+    act(() => host.querySelector('img')!.dispatchEvent(new Event('error')))
+    expect(host.querySelector('img')).toBeNull()
+    expect(host.textContent).toContain('Preview unavailable')
+    expect(host.textContent).toContain('Your image reference is unchanged')
+    expect(rendered.input.onChange).not.toHaveBeenCalled()
+    expect(rendered.values.featuredImage.src).toBe('/uploads/pipeline.webp')
+    act(() => (host.querySelector('button[aria-label="Choose Featured image"]') as HTMLButtonElement).click())
+    act(() => state.cms.media.open.mock.calls[0][0].onSelect({ src: '/uploads/pipeline.webp' }))
+    expect(host.querySelector('img')!.getAttribute('src')).toBe('/uploads/pipeline.webp')
+    expect(host.textContent).not.toContain('Preview unavailable')
+    expect(rendered.input.onChange).toHaveBeenCalledExactlyOnceWith('/uploads/pipeline.webp')
+    expect(rendered.values.featuredImage.src).toBe('/uploads/pipeline.webp')
+    expect(state.cms.media.persist).not.toHaveBeenCalled()
+  })
   it('keeps plugin parsing/validation and gives every visible control an accessible name', () => {
     const { plugin, original } = view()
     expect(plugin.parse).toBe(original.parse); expect(plugin.validate).toBe(original.validate)
