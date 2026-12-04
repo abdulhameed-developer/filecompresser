@@ -12,7 +12,7 @@
     "alt": "Generated colored shapes used only for editor upload verification.",
     "caption": "Verified in the hosted editor after production release; this owned draft stays unpublished."
   },
-  "category": "Owned hosted CMS acceptance on 4 December",
+  "category": "Owned cold-preview lifecycle verification",
   "seoTitle": "Owned concurrent-save verification",
   "body": [
     {
