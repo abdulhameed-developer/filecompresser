@@ -2,6 +2,7 @@ import { CMS_CONTENT_LIMITS, cmsRecordPublicationError } from '../lib/cms-conten
 import { inspectEditorialGraph, expectedEditorialRecords } from '../lib/editorial-graph.mjs'
 import { normalizeTinaImageValues, tinaEditorialImagePath } from './media-paths.mjs'
 import { AUTHORING_BRANCH, AuthoringBranchError, editorMediaPending, editorBranchTransitionPending } from './authoring-session.mjs'
+import { CmsSaveError, getSaveStatus, stableSaveJson } from './save-lifecycle.mjs'
 
 export const CMS_PRODUCTION_BRANCH = 'main'
 const failure = message => { throw new Error(`Before Save: ${message}`) }
@@ -34,6 +35,26 @@ export function cmsSaveCapability(cms, { allowMediaOperation = false } = {}) {
 export function cmsSnapshotQuery(collectionName) {
   if (!/^[a-zA-Z][a-zA-Z0-9]*$/.test(collectionName)) return failure('The content collection definition is invalid.')
   return `query EditorialSnapshot($after: String) { ${collectionName}Connection(first: 50, after: $after) { pageInfo { hasNextPage endCursor } edges { node { _sys { path relativePath } _values } } } }`
+}
+
+/** Detect an already-stale editor before its full-document mutation can
+ * overwrite another editor's fields. Tina's installed mutation API exposes no
+ * revision/CAS argument: this is a fresh optimistic check, not an atomic lock. */
+export function assertCmsRecordCurrent({ client, form, collection, remote, values }) {
+  if (client?.isLocalMode === true || form?.crudType === 'create') return { status: 'NOT_AN_EXISTING_CLOUD_RECORD' }
+  if (typeof form?.finalForm?.getState !== 'function') return { status: 'VALIDATION_ONLY_NO_RUNTIME_FORM' }
+  const initial = form.finalForm.getState().initialValues
+  if (!initial || typeof initial !== 'object' || Array.isArray(initial) || typeof client.schema?.transformPayload !== 'function') throw new CmsSaveError('CONFLICT', 'The editor cannot verify the version you opened. Your edits remain in this form and no content request was submitted. Download an unsaved draft, then reopen the saved record before trying again.')
+  if (!remote) throw new CmsSaveError('CONFLICT', 'This record was removed or moved after you opened it. Your edits remain in this form and no content request was submitted. Download an unsaved draft, then reopen the saved record before trying again.')
+  const wire = input => stableSaveJson(client.schema.transformPayload(collection.name, normalizeTinaImageValues(collection, input)))
+  const current = wire(remote)
+  if (wire(initial) === current) return { status: 'CURRENT' }
+  const pending = getSaveStatus(form)
+  // Explicit read-only confirmation can prove an earlier uncertain Save. The
+  // lifecycle wrapper permits this exact replay only to clear its form state,
+  // never to send another mutation. Any new remote or local edit still blocks.
+  if (pending.pending && pending.status === 'CONFIRMED_PENDING_FORM' && wire(values) === current) return { status: 'CONFIRMED_PENDING_REPLAY' }
+  throw new CmsSaveError('CONFLICT', 'Another edit was saved to this record after you opened it. Your entered content has not been submitted, so the newer saved content is preserved. Download an unsaved draft, then reopen the saved record and apply your changes again.')
 }
 
 export async function checkCmsSubmission({ cms, form, collection, values, schemas: expectedSchemas = /** @type {{ name: string, path: string }[]} */ ([]), validateRecord = /** @type {((schema: object, record: object) => string | undefined) | undefined} */ (undefined) }, { timeoutMs = 30000, maxRecords = CMS_CONTENT_LIMITS.maxFiles } = {}) {
@@ -95,7 +116,10 @@ export async function checkCmsSubmission({ cms, form, collection, values, schema
   }
   if (branchOf(client) !== capability.branch) return failure('The selected branch changed during validation. Stay on one review branch and save again.')
   const existing = records.findIndex(record => record.path === currentPath)
-  if (form?.crudType === 'create' && existing !== -1) return failure('That article address already exists. Choose a different filename before creating the draft.')
+  if (form?.crudType === 'create' && existing !== -1) return failure(getSaveStatus(form).pending
+    ? 'A record already exists at this address after the earlier Save attempt. Preserve your entered content, check saved content, then open the existing record from its collection to continue editing; do not submit another Create request.'
+    : 'That article address already exists. Choose a different filename before creating the draft.')
+  assertCmsRecordCurrent({ client, form, collection, remote: records[existing]?.values, values })
   const pending = { collection: collection.name, path: currentPath, values }
   if (existing === -1) records.push(pending)
   else records[existing] = pending

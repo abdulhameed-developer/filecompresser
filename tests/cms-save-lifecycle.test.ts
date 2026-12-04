@@ -199,10 +199,15 @@ describe('verified hosted Save lifecycle', () => {
     expect(f.client.request).toBe(f.request)
     expect(f.form.onSubmit).toBe(native)
   })
-  it.each([false, true])('distinguishes draft and archive confirmations (%s)', async archived => {
+  it('describes a published article archive as awaiting a validated batch', async () => {
+    const f = fixture(); f.currentValues.archived = true; f.prepare()
+    expect(await f.handleSubmit()).toBe(true)
+    expect(f.alerts.success.mock.calls[0][0]).toMatch(/archive change.*not live/)
+  })
+  it.each([false, true])('keeps an unpublished article a draft even when archived (%s)', async archived => {
     const f = fixture({ published: false }); f.currentValues.archived = archived; f.prepare()
     expect(await f.handleSubmit()).toBe(true)
-    expect(f.alerts.success.mock.calls[0][0]).toMatch(archived ? /archive change.*not live/ : /draft.*unpublished/)
+    expect(f.alerts.success.mock.calls[0][0]).toMatch(/draft.*unpublished/)
   })
   it('retains a failed provider mutation as pending and sanitizes the classified message', async () => {
     const f = fixture({ mode: 'server' }); f.prepare()

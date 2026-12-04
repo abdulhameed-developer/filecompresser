@@ -9,6 +9,12 @@ import { EDITORIAL_SEO_LIMITS, editorialSeoText } from '../lib/editorial-metadat
 const decorated = new WeakSet()
 const publicationValidators = new WeakMap()
 const publicationCollections = new Map()
+const preflightWarnings = new WeakMap()
+const dismissPreflightWarning = form => {
+  if (!form || typeof form !== 'object') return
+  preflightWarnings.get(form)?.()
+  preflightWarnings.delete(form)
+}
 const empty = value => value === undefined || value === null || typeof value === 'string' && !value.trim() || Array.isArray(value) && value.length === 0
 const draft = values => values?.published === false || values?.archived === true
 const object = value => value && typeof value === 'object' && !Array.isArray(value)
@@ -181,6 +187,7 @@ function decorate(schema) {
         const normalized = normalizeTinaImageValues(result, values)
         await checkCmsSubmission({ ...args, collection: result, values: normalized, schemas: [...publicationCollections.values()], validateRecord: editorialPublicationError })
         prepareVerifiedSave({ cms: args.cms, form: args.form, collection: result, values: normalized, originalValues: args.values })
+        dismissPreflightWarning(args.form)
         return normalized
       } catch (error) {
         const message = error instanceof Error ? error.message : 'The content could not be checked. Your edits remain in this form; reopen the review branch and try again.'
@@ -189,8 +196,12 @@ function decorate(schema) {
         // Tina's form submission catches beforeSubmit exceptions as FORM_ERROR
         // without displaying them. Use its supported alert API as well, so a
         // blocked Save explains the exact field or other record to repair.
+        dismissPreflightWarning(args.form)
         if (error?.code === 'AUTHORING_BRANCH_REQUIRED') showAuthoringWarning(args.cms, message)
-        else args.cms?.alerts?.warn?.(message)
+        else {
+          const dismiss = args.cms?.alerts?.warn?.(message, 0)
+          if (args.form && typeof args.form === 'object' && typeof dismiss === 'function') preflightWarnings.set(args.form, dismiss)
+        }
         throw error
       }
     } }

@@ -3,10 +3,13 @@ import * as React from 'react'
 import { act } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import * as Tina from 'tinacms'
+import { Form as ReactFinalForm } from 'react-final-form'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { activeEditorBranch, editorBranchTransitionPending, installAuthoringSession, showAuthoringWarning, hasUnsavedEditorChanges, switchToContentReview } from '../tina/authoring-session.mjs'
 import { authoringSessionFieldPlugin, firstAuthoringControlPath } from '../tina/authoring-session-ui.mjs'
 import { prepareVerifiedSave } from '../tina/save-lifecycle.mjs'
+import { assertCmsRecordCurrent } from '../tina/publication-preflight.mjs'
+import { normalizeTinaImageValues } from '../tina/media-paths.mjs'
 
 vi.mock('tinacms', async () => {
   const { createRequire } = await import('node:module')
@@ -27,7 +30,7 @@ beforeEach(() => {
   (globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
   host = document.createElement('div'); document.body.append(host); root = createRoot(host)
 })
-afterEach(() => { act(() => root.unmount()); host.remove(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers() })
+afterEach(() => { act(() => root.unmount()); host.remove(); vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); vi.useRealTimers() })
 
 function fixture({ branch = 'main', persist = true, local = false } = {}) {
   let selected = branch
@@ -57,11 +60,36 @@ function warning(cms: Tina.TinaCMS) {
   return { switchButton: [...host.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === 'Switch to Content Review' || button.textContent === 'Load Content Review')!, backupButton: [...host.querySelectorAll<HTMLButtonElement>('button')].find(button => button.textContent === 'Download unsaved draft') }
 }
 
-function panel(cms: Tina.TinaCMS, name: string | string[] = 'title') {
+function panel(cms: Tina.TinaCMS, name: string | string[] = 'title', includeAlerts = true) {
   const original = { name: 'text', Component: ({ input }: { input: { name: string } }) => <label htmlFor="native-test-input">Title<input id="native-test-input" name={input.name} readOnly /></label> }
   const Wrapped = authoringSessionFieldPlugin(original).Component
   const names = Array.isArray(name) ? name : [name]
-  act(() => root.render(<Tina.TinaCMSProvider cms={cms}><NativeAlertMessages alerts={cms.alerts} />{names.map(fieldName => <Wrapped key={fieldName} input={{ name: fieldName }} />)}</Tina.TinaCMSProvider>))
+  act(() => root.render(<Tina.TinaCMSProvider cms={cms}>{includeAlerts && <NativeAlertMessages alerts={cms.alerts} />}{names.map(fieldName => <Wrapped key={fieldName} input={{ name: fieldName }} />)}</Tina.TinaCMSProvider>))
+}
+
+function verifiedPanelFixture({ published = true, archived = false } = {}) {
+  const f = fixture({ branch: 'content-review' }), form = f.addForm()
+  let saved: Record<string, unknown> = { title: 'Original title', published, archived }, mode = 'success'
+  form.finalForm.initialize(saved)
+  const request = vi.fn(async (query: string, options?: { variables: { params: { post: Record<string, unknown> } } }) => {
+    if (query.includes('mutation')) {
+      saved = options!.variables.params.post
+      if (mode === 'uncertain') throw new Error('Response failed after content was stored')
+      return { updateDocument: { __typename: 'Post' } }
+    }
+    return { document: { _values: mode === 'read-mismatch' ? { title: 'A different stored title' } : saved, _sys: { path: 'content/posts/owned.json', relativePath: 'owned.json' } } }
+  })
+  Object.assign(f.cms.api.tina!, { request, schema: { transformPayload: (_collection: string, input: object) => ({ post: input }) } })
+  form.onSubmit = async (input: Record<string, unknown>) => {
+    if (mode === 'auth-false') return
+    if (mode === 'failure') throw new Error('No authorized content request was sent')
+    await f.cms.api.tina!.request('mutation Save { updateDocument(collection:$collection,relativePath:$relativePath,params:$params){__typename} }', { variables: { collection: 'post', relativePath: 'owned.json', params: { post: input } } })
+  }
+  form.beforeSubmit = async input => {
+    prepareVerifiedSave({ cms: f.cms, form, collection: { name: 'post', path: 'content/posts' }, values: input, originalValues: input }); return input
+  }
+  f.register(); f.install(); panel(f.cms, 'title', false)
+  return { ...f, form, request, setMode: (value: string) => { mode = value } }
 }
 
 describe('actual supported branch plugin and scheduled browser reload', () => {
@@ -335,5 +363,178 @@ describe('native nested-group dirty state and retained schema roots', () => {
     expect(form.finalForm.getRegisteredFields()).not.toContain('body')
     expect(JSON.stringify(form.finalForm.getState().values)).toBe(before)
     expect(session.forms.size).toBe(0)
+  })
+})
+
+describe('native React Final Form callback continuity', () => {
+  it.each([
+    { published: true, archived: false, message: /Saved to Content Review.*not live yet/ },
+    { published: false, archived: true, message: /Saved as a draft.*remains unpublished/ },
+    { published: true, archived: true, message: /archive change is stored.*not live yet/ },
+  ])('shows only verified native Save success without toast rendering (%j)', async ({ published, archived, message }) => {
+    const f = verifiedPanelFixture({ published, archived })
+    expect(host.textContent).not.toMatch(/Saved (?:as a draft )?to Content Review/)
+    act(() => f.form.finalForm.change('title', 'Verified stored title'))
+    await act(async () => { await f.form.finalForm.submit() })
+    expect(f.request.mock.calls.filter(([query]) => query.includes('mutation'))).toHaveLength(1)
+    expect(f.request.mock.calls.filter(([query]) => !query.includes('mutation'))).toHaveLength(1)
+    expect(f.form.finalForm.getState().dirty).toBe(false)
+    expect(host.textContent).toMatch(message)
+    act(() => f.form.finalForm.change('title', 'Newer unsaved title C'))
+    expect(host.textContent).not.toMatch(/Saved (?:as a draft )?to Content Review/)
+    expect(host.textContent).toContain('Download unsaved draft')
+  })
+  it('does not show success when native authentication returns without a mutation', async () => {
+    const f = verifiedPanelFixture(); f.setMode('auth-false')
+    act(() => f.form.finalForm.change('title', 'Still unsaved'))
+    await act(async () => { await f.form.finalForm.submit() })
+    expect(f.request).not.toHaveBeenCalled()
+    expect(host.textContent).not.toMatch(/Saved (?:as a draft )?to Content Review/)
+    expect(host.querySelector('[role="alert"]')!.textContent).toContain('No content request was submitted')
+    expect(f.form.finalForm.getState().values.title).toBe('Still unsaved')
+  })
+  it('clears old visible success when a subsequent native Save fails', async () => {
+    const f = verifiedPanelFixture()
+    act(() => f.form.finalForm.change('title', 'First saved title'))
+    await act(async () => { await f.form.finalForm.submit() })
+    expect(host.textContent).toContain('Saved to Content Review')
+    f.setMode('failure')
+    act(() => f.form.finalForm.change('title', 'Second unsaved title'))
+    await act(async () => { await f.form.finalForm.submit() })
+    expect(host.textContent).not.toContain('Saved to Content Review')
+    expect(host.querySelector('[role="alert"]')).not.toBeNull()
+    expect(f.request.mock.calls.filter(([query]) => query.includes('mutation'))).toHaveLength(1)
+  })
+  it('does not label newer text C saved when it was entered during the confirmed Save B', async () => {
+    const f = verifiedPanelFixture(), originalSubmit = f.form.onSubmit
+    let release!: () => void, started!: () => void
+    const held = new Promise<void>(resolve => { release = resolve }), entered = new Promise<void>(resolve => { started = resolve })
+    f.form.onSubmit = async input => { started(); await held; return originalSubmit(input, f.form.finalForm) }
+    act(() => f.form.finalForm.change('title', 'Submitted title B'))
+    let pending: ReturnType<typeof f.form.finalForm.submit>
+    await act(async () => { pending = f.form.finalForm.submit(); await entered })
+    act(() => f.form.finalForm.change('title', 'Newer unsaved title C'))
+    await act(async () => { release(); await pending })
+    expect(f.request.mock.calls.filter(([query]) => query.includes('mutation'))).toHaveLength(1)
+    expect(f.form.finalForm.getState().values.title).toBe('Newer unsaved title C')
+    expect(f.form.finalForm.getState().dirty).toBe(true)
+    expect(host.textContent).not.toContain('Saved to Content Review')
+    expect(host.textContent).toContain('Download unsaved draft')
+  })
+  it('shows read-only confirmation without a toast and preserves newer unsaved content', async () => {
+    const f = verifiedPanelFixture(); f.setMode('uncertain')
+    act(() => f.form.finalForm.change('title', 'Stored title B'))
+    await act(async () => { await f.form.finalForm.submit() })
+    act(() => f.form.finalForm.change('title', 'Newer unsaved title C'))
+    expect(host.querySelector('[role="alert"]')).not.toBeNull()
+    const button = [...host.querySelectorAll<HTMLButtonElement>('button')].find(row => row.textContent === 'Check saved content')!
+    await act(async () => { button.click(); await Promise.resolve() })
+    expect(host.textContent).toContain('Your earlier Save is verified in Content Review')
+    expect(host.textContent).toContain('current entered content is preserved and has not been submitted again')
+    expect(host.querySelector('[role="alert"]')).toBeNull()
+    expect(host.textContent).not.toContain('An earlier Save needs confirmation')
+    expect(host.textContent).not.toContain('Your changes are stored')
+    expect(f.form.finalForm.getState().values.title).toBe('Newer unsaved title C')
+    expect(f.form.finalForm.getState().dirty).toBe(true)
+    expect(f.request.mock.calls.filter(([query]) => query.includes('mutation'))).toHaveLength(1)
+    expect(f.request.mock.calls.filter(([query]) => !query.includes('mutation'))).toHaveLength(1)
+  })
+  it('keeps uncertain recovery visible and unsaved content intact when read-only confirmation fails', async () => {
+    const f = verifiedPanelFixture(); f.setMode('uncertain')
+    act(() => f.form.finalForm.change('title', 'Submitted title B'))
+    await act(async () => { await f.form.finalForm.submit() })
+    f.setMode('read-mismatch')
+    const button = [...host.querySelectorAll<HTMLButtonElement>('button')].find(row => row.textContent === 'Check saved content')!
+    await act(async () => { button.click(); await new Promise(resolve => setTimeout(resolve, 1300)) })
+    expect(host.textContent).not.toContain('Your earlier Save is verified')
+    expect(host.textContent).toContain('does not yet match the pending Save')
+    expect(host.textContent).toContain('An earlier Save needs confirmation')
+    expect(f.form.finalForm.getState().values.title).toBe('Submitted title B')
+    expect(f.form.finalForm.getState().dirty).toBe(true)
+    expect(f.request.mock.calls.filter(([query]) => query.includes('mutation'))).toHaveLength(1)
+  })
+  it('shows the public native submit error persistently in the field panel without any toast and clears it after success', async () => {
+    const f = fixture({ branch: 'content-review' }), form = f.addForm()
+    form.beforeSubmit = async () => { throw new Error('A newer saved record exists. Your entered content remains in this form; download it before reopening.') }
+    form.finalForm.change('title', 'Preserved local heading')
+    panel(f.cms)
+    await act(async () => { await form.finalForm.submit() })
+    expect(f.cms.alerts.all).toHaveLength(0)
+    expect(host.querySelector('[role="alert"]')!.textContent).toMatch(/Save needs attention.*newer saved record/)
+    expect(host.textContent).toContain('Download unsaved draft')
+    vi.useFakeTimers(); await act(async () => { vi.advanceTimersByTime(10000) })
+    expect(host.querySelector('[role="alert"]')!.textContent).toContain('entered content remains')
+    expect(form.finalForm.getState().values.title).toBe('Preserved local heading')
+    vi.useRealTimers()
+    form.beforeSubmit = async input => input
+    act(() => form.finalForm.change('title', 'Checked latest heading'))
+    await act(async () => { await form.finalForm.submit() })
+    expect(host.querySelector('[role="alert"]')).toBeNull()
+  })
+  it.each([false, true])('rechecks native preflight after a parent rerender and preserves native error handling (remote conflict: %s)', async conflict => {
+    const f = fixture({ branch: 'content-review' }), form = f.addForm()
+    let saved: object = { title: 'Original title' }
+    const request = vi.fn(async (query: string, options?: { variables: { params: { post: object } } }) => {
+      if (query.includes('mutation')) { saved = options!.variables.params.post; return { updateDocument: { __typename: 'Post' } } }
+      return { document: { _values: saved, _sys: { path: 'content/posts/owned.json', relativePath: 'owned.json' } } }
+    })
+    Object.assign(f.cms.api.tina!, { request, schema: { transformPayload: (_collection: string, input: object) => ({ post: input }) } })
+    form.onSubmit = async input => { await f.cms.api.tina!.request('mutation Save { updateDocument(collection:$collection,relativePath:$relativePath,params:$params){__typename} }', { variables: { collection: 'post', relativePath: 'owned.json', params: { post: input } } }) }
+    const definition = { name: 'post', path: 'content/posts' }
+    const before = vi.fn(async (input: Record<string, unknown>) => {
+      assertCmsRecordCurrent({ client: f.cms.api.tina, form, collection: definition, remote: saved, values: input })
+      prepareVerifiedSave({ cms: f.cms, form, collection: definition, values: input, originalValues: input }); return input
+    })
+    form.beforeSubmit = before
+    function NativeBridge() { return <ReactFinalForm form={form.finalForm} onSubmit={form.onSubmit}>{() => <span>Native callback bridge</span>}</ReactFinalForm> }
+    act(() => root.render(<NativeBridge />))
+    act(() => form.finalForm.change('title', 'First saved title'))
+    await act(async () => { await form.finalForm.submit() })
+    if (conflict) saved = { title: 'Remote title saved by another editor' }
+    // Native parents rerender after pristine/active-field/context changes.
+    act(() => root.render(<NativeBridge />))
+    act(() => form.finalForm.change('title', 'Second saved title'))
+    await act(async () => { await form.finalForm.submit() })
+    expect(before).toHaveBeenCalledTimes(2)
+    expect(request.mock.calls.filter(([query]) => query.includes('mutation'))).toHaveLength(conflict ? 1 : 2)
+    expect(form.finalForm.getState().dirty).toBe(conflict)
+    if (conflict) expect(form.finalForm.getState().submitError).toMatchObject({ code: 'CONFLICT' })
+  })
+  it('normalizes a staged CDN image on the second native React Save and verifies the exact canonical stored values', async () => {
+    vi.stubEnv('NEXT_PUBLIC_TINA_CLIENT_ID', 'owned-project')
+    const f = fixture({ branch: 'content-review' }), form = f.addForm()
+    type ImageValues = { title: string; featuredImage?: { src: string; alt: string; caption: string } }
+    let saved: ImageValues = { title: 'Original title' }
+    const fields: Parameters<typeof form.updateFields>[0] = [{ name: 'title', type: 'string', component: 'text' }, { name: 'featuredImage', type: 'object', component: 'group', fields: [{ name: 'src', type: 'image', component: 'image' }, { name: 'alt', type: 'string', component: 'text' }, { name: 'caption', type: 'string', component: 'text' }] }]
+    const definition = { name: 'post', path: 'content/posts', fields }
+    form.updateFields(definition.fields)
+    const request = vi.fn(async (query: string, options?: { variables: { params: { post: ImageValues } } }) => {
+      if (query.includes('mutation')) { saved = options!.variables.params.post; return { updateDocument: { __typename: 'Post' } } }
+      const projected = saved.featuredImage ? { ...saved, featuredImage: { ...saved.featuredImage, src: 'https://assets.tina.io/owned-project/__staging/content-review/__file/owned.png' } } : saved
+      return { document: { _values: projected, _sys: { path: 'content/posts/owned.json', relativePath: 'owned.json' } } }
+    })
+    Object.assign(f.cms.api.tina!, { request, schema: { transformPayload: (_collection: string, input: object) => ({ post: input }) } })
+    form.onSubmit = async input => { await f.cms.api.tina!.request('mutation Save { updateDocument(collection:$collection,relativePath:$relativePath,params:$params){__typename} }', { variables: { collection: 'post', relativePath: 'owned.json', params: { post: input } } }) }
+    const before = vi.fn(async (input: Record<string, unknown>) => {
+      const normalized = normalizeTinaImageValues(definition, input)
+      assertCmsRecordCurrent({ client: f.cms.api.tina, form, collection: definition, remote: saved, values: normalized })
+      prepareVerifiedSave({ cms: f.cms, form, collection: definition, values: normalized, originalValues: input }); return normalized
+    })
+    form.beforeSubmit = before
+    function NativeBridge() { return <ReactFinalForm form={form.finalForm} onSubmit={form.onSubmit}>{() => <span>Native callback bridge</span>}</ReactFinalForm> }
+    act(() => root.render(<NativeBridge />))
+    act(() => form.finalForm.change('title', 'First saved title'))
+    await act(async () => { await form.finalForm.submit() })
+    act(() => root.render(<NativeBridge />))
+    const image = { src: 'https://assets.tina.io/owned-project/__staging/content-review/__file/owned.png', alt: 'Exact alternate text', caption: 'Exact image caption' }
+    act(() => form.finalForm.change('featuredImage', image))
+    await act(async () => { await form.finalForm.submit() })
+    expect(before).toHaveBeenCalledTimes(2)
+    expect(request.mock.calls.filter(([query]) => query.includes('mutation'))).toHaveLength(2)
+    expect(request.mock.calls.filter(([query]) => !query.includes('mutation'))).toHaveLength(2)
+    expect(saved.featuredImage).toEqual({ ...image, src: '/uploads/owned.png' })
+    expect(form.finalForm.getState().values.featuredImage).toEqual(saved.featuredImage)
+    expect(form.finalForm.getState().submitError).toBeUndefined()
+    expect(form.finalForm.getState().dirty).toBe(false)
   })
 })

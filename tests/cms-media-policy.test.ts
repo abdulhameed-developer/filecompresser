@@ -307,6 +307,7 @@ describe('shared public media policy for every native upload route', () => {
     expect(error.code).toBe('MEDIA_PROVIDER_FAILURE')
     expect(error.cause.code).toBe('MEDIA_TRANSPORT_TIMEOUT')
     expect(error.editorialMediaDiagnostic).toMatchObject({ stage: 'PROVIDER_WRITE', category: 'TIMEOUT', providerCode: 'MEDIA_TRANSPORT_TIMEOUT' })
+    expect(editorialMediaMessage(error)).toContain('The image connection timed out.')
     expect(editorialMediaMessage(error)).toContain('may already have been saved')
     expect(put).toHaveBeenCalledOnce(); expect(put.mock.calls[0][1]?.signal?.aborted).toBe(true)
     expect(provider.isAuthenticated).toHaveBeenCalledOnce()
@@ -322,6 +323,22 @@ describe('shared public media policy for every native upload route', () => {
     expect(editorialMediaMessage(new Error('private token'))).toContain('may already have been saved')
     expect(editorialMediaMessage(new Error('private token'), { writeStarted: false })).toContain('No image was uploaded')
     expect(editorialMediaMessage({ ERR_TYPE: 'MediaListError', title: 'Unauthorized', message: "You don't have access to this resource." })).toContain('session or permission')
+  })
+
+  it.each([false, true])('explains a timeout truthfully when writeStarted=%s without provider-message leakage', writeStarted => {
+    const error = Object.assign(new Error('private-owner secret-filename https://invalid.example/?token=private-token'), { name: 'TimeoutError', code: 'MEDIA_TRANSPORT_TIMEOUT' })
+    const message = editorialMediaMessage(error, { writeStarted })
+    expect(message).toContain('The image connection timed out')
+    expect(message).toContain('Your current image selection is unchanged')
+    expect(message).not.toMatch(/private|secret|invalid\.example|token=/)
+    if (writeStarted) {
+      expect(message).toContain('before retrying')
+      expect(message).toContain('may already have been saved')
+      expect(message).not.toContain('No image was uploaded')
+    } else {
+      expect(message).toContain('No image was uploaded, deleted or renamed')
+      expect(message).not.toContain('may already have been saved')
+    }
   })
 
   it('retains the original provider cause while logging only allowlisted collision-check metadata', async () => {

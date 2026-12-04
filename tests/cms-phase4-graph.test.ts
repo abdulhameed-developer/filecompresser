@@ -121,7 +121,7 @@ describe('fresh branch-aware CMS publication preflight', () => {
     await expect(schema.ui.beforeSubmit({ cms: { ...env.cms, alerts, dispatch: (action: { value: { fieldName: string } }) => actions.push(action) }, form, values: incoming })).rejects.toThrow(/body\[0\]\.href/)
     expect(alerts.warn).toHaveBeenCalledOnce()
     expect(alerts.error).not.toHaveBeenCalled()
-    expect(alerts.warn).toHaveBeenCalledWith(expect.stringMatching(/body\[0\]\.href/))
+    expect(alerts.warn).toHaveBeenCalledWith(expect.stringMatching(/body\[0\]\.href/), 0)
     expect(actions.at(-1)?.value.fieldName).toBe('body.0')
     expect(incoming.body[0].href).toBe('/missing-guide')
   })
@@ -143,7 +143,7 @@ describe('fresh branch-aware CMS publication preflight', () => {
     await expect(checkCmsSubmission({ cms: env.cms, form, collection: schema, values })).rejects.toThrow(/png-compressor\.json: faq/)
     const alerts = { warn: vi.fn(), error: vi.fn() }
     await expect(schema.ui.beforeSubmit({ cms: { ...env.cms, alerts }, form, values })).rejects.toThrow(/png-compressor\.json: faq/)
-    expect(alerts.warn).toHaveBeenCalledWith(expect.stringMatching(/png-compressor\.json: faq/))
+    expect(alerts.warn).toHaveBeenCalledWith(expect.stringMatching(/png-compressor\.json: faq/), 0)
     const safe = environment([...initial, { collection: 'post', path: 'content/posts/unfinished.json', values: { published: false, title: 'Unfinished guide', date: '', readingTime: '', figure: '', body: [{ _template: 'p', text: '' }] } }])
     await expect(checkCmsSubmission({ cms: safe.cms, form, collection: schema, values })).resolves.toMatchObject({ graphChecked: true })
     const unsafeDraft = environment([...initial, { collection: 'post', path: 'content/posts/unfinished.json', values: { published: false, title: 'Unfinished guide', body: [{ _template: 'ol', items: ['Read [this](javascript:alert(1))'] }] } }])
@@ -181,5 +181,18 @@ describe('fresh branch-aware CMS publication preflight', () => {
     const result = await schema.ui.beforeSubmit({ cms: env.cms, form, values: { ...values, featuredImage: { src: 'https://assets.tina.io/test-project/pipeline.webp', alt: 'A diagram.' } } })
     expect(result.featuredImage).toEqual({ src: '/uploads/pipeline.webp', alt: 'A diagram.' })
     expect(parsePublishedPost(result, 'new-guide')!.featuredImage!.src).toBe('/uploads/pipeline.webp')
+  })
+  it('keeps one persistent preflight warning per Form and dismisses it only after correction succeeds', async () => {
+    const env = environment(), dismissals: Array<ReturnType<typeof vi.fn>> = []
+    const warn = vi.fn((_message: string, _timeout?: number) => { const dismiss = vi.fn(); dismissals.push(dismiss); return dismiss })
+    const cms = { ...env.cms, alerts: { warn } }, invalid = { ...values, title: '' }
+    await expect(schema.ui.beforeSubmit({ cms, form, values: invalid })).rejects.toThrow(/title/)
+    expect(warn.mock.calls[0][1]).toBe(0)
+    await expect(schema.ui.beforeSubmit({ cms, form, values: invalid })).rejects.toThrow(/title/)
+    expect(dismissals[0]).toHaveBeenCalledOnce()
+    expect(dismissals[1]).not.toHaveBeenCalled()
+    await schema.ui.beforeSubmit({ cms, form, values })
+    expect(dismissals[1]).toHaveBeenCalledOnce()
+    expect(warn).toHaveBeenCalledTimes(2)
   })
 })
