@@ -8,7 +8,7 @@
     },
     {
       "heading": "What Is a JPEG Compressor?",
-      "body": "A JPEG compressor is a tool that changes how a JPEG image is encoded to reduce its file size. JPEG uses lossy compression, which means the encoding process can remove some image information. This helps reduce the amount of data required to store a photograph, but it can also affect visual quality.\n\nThe final result depends on the original photograph, its existing compression and the selected quality settings. FileCompresser provides different options for people who want to reduce JPEG file size without making unnecessary changes to image dimensions."
+      "body": "A JPEG compressor is a tool that changes how a JPEG image is encoded to reduce its file size. JPEG uses lossy compression, which means the encoding process can remove some image information. This helps reduce the amount of data required to store a photograph, but it can also affect visual quality. A jpeg optimizer helps manage image size while keeping the output suitable for its intended use.\n\nThe final result depends on the original photograph, its existing compression and the selected quality settings. FileCompresser provides different options for people who want to reduce JPEG file size without making unnecessary changes to image dimensions."
     },
     {
       "heading": "JPG and JPEG: Is There Any Difference?",
