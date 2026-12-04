@@ -28,7 +28,7 @@
     },
     {
       "heading": "Balanced",
-      "body": "Balanced offers a moderate approach to JPEG compression. It can be a useful starting point when you want to reduce file size while retaining a reasonable amount of visual detail."
+      "body": "Balanced offers a moderate approach to JPEG compression. It can be a useful starting point when you want to reduce file size while retaining a reasonable amount of visual detail. This setting can also work as a jpeg size reducer when you need a smaller photograph without applying the strongest compression."
     },
     {
       "heading": "High Quality",
