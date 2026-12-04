@@ -7,6 +7,11 @@
   "updated": "2026-12-03",
   "readingTime": "3 min",
   "figure": "pipeline",
+  "featuredImage": {
+    "src": "/uploads/phase6-20261203-editor-large-permitted.png",
+    "alt": "Generated colored texture used only to verify a permitted PNG upload.",
+    "caption": "Owned 2.36 MB PNG upload verified on 4 December; this draft stays unpublished."
+  },
   "category": "Owned editor verification on 4 December",
   "seoTitle": "Owned concurrent-save verification",
   "body": [
