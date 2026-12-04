@@ -4,11 +4,11 @@
   "sections": [
     {
       "heading": "What Is a PNG Compressor?",
-      "body": "A PNG compressor is a tool that optimizes the way image data is stored in a PNG file. It can reduce unnecessary data and, depending on the selected method, reduce the number of colors used in the image.\n\nPNG uses lossless compression at the file-format level. However, a PNG optimization process can also use color reduction. These are two different approaches.\n\nLossless optimization preserves the decoded image pixels. Color reduction changes image colors to create a smaller file, although transparency can still be preserved. FileCompresser provides separate options so you can choose the approach that suits your image."
+      "body": "A PNG compressor is a tool that optimizes the way image data is stored in a PNG file. It works as a png optimizer by reducing unnecessary data and, depending on the selected method, reducing the number of colors used in the image.\n\nPNG uses lossless compression at the file-format level. However, a PNG optimization process can also use color reduction. These are two different approaches.\n\nLossless optimization preserves the decoded image pixels. Color reduction changes image colors to create a smaller file, although transparency can still be preserved. FileCompresser provides separate options so you can choose the approach that suits your image."
     },
     {
       "heading": "How to Compress PNG Images Online",
-      "body": "1. Select a PNG from your device and wait for validation.\n2. Choose Compress to use Recommended optimization automatically.\n3. Wait for the verified result.\n4. Use Compare and inspect text, edges and transparency.\n5. Download a suitable result and keep your source.\n\nSettings are optional for Lossless, Smart, Maximum, Target Size or a format conversion. Original display dimensions are preserved; image resizing is not offered."
+      "body": "A png file compressor makes it easier to optimize images without installing additional software. You can use an online compressor png tool to process supported images directly in your browser.\n\n1. Select a PNG from your device and wait for validation.\n2. Choose Compress to use Recommended optimization automatically.\n3. Wait for the verified result.\n4. Use Compare and inspect text, edges and transparency.\n5. Download a suitable result and keep your source.\n\nSettings are optional for Lossless, Smart, Maximum, Target Size or a format conversion. Original display dimensions are preserved; image resizing is not offered."
     },
     {
       "heading": "Understanding PNG Compression Modes",
@@ -16,7 +16,7 @@
     },
     {
       "heading": "Recommended: automatic PNG optimization",
-      "body": "Upload a PNG and choose Compress. Recommended uses measured image structure to choose a bounded color-reduction attempt, compares it with lossless optimization and keeps the smaller accepted output. Every checked alpha value and the original dimensions are preserved. Color-error checks reject unsuitable candidates, but accepted RGB colors may still change. Choose Lossless for exact decoded pixels. A photographic PNG may be better suited to WebP; changing format is a separate choice in Settings."
+      "body": "Upload a PNG and choose Compress. Recommended uses measured image structure to choose a bounded color-reduction attempt, compares it with lossless optimization and keeps the smaller accepted output. Every checked alpha value and the original dimensions are preserved. Color-error checks reject unsuitable candidates, but accepted RGB colors may still change. Choose Lossless for exact decoded pixels. FileCompresser works as an image compressor png solution for optimizing images while retaining checked transparency values. A photographic PNG may be better suited to WebP; changing format is a separate choice in Settings."
     },
     {
       "heading": "Maximum",
@@ -56,7 +56,7 @@
     },
     {
       "heading": "Reduce PNG File Size with the Right Settings",
-      "body": "Choose Lossless when exact decoded pixels matter. Choose a color-reduction mode only when changes to colors are acceptable. Compare the actual bytes, transparency and visible detail before replacing an original."
+      "body": "Choose Lossless when exact decoded pixels matter. Choose a color-reduction mode only when changes to colors are acceptable. Compare the actual bytes, transparency and visible detail before replacing an original. Use the png compressor online tool to optimize your images according to your requirements."
     }
   ],
   "links": [
@@ -97,5 +97,5 @@
     }
   ],
   "seoTitle": "PNG Compressor Online Free – Reduce PNG File Size",
-  "seoDescription": "Compress PNG images in your browser with recommended defaults. Preserve dimensions and transparency, compare sizes, or choose Lossless and Target size."
+  "seoDescription": "Compress PNG files in your browser. Keep dimensions and transparency, compare actual savings, and choose Lossless or an explicit Target size when needed."
 }

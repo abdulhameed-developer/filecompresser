@@ -4,7 +4,7 @@
   "sections": [
     {
       "heading": "What Is a JPG Compressor?",
-      "body": "A JPG compressor is an image optimization tool that reduces the amount of data used to store a photograph. JPG uses lossy compression. This means some image information is discarded during encoding to create a smaller file. The amount of information removed depends on the compression settings.\n\nA stronger compression setting can create a smaller file, but it can also affect visible details. Fine textures, faces, lettering and sharp edges may show changes when the quality is reduced too much. FileCompresser provides different quality options so you can choose a result according to the purpose of your photograph."
+      "body": "A JPG compressor is an image optimization tool that reduces the amount of data used to store a photograph. JPG uses lossy compression. This means some image information is discarded during encoding to create a smaller file. The amount of information removed depends on the compression settings. A jpg size reducer can help make photographs easier to upload, share and store.\n\nA stronger compression setting can create a smaller file, but it can also affect visible details. Fine textures, faces, lettering and sharp edges may show changes when the quality is reduced too much. FileCompresser provides different quality options so you can choose a result according to the purpose of your photograph."
     },
     {
       "heading": "How to Compress a JPG Image Online",
@@ -12,7 +12,7 @@
     },
     {
       "heading": "Understanding JPG Compression Settings",
-      "body": "The right setting depends on how you intend to use your image."
+      "body": "The right setting depends on how you intend to use your image. An online jpg photo compressor makes it easier to select suitable compression settings without installing additional software."
     },
     {
       "heading": "Maximum Compression",
@@ -24,7 +24,7 @@
     },
     {
       "heading": "Balanced Compression",
-      "body": "Balanced provides a more moderate quality and file size trade-off. It is a practical starting point when you need a smaller JPG without using the strongest available compression."
+      "body": "Balanced provides a more moderate quality and file size trade-off. It is a practical starting point when you need a smaller JPG without using the strongest available compression. An online jpg size compressor can be useful when you want to reduce image size while maintaining suitable visual quality."
     },
     {
       "heading": "High Quality Compression",
@@ -72,7 +72,7 @@
     },
     {
       "heading": "Reduce JPG File Size Without Complicated Software",
-      "body": "A large JPG photograph does not always need professional editing software to become easier to share or upload. FileCompresser provides a simple way to compress JPG and JPEG images with different quality modes and a target size option. Choose the settings according to your requirements, review the output and download the version that provides the right balance between file size and image quality."
+      "body": "A large JPG photograph does not always need professional editing software to become easier to share or upload. FileCompresser provides a simple jpg compressor online with different quality modes and a target size option. You can use this jpg compressor free of charge to reduce supported image sizes. Choose the settings according to your requirements, review the output and download the version that provides the right balance between file size and image quality."
     }
   ],
   "links": [
@@ -85,6 +85,7 @@
       "href": "/blog/honest-file-size-reporting"
     }
   ],
+  "faqMode": "custom",
   "faq": [
     {
       "q": "Is the JPG Compressor free?",
@@ -112,6 +113,5 @@
     }
   ],
   "seoTitle": "JPG & JPEG Compressor Online Free – Reduce JPG File Size",
-  "seoDescription": "Compress JPG images online for free. Reduce photo file size, choose quality settings and meet upload limits without uploading your files.",
-  "faqMode": "custom"
+  "seoDescription": "Compress JPG images online for free. Reduce photo file size, choose quality settings and meet upload limits without uploading your files."
 }

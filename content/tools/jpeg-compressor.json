@@ -4,11 +4,11 @@
   "sections": [
     {
       "heading": "JPEG Compressor Online for Smaller and Optimized Photos",
-      "body": "JPEG is widely used for camera exports, product photos and everyday sharing. The JPEG Compressor re-encodes a photograph with quality controls or searches a maximum-byte target while preserving original display dimensions. Selected photographs are processed on your device."
+      "body": "JPEG is widely used for camera exports, product photos and everyday sharing. The JPEG Compressor re-encodes a photograph with quality controls or searches a maximum-byte target while preserving original display dimensions. Selected photographs are processed on your device. This jpeg image compressor provides a convenient way to optimize photographs without installing additional software."
     },
     {
       "heading": "What Is a JPEG Compressor?",
-      "body": "A JPEG compressor is a tool that changes how a JPEG image is encoded to reduce its file size. JPEG uses lossy compression, which means the encoding process can remove some image information. This helps reduce the amount of data required to store a photograph, but it can also affect visual quality.\n\nThe final result depends on the original photograph, its existing compression and the selected quality settings. FileCompresser provides different options for people who want to reduce JPEG file size without making unnecessary changes to image dimensions."
+      "body": "A JPEG compressor is a tool that changes how a JPEG image is encoded to reduce its file size. JPEG uses lossy compression, which means the encoding process can remove some image information. This helps reduce the amount of data required to store a photograph, but it can also affect visual quality. A jpeg optimizer helps manage image size while keeping the output suitable for its intended use.\n\nThe final result depends on the original photograph, its existing compression and the selected quality settings. FileCompresser provides different options for people who want to reduce JPEG file size without making unnecessary changes to image dimensions."
     },
     {
       "heading": "JPG and JPEG: Is There Any Difference?",
@@ -20,7 +20,7 @@
     },
     {
       "heading": "Select a Suitable JPEG Quality Setting",
-      "body": "Not every photograph needs the same compression level. A small image for an online form may have different requirements from a high-quality product photograph."
+      "body": "Not every photograph needs the same compression level. A small image for an online form may have different requirements from a high-quality product photograph. A jpeg photo compressor can help prepare images for different upload and sharing requirements."
     },
     {
       "heading": "Recommended: automatic compression",
@@ -28,7 +28,7 @@
     },
     {
       "heading": "Balanced",
-      "body": "Balanced offers a moderate approach to JPEG compression. It can be a useful starting point when you want to reduce file size while retaining a reasonable amount of visual detail."
+      "body": "Balanced offers a moderate approach to JPEG compression. It can be a useful starting point when you want to reduce file size while retaining a reasonable amount of visual detail. This setting can also work as a jpeg size reducer when you need a smaller photograph without applying the strongest compression."
     },
     {
       "heading": "High Quality",
@@ -40,7 +40,7 @@
     },
     {
       "heading": "Target Size",
-      "body": "Target Size attempts to create an image within a selected maximum number of bytes. The tool tests actual encodes instead of relying on an estimated file size. If no supported result meets the selected maximum, it reports that the target was not met. A very restrictive target can affect the quality of a photograph, so always check whether the output remains suitable for its intended use."
+      "body": "Target Size attempts to create an image within a selected maximum number of bytes. The tool tests actual encodes instead of relying on an estimated file size. If no supported result meets the selected maximum, it reports that the target was not met. A very restrictive target can affect the quality of a photograph, so always check whether the output remains suitable for its intended use. If an upload form requires a specific limit, you can use this option to compress jpeg to 100kb by setting the maximum target to 100 KB, provided the image can meet that limit."
     },
     {
       "heading": "Why Should You Optimize JPEG Photographs?",
@@ -93,6 +93,7 @@
       "href": "/blog/choosing-a-compression-mode"
     }
   ],
+  "faqMode": "custom",
   "faq": [
     {
       "q": "Is JPEG different from JPG?",
@@ -120,6 +121,5 @@
     }
   ],
   "seoTitle": "JPEG Compressor — Optimize Camera Exports",
-  "seoDescription": "Optimize JPEG photographs with browser-based quality controls and preserved dimensions. JPG and JPEG use the same format; review each result.",
-  "faqMode": "custom"
+  "seoDescription": "Optimize JPEG photographs with browser-based quality controls and preserved dimensions. JPG and JPEG use the same format; review each result."
 }
