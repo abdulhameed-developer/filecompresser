@@ -40,7 +40,7 @@
     },
     {
       "heading": "Target Size",
-      "body": "Target Size attempts to create an image within a selected maximum number of bytes. The tool tests actual encodes instead of relying on an estimated file size. If no supported result meets the selected maximum, it reports that the target was not met. A very restrictive target can affect the quality of a photograph, so always check whether the output remains suitable for its intended use."
+      "body": "Target Size attempts to create an image within a selected maximum number of bytes. The tool tests actual encodes instead of relying on an estimated file size. If no supported result meets the selected maximum, it reports that the target was not met. A very restrictive target can affect the quality of a photograph, so always check whether the output remains suitable for its intended use. If an upload form requires a specific limit, you can use this option to compress jpeg to 100kb by setting the maximum target to 100 KB, provided the image can meet that limit."
     },
     {
       "heading": "Why Should You Optimize JPEG Photographs?",
