@@ -4,6 +4,7 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { setTimeout as delay } from 'node:timers/promises'
 import { Miniflare, convertV4MiniflareOptions } from 'miniflare'
 import { CRON } from '../src/core.mjs'
 import { generatedEnv, installation, receipt } from './helpers.mjs'
@@ -53,7 +54,29 @@ function instance(storage, counts, bindings = {}) {
   }), resourcePersistencePath: storage, telemetry: { enabled: false }, unsafeInspectDurableObjects: true })
 }
 async function storageFor(mf) { return mf.unsafeGetDurableObjectStorage(name, 'CmsClockLedger', { name: objectName }) }
-async function trigger(mf) { return (await mf.getWorker()).scheduled({ cron: CRON, scheduledTime: currentSlot() }) }
+async function trigger(mf, scheduledTime = currentSlot()) { return (await mf.getWorker()).scheduled({ cron: CRON, scheduledTime }) }
+
+test('actual workerd late-second/fractional provider events dispatch one canonical input and share one durable SQLite key after restart', async () => {
+  await delay(5)
+  const canonical = currentSlot()
+  const lateOffset = Math.min(55_900, Date.now() - canonical.getTime())
+  const late = new Date(canonical.getTime() + lateOffset)
+  const earlier = new Date(canonical.getTime() + Math.min(900, lateOffset))
+  const dir = await mkdtemp(join(tmpdir(), 'filecompresser-clock-time-test-'))
+  const counts = { mints: 0, dispatches: 0, revokes: 0 }
+  let mf = instance(dir, counts)
+  try {
+    const outcomes = await Promise.all([trigger(mf, late), trigger(mf, earlier), trigger(mf, canonical)])
+    assert.equal(outcomes.every(x => x.outcome === 'ok' && x.noRetry === true), true)
+    assert.deepEqual(counts, { mints: 1, dispatches: 1, revokes: 1 })
+    const rows = await (await storageFor(mf)).exec('SELECT slot, scheduled_ms, outcome FROM clock_slots')
+    assert.deepEqual(rows, [{ slot: canonical.toISOString(), scheduled_ms: canonical.getTime(), outcome: 'DISPATCH_ACCEPTED' }])
+    await mf.dispose()
+    mf = instance(dir, counts)
+    await trigger(mf, late)
+    assert.deepEqual(counts, { mints: 1, dispatches: 1, revokes: 1 })
+  } finally { await mf.dispose(); await rm(dir, { recursive: true, force: true }) }
+})
 
 test('actual workerd scheduled event, SQLite DO and concurrent retries issue only one dispatch; survives runtime restart', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'filecompresser-clock-test-'))
