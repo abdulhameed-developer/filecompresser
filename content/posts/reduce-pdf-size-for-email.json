@@ -49,6 +49,10 @@
         "Many job portals, college forms and government websites allow only 1 MB to 5 MB."
       ],
       "_template": "ul"
+    },
+    {
+      "text": "Always check the limit before you start. If the limit is 2 MB, there is no point in stopping at 4 MB.",
+      "_template": "p"
     }
   ]
 }
