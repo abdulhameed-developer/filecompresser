@@ -121,6 +121,13 @@
         "Do not compress again and again. Running the same file through many tools can make pictures look rough. Do it once, and check the result."
       ],
       "_template": "ul"
+    },
+    {
+      "text": "Final words",
+      "_template": "h2"
+    },
+    {
+      "_template": "p"
     }
   ]
 }
