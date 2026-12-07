@@ -1,0 +1,6 @@
+{
+  "status": "EARLIER_MATRIX_INVALID_FOR_MOBILE_TABLET",
+  "finding": "Original responsive.json reports1722px viewport for every named test, and named320/768/1440screenshots are actually1722x816. Those filenames do not establish responsive verification.",
+  "sourceReceipt": "ui-downloads/independent-responsive-evidence-review.json",
+  "subsequentViewportVerification": "The release engineer must append actual width, height, DOM dimensions and native screenshot evidence separately. No cross-browser or physical-device claim."
+}

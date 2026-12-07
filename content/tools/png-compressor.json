@@ -1,6 +1,6 @@
 {
   "heading": "PNG Compressor Online to Reduce File Size and Keep Transparency",
-  "introduction": "Optimize PNG screenshots, diagrams and transparent artwork on your device. Recommended is the default and may reduce colors after quality checks while preserving transparency. Choose Lossless when exact decoded pixels are required; Maximum and Target Size remain separate choices. Display dimensions stay unchanged.",
+  "introduction": "Optimize PNG screenshots, photographs and transparent artwork on your device. Recommended may select a smaller suitable WebP or JPG; choose Keep original format for PNG output, or Lossless for exact decoded pixels. Original dimensions and checked transparency are preserved.",
   "sections": [
     {
       "heading": "What Is a PNG Compressor?",
@@ -16,7 +16,7 @@
     },
     {
       "heading": "Recommended: automatic PNG optimization",
-      "body": "Upload a PNG and choose Compress. Recommended uses measured image structure to choose a bounded color-reduction attempt, compares it with lossless optimization and keeps the smaller accepted output. Every checked alpha value and the original dimensions are preserved. Color-error checks reject unsuitable candidates, but accepted RGB colors may still change. Choose Lossless for exact decoded pixels. FileCompresser works as an image compressor png solution for optimizing images while retaining checked transparency values. A photographic PNG may be better suited to WebP; changing format is a separate choice in Settings."
+      "body": "Upload a PNG and choose Compress. Recommended first checks whether a smaller exact-color PNG can preserve all decoded pixels. For other images it can compare a bounded set of WebP or, for opaque images, full-color JPG candidates against numerical quality checks. Unsuitable candidates are rejected. The PNG path can reduce colors after checks, with a verified lossless fallback. Actual format changes are shown before download. Choose Keep original format to optimize within PNG, or choose Lossless for exact decoded pixels. High-precision and HDR inputs keep the original-byte lossless path. Numerical quality checks do not guarantee invisible changes; compare detail, edges and color before replacing your source."
     },
     {
       "heading": "Maximum",

@@ -1,0 +1,17 @@
+{
+  "generatorSha256": "392282f049c966a707ebf38964dd8b6f83fdfff8dae031feeb77121bbd6d9a02",
+  "Python": "3.12.14",
+  "Pillow": "13.0.0",
+  "numpy": "2.3.5",
+  "scikitImage": "0.25.2",
+  "fontSha256": "b4c632e3cdf9acc7f28758fb5a323c8524d7fc6660d46904d9b6cbe2809c419c",
+  "corpusManifestSha256": "ca940c3b502afb515ce1c8710697d26d6300679a9cc245fbf40258bb6eb0bdcc",
+  "sourceArrays": [
+    {"scene":"astronaut","rawArrayShape":[512,512,3],"dtype":"uint8","rawPixelSha256":"a8c429c18afa7b0fd5673e598d73a21225d94c864a71bbb3885126fdecb41071","rightsReference":"https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut"},
+    {"scene":"coffee","rawArrayShape":[400,600,3],"dtype":"uint8","rawPixelSha256":"0ce2b51640b9c95f19617f03eabf40c3f0368589cc1ee1190b70966165ac184f","rightsReference":"https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.coffee"},
+    {"scene":"camera","rawArrayShape":[512,512],"dtype":"uint8","rawPixelSha256":"5cb24482a53416f99052258be2b1ee38cd31c559a70c8a8b321cba231b332e21","rightsReference":"https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.camera"},
+    {"scene":"chelsea","rawArrayShape":[300,451,3],"dtype":"uint8","rawPixelSha256":"416b729128bfb2c3d1eb69bf9b1734a796293abc17939267b2dc94f8a5784031","rightsReference":"https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea"},
+    {"scene":"rocket","rawArrayShape":[427,640,3],"dtype":"uint8","rawPixelSha256":"3d4435cc745752b7f9724df88c6e18817de3ce7e3d2d71c55f85f7831e68f197","rightsReference":"https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.rocket"},
+    {"scene":"hubble_deep_field","rawArrayShape":[872,1000,3],"dtype":"uint8","rawPixelSha256":"9a3ea9548188f81e63435188456e74de45a981ebeb791e265abe79a26d3b528b","rightsReference":"https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.hubble_deep_field"}
+  ]
+}

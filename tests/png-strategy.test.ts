@@ -1,16 +1,21 @@
 import { describe, expect, it, vi } from 'vitest'
 import UPNG from '@pdf-lib/upng'
 import { deflateSync } from 'node:zlib'
-import { choosePngCandidate, createPngComparison, PNG_COLOR_LIMITS, pngDecodedSamplesEqual, pngModeFor, pngOriginalSamplesEqual, pngQualityAccepted, quantizePngPixels } from '../workers/image-png.mjs'
+import { choosePngCandidate, createPngComparison, encodeExactPngPalette, exactPngPaletteColorCount, hasExactPngPalette, PNG_COLOR_LIMITS, pngDecodedSamplesEqual, pngModeFor, pngOriginalSamplesEqual, pngQualityAccepted, quantizePngPixels } from '../workers/image-png.mjs'
 import { inspectImageHeader } from '../workers/image-metadata.mjs'
 import { runImagePipeline } from '../workers/image-pipeline.mjs'
+
+// UPNG1.0.1's shipped JS supports these representation/profile arguments,
+// which its shorter TypeScript declaration omits. This alias calls that exact
+// real codec implementation; no result or assertion is replaced by a mock.
+const encodeWithRepresentationOptions = UPNG.encode as (buffers: ArrayBufferLike[], width: number, height: number, colors: number, delays?: number[], tabs?: Record<string, number>, forbidPalette?: boolean) => ArrayBuffer
 
 function metrics(original: Uint8Array, output: Uint8Array) {
   const comparison = createPngComparison()
   comparison.add(original, output)
   return comparison.result()
 }
-const fidelity = (psnr = Infinity, maximumError = 0, pixelsEqual = false) => ({ pixelsEqual, alphaEqual: true, compositePsnr: psnr, compositeMaximumError: maximumError })
+const fidelity = (psnr = Infinity, maximumError = 0, pixelsEqual = false, blockLumaSsim8 = 1) => ({ pixelsEqual, alphaEqual: true, hasAlpha: false, compositePsnr: psnr, compositeMaximumError: maximumError, blockLumaSsim8 })
 function pngChunk(name: string, payload: Uint8Array) {
   const body = Buffer.concat([Buffer.from(name), payload])
   let crc = 0xffffffff
@@ -21,6 +26,48 @@ function pngChunk(name: string, payload: Uint8Array) {
 }
 
 describe('real PNG color reduction and alpha preservation', () => {
+  it('encodes an existing exact palette without quantization, including hidden RGB and partial alpha', () => {
+    const pixels = new Uint8Array(64 * 32 * 4)
+    const colors = [[12, 23, 34, 0], [100, 150, 200, 128], [4, 5, 6, 255], [120, 30, 90, 255]]
+    for (let offset = 0; offset < pixels.length; offset += 4) pixels.set(colors[(offset / 4) % colors.length], offset)
+    const original = new Uint8Array(encodeWithRepresentationOptions([pixels.buffer], 64, 32, 0, undefined, undefined, true))
+    const originalCopy = original.slice(), quantize = vi.spyOn(UPNG, 'quantize')
+    try {
+      const candidate = encodeExactPngPalette(original, UPNG)
+      expect(candidate).not.toBeNull()
+      expect(candidate!.bytes.length).toBeGreaterThan(0)
+      expect(candidate!.colorCount).toBe(4)
+      expect(new Uint8Array(UPNG.toRGBA8(UPNG.decode(candidate!.bytes.buffer))[0])).toEqual(pixels)
+      expect(pngDecodedSamplesEqual(original, candidate!.bytes, UPNG)).toBe(true)
+      expect(UPNG.decode(candidate!.bytes.buffer).ctype).toBe(3)
+      expect(original).toEqual(originalCopy)
+      expect(quantize).not.toHaveBeenCalled()
+    } finally { quantize.mockRestore() }
+  })
+
+  it('stops exact-palette work at the257th distinct RGBA value and honors cancellation', () => {
+    const pixels = new Uint8Array(257 * 4)
+    for (let pixel = 0; pixel < 257; pixel++) pixels.set([pixel & 255, pixel >> 8, 0, 255], pixel * 4)
+    expect(exactPngPaletteColorCount(pixels.subarray(0, 256 * 4))).toBe(256)
+    expect(exactPngPaletteColorCount(pixels)).toBeNull()
+    expect(hasExactPngPalette(pixels.subarray(0, 256 * 4))).toBe(true)
+    expect(hasExactPngPalette(pixels)).toBe(false)
+    expect(() => hasExactPngPalette(pixels, () => true)).toThrow('cancelled')
+    const original = new Uint8Array(encodeWithRepresentationOptions([pixels.buffer], 257, 1, 0, undefined, undefined, true))
+    const encode = vi.fn(UPNG.encode)
+    expect(encodeExactPngPalette(original, { ...UPNG, encode })).toBeNull()
+    expect(encode).not.toHaveBeenCalled()
+  })
+
+  it('rejects exact-palette outputs that discard a protected color profile or alter alpha', () => {
+    const pixels = new Uint8Array([12, 23, 34, 0, 100, 150, 200, 128, 4, 5, 6, 255])
+    const profiled = new Uint8Array(encodeWithRepresentationOptions([pixels.buffer], 3, 1, 0, undefined, { sRGB: 0 }, true))
+    expect(encodeExactPngPalette(profiled, UPNG)).toBeNull()
+    const original = new Uint8Array(encodeWithRepresentationOptions([pixels.buffer], 3, 1, 0, undefined, undefined, true))
+    const changed = pixels.slice(); changed[7] = 127
+    expect(encodeExactPngPalette(original, { ...UPNG, encode: () => UPNG.encode([changed.buffer], 3, 1, 0) })).toBeNull()
+  })
+
   it('quantizes premultiplied appearance while retaining every original alpha byte', () => {
     const source = new Uint8Array(256 * 64 * 4)
     for (let y = 0; y < 64; y++) for (let x = 0; x < 256; x++) {
@@ -158,19 +205,36 @@ describe('bounded, honest PNG strategy selection', () => {
     expect(second.quantize).not.toHaveBeenCalled()
   })
 
-  it('uses one lower-color Automatic trial for sampled flat content and recovers only after rejection', async () => {
+  it('uses one guarded Automatic trial for opaque flat content and recovers only after rejection', async () => {
     const simple = candidates()
     simple.verify.mockImplementation(async (candidate: { colorLimit?: number }) => candidate.colorLimit ? fidelity(45, 20) : fidelity(Infinity, 0, true))
-    const output = await choosePngCandidate(simple.lossless, { mode: 'recommended', structure: 'flat-edges' }, simple)
-    expect(simple.quantize).toHaveBeenCalledExactlyOnceWith(128)
-    expect(output.blob.size).toBe(250)
-    expect(output.colorLimit).toBe(128)
+    const output = await choosePngCandidate(simple.lossless, { mode: 'recommended', structure: 'flat-edges', hasAlpha: false }, simple)
+    expect(simple.quantize).toHaveBeenCalledExactlyOnceWith(64)
+    expect(output.blob.size).toBe(350)
+    expect(output.colorLimit).toBe(64)
     expect(output.compressionKind).toBe('lossy')
     const recovery = candidates()
-    const recovered = await choosePngCandidate(recovery.lossless, { mode: 'recommended', structure: 'flat-edges' }, recovery)
-    expect(recovery.quantize.mock.calls.map(call => call[0])).toEqual([128, 256])
+    const recovered = await choosePngCandidate(recovery.lossless, { mode: 'recommended', structure: 'flat-edges', hasAlpha: false }, recovery)
+    expect(recovery.quantize.mock.calls.map(call => call[0])).toEqual([64, 256])
     expect(recovered.colorLimit).toBe(256)
   })
+
+  it.each([true, undefined])('keeps alpha or unknown-alpha Recommended inputs at256 colors (%s)', async hasAlpha => {
+    const options = candidates()
+    options.verify.mockImplementation(async (candidate: { colorLimit?: number }) => ({ ...(candidate.colorLimit ? fidelity(45, 20) : fidelity(Infinity, 0, true)), hasAlpha: true }))
+    const output = await choosePngCandidate(options.lossless, { mode: 'recommended', structure: 'flat-edges', hasAlpha }, options)
+    expect(options.quantize).toHaveBeenCalledExactlyOnceWith(256)
+    expect(output.colorLimit).toBe(256)
+  })
+
+  it('does not run unqualified16- or32-color default trials after64 passes', async () => {
+    const options = candidates()
+    options.verify.mockImplementation(async (candidate: { colorLimit?: number }) => candidate.colorLimit ? fidelity(48, 20, false, .9946) : fidelity(Infinity, 0, true))
+    const output = await choosePngCandidate(options.lossless, { mode: 'recommended', structure: 'flat-edges', hasAlpha: false }, options)
+    expect(options.quantize).toHaveBeenCalledExactlyOnceWith(64)
+    expect(output.colorLimit).toBe(64)
+  })
+
 
   it('keeps Automatic photographic PNG quality separate from explicit Smart and Maximum', async () => {
     // Measured256-color photographic fixture:40.44 dB and42 peak error.
@@ -178,25 +242,32 @@ describe('bounded, honest PNG strategy selection', () => {
     expect(pngQualityAccepted(measured, 'recommended')).toBe(true)
     expect(pngQualityAccepted(measured, 'smart')).toBe(false)
     expect(pngQualityAccepted(fidelity(39.99, 42), 'recommended')).toBe(false)
-    expect(pngQualityAccepted(fidelity(41, 48.01), 'recommended')).toBe(false)
+    expect(pngQualityAccepted(fidelity(41, 96.01), 'recommended')).toBe(false)
+    expect(pngQualityAccepted(fidelity(40.34, 67, false, .9907), 'recommended')).toBe(true)
+    expect(pngQualityAccepted(fidelity(40.71, 68, false, .98625), 'recommended')).toBe(true)
+    expect(pngQualityAccepted({ ...fidelity(40.71, 68, false, .98625), hasAlpha: true }, 'recommended')).toBe(false)
+    expect(pngQualityAccepted({ ...fidelity(40.71, 68, false, .98625), hasAlpha: undefined }, 'recommended')).toBe(false)
+    expect(pngQualityAccepted(fidelity(45, 67, false, .98499), 'recommended')).toBe(false)
+    expect(pngQualityAccepted({ ...measured, blockLumaSsim8: undefined }, 'recommended')).toBe(false)
+    expect(pngQualityAccepted({ ...measured, blockLumaSsim8: Infinity }, 'recommended')).toBe(false)
     expect(pngQualityAccepted({ ...measured, alphaEqual: false }, 'recommended')).toBe(false)
     const options = candidates()
     options.verify.mockImplementation(async (candidate: { colorLimit?: number }) => candidate.colorLimit ? measured : fidelity(Infinity, 0, true))
-    const output = await choosePngCandidate(options.lossless, { mode: 'recommended', structure: 'continuous-tone' }, options)
-    expect(options.quantize).toHaveBeenCalledExactlyOnceWith(256)
-    expect(output.blob.size).toBe(400)
+    const output = await choosePngCandidate(options.lossless, { mode: 'recommended', structure: 'continuous-tone', hasAlpha: false }, options)
+    expect(options.quantize).toHaveBeenCalledExactlyOnceWith(192)
+    expect(output.blob.size).toBe(500)
   })
 
   it('retains lossless when an Automatic palette fails quality or saves no bytes', async () => {
     const failing = candidates()
     failing.verify.mockImplementation(async (candidate: { colorLimit?: number }) => candidate.colorLimit ? fidelity(31.84, 29) : fidelity(Infinity, 0, true))
-    expect((await choosePngCandidate(failing.lossless, { mode: 'recommended' }, failing)).blob.size).toBe(600)
-    expect(failing.quantize).toHaveBeenCalledOnce()
+    expect((await choosePngCandidate(failing.lossless, { mode: 'recommended', hasAlpha: false }, failing)).blob.size).toBe(600)
+    expect(failing.quantize.mock.calls.map(call => call[0])).toEqual([192, 256])
     const larger = candidates()
     larger.quantize.mockImplementation(async colorLimit => ({ blob: new Blob([new Uint8Array(700)]), encoder: 'Quantizer', colorLimit }))
     larger.verify.mockImplementation(async (candidate: { colorLimit?: number }) => candidate.colorLimit ? fidelity(45, 20) : fidelity(Infinity, 0, true))
-    expect((await choosePngCandidate(larger.lossless, { mode: 'recommended', structure: 'flat-edges' }, larger)).blob.size).toBe(600)
-    expect(larger.quantize).toHaveBeenCalledExactlyOnceWith(128)
+    expect((await choosePngCandidate(larger.lossless, { mode: 'recommended', structure: 'flat-edges', hasAlpha: false }, larger)).blob.size).toBe(600)
+    expect(larger.quantize).toHaveBeenCalledExactlyOnceWith(64)
   })
 
   it('finds distinct Smart/Maximum results and compares actual nonmonotonic byte sizes', async () => {

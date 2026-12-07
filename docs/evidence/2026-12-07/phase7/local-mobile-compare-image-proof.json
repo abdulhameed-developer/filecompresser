@@ -1,0 +1,12 @@
+{
+  "timestampUtc": "2026-12-07T12:13:14.912047+00:00",
+  "status": "PASSED_SCREENSHOT_PIXEL_DIMENSIONS",
+  "file": "compare-target-390-native.png",
+  "dimensions": [
+    390,
+    844
+  ],
+  "bytes": 246861,
+  "sha256": "de522d9d42359001f6ef5244131a8ec4e9e61a74b752a96c304c87a2897ddf79",
+  "scope": "Independent screenshot file integrity/pixel-size check only. Browser viewport/layout, keyboard scrolling and focus observations belong to the release engineer separate browser receipt. This does not repair the earlier invalid nine-width matrix or establish physical touch/cross-browser testing."
+}

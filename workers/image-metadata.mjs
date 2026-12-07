@@ -99,6 +99,8 @@ export async function inspectImageHeader(file, cancelled = () => false) {
     return new Uint8Array(await file.slice(offset, offset + length).arrayBuffer())
   }
   let format, width = 0, height = 0, orientation = 1, hasProfile = false, bitDepth, pngAlphaPossible = false, jpegQualityEstimate, jpegQualityEstimateKind, jpegLumaTable
+  let pngSrgb = false, pngProfileCompatible = true, pngHdrMetadata = false
+  const pngColorChunks = new Set()
   if (bytesEqual(initial, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) {
     format = 'png'
     let offset = 8
@@ -114,7 +116,29 @@ export async function inspectImageHeader(file, cancelled = () => false) {
         pngAlphaPossible = dimensions[9] === 4 || dimensions[9] === 6
       }
       if (type === 'acTL' || type === 'fcTL') throw new ImagePipelineError('Animated PNG images cannot be compressed by this still-image tool without losing animation. Use an animation-aware tool or upload a still image.', 'animated-image')
-      if (['iCCP', 'cICP', 'gAMA', 'cHRM', 'sRGB'].includes(type)) hasProfile = true
+      if (['iCCP', 'cICP', 'gAMA', 'cHRM', 'sRGB', 'mDCV', 'cLLI'].includes(type)) {
+        hasProfile = true
+        if (pngColorChunks.has(type)) pngProfileCompatible = false
+        pngColorChunks.add(type)
+        if (['iCCP', 'cICP', 'mDCV', 'cLLI'].includes(type)) pngProfileCompatible = false
+        // cICP can describe SDR or HDR/wide-gamut transfer functions. Until
+        // those color spaces are preserved end-to-end, keep its original bytes.
+        if (['cICP', 'mDCV', 'cLLI'].includes(type)) pngHdrMetadata = true
+        if (type === 'sRGB') {
+          const intent = length === 1 ? (await read(offset + 8, 1))[0] : 255
+          pngSrgb = intent <= 3
+          if (!pngSrgb) pngProfileCompatible = false
+        }
+        if (type === 'gAMA' && (length !== 4 || u32(await read(offset + 8, 4), 0) !== 45455)) pngProfileCompatible = false
+        if (type === 'cHRM') {
+          const standard = [31270, 32900, 64000, 33000, 30000, 60000, 15000, 6000]
+          if (length !== 32) pngProfileCompatible = false
+          else {
+            const values = await read(offset + 8, 32)
+            if (standard.some((value, index) => u32(values, index * 4) !== value)) pngProfileCompatible = false
+          }
+        }
+      }
       if (type === 'tRNS') pngAlphaPossible = true
       if (type === 'eXIf') orientation = exifOrientation(await read(offset + 8, Math.min(length, 65536)))
       if (type === 'IEND') break
@@ -192,7 +216,7 @@ export async function inspectImageHeader(file, cancelled = () => false) {
   } else throw new ImagePipelineError('This tool supports still JPEG, PNG and WebP images. The file content is not a supported image.', 'unsupported-image')
   checkDimensions(width, height)
   const rotated = orientation >= 5 && orientation <= 8
-  return { format, encodedWidth: width, encodedHeight: height, width: rotated ? height : width, height: rotated ? width : height, orientation, hasProfile, ...(format === 'jpeg' && jpegLumaTable === 0 && jpegQualityEstimate !== undefined ? { jpegQualityEstimate, jpegQualityEstimateKind } : {}), ...(format === 'png' ? { bitDepth, jpegPrecisionSafe: bitDepth !== 16 || !pngAlphaPossible } : {}) }
+  return { format, encodedWidth: width, encodedHeight: height, width: rotated ? height : width, height: rotated ? width : height, orientation, hasProfile, ...(format === 'jpeg' && jpegLumaTable === 0 && jpegQualityEstimate !== undefined ? { jpegQualityEstimate, jpegQualityEstimateKind } : {}), ...(format === 'png' ? { bitDepth, jpegPrecisionSafe: bitDepth !== 16 || !pngAlphaPossible, hasHdrMetadata: pngHdrMetadata, ...(hasProfile ? { colorProfile: pngSrgb && pngProfileCompatible ? 'srgb' : 'other' } : {}) } : {}) }
 }
 
 /** Remove ancillary JPEG segments without touching the encoded image scans. */

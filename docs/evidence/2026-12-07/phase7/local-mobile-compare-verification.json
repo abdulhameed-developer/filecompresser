@@ -1,0 +1,23 @@
+{
+  "scope": "local compiled dc87e7d UI",
+  "source": "scene-hubble_deep_field.png",
+  "result": "png-target-100001.png",
+  "actualViewport": {
+    "width": 390,
+    "height": 844
+  },
+  "dialog": {
+    "width": 374,
+    "height": 828,
+    "clientHeight": 826,
+    "scrollHeight": 1083
+  },
+  "keyboard": {
+    "pageDownScrollTop": 257,
+    "escapeClosed": true,
+    "focusReturnedTo": "Compare original and current result for scene-hubble_deep_field.png"
+  },
+  "physicalTouch": "NOT TESTED: input dispatch unsupported",
+  "screenshot": "compare-target-390-native.png",
+  "recordedFromActualToolObservations": true
+}

@@ -1,0 +1,125 @@
+{
+  "status": "ACTUAL_FILES_NATIVE_CROPS_RENDERED_NOT_HOSTED_UI",
+  "scope": "Four calibration plates; explicit trials and older production baseline labels retained.",
+  "colorManagement": "Each column interpreted to sRGB using embedded ICC and normalized EXIF orientation. Alpha retained. Overviews labelled; native crops not resized. Independent pixel metric results already used this color interpretation.",
+  "figures": [
+    {
+      "figure": "landscape-png-source-competitor-webp95",
+      "cropBox": [460,180,820,440],
+      "colorManagement": "ICC interpreted to sRGB; EXIF orientation normalized; alpha retained; native crops not resized",
+      "rendererSha256": "413c160372c9ee49df98f9a58a3c5625c47661b08c226efd849dc5b2d82cd857",
+      "files": [
+        {
+          "label": "Original PNG",
+          "sha256": "3374b2568b167f9284fb32f2e93c5f10fc364c29c769925ce6035bfa2b07b4fc",
+          "bytes": 1367176,
+          "file": "landscape-photo.png"
+        },
+        {
+          "label": "ImageCompressor default PNG",
+          "sha256": "af9906284d380bf0f76f4676471907f67f71c7b3b777eb7dba0dad731d6c7a31",
+          "bytes": 429598,
+          "file": "landscape-photo-imagecompressor.png"
+        },
+        {
+          "label": "FileCompresser WebP95 trial",
+          "sha256": "00ab3f6eb804dc2ccc841630b5487247584774f8a08344daa7cad18c2125c25f",
+          "bytes": 290670,
+          "file": "landscape-photo-experiment-q95-1.webp"
+        }
+      ],
+      "sheet": "landscape-png-source-competitor-webp95.png",
+      "sheetSha256": "71ab4544466f6e75293261033e85e5b5a411b88c8243e2a6162a2e23106cbf29"
+    },
+    {
+      "figure": "hubble-source-competitor-jpeg96",
+      "cropBox": [320,306,680,566],
+      "colorManagement": "ICC interpreted to sRGB; EXIF orientation normalized; alpha retained; native crops not resized",
+      "rendererSha256": "413c160372c9ee49df98f9a58a3c5625c47661b08c226efd849dc5b2d82cd857",
+      "files": [
+        {
+          "label": "Original PNG",
+          "sha256": "418beb4b0a70467aeab087bb7c08df385bc6260ce96776f96a6bb6d7a6b81045",
+          "bytes": 1769956,
+          "file": "scene-hubble_deep_field.png"
+        },
+        {
+          "label": "ImageCompressor default PNG",
+          "sha256": "4f1be43fe7c83ccd386927d7d24f58aaf6adf147a6610b356776a1d2c3d68c14",
+          "bytes": 741562,
+          "file": "scene-hubble_deep_field-png-imagecompressor.png"
+        },
+        {
+          "label": "FileCompresser JPEG96 full-chroma",
+          "sha256": "b797bb7f13639e02ebd878811614f4560bc16b3387e09239c20a533418bb8573",
+          "bytes": 537479,
+          "file": "scene-hubble_deep_field-png-jpeg-96.jpg"
+        }
+      ],
+      "sheet": "hubble-source-competitor-jpeg96.png",
+      "sheetSha256": "55964cf2be8012b320793d95fe8d58e01c8f00b32747350e71d82a4a385d47a5"
+    },
+    {
+      "figure": "screenshot-source-competitor-palette64",
+      "cropBox": [60,390,420,650],
+      "colorManagement": "ICC interpreted to sRGB; EXIF orientation normalized; alpha retained; native crops not resized",
+      "rendererSha256": "413c160372c9ee49df98f9a58a3c5625c47661b08c226efd849dc5b2d82cd857",
+      "files": [
+        {
+          "label": "Original PNG",
+          "sha256": "5c946b81ba2d4b6bc98b4d990b1c223e0c61c24b95a3428f3dbfcf8e9da3f218",
+          "bytes": 3890236,
+          "file": "screenshot.png"
+        },
+        {
+          "label": "ImageCompressor default PNG",
+          "sha256": "9e78aab609ec29b1b957d782ffd8acf75b41e51fddf9da05f725ed3cf6d4a747",
+          "bytes": 35722,
+          "file": "screenshot-imagecompressor.png"
+        },
+        {
+          "label": "FileCompresser PNG64 trial",
+          "sha256": "b0378381b24924cb7c70fec019a0fae4580db735af21517935467012c78253b5",
+          "bytes": 38778,
+          "file": "screenshot-palette-64.png"
+        }
+      ],
+      "sheet": "screenshot-source-competitor-palette64.png",
+      "sheetSha256": "744c40667cb3071e3001bb7b479f504b59186e6c16958df4ddcc272b0db54413"
+    },
+    {
+      "figure": "transparent-edge-fourway",
+      "cropBox": [200,180,560,440],
+      "colorManagement": "ICC interpreted to sRGB; EXIF orientation normalized; alpha retained; native crops not resized",
+      "rendererSha256": "413c160372c9ee49df98f9a58a3c5625c47661b08c226efd849dc5b2d82cd857",
+      "files": [
+        {
+          "label": "Original PNG",
+          "sha256": "401a6ca9ae7bbe6b7aec4aff94afade22ec12a1485f8797346cda88808853ac9",
+          "bytes": 74504,
+          "file": "transparent.png"
+        },
+        {
+          "label": "ImageCompressor default PNG",
+          "sha256": "2ff9ab569323817257553f95522e1d53fd248ab7078af61da693e562148394cc",
+          "bytes": 12904,
+          "file": "transparent-imagecompressor.png"
+        },
+        {
+          "label": "TinyPNG default PNG",
+          "sha256": "8573e919fd4085e1eebdc36b622b4478f351bb948397834f4361f5a765c743db",
+          "bytes": 11786,
+          "file": "transparent-tinypng.png"
+        },
+        {
+          "label": "FileCompresser production baseline",
+          "sha256": "481754007137b54371b2dd68139db1c15ad2378eaab31ebb418f0363fcd3dbc6",
+          "bytes": 11431,
+          "file": "transparent-same-1.png"
+        }
+      ],
+      "sheet": "transparent-edge-fourway.png",
+      "sheetSha256": "d20f41c531733df905d0036115f1f0a427d9a163f00017d8d0dc0a1037a5daba"
+    }
+  ]
+}

@@ -30,6 +30,12 @@ export interface ImageInspection {
   inputFormat: string
   outputFormat: string
   elapsedMs: number
+  inputBytes?: number
+  outputBytes?: number
+  outputPolicy?: 'recommended' | 'original'
+  compositePsnr?: number
+  blockLumaSsim8?: number
+  blockRgbSsim8?: number
   encoder: string
   metadataNote: string
   qualityUsed?: number
@@ -77,6 +83,8 @@ export interface ProcessingOptions {
   bitrate?: string
   resolution?: string
   outputFormat?: string
+  /** Recommended may select a verified smaller format; explicit formats remain fixed. */
+  outputPolicy?: 'recommended' | 'original'
   /** Explicit maximum output bytes, independent from display units. */
   targetSize?: number
   asPdf?: boolean

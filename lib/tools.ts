@@ -13,7 +13,7 @@ const imageFaq: FaqEntry[] = [
   },
   {
     q: 'Will I lose quality?',
-    a: 'JPEG and WEBP encoding is lossy. Recommended selects quality automatically for each image; Balanced, High quality and Maximum remain fixed presets. No setting guarantees invisible changes. PNG starts with Recommended optimization, which can reduce colors after quality checks while preserving transparency. Lossless preserves decoded pixels; Maximum and Target size allow stronger color reduction. Inspect text, edges and fine detail before replacing an original.',
+    a: 'JPEG and WEBP encoding is lossy. Recommended chooses quality and may select a smaller suitable format. Choose Keep original format when needed; Balanced, High quality and Maximum remain fixed presets. No setting guarantees invisible changes. PNG starts with Recommended optimization, which can reduce colors after quality checks while preserving transparency. Lossless preserves decoded pixels; Maximum and Target size allow stronger color reduction. Inspect text, edges and fine detail before replacing an original.',
   },
   {
     q: 'Does this resize my image?',
@@ -182,7 +182,7 @@ export const TOOLS: ToolDefinition[] = [
     slug: 'png-compressor',
     title: 'PNG Compressor',
     description:
-      'Optimize PNG files with Recommended color reduction and lossless fallback by default. Dimensions and checked transparency are preserved; choose Lossless for exact decoded pixels.',
+      'Optimize PNG images with a checked Recommended output, or choose Keep original format. Dimensions and checked transparency are preserved; Lossless keeps exact decoded pixels.',
     category: 'image',
     engine: 'image-compress',
     accept: 'image/png,.png',

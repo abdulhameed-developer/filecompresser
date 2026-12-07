@@ -16,7 +16,7 @@
     },
     {
       "heading": "Recommended: automatic compression",
-      "body": "Upload your image and choose Compress. Recommended chooses the encoder setting for each image without requiring a quality adjustment. The original format and display dimensions stay unchanged. Re-encoding JPEG and WebP is lossy, so compare detail, text and color before replacing your source. A low-quality or already efficient original may be retained when another encoding would not provide a useful result."
+      "body": "Upload your image and choose Compress. Recommended chooses a bounded optimization strategy from measured image detail and verifies actual output bytes. It optimizes the WebP source format using measured image detail and keeps the original when a new encode is not smaller. The result shows its actual format and preserves original display dimensions and checked transparency. Choose Keep original format in Settings when you need the source format. Re-encoding can change colors or fine detail, so compare before replacing your original. Already efficient files may be retained."
     },
     {
       "heading": "Balanced",

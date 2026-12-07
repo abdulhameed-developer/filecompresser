@@ -1,0 +1,201 @@
+{
+  "scope": "Frozen browser-worker byte identities. Base commit is the starting main, not an assertion that uncommitted candidate code was already released.",
+  "bindings": {
+    "baseline": {
+      "source": "a287fdd53bb23fb6b16b26db6679c269efca7043",
+      "modules": [
+        {
+          "file": "image-canvas.mjs",
+          "sha256": "8ddca37069f70aa33701acaa4efd28616d0d0e714be85deb239f3034d787cc95",
+          "bytes": 18004
+        },
+        {
+          "file": "image-engine.mjs",
+          "sha256": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a",
+          "bytes": 1174
+        },
+        {
+          "file": "image-metadata.mjs",
+          "sha256": "43b321c87ca11f1076e98cda80fb90ce4bca1644d5b7f84ffc8b974beaf5606e",
+          "bytes": 13064
+        },
+        {
+          "file": "image-pipeline.mjs",
+          "sha256": "a4b9dc1fa8de7aa7fa126b5d0d929c25ce6e8d6e8dd2ff7090f3da68da9aaa35",
+          "bytes": 20979
+        },
+        {
+          "file": "image-png.mjs",
+          "sha256": "7013265d5adbc28309f8650b17834002eb5b83f205ef7c3924fe9001593f6a5a",
+          "bytes": 14611
+        }
+      ],
+      "rawBindingSha256": "1c646bebee856c871c0d20dbbd36e019810e48453fa44912cd3f88594fff0592"
+    },
+    "v1": {
+      "timestamp": "2026-12-07T08:38:56.025Z",
+      "baseCommit": "a287fdd53bb23fb6b16b26db6679c269efca7043",
+      "trackedDiffSha256": "deaa940389106ddc08c5eb358d9b8ee173909c252c98c99198d5ea41a7868efa",
+      "modules": [
+        {
+          "file": "image-canvas.mjs",
+          "bytes": 22506,
+          "sha256": "af378f733e8b460822e75e860fcd96d53efb8f604630e35af2b56d6eee2de1fe"
+        },
+        {
+          "file": "image-engine.mjs",
+          "bytes": 1174,
+          "sha256": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a"
+        },
+        {
+          "file": "image-metadata.mjs",
+          "bytes": 14459,
+          "sha256": "a1b1afb0520ead8aa982fbfd9e7bc2167ecb6a2bf2b989b3e091265c89336610"
+        },
+        {
+          "file": "image-pipeline.mjs",
+          "bytes": 33438,
+          "sha256": "f7da500022c621799322bcd4daaafd78f019252c893e827333bbe27635d6fb80"
+        },
+        {
+          "file": "image-png.mjs",
+          "bytes": 16662,
+          "sha256": "97343baea608624ed80401e574c79d3dfc14acfebbfa81ceb1d73e254b289540"
+        }
+      ],
+      "rawBindingSha256": "c731e3ef1fcf2d6ee23347ef75d51383d92b60516f4526690d742a2c09c1cc2c"
+    },
+    "v2": {
+      "timestamp": "2026-12-07T09:26:44.573Z",
+      "baseCommit": "a287fdd53bb23fb6b16b26db6679c269efca7043",
+      "trackedDiffSha256": "14ec248a01a5e7111414857dd7f169c025c14696303792ce9dafc29cd82a1704",
+      "modules": [
+        {
+          "file": "image-canvas.mjs",
+          "bytes": 25154,
+          "sha256": "824c5578703c920c61b4faa576592b17ce7379d290f693361692c0ab09659cb2"
+        },
+        {
+          "file": "image-engine.mjs",
+          "bytes": 1174,
+          "sha256": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a"
+        },
+        {
+          "file": "image-metadata.mjs",
+          "bytes": 14459,
+          "sha256": "a1b1afb0520ead8aa982fbfd9e7bc2167ecb6a2bf2b989b3e091265c89336610"
+        },
+        {
+          "file": "image-pipeline.mjs",
+          "bytes": 38819,
+          "sha256": "d3728c47440d62422fbe391d71edaa9f29a1ebab91b1958ef17bd7daf98ea1ff"
+        },
+        {
+          "file": "image-png.mjs",
+          "bytes": 17094,
+          "sha256": "91912c8792ca66ff2f5d0ed5531301b3f2cdeba71650f0bb73848cdba2adc8e1"
+        }
+      ],
+      "rawBindingSha256": "897b44050eb7190fb649aa6652ef5e578ab61f38ac05cab225e6f6e062ffa3bb"
+    },
+    "v3": {
+      "timestamp": "2026-12-07T09:57:45.184Z",
+      "baseCommit": "82bb4823052c7a98f2c4ad555b9cfeadb851a705",
+      "trackedDiffSha256": "153a2f5b9526f9eb73180c80b3920d257d3f404e5f7d2664087a8df74f48faa8",
+      "sourceCommit": "82bb4823052c7a98f2c4ad555b9cfeadb851a705",
+      "modules": [
+        {
+          "file": "image-canvas.mjs",
+          "bytes": 25154,
+          "sha256": "824c5578703c920c61b4faa576592b17ce7379d290f693361692c0ab09659cb2"
+        },
+        {
+          "file": "image-engine.mjs",
+          "bytes": 1174,
+          "sha256": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a"
+        },
+        {
+          "file": "image-metadata.mjs",
+          "bytes": 14459,
+          "sha256": "a1b1afb0520ead8aa982fbfd9e7bc2167ecb6a2bf2b989b3e091265c89336610"
+        },
+        {
+          "file": "image-pipeline.mjs",
+          "bytes": 40188,
+          "sha256": "bdc3af4d54a9c2d69999d0676387c896e8e6440ccb8662a05571d9ad80eb6f21"
+        },
+        {
+          "file": "image-png.mjs",
+          "bytes": 17408,
+          "sha256": "54ee4fc455e59e9529052b05aa1926188da9c62f40ce4970049783a24cdb678c"
+        }
+      ]
+    },
+    "v4": {
+      "timestamp": "2026-12-07T10:20:54.326Z",
+      "baseCommit": "dc87e7d4ffe90a14e95a98eaee48552d81d9136c",
+      "trackedDiffSha256": "899068290d0e7e1f9b0871006a8f2e858898a1d176c28ee575c29c6ec997107d",
+      "sourceCommit": "dc87e7d4ffe90a14e95a98eaee48552d81d9136c",
+      "modules": [
+        {
+          "file": "image-canvas.mjs",
+          "bytes": 25154,
+          "sha256": "824c5578703c920c61b4faa576592b17ce7379d290f693361692c0ab09659cb2"
+        },
+        {
+          "file": "image-engine.mjs",
+          "bytes": 1174,
+          "sha256": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a"
+        },
+        {
+          "file": "image-metadata.mjs",
+          "bytes": 14459,
+          "sha256": "a1b1afb0520ead8aa982fbfd9e7bc2167ecb6a2bf2b989b3e091265c89336610"
+        },
+        {
+          "file": "image-pipeline.mjs",
+          "bytes": 40094,
+          "sha256": "91e35dc4ee01547cee20ba742902d461ae12d0514753156a1727d8d4e485da70"
+        },
+        {
+          "file": "image-png.mjs",
+          "bytes": 17138,
+          "sha256": "b58c35e9d29d43b6150fcb07fb2b98905543f532bf832c58a512ad82e8c6e07c"
+        }
+      ]
+    },
+    "v5": {
+      "timestamp": "2026-12-07T11:29:39.049Z",
+      "baseCommit": "0273908aee44ca0190d673c648ffc34b02a67791",
+      "trackedDiffSha256": "899068290d0e7e1f9b0871006a8f2e858898a1d176c28ee575c29c6ec997107d",
+      "sourceCommit": "0273908aee44ca0190d673c648ffc34b02a67791",
+      "modules": [
+        {
+          "file": "image-canvas.mjs",
+          "bytes": 25154,
+          "sha256": "824c5578703c920c61b4faa576592b17ce7379d290f693361692c0ab09659cb2"
+        },
+        {
+          "file": "image-engine.mjs",
+          "bytes": 1174,
+          "sha256": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a"
+        },
+        {
+          "file": "image-metadata.mjs",
+          "bytes": 14459,
+          "sha256": "a1b1afb0520ead8aa982fbfd9e7bc2167ecb6a2bf2b989b3e091265c89336610"
+        },
+        {
+          "file": "image-pipeline.mjs",
+          "bytes": 42409,
+          "sha256": "e1e2e72947fa14df1ac18971cb021d99a9d9be0919d0e9933e1f9396d1cce80f"
+        },
+        {
+          "file": "image-png.mjs",
+          "bytes": 17138,
+          "sha256": "b58c35e9d29d43b6150fcb07fb2b98905543f532bf832c58a512ad82e8c6e07c"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "sourceCommit": "dc87e7d4ffe90a14e95a98eaee48552d81d9136c",
+  "method": "Independent snapshot manifest byte/hash verification; five worker modules compared with git show exact source; codec files compared with production-baseline snapshot. Snapshot is not production.",
+  "files": [
+    {"file":"codec-manifest.json","snapshotSha256":"77f15556353e312006acb24f2df44fcd648d8a58ab7c322950ade0bd18c40334","bindingMatches":true},
+    {"file":"codecs/jpeg/LICENSE","snapshotSha256":"8c3690b09c168f196446cf5904332023bbc15eb92b6a7cee470ac829e6a65d20","bindingMatches":true,"unchangedCodecFromBaseline":true},
+    {"file":"codecs/jpeg/codec/LICENSE.codec.md","snapshotSha256":"8213556ea36ce3a0f2883db06238463e2452fdad68e3d2e2e4ace2189477a37e","bindingMatches":true,"unchangedCodecFromBaseline":true},
+    {"file":"codecs/jpeg/codec/enc/mozjpeg_enc.js","snapshotSha256":"93d3b28a4c9d3278acbbe0e23ff244ec3a6bfb13e51647b87eea311a8d747694","bindingMatches":true,"unchangedCodecFromBaseline":true},
+    {"file":"codecs/jpeg/codec/enc/mozjpeg_enc.wasm","snapshotSha256":"24d4177f1c4963e2058b107189249651c61fdef125570e79b1dfb63c8bb49326","bindingMatches":true,"unchangedCodecFromBaseline":true},
+    {"file":"codecs/jpeg/encode.js","snapshotSha256":"14dd2fd61c1ce1f1552d217b3bb353faa1c593ff9ad73f4a8ff3830c03ebc4fa","bindingMatches":true,"unchangedCodecFromBaseline":true},
+    {"file":"codecs/jpeg/meta.js","snapshotSha256":"f1c1f3cd95d3a03de8e87b59e12aaf4f2d9a16a0b20531373d9164c26ca84fce","bindingMatches":true,"unchangedCodecFromBaseline":true},
+    {"file":"codecs/jpeg/utils.js","snapshotSha256":"e71535eeee820d68b68ece7c8af761c39f3ddec93d3d957d2f83b19191339e0d","bindingMatches":true,"unchangedCodecFromBaseline":true},
+    {"file":"codecs/oxipng/LICENSE","snapshotSha256":"8c3690b09c168f196446cf5904332023bbc15eb92b6a7cee470ac829e6a65d20","bindingMatches":true,"unchangedCodecFromBaseline":true},
+    {"file":"codecs/oxipng/codec/LICENSE.codec.md","snapshotSha256":"fbd251bd50b001db93e2cb942e71a85a3befe6ddef659709e09d762d4e2c2a5a","bindingMatches":true,"unchangedCodecFromBaseline":true},
+    {"file":"codecs/oxipng/codec/pkg/squoosh_oxipng.js","snapshotSha256":"ac29a688c0311c09a809e33d06c9702e84c9242169f81a04589d69a8ad6a782b","bindingMatches":true,"unchangedCodecFromBaseline":true},
+    {"file":"codecs/oxipng/codec/pkg/squoosh_oxipng_bg.wasm","snapshotSha256":"5ea3e53c0b4fc1b4e8d1511d35b89329d9376bec75a9c4d3c054774487e5f9a3","bindingMatches":true,"unchangedCodecFromBaseline":true},
+    {"file":"codecs/upng/LICENSE","snapshotSha256":"c1fb8861eca211bf5aea574358aba7039396c0c1824c2a1477cc126d398efd89","bindingMatches":true,"unchangedCodecFromBaseline":true},
+    {"file":"codecs/upng/UPNG.js","snapshotSha256":"911872ae298adadf47d9ae29f21441e6a5c823f6e550445da5bb2a03840239c2","bindingMatches":true,"unchangedCodecFromBaseline":true},
+    {"file":"codecs/upng/pako.LICENSE","snapshotSha256":"a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539","bindingMatches":true,"unchangedCodecFromBaseline":true},
+    {"file":"codecs/upng/pako.ZLIB.LICENSE","snapshotSha256":"d8b499598e43d755ea8918448128259ff01820c50d94d5a48c8883d0a594ddb1","bindingMatches":true,"unchangedCodecFromBaseline":true},
+    {"file":"image-canvas.mjs","snapshotSha256":"824c5578703c920c61b4faa576592b17ce7379d290f693361692c0ab09659cb2","bindingMatches":true,"sourceSha256":"824c5578703c920c61b4faa576592b17ce7379d290f693361692c0ab09659cb2","gitSourceMatches":true},
+    {"file":"image-engine.mjs","snapshotSha256":"5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a","bindingMatches":true,"sourceSha256":"5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a","gitSourceMatches":true},
+    {"file":"image-metadata.mjs","snapshotSha256":"a1b1afb0520ead8aa982fbfd9e7bc2167ecb6a2bf2b989b3e091265c89336610","bindingMatches":true,"sourceSha256":"a1b1afb0520ead8aa982fbfd9e7bc2167ecb6a2bf2b989b3e091265c89336610","gitSourceMatches":true},
+    {"file":"image-pipeline.mjs","snapshotSha256":"91e35dc4ee01547cee20ba742902d461ae12d0514753156a1727d8d4e485da70","bindingMatches":true,"sourceSha256":"91e35dc4ee01547cee20ba742902d461ae12d0514753156a1727d8d4e485da70","gitSourceMatches":true},
+    {"file":"image-png.mjs","snapshotSha256":"b58c35e9d29d43b6150fcb07fb2b98905543f532bf832c58a512ad82e8c6e07c","bindingMatches":true,"sourceSha256":"b58c35e9d29d43b6150fcb07fb2b98905543f532bf832c58a512ad82e8c6e07c","gitSourceMatches":true}
+  ]
+}

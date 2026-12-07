@@ -9,6 +9,7 @@ interface OutputFormatPickerProps {
   /** Stable list lets transparency be checked across the entire batch. */
   files?: File[]
   value: string
+  outputPolicy?: string
   onChange: (value: string) => void
   onCheckingChange?: (checking: boolean) => void
   onProbesChange?: (probes: ImageSourceProbe[]) => void
@@ -17,6 +18,7 @@ export default function OutputFormatPicker({
   file,
   files,
   value,
+  outputPolicy,
   onChange,
   onCheckingChange,
   onProbesChange,
@@ -64,18 +66,19 @@ export default function OutputFormatPicker({
       <label htmlFor={id}>Save as</label>
       <select
         id={id}
-        value={value}
+        value={value || (outputPolicy === 'recommended' ? 'recommended' : '')}
         disabled={checking}
         aria-describedby={`${id}-hint`}
         onChange={(event) => { setMessage(''); onChange(event.target.value) }}
       >
+        <option value="recommended">Recommended · may use WebP or JPG</option>
         <option value="">Keep each original format</option>
         {available.includes('jpeg') && <option value="jpeg">JPG</option>}
         {available.includes('png') && <option value="png">PNG</option>}
         {available.includes('webp') && <option value="webp">WEBP</option>}
       </select>
       <p className="settingHelp" id={`${id}-hint`}>
-        {checking ? 'Checking transparency…' : value ? `Convert selected images to ${value === 'jpeg' ? 'JPG' : value.toUpperCase()}. Conversion can increase file size.` : 'Keep the source format. Transparency is protected.'}
+        {checking ? 'Checking transparency…' : value ? `Convert selected images to ${value === 'jpeg' ? 'JPG' : value.toUpperCase()}. Conversion can increase file size.` : outputPolicy === 'recommended' ? 'May select WebP or JPG for a smaller result after image checks. JPG is used only for opaque images. Dimensions and transparency are protected. Fixed quality modes and Target Size keep the selected format.' : 'Keep the source format. Transparency is protected.'}
       </p>
       {message && <p className="formatNotice" role="status">{message}</p>}
     </div>

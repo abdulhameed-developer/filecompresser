@@ -1,0 +1,155 @@
+{
+  "scope": "Sanitized public fixture evidence; binaries/private images/account data excluded.",
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 5356,
+      "sha256": "f1d64dede5ab41c3f851fe516d74f3717d065a367ffacaac1f5edc4cafd7604b"
+    },
+    {
+      "file": "baseline-v1-summary.json",
+      "bytes": 335036,
+      "sha256": "278da4e6f6166842b0a87f4c66927770bc668b25127355d0da4af7832c5b1746"
+    },
+    {
+      "file": "byte-and-recovery-audit.json",
+      "bytes": 2734,
+      "sha256": "9ff50c3c795739634670ddc3ef5969f948558b37697226708bfba6c8e9beaf47"
+    },
+    {
+      "file": "calibration-summary.json",
+      "bytes": 116118,
+      "sha256": "38020046b334415f98ce08b61ae2c81e4d4a80349737507c8b7f3d689e001279"
+    },
+    {
+      "file": "candidate-v2-results.json",
+      "bytes": 97221,
+      "sha256": "31d76e73bf864a444508d07bf1226363ea3c83a603619db4263c54ba284b1ef4"
+    },
+    {
+      "file": "candidate-v2-status.json",
+      "bytes": 1045,
+      "sha256": "37ad6353031d8b134b0f4f7466cd780332b13af680f9f7f8dd9f2fc9195b5118"
+    },
+    {
+      "file": "candidate-v2-visual-comparison-manifest.json",
+      "bytes": 5847,
+      "sha256": "e2b7f61c38105a67efe444bf7a2506190aafdd883d6844d3c49fb413cc7bee97"
+    },
+    {
+      "file": "candidate-v3-results.json",
+      "bytes": 93925,
+      "sha256": "fb5f644f2a863e37a8ce0c010e2000542e3a1d588fb5054847b03cd0d36e38be"
+    },
+    {
+      "file": "candidate-v3-source-proof.json",
+      "bytes": 3170,
+      "sha256": "91546e4d541d2a9728885b7c4bd2ba617d3fefd38107a188703d84b36ffccbf5"
+    },
+    {
+      "file": "candidate-v3-visual-comparison-manifest.json",
+      "bytes": 7346,
+      "sha256": "063814850cddad5212c2e2b5e9180912a5fcf47f2640fe399c24f9a5a20e7177"
+    },
+    {
+      "file": "candidate-v4-results.json",
+      "bytes": 95106,
+      "sha256": "28f031e456e2d7f66402a28051a7323d126fd56c6838392a3712ea4d1cb0ed1d"
+    },
+    {
+      "file": "candidate-v4-source-proof.json",
+      "bytes": 4457,
+      "sha256": "00f21db002df0f15b6d3e9accf5bd22e6d4b3049a838fcc672a7317d38715b5c"
+    },
+    {
+      "file": "candidate-v4-visual-comparison-manifest.json",
+      "bytes": 7311,
+      "sha256": "bda1f53c9ab6b7a7a56dadba209aeb878ede45a04dc0e575119a00ebbe44db9d"
+    },
+    {
+      "file": "candidate-v4-warm-worker-observations.json",
+      "bytes": 31962,
+      "sha256": "6f05fd653038bcdd4a16d78c1da225ab02c148b11cb4e5ac65d3cec8c1e8bdc2"
+    },
+    {
+      "file": "candidate-v5-results.json",
+      "bytes": 96362,
+      "sha256": "5fddb9f799e6f0bd431d09b83dd5a3fd91c7a48ae78f790ded226ca92e71fa58"
+    },
+    {
+      "file": "candidate-v5-source-proof.json",
+      "bytes": 4457,
+      "sha256": "9c1f3b16134799fb5f3d568ae0a5bb4d27ad2757571e0ce3f78198385305ec95"
+    },
+    {
+      "file": "candidate-v5-visual-comparison-manifest.json",
+      "bytes": 6369,
+      "sha256": "85108d10d7253a567b586ae3f8ddbd642ac4a91e0d3c025ab22c758615dab289"
+    },
+    {
+      "file": "competitor-source-parity-final.json",
+      "bytes": 1364,
+      "sha256": "c9ffc04c37cc84c79ee1d06d016afc24f616e905bc02fee467402410132e270a"
+    },
+    {
+      "file": "corpus-manifest.json",
+      "bytes": 39840,
+      "sha256": "eee80d9dc96e29e1108c7f0ae0abf203712d7e75201c4ee99128226f612b7394"
+    },
+    {
+      "file": "corpus-provenance.json",
+      "bytes": 1921,
+      "sha256": "905401f309b074b47c829fd29ebee15e8ce55778127e2d02dc5b22320f1fbaad"
+    },
+    {
+      "file": "local-mobile-compare-image-proof.json",
+      "bytes": 598,
+      "sha256": "21cb19c0c9f86c2394ecc3f248c035585f5f366b32c6616f40fe506501789e3a"
+    },
+    {
+      "file": "local-mobile-compare-verification.json",
+      "bytes": 617,
+      "sha256": "1357c77e87e0ba6524c028a2386380bf785b72079916a2fda61e2f8873953082"
+    },
+    {
+      "file": "provider-output-summary.json",
+      "bytes": 79097,
+      "sha256": "de1ffcb2bdc43721e6b4ce0d88b8391e798c442522b27256aef0a24353f4a631"
+    },
+    {
+      "file": "rejected-experiments.json",
+      "bytes": 25923,
+      "sha256": "a76363e80a9bd25c94926dd793ff7aec8b141d38655c33af6b17cbfa17212945"
+    },
+    {
+      "file": "responsive-evidence-correction.json",
+      "bytes": 532,
+      "sha256": "2bcfe2941c8e8cbeb82a728f89307a885b0649799af4df3363181106a329d2e1"
+    },
+    {
+      "file": "source-bindings.json",
+      "bytes": 7187,
+      "sha256": "ddfccbce3b2d0b43a690730b029ddd6ac1ce4cedc85a2c7b1e7eae60d23a2cdb"
+    },
+    {
+      "file": "supplementary-butteraugli.json",
+      "bytes": 10698,
+      "sha256": "c1bc19dde580ce712ba0de43c8a4c6c15e17c82f3c2469c0eb3af9e6ce7c790b"
+    },
+    {
+      "file": "ui-target-size-native-verification.json",
+      "bytes": 995,
+      "sha256": "7196570e59587805a2eae206bc0adbde80868620bf33bf6ef86bf99049814023"
+    },
+    {
+      "file": "visual-comparison-manifest.json",
+      "bytes": 5368,
+      "sha256": "dfe3b5567f6a11394f888c33391a47159e5b44273774be85e699ea871d5289d6"
+    },
+    {
+      "file": "webp75-trial-visual-manifest.json",
+      "bytes": 2900,
+      "sha256": "3c5c46d08b6ecf82bc2659e6dae9a56196b99e1d63eacde8c99cb143ad70e713"
+    }
+  ]
+}
