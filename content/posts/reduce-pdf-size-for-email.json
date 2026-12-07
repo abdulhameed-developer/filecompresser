@@ -71,7 +71,8 @@
       "_template": "p"
     },
     {
-      "_template": "h2"
+      "text": "Method 3: Remove pages you do not need",
+      "_template": "h3"
     }
   ]
 }
