@@ -77,6 +77,10 @@
     {
       "text": "Sometimes the easiest fix is also the most obvious. Does the receiver really need all 40 pages? A blank back page, a cover sheet or a duplicate copy can be taken out. Fewer pages means a smaller file.",
       "_template": "p"
+    },
+    {
+      "text": "Method 4: Split one big PDF into two",
+      "_template": "h3"
     }
   ]
 }
