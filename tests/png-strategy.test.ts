@@ -222,7 +222,7 @@ describe('bounded, honest PNG strategy selection', () => {
   it.each([true, undefined])('keeps alpha or unknown-alpha Recommended inputs at256 colors (%s)', async hasAlpha => {
     const options = candidates()
     options.verify.mockImplementation(async (candidate: { colorLimit?: number }) => ({ ...(candidate.colorLimit ? fidelity(45, 20) : fidelity(Infinity, 0, true)), hasAlpha: true }))
-    const output = await choosePngCandidate(options.lossless, { mode: 'recommended', structure: 'flat-edges', hasAlpha }, options)
+    const output = await choosePngCandidate(options.lossless, { mode: 'recommended', structure: 'flat-edges', sampledColors: 1025, hasAlpha }, options)
     expect(options.quantize).toHaveBeenCalledExactlyOnceWith(256)
     expect(output.colorLimit).toBe(256)
   })
@@ -233,6 +233,40 @@ describe('bounded, honest PNG strategy selection', () => {
     const output = await choosePngCandidate(options.lossless, { mode: 'recommended', structure: 'flat-edges', hasAlpha: false }, options)
     expect(options.quantize).toHaveBeenCalledExactlyOnceWith(64)
     expect(output.colorLimit).toBe(64)
+  })
+
+  it.each([16, 256])('protects a small measured flat palette of%s colors with the64-color start', async sampledColors => {
+    const options = candidates()
+    options.verify.mockImplementation(async (candidate: { colorLimit?: number }) => candidate.colorLimit ? fidelity(48, 20) : fidelity(Infinity, 0, true))
+    await choosePngCandidate(options.lossless, { mode: 'recommended', structure: 'flat-edges', sampledColors, hasAlpha: false }, options)
+    expect(options.quantize).toHaveBeenCalledExactlyOnceWith(64)
+  })
+
+  it('starts a rich opaque flat sample at16 only when its unchanged quality guard passes', async () => {
+    const options = candidates()
+    options.verify.mockImplementation(async (candidate: { colorLimit?: number }) => candidate.colorLimit ? fidelity(44.459, 30, false, .99969) : fidelity(Infinity, 0, true))
+    const output = await choosePngCandidate(options.lossless, { mode: 'recommended', structure: 'flat-edges', sampledColors: 1025, hasAlpha: false }, options)
+    expect(options.quantize).toHaveBeenCalledExactlyOnceWith(16)
+    expect(output.colorLimit).toBe(16)
+    expect(output.blob.size).toBe(220)
+  })
+
+  it('rejects a smaller16-color file with failed fidelity and recovers at64', async () => {
+    const options = candidates()
+    options.verify.mockImplementation(async (candidate: { colorLimit?: number }) => !candidate.colorLimit ? fidelity(Infinity, 0, true)
+      : candidate.colorLimit === 16 ? fidelity(44, 30, false, .98499) : fidelity(48, 20, false, .9946))
+    const output = await choosePngCandidate(options.lossless, { mode: 'recommended', structure: 'flat-edges', sampledColors: 257, hasAlpha: false }, options)
+    expect(options.quantize.mock.calls.map(call => call[0])).toEqual([16, 64])
+    expect(output.colorLimit).toBe(64)
+    expect(output.blob.size).toBe(350)
+  })
+
+  it('recovers at256 after16 and64 fail and never selects their smaller invalid candidates', async () => {
+    const options = candidates()
+    const output = await choosePngCandidate(options.lossless, { mode: 'recommended', structure: 'flat-edges', sampledColors: 1025, hasAlpha: false }, options)
+    expect(options.quantize.mock.calls.map(call => call[0])).toEqual([16, 64, 256])
+    expect(output.colorLimit).toBe(256)
+    expect(output.blob.size).toBe(400)
   })
 
   it('keeps Automatic photographic PNG quality separate from explicit Smart and Maximum', async () => {

@@ -159,6 +159,29 @@ describe('Recommended format selection', () => {
     expect(await input.arrayBuffer()).toEqual(bytes)
   })
 
+  it('compares a flat JPEG graphic with WebP while preserving its edge-protected JPEG baseline', async () => {
+    const codec = adapter({ structure: 'flat-edges' })
+    const result = await runImagePipeline(jpeg(), { mode: 'recommended', outputPolicy: 'recommended' }, codec)
+    expect(codec.encode.mock.calls).toEqual([['jpeg', .82, 2], ['webp', .88, 2]])
+    expect(result.inspection).toMatchObject({ inputFormat: 'jpeg', outputFormat: 'webp', qualityUsed: .88 })
+    expect(codec.verify).toHaveBeenCalledExactlyOnceWith(expect.any(Blob), 'webp', { measureQuality: true })
+    expect(codec.decode).toHaveBeenCalledOnce()
+  })
+
+  it.each([{ psnr: 37.99 }, { ssim: .9599 }])('keeps the edge-protected JPEG when graphic WebP quality fails %j', async quality => {
+    const codec = adapter({ structure: 'flat-edges', ...quality })
+    const result = await runImagePipeline(jpeg(), { mode: 'recommended', outputPolicy: 'recommended' }, codec)
+    expect(result.inspection).toMatchObject({ outputFormat: 'jpeg', qualityUsed: .82 })
+    expect(codec.encode.mock.calls).toEqual([['jpeg', .82, 2], ['webp', .88, 2], ['webp', .95, 2]])
+  })
+
+  it('excludes mixed-detail JPEG graphics from optional photographic WebP selection', async () => {
+    const codec = adapter({ structure: 'mixed-detail' })
+    const result = await runImagePipeline(jpeg(), { mode: 'recommended', outputPolicy: 'recommended' }, codec)
+    expect(codec.encode.mock.calls).toEqual([['jpeg', .88, 2, { preserveChroma: true }]])
+    expect(result.inspection).toMatchObject({ outputFormat: 'jpeg', qualityUsed: .88 })
+  })
+
   it('keeps a smaller JPEG alternative instead of selecting a WebP merely smaller than the original', async () => {
     const codec = adapter({ sizes: [600] })
     const result = await runImagePipeline(jpeg(1000), { mode: 'recommended', outputPolicy: 'recommended' }, codec)

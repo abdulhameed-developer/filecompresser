@@ -48,7 +48,7 @@ function image(format: Format, width: number, height: number, size: number, bitD
   return format === 'png' ? png(width, height, size, false, bitDepth) : format === 'webp' ? webp(width, height, size) : jpeg(width, height, size)
 }
 
-function adapter(config: { size?: number | ((q: number) => number); structure?: 'flat-edges' | 'continuous-tone' | 'mixed-detail'; alpha?: boolean; outputAlpha?: boolean; alphaEqual?: boolean; pixelsEqual?: boolean; wrongDimensions?: boolean; wrongFormat?: boolean; wrongBitDepth?: boolean; afterEncode?: () => void } = {}) {
+function adapter(config: { size?: number | ((q: number) => number); structure?: 'flat-edges' | 'continuous-tone' | 'mixed-detail'; alpha?: boolean; outputAlpha?: boolean; alphaEqual?: boolean; pixelsEqual?: boolean; wrongDimensions?: boolean; wrongFormat?: boolean; wrongBitDepth?: boolean; afterEncode?: () => void; detailScores?: number[] } = {}) {
   const close = vi.fn()
   const encode = vi.fn(async (format: Format, quality: number, _effort?: number) => {
     const output = image(config.wrongFormat ? 'webp' : format, config.wrongDimensions ? 100 : outputWidth, outputHeight, typeof config.size === 'function' ? config.size(quality) : config.size ?? 500, config.wrongBitDepth ? 8 : pngBitDepth)
@@ -56,6 +56,16 @@ function adapter(config: { size?: number | ((q: number) => number); structure?: 
     return { blob: output, encoder: 'Test adapter' }
   })
   let outputWidth = 4000, outputHeight = 3000, pngBitDepth = 8
+  let measurements = 0
+  const verify = vi.fn(async (blob: Blob, _format?: string, options?: { measureQuality?: boolean; measureColorQuality?: boolean }) => {
+    const found = await inspectImageHeader(blob)
+    return { width: found.width, height: found.height, hasAlpha: config.outputAlpha ?? config.alpha ?? false, pixelsEqual: config.pixelsEqual ?? true,
+      ...(config.alphaEqual !== undefined ? { alphaEqual: config.alphaEqual } : {}),
+      ...(options?.measureQuality || options?.measureColorQuality ? { alphaEqual: config.alphaEqual ?? true, compositePsnr: 40 } : {}),
+      ...(options?.measureQuality ? { blockLumaSsim8: config.detailScores?.[measurements++] ?? .98 } : {}),
+      ...(options?.measureColorQuality ? { blockRgbSsim8: .95 } : {}),
+    }
+  })
   const decode = vi.fn(async (_file: File, header: { width: number; height: number; bitDepth?: number }, geometry: { width: number; height: number }) => {
     outputWidth = geometry.width; outputHeight = geometry.height
     pngBitDepth = header.bitDepth ?? 8
@@ -63,14 +73,11 @@ function adapter(config: { size?: number | ((q: number) => number); structure?: 
       sourceWidth: header.width, sourceHeight: header.height, hasAlpha: config.alpha ?? false,
       ...(config.structure ? { analyze: () => ({ structure: config.structure }) } : {}),
       encode,
-      verify: vi.fn(async (blob: Blob) => {
-        const found = await inspectImageHeader(blob)
-        return { width: found.width, height: found.height, hasAlpha: config.outputAlpha ?? config.alpha ?? false, pixelsEqual: config.pixelsEqual ?? true, ...(config.alphaEqual !== undefined ? { alphaEqual: config.alphaEqual } : {}) }
-      }),
+      verify,
       close,
     }
   })
-  return { decode, encode, close }
+  return { decode, encode, close, verify }
 }
 
 describe('Recommended WebP photographic fidelity', () => {
@@ -104,6 +111,62 @@ describe('Recommended WebP photographic fidelity', () => {
     expect(result.blob.size).toBeLessThanOrEqual(options.targetSize)
     expect(result.outcome).toBe('target-met')
     expect(result.inspection).not.toHaveProperty('automaticDecision')
+  })
+
+  it('uses one measured82 detail-recovery trial and reuses its verification', async () => {
+    const codec = adapter({ structure: 'continuous-tone', detailScores: [.92237465, .93036189], size: q => q === .8 ? 500 : 520 })
+    const result = await runImagePipeline(webp(), { mode: 'recommended' }, codec)
+    expect(codec.encode.mock.calls).toEqual([['webp', .80, 2], ['webp', .82, 2]])
+    expect(codec.verify).toHaveBeenCalledTimes(2)
+    expect(codec.decode).toHaveBeenCalledOnce()
+    expect(result.inspection).toMatchObject({ qualityUsed: .82, blockLumaSsim8: .93036189, encodeAttempts: 2 })
+    expect(result.blob.size).toBe(520)
+  })
+
+  it('does not add an encode when the existing WebP detail check passes', async () => {
+    const codec = adapter({ structure: 'continuous-tone', detailScores: [.95881643] })
+    const result = await runImagePipeline(webp(), { mode: 'recommended' }, codec)
+    expect(codec.encode).toHaveBeenCalledExactlyOnceWith('webp', .8, 2)
+    expect(codec.verify).toHaveBeenCalledOnce()
+    expect(result.inspection).toMatchObject({ qualityUsed: .8 })
+  })
+
+  it.each([[.92, .9299], [.929, .932], [.92, Number.NaN]])('retains original bytes when the WebP rescue has insufficient detail or improvement (%j)', async (first, rescue) => {
+    const input = webp(), codec = adapter({ structure: 'continuous-tone', detailScores: [first, rescue] })
+    const result = await runImagePipeline(input, { mode: 'recommended' }, codec)
+    expect(result.outcome).toBe('unchanged')
+    expect(await result.blob.arrayBuffer()).toEqual(await input.arrayBuffer())
+    expect(codec.encode).toHaveBeenCalledTimes(2)
+  })
+
+  it('retains the original when a higher-detail WebP becomes nonbeneficial', async () => {
+    const input = webp(), codec = adapter({ structure: 'continuous-tone', detailScores: [.92, .96], size: q => q === .8 ? 500 : 990 })
+    const result = await runImagePipeline(input, { mode: 'recommended' }, codec)
+    expect(result.outcome).toBe('unchanged')
+    expect(await result.blob.arrayBuffer()).toEqual(await input.arrayBuffer())
+    expect(codec.verify).toHaveBeenCalledOnce()
+  })
+
+  it('keeps the original after a failed optional WebP detail-rescue encode', async () => {
+    const input = webp(), codec = adapter({ structure: 'continuous-tone', detailScores: [.92, .96] })
+    codec.encode.mockResolvedValueOnce({ blob: webp(4000, 3000, 500), encoder: 'Test adapter' }).mockRejectedValueOnce(new Error('Controlled rescue failure'))
+    const result = await runImagePipeline(input, { mode: 'recommended' }, codec)
+    expect(result.outcome).toBe('unchanged')
+    expect(await result.blob.arrayBuffer()).toEqual(await input.arrayBuffer())
+    expect(codec.close).toHaveBeenCalledOnce()
+  })
+
+  it('never returns a WebP with changed alpha while screening fine detail', async () => {
+    const codec = adapter({ structure: 'continuous-tone', alpha: true, alphaEqual: false, detailScores: [.92, .96] })
+    await expect(runImagePipeline(webp(), { mode: 'recommended' }, codec)).rejects.toMatchObject({ code: 'transparency' })
+    expect(codec.close).toHaveBeenCalledOnce()
+  })
+
+  it('cancels a WebP rescue without delivering either intermediate candidate', async () => {
+    let cancelled = false, encoded = 0
+    const codec = adapter({ structure: 'continuous-tone', detailScores: [.92, .96], afterEncode: () => { if (++encoded === 2) cancelled = true } })
+    await expect(runImagePipeline(webp(), { mode: 'recommended' }, codec, { cancelled: () => cancelled })).rejects.toMatchObject({ code: 'cancelled' })
+    expect(codec.close).toHaveBeenCalledOnce()
   })
 })
 

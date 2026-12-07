@@ -90,7 +90,13 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
       const protectEdges = measured.structure === 'flat-edges'
       automaticPolicy = {
         structure: measured.structure,
+        sampledColors: measured.sampledColors,
         protectEdges,
+        // Only measured low-variation continuous content gets a smaller first
+        // trial. Actual decoded RGB detail, not this heuristic, admits output.
+        smoothJpeg: outputFormat === 'jpeg' && measured.structure === 'continuous-tone' &&
+          Number.isFinite(measured.flatFraction) && measured.flatFraction >= 0.75 &&
+          Number.isFinite(measured.neighbourRms) && measured.neighbourRms <= 12,
         preserveChroma: outputFormat === 'jpeg' && measured.structure === 'mixed-detail',
         // Native WebP trials at 80 preserved photographic fine texture that
         // softened at 75; fixed presets and explicit quality remain separate.
@@ -183,16 +189,16 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
     const formatSelectionAllowed = options.outputPolicy === 'recommended' &&
       imageMode === 'recommended' && mode !== 'target' && !options.outputFormat &&
       typeof options.quality !== 'number' && (!header.hasProfile || header.colorProfile === 'srgb') &&
-      automaticPolicy?.structure === 'continuous-tone' &&
+      (automaticPolicy?.structure === 'continuous-tone' || header.format === 'jpeg' && automaticPolicy?.structure === 'flat-edges') &&
       (header.format === 'png' && header.bitDepth !== 16 && pngMode === 'recommended' ||
-        header.format === 'jpeg' && (header.jpegQualityEstimate === undefined || header.jpegQualityEstimate > 80))
+        header.format === 'jpeg' && (header.jpegQualityEstimate === undefined || header.jpegQualityEstimate > Math.max(80, Math.round(automaticPolicy.quality * 100))))
     let automaticJpegBaseline, automaticJpegLossless
     const jpegDetailScreenAllowed = header.format === 'jpeg' && outputFormat === 'jpeg' && imageMode === 'recommended' &&
       mode !== 'target' && typeof options.quality !== 'number' && automaticPolicy?.structure === 'continuous-tone'
     const prepareAutomaticJpeg = async () => {
       const encodeTrial = async (quality, preserveChroma = false) => {
         attempts++
-        stage(preserveChroma ? 'Protecting measured JPEG color detail with one higher-quality trial…' : 'Preparing the original-format JPEG comparison…')
+        stage(preserveChroma ? 'Trying a higher-quality JPG…' : 'Compressing image…')
         const trial = { ...await decoded.encode('jpeg', quality, MODES.recommended.effort, ...(preserveChroma ? [{ preserveChroma: true }] : [])), quality }
         assertActive()
         const actual = await inspectImageHeader(trial.blob, cancelled)
@@ -201,19 +207,35 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
           throw new ImagePipelineError('The JPEG encoder returned an incorrect format or dimensions. No altered output was returned.', 'invalid-output')
         return trial
       }
-      const verifyDetail = async trial => {
-        stage('Checking JPEG color detail against the original…')
+      const verifyDetail = async (trial, minimum = 0.90) => {
+        stage('Checking photo detail…')
         const verified = await decoded.verify(trial.blob, 'jpeg', { measureColorQuality: true })
         assertActive()
         trial.verified = verified
         return verified.width === geometry.width && verified.height === geometry.height && !verified.hasAlpha && verified.alphaEqual === true &&
-          Number.isFinite(verified.blockRgbSsim8) && verified.blockRgbSsim8 >= 0.90
+          Number.isFinite(verified.blockRgbSsim8) && verified.blockRgbSsim8 >= minimum
       }
       const original = () => ({
         blob: file.type === IMAGE_MIME.jpeg ? file : new Blob([file], { type: IMAGE_MIME.jpeg }), encoder: 'Original file', quality: undefined,
         note: 'Recommended kept the original JPEG because no smaller tested JPEG passed its decoded color-detail check.',
         metadataNote: 'Original encoded image scans and metadata retained.',
       })
+      // Flat JPEG graphics keep the established edge-protecting setting as
+      // their same-format baseline before a separately verified WebP trial.
+      if (automaticPolicy.protectEdges) return encodeTrial(automaticPolicy.quality)
+      if (automaticPolicy.smoothJpeg) {
+        try {
+          const smaller = await encodeTrial(0.75)
+          if (smaller.blob.size <= file.size * 0.98 && await verifyDetail(smaller, 0.92)) {
+            automaticPolicy.note = 'Automatic compression selected a smaller JPEG after checking the decoded detail of sampled low-variation content.'
+            return smaller
+          }
+        } catch (error) {
+          assertActive()
+          if (error instanceof ImagePipelineError && error.code === 'cancelled') throw error
+          // An optional smaller first trial never removes the normal path.
+        }
+      }
       const first = await encodeTrial(0.80)
       // A nonbeneficial JPEG can still serve as a size comparison for WebP;
       // it will never replace the original through the final byte guard.
@@ -246,7 +268,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
       for (const quality of [0.88, 0.95]) {
         assertActive()
         attempts++
-        stage(`Comparing a recommended WebP output (${Math.round(quality * 100)}% quality)…`)
+        stage('Trying a smaller WebP…')
         let trial
         try { trial = await decoded.encode('webp', quality, 2) }
         catch (error) {
@@ -261,7 +283,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
         assertActive()
         if (actual.format !== 'webp' || trial.blob.type !== IMAGE_MIME.webp || actual.width !== geometry.width || actual.height !== geometry.height)
           throw new ImagePipelineError('The recommended encoder returned an incorrect format or dimensions. No altered output was returned.', 'invalid-output')
-        stage('Checking recommended output detail, colors and transparency…')
+        stage('Checking output quality…')
         const verified = await decoded.verify(trial.blob, 'webp', { measureQuality: true })
         assertActive()
         if (verified.width !== geometry.width || verified.height !== geometry.height || decoded.hasAlpha && !verified.hasAlpha || !recommendedFormatQualityAccepted(verified)) continue
@@ -295,7 +317,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
       // for an opaque photo PNG; never flatten alpha to fit a smaller file.
       if (header.format === 'png' && !decoded.hasAlpha) {
         attempts++
-        stage('Comparing a high-quality JPG alternative with full color detail…')
+        stage('Trying a high-quality JPG…')
         let trial
         try { trial = await decoded.encode('jpeg', 0.96, 2, { preserveChroma: true }) }
         catch (error) {
@@ -337,7 +359,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
       attempts++
       stage(outputFormat === 'png' ? `Optimizing PNG without changing pixels (effort ${pngEncodingEffort})…` : mode === 'target'
         ? `Encoding trial ${attempts} of at most ${TARGET_MAX_ENCODES} at ${Math.round(quality * 100)}% quality…`
-        : `Encoding at ${Math.round(quality * 100)}% quality…`)
+        : imageMode === 'recommended' && typeof options.quality !== 'number' ? 'Compressing image…' : `Encoding at ${Math.round(quality * 100)}% quality…`)
       const effort = outputFormat === 'png' ? pngEncodingEffort : MODES[mode].effort
       const candidate = automaticPolicy?.preserveChroma
         ? await decoded.encode(outputFormat, quality, effort, { preserveChroma: true })
@@ -379,7 +401,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
         const stronger = await encode(undefined, 4)
         if (stronger.blob.size < lossless.blob.size) lossless = stronger
       }
-      candidate = await choosePngCandidate(lossless, { mode: pngMode, targetBytes, structure: automaticPolicy?.structure, hasAlpha: decoded.hasAlpha, allowLosslessColorTrial: !header.hasProfile && !decoded.hasAlpha && header.orientation === 1 }, {
+      candidate = await choosePngCandidate(lossless, { mode: pngMode, targetBytes, structure: automaticPolicy?.structure, sampledColors: automaticPolicy?.sampledColors, hasAlpha: decoded.hasAlpha, allowLosslessColorTrial: !header.hasProfile && !decoded.hasAlpha && header.orientation === 1 }, {
         // Cheap trial optimization happens before selection. The expensive
         // refinement below is performed only once for the chosen lossy file.
         quantize: header.bitDepth !== 16 && !header.hasHdrMetadata && !decoded.pngQuantizationUnavailableNote && typeof decoded.quantizePng === 'function' ? colorLimit => decoded.quantizePng(colorLimit, 1) : undefined,
@@ -454,7 +476,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
           assertActive()
           if (actual.format !== 'webp' || trial.blob.type !== IMAGE_MIME.webp || actual.width !== geometry.width || actual.height !== geometry.height)
             throw new ImagePipelineError('The WebP encoder returned an incorrect format or dimensions. No altered output was returned.', 'invalid-output')
-          stage('Checking WebP fine detail against the original…')
+          stage('Checking image detail…')
           const verified = await decoded.verify(trial.blob, 'webp', { measureQuality: true })
           assertActive()
           if (verified.width !== geometry.width || verified.height !== geometry.height)

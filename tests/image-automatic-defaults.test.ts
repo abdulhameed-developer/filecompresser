@@ -15,13 +15,20 @@ const JPEG_RECOMMENDED_TABLES: Record<number, string> = {
   88: '/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQEBAQEBAQFBQQGBgYGBgkIBwcICQ0KCgoKCg0UDQ8NDQ8NFBIWEhESFhIgGRcXGSAlHx4fJS0pKS05NjlLS2T/2wBDAQQEBAQEBAQFBQQGBgYGBgkIBwcICQ0KCgoKCg0UDQ8NDQ8NFBIWEhESFhIgGRcXGSAlHx4fJS0pKS05NjlLS2T/wAARCAAGAAgDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwCn4L+EOlfuuY+3atMsx8/d3PM8P/EPH/uNJ9Op/9k=',
 }
 
-function adapter({ structure = 'continuous-tone', outputBytes = 300, metadataBytes = 0, width = 8, height = 6, detailScores = [.95] } = {}) {
+function adapter({ structure = 'continuous-tone', outputBytes = 300, metadataBytes = 0, width = 8, height = 6, detailScores = [.95], flatFraction = NaN, neighbourRms = NaN } = {}) {
   const encode = vi.fn(async (..._parameters: unknown[]) => ({ blob: outputBytes ? new Blob([new Uint8Array(outputBytes)], { type: 'image/jpeg' }) : source(), encoder: 'Policy-only test encoder' }))
   const losslessCandidate = vi.fn(async () => metadataBytes ? { blob: source().slice(0, metadataBytes, 'image/jpeg'), encoder: 'Lossless JPEG metadata cleanup' } : null)
   const close = vi.fn()
   let measurements = 0
   const verify = vi.fn(async () => ({ width: 8, height: 6, hasAlpha: false, alphaEqual: true, blockRgbSsim8: detailScores[measurements++] ?? detailScores.at(-1), compositePsnr: 40 }))
-  return { encode, losslessCandidate, close, verify, decode: vi.fn(async () => ({ sourceWidth: width, sourceHeight: height, hasAlpha: false, analyze: () => ({ structure }), encode, losslessCandidate, close, verify })) }
+  return { encode, losslessCandidate, close, verify, decode: vi.fn(async () => ({ sourceWidth: width, sourceHeight: height, hasAlpha: false, analyze: () => ({ structure, flatFraction, neighbourRms }), encode, losslessCandidate, close, verify })) }
+}
+
+async function unknownQualitySource() {
+  const bytes = new Uint8Array(await source().arrayBuffer())
+  const dqt = bytes.findIndex((byte, offset) => byte === 255 && bytes[offset + 1] === 219)
+  bytes[dqt + 6]++
+  return new File([bytes, new Uint8Array(1000)], 'policy-input.jpg', { type: 'image/jpeg' })
 }
 
 describe('Automatic source-aware image policy', () => {
@@ -80,6 +87,79 @@ describe('Automatic source-aware image policy', () => {
     expect(result.inspection).toMatchObject({ qualityUsed: protectedDetail ? .90 : .80, blockRgbSsim8: protectedDetail ? .95 : score })
     // Adapter scores are the policy fixture, not image-quality claims. Actual
     // saved browser files and independent measurements bind the real cohort.
+  })
+
+  it.each([
+    [.826664, 8.82474, true], [.89025, 6.41751, true], [.853404, 8.34711, true],
+    [.687378, 14.12629, false], [.597351, 18.33327, false], [.586333, 17.94739, false], [.683805, 9.80158, false],
+    [.75, 12, true], [.749999, 12, false], [.75, 12.00001, false], [NaN, 8, false], [.8, NaN, false],
+  ] as const)('bounds the smaller first JPEG trial using source variation %s/%s', async (flatFraction, neighbourRms, eligible) => {
+    // Measured source variation selects a trial, not a quality verdict. The
+    // separate real-output screen must still admit its decoded RGB detail.
+    const codec = adapter({ outputBytes: 0, flatFraction, neighbourRms, detailScores: [.95] })
+    const result = await runImagePipeline(await unknownQualitySource(), { mode: 'recommended' }, codec)
+    expect(codec.encode).toHaveBeenCalledExactlyOnceWith('jpeg', eligible ? .75 : .80, 2)
+    expect(result.inspection).toMatchObject({ qualityUsed: eligible ? .75 : .80, encodeAttempts: 1, blockRgbSsim8: .95 })
+    expect(codec.verify).toHaveBeenCalledOnce()
+  })
+
+  it.each([
+    [[.92], [.75]], [[.91999, .93], [.75, .80]], [[.901009, .91903], [.75, .80]],
+    [[.90, .89, .96], [.75, .80, .90]],
+  ] as const)('requires the stricter decoded screen before keeping the smaller JPEG trial %j', async (scores, qualities) => {
+    const codec = adapter({ outputBytes: 0, flatFraction: .8, neighbourRms: 8, detailScores: [...scores] })
+    const progress = vi.fn()
+    const result = await runImagePipeline(await unknownQualitySource(), { mode: 'recommended' }, codec, { progress })
+    expect(codec.encode.mock.calls).toEqual(qualities.map(quality => quality === .90 ? ['jpeg', quality, 2, { preserveChroma: true }] : ['jpeg', quality, 2]))
+    expect(codec.verify).toHaveBeenCalledTimes(qualities.length)
+    expect(codec.decode).toHaveBeenCalledOnce()
+    expect(result.inspection).toMatchObject({ qualityUsed: qualities.at(-1), blockRgbSsim8: scores.at(-1) })
+    expect(progress.mock.calls.map(([, message]) => message).join(' ')).not.toMatch(/quality\s+\d|RGB|SSIM|block/i)
+  })
+
+  it.each(['larger', 'failed'] as const)('continues the normal JPEG path when the smaller trial is %s', async failure => {
+    const codec = adapter({ outputBytes: 0, flatFraction: .8, neighbourRms: 8 })
+    if (failure === 'failed') codec.encode.mockRejectedValueOnce(new Error('Controlled smaller-trial failure'))
+    else codec.encode.mockResolvedValueOnce({ blob: new Blob([source(), new Uint8Array(4000)], { type: 'image/jpeg' }), encoder: 'Policy-only test encoder' })
+    const result = await runImagePipeline(await unknownQualitySource(), { mode: 'recommended' }, codec)
+    expect(codec.encode.mock.calls).toEqual([['jpeg', .75, 2], ['jpeg', .80, 2]])
+    expect(codec.verify).toHaveBeenCalledOnce()
+    expect(result.inspection).toMatchObject({ qualityUsed: .80, encodeAttempts: 2 })
+  })
+
+  it('keeps the source when all bounded smooth JPEG trials fail decoded quality', async () => {
+    const codec = adapter({ outputBytes: 0, flatFraction: .8, neighbourRms: 8, detailScores: [.91, .89, .89] })
+    const input = await unknownQualitySource()
+    const result = await runImagePipeline(input, { mode: 'recommended' }, codec)
+    expect(codec.encode).toHaveBeenCalledTimes(3)
+    expect(result.outcome).toBe('unchanged')
+    expect(await result.blob.arrayBuffer()).toEqual(await input.arrayBuffer())
+  })
+
+  it('cancels the optional smaller JPEG trial without starting another encode', async () => {
+    const codec = adapter({ outputBytes: 0, flatFraction: .8, neighbourRms: 8 })
+    let cancelled = false
+    codec.encode.mockImplementation(async () => { cancelled = true; return { blob: source(), encoder: 'Policy-only test encoder' } })
+    await expect(runImagePipeline(await unknownQualitySource(), { mode: 'recommended' }, codec, { cancelled: () => cancelled })).rejects.toMatchObject({ code: 'cancelled' })
+    expect(codec.encode).toHaveBeenCalledOnce()
+    expect(codec.close).toHaveBeenCalledOnce()
+  })
+
+  it('keeps recognized source scans and advanced requests outside the smaller trial', async () => {
+    const retained = adapter({ outputBytes: 0, flatFraction: .8, neighbourRms: 8 })
+    const sourceResult = await runImagePipeline(source(), { mode: 'recommended' }, retained)
+    expect(sourceResult.outcome).toBe('unchanged')
+    expect(retained.encode).not.toHaveBeenCalled()
+    const fixed = adapter({ outputBytes: 0, flatFraction: .8, neighbourRms: 8 })
+    await runImagePipeline(await unknownQualitySource(), { mode: 'balanced' }, fixed)
+    expect(fixed.encode).toHaveBeenCalledExactlyOnceWith('jpeg', .82, 2)
+    const explicit = adapter({ outputBytes: 0, flatFraction: .8, neighbourRms: 8 })
+    await runImagePipeline(await unknownQualitySource(), { mode: 'recommended', quality: .84 }, explicit)
+    expect(explicit.encode).toHaveBeenCalledExactlyOnceWith('jpeg', .84, 2)
+    const target = adapter({ outputBytes: 0, flatFraction: .8, neighbourRms: 8 })
+    const result = await runImagePipeline(await unknownQualitySource(), { mode: 'target', targetSize: 800 }, target)
+    expect(result.blob.size).toBeLessThanOrEqual(800)
+    expect(target.encode.mock.calls.every(([, quality]) => quality !== .75)).toBe(true)
   })
 
   it('retains the exact original when both JPEG detail measurements fail', async () => {
@@ -158,6 +238,16 @@ describe('Automatic source-aware image policy', () => {
     expect(codec.encode).not.toHaveBeenCalled()
     expect(result.inspection).toMatchObject({ sourceQualityEstimate: quality, encodeAttempts: 0 })
     expect(result.targetNote).toContain(`setting of ${quality} or below`)
+  })
+
+  it('preserves the recognized JPEG edge-setting generation guard in Recommended format mode', async () => {
+    const bytes = Uint8Array.from(atob(JPEG_RECOMMENDED_TABLES[82]), value => value.charCodeAt(0))
+    const input = new File([bytes], 'already-recommended.jpg', { type: 'image/jpeg' })
+    const codec = adapter({ structure: 'flat-edges' })
+    const result = await runImagePipeline(input, { mode: 'recommended', outputPolicy: 'recommended' }, codec)
+    expect(codec.encode).not.toHaveBeenCalled()
+    expect(await result.blob.arrayBuffer()).toEqual(bytes.buffer)
+    expect(result.inspection).toMatchObject({ sourceQualityEstimate: 82, encodeAttempts: 0 })
   })
 
   it('does not run source-retention policy for an explicit advanced preset', async () => {
