@@ -42,6 +42,13 @@
     {
       "text": "Every service has its own limit. A few common examples:",
       "_template": "p"
+    },
+    {
+      "items": [
+        "Gmail allows attachments up to 25 MB. ",
+        "Many job portals, college forms and government websites allow only 1 MB to 5 MB."
+      ],
+      "_template": "ul"
     }
   ]
 }
