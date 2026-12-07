@@ -101,6 +101,10 @@
     {
       "text": "A ZIP file bundles many files into one. It is handy when you have several PDFs and want to send them together. You can make one with the [ZIP Creator](https://filecompresser.com/zip-compressor).\n\nBe careful here. A ZIP does not always make the total size smaller, because a PDF is already packed fairly well. Think of a ZIP as a way to keep things tidy, not as a way to shrink a file. Also, some online forms do not accept ZIP files at all, so check first.",
       "_template": "p"
+    },
+    {
+      "text": "What if the file is still too big?",
+      "_template": "h2"
     }
   ]
 }
