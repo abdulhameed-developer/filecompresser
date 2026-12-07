@@ -30,6 +30,10 @@
         "A scanned PDF is often the biggest. A scanner takes a picture of each page, so a 10-page document is really 10 large images."
       ],
       "_template": "ul"
+    },
+    {
+      "text": "Once you know what is inside your PDF, it is easier to pick the right fix.",
+      "_template": "p"
     }
   ]
 }
