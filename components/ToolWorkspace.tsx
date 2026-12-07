@@ -2,12 +2,12 @@
 
 import { useId, useMemo, useRef, useEffect, useState, useCallback, type KeyboardEvent } from 'react'
 import dynamic from 'next/dynamic'
-import type { ToolDefinition } from '@/lib/types'
+import { createCancelSignal, type ToolDefinition } from '@/lib/types'
 import { useFileQueue } from '@/lib/useFileQueue'
 import { savingsSummary } from '@/lib/format'
 import { lockDialogScroll, observeDialogFocusResize, revealFocusedDialogControl } from '@/lib/dialog-scroll'
 import { ARCHIVE_REPLACE_GUIDANCE, canProcessQueueItem, hasTerminalArchiveFailure } from '@/lib/queue-eligibility'
-import type { ImageSourceProbe } from '@/lib/engines/image'
+import type { ImageSourceGeometry } from '@/lib/engines/image'
 import Icon from './Icon'
 import FileDropzone from './FileDropzone'
 import CompressionSettings from './CompressionSettings'
@@ -52,9 +52,9 @@ export default function ToolWorkspace({ tool, formatsLabel }: ToolWorkspaceProps
     const end = element.scrollLeft + element.clientWidth >= element.scrollWidth - 2
     setGalleryEdges(previous => previous.start === start && previous.end === end ? previous : { start, end })
   }, [])
-  const [formatChecking, setFormatChecking] = useState(true)
-  const [sourceProbes, setSourceProbes] = useState<ImageSourceProbe[]>([])
-  const rememberProbes = useCallback((next: ImageSourceProbe[]) => setSourceProbes(previous => {
+  const [formatChecking, setFormatChecking] = useState(false)
+  const [sourceProbes, setSourceProbes] = useState<ImageSourceGeometry[]>([])
+  const rememberProbes = useCallback((next: ImageSourceGeometry[]) => setSourceProbes(previous => {
     const merged = new Map(previous.map(probe => [probe.file, probe]))
     for (const probe of next) merged.set(probe.file, probe)
     return [...merged.values()]
@@ -105,6 +105,24 @@ export default function ToolWorkspace({ tool, formatsLabel }: ToolWorkspaceProps
     ? 'PNG: Lossless keeps decoded pixels unchanged.'
     : `PNG: ${pngMode === 'recommended' ? 'Recommended' : pngMode === 'smart' ? 'Smart' : pngMode === 'target' ? 'Target size' : 'Maximum'} can reduce colors. Transparency is preserved; compare the result.`
   const scopeImages = queue.selectedImageFiles
+  useEffect(() => {
+    if (!imageSettings || !scopeImages.length) return
+    let current = true
+    const signal = createCancelSignal()
+    void (async () => {
+      let getImageSourceGeometry
+      try { ({ getImageSourceGeometry } = await import('@/lib/engines/image')) }
+      catch { return } // Optional source facts never prevent actual processing.
+      const geometries: ImageSourceGeometry[] = []
+      for (const file of scopeImages) {
+        if (signal.cancelled) return
+        try { geometries.push(await getImageSourceGeometry(file, signal)) }
+        catch { if (signal.cancelled) return }
+      }
+      if (current) rememberProbes(geometries)
+    })()
+    return () => { current = false; signal.cancel('selection changed') }
+  }, [imageSettings, scopeImages, rememberProbes])
   const hasSettings = readyScope && (imageSettings || tool.engine !== 'image-compress' && (!['pdf-compress', 'zip-create', 'zip-extract', 'webm-to-mp4'].includes(tool.engine) || Boolean(tool.settings?.length)))
   const eligible = scope.filter(item => canProcessQueueItem(item, item.draftConfig?.engine ?? tool.engine, tool.maxFileSize))
   const collectiveBlocked = collective && eligible.length !== scope.length
@@ -207,7 +225,7 @@ export default function ToolWorkspace({ tool, formatsLabel }: ToolWorkspaceProps
           <div className="settingsDialogShell"><header className="settingsDialogHeader"><div><span className="settingsDialogEyebrow">WORKSPACE SETTINGS</span><h2 id={`${settingsId}-title`}>Settings</h2><p>For {scope.length} selected file{scope.length === 1 ? '' : 's'}.</p></div><button type="button" className="iconBtn" aria-label="Close settings" onClick={closeSettings}><Icon name="close" /></button></header><div ref={settingsBody} className="settingsDialogBody" onFocusCapture={event => revealFocusedDialogControl(event.currentTarget, event.target)}><fieldset className="workspaceSettings" disabled={busy} aria-describedby={queue.settingsError ? errorId : undefined}>
             <legend className="srInline">Draft settings for selected files</legend>
             {singleApplied && <div className="settingsHeading"><button type="button" className="linkBtn" onClick={() => queue.restoreApplied(singleApplied.id)}>Restore applied</button></div>}
-            {imageSettings && scopeImages.length > 0 && <OutputFormatPicker file={scopeImages[0]} files={scopeImages} value={outputFormat} outputPolicy={String(queue.settings.outputPolicy || '')} onChange={next => { queue.setSetting('outputFormat', next === 'recommended' ? '' : next); queue.setSetting('outputPolicy', next === 'recommended' ? 'recommended' : 'original') }} onCheckingChange={setFormatChecking} onProbesChange={rememberProbes} />}
+            {imageSettings && scopeImages.length > 0 && <OutputFormatPicker file={scopeImages[0]} files={scopeImages} value={outputFormat} outputPolicy={String(queue.settings.outputPolicy || '')} enabled={settingsOpen || outputFormat === 'jpeg'} onChange={next => { queue.setSetting('outputFormat', next === 'recommended' ? '' : next); queue.setSetting('outputPolicy', next === 'recommended' ? 'recommended' : 'original') }} onCheckingChange={setFormatChecking} onProbesChange={rememberProbes} />}
             <CompressionSettings tool={tool} level={queue.level} onLevel={queue.setLevel} settings={queue.settings} onSetting={queue.setSetting} imageSettings={imageSettings} imageFormat={outputFormat || (scopeFormats.size === 1 ? [...scopeFormats][0] : undefined)} hasPng={hasPng} hasLossy={hasLossy} targetAllowed={imageSettings} />
           </fieldset></div><footer className="settingsDialogFooter"><button type="button" className="linkBtn" disabled={busy} onClick={queue.resetSettings}>Reset</button><button type="button" className="downloadBtn secondary" onClick={closeSettings}>Done</button></footer></div>
         </dialog>}

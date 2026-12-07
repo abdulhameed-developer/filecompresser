@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import { createCancelSignal } from '@/lib/types'
 import type { ImageSourceProbe } from '@/lib/engines/image'
 
@@ -10,6 +10,8 @@ interface OutputFormatPickerProps {
   files?: File[]
   value: string
   outputPolicy?: string
+  /** Expensive alpha decoding is needed only while configuring a conversion. */
+  enabled?: boolean
   onChange: (value: string) => void
   onCheckingChange?: (checking: boolean) => void
   onProbesChange?: (probes: ImageSourceProbe[]) => void
@@ -19,47 +21,49 @@ export default function OutputFormatPicker({
   files,
   value,
   outputPolicy,
+  enabled = true,
   onChange,
   onCheckingChange,
   onProbesChange,
 }: OutputFormatPickerProps) {
   const id = useId()
-  const [available, setAvailable] = useState<string[]>([])
-  const [checking, setChecking] = useState(true)
+  const inputs = useMemo(() => files?.length ? files : [file], [file, files])
+  const [checked, setChecked] = useState<{ inputs: File[]; formats: string[] } | null>(null)
+  const selectionChecked = checked?.inputs === inputs
+  const available = useMemo(() => checked?.inputs === inputs ? checked.formats : [], [checked, inputs])
+  const checking = enabled && !selectionChecked
   const [message, setMessage] = useState('')
   useEffect(() => { onCheckingChange?.(checking) }, [checking, onCheckingChange])
 
   useEffect(() => {
+    if (!enabled || selectionChecked) return
     let current = true
     const signal = createCancelSignal()
-    setChecking(true)
     void (async () => {
       try {
         const { availableOutputFormats } = await import('@/lib/engines/image')
         let formats = ['jpeg', 'png', 'webp']
         const probes: ImageSourceProbe[] = []
-        for (const input of files?.length ? files : [file]) {
+        for (const input of inputs) {
           if (signal.cancelled) return
           const allowed = await availableOutputFormats(input, signal, probe => probes.push(probe))
           formats = formats.filter(format => allowed.includes(format as 'jpeg' | 'png' | 'webp'))
-          // Keep scanning once per source so geometry is available for every selection.
+          // A JPG choice must be safe across every selected source.
         }
-        if (current) { setAvailable(formats); onProbesChange?.(probes) }
+        if (current) { setChecked({ inputs, formats }); onProbesChange?.(probes) }
       } catch {
-        if (current) setAvailable(['png', 'webp'])
-      } finally {
-        if (current) setChecking(false)
+        if (current) setChecked({ inputs, formats: ['png', 'webp'] })
       }
     })()
     return () => { current = false; signal.cancel('selection changed') }
-  }, [file, files, onProbesChange])
+  }, [enabled, inputs, selectionChecked, onProbesChange])
 
   useEffect(() => {
-    if (!checking && value && !available.includes(value)) {
+    if (enabled && selectionChecked && value && !available.includes(value)) {
       setMessage('JPG was cleared because a selected image has transparency or its opacity could not be safely verified. Original formats are kept; choose WEBP to preserve transparency.')
       onChange('')
     }
-  }, [available, checking, value, onChange])
+  }, [available, enabled, selectionChecked, value, onChange])
 
   return (
     <div className="settingField outputFormatField">

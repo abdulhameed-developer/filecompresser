@@ -10,18 +10,19 @@ import type { ImageSourceProbe } from '@/lib/engines/image'
 import type { ProcessedResult, ProcessingOptions } from '@/lib/types'
 import { listenForCancellation, ProcessingError } from '@/lib/types'
 
-const mocks = vi.hoisted(() => ({ process: vi.fn(), formats: vi.fn(), download: vi.fn(), zip: vi.fn() }))
+const mocks = vi.hoisted(() => ({ process: vi.fn(), formats: vi.fn(), geometry: vi.fn(), download: vi.fn(), zip: vi.fn() }))
 vi.mock('@/lib/process', () => ({ processFile: mocks.process, concurrencyFor: () => 1, engineForFormat: async (format: string) => format === 'pdf' ? 'pdf-compress' : 'image-compress' }))
-vi.mock('@/lib/engines/image', () => ({ availableOutputFormats: mocks.formats }))
+vi.mock('@/lib/engines/image', () => ({ availableOutputFormats: mocks.formats, getImageSourceGeometry: mocks.geometry }))
 vi.mock('@/lib/downloads', () => ({ revokeItemUrl: () => {}, downloadItemsIndividually: mocks.download, downloadBlob: mocks.download, prepareDownloadZip: mocks.zip, safeDownloadFilename: (name: string) => name }))
 let root: Root
 let container: HTMLDivElement
 const flush = () => new Promise(resolve => setTimeout(resolve, 0))
 const image = (name = 'photo.jpg') => new File([new Uint8Array([0xff, 0xd8, 0xff, 1]), new Uint8Array(199_996)], name, { type: 'image/jpeg' }) as unknown as globalThis.File
 function result(file: globalThis.File, options: ProcessingOptions): ProcessedResult {
-  const format = String(options.outputFormat || 'jpeg')
+  const inputFormat = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpeg'
+  const format = String(options.outputFormat || inputFormat)
   const bytes = options.quality === .74 ? 80_000 : format === 'webp' ? 60_000 : 100_000
-  return { blob: new Blob([new Uint8Array(bytes)], { type: `image/${format}` }) as unknown as globalThis.Blob, filename: `${file.name.split('.')[0]}-compressed.${format === 'jpeg' ? 'jpg' : format}`, mimeType: `image/${format}`, outcome: 'reduced', inspection: { inputWidth: 4000, inputHeight: 3000, outputWidth: 4000, outputHeight: 3000, inputFormat: 'jpeg', outputFormat: format, elapsedMs: 100, encoder: 'Test encoder', metadataNote: 'Metadata removed.' } }
+  return { blob: new Blob([new Uint8Array(bytes)], { type: `image/${format}` }) as unknown as globalThis.Blob, filename: `${file.name.split('.')[0]}-compressed.${format === 'jpeg' ? 'jpg' : format}`, mimeType: `image/${format}`, outcome: 'reduced', inspection: { inputWidth: 4000, inputHeight: 3000, outputWidth: 4000, outputHeight: 3000, inputFormat, outputFormat: format, elapsedMs: 100, encoder: 'Test encoder', metadataNote: 'Metadata removed.' } }
 }
 beforeEach(() => {
   vi.stubGlobal('File', File); vi.stubGlobal('Blob', Blob); vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
@@ -31,6 +32,7 @@ beforeEach(() => {
     onProbe?.({ file, format: 'jpeg', width: file.name === 'portrait.jpg' ? 3000 : 4000, height: file.name === 'portrait.jpg' ? 4000 : 3000, hasAlpha: false })
     return ['jpeg', 'png', 'webp']
   })
+  mocks.geometry.mockReset().mockImplementation(async (file: globalThis.File) => ({ file, format: 'jpeg', width: file.name === 'portrait.jpg' ? 3000 : 4000, height: file.name === 'portrait.jpg' ? 4000 : 3000 }))
   mocks.process.mockReset().mockImplementation(async ({ file, options }) => result(file, options))
   mocks.download.mockReset().mockResolvedValue(undefined); mocks.zip.mockReset().mockResolvedValue(new Blob(['zip']))
 })
@@ -84,17 +86,70 @@ it.each(TOOLS.map(tool => [tool.slug]))('starts %s with upload and no premature 
 })
 
 describe('original → draft → applied result journeys', () => {
-  it('labels the workspace as checking while image compatibility is pending', async () => {
+  it('starts a 63-file default batch without allocating optional alpha probes or waiting for geometry', async () => {
+    mocks.geometry.mockImplementation(() => new Promise(() => {}))
+    await mount('image-compressor')
+    // Signature fixtures exercise UI scheduling, not native codec quality.
+    const files = Array.from({ length: 63 }, (_, index) => {
+      if (index % 3 === 0) return image(`image-${index}.jpg`)
+      const bytes = new Uint8Array(200_000)
+      if (index % 3 === 1) {
+        bytes.set([137, 80, 78, 71, 13, 10, 26, 10])
+        return new File([bytes], `image-${index}.png`, { type: 'image/png' }) as unknown as globalThis.File
+      }
+      bytes.set(new TextEncoder().encode('RIFF')); new DataView(bytes.buffer).setUint32(4, bytes.length - 8, true)
+      bytes.set(new TextEncoder().encode('WEBP'), 8)
+      return new File([bytes], `image-${index}.webp`, { type: 'image/webp' }) as unknown as globalThis.File
+    })
+    await upload(files)
+    expect(mocks.formats).not.toHaveBeenCalled()
+    expect(container.querySelector('.workflowPhase')?.textContent).toBe('Ready')
+    expect(primary()?.disabled).toBe(false)
+    await click(primary()!)
+    expect(mocks.process).toHaveBeenCalledTimes(63)
+    expect(mocks.formats).not.toHaveBeenCalled()
+  })
+
+  it('checks compatibility when Settings opens and cancels optional work when it closes', async () => {
     let finishProbe!: (formats: string[]) => void
     mocks.formats.mockImplementationOnce(() => new Promise(resolve => { finishProbe = resolve }))
     await mount(); await upload([image()])
+    expect(mocks.formats).not.toHaveBeenCalled()
+    expect(primary()?.disabled).toBe(false)
+    await click(button('Settings')!)
     expect(container.querySelector('.workflowPhase')?.textContent).toBe('Checking images')
     expect(primary()?.disabled).toBe(true)
     await act(async () => { container.querySelector('form')!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); await flush() })
     expect(mocks.process).not.toHaveBeenCalled()
-    await act(async () => { finishProbe(['jpeg', 'png', 'webp']); await flush(); await flush() })
+    await click(button('Done')!)
+    expect(mocks.formats.mock.calls[0][1].cancelled).toBe(true)
     expect(container.querySelector('.workflowPhase')?.textContent).toBe('Ready')
     expect(primary()?.disabled).toBe(false)
+    await act(async () => { finishProbe(['png', 'webp']); await flush(); await flush() })
+    expect(container.querySelector('.formatNotice')).toBeNull()
+    expect(mocks.process).not.toHaveBeenCalled()
+  })
+
+  it('retains a valid explicit JPG choice when closed and rechecks a changed selection before allowing it', async () => {
+    await mount('image-compressor'); await upload([image()])
+    await click(button('Settings')!)
+    const select = container.querySelector<HTMLSelectElement>('.outputFormatField select')!
+    await change(select, 'jpeg')
+    await click(button('Done')!)
+    expect(select.value).toBe('jpeg')
+    expect(primary()?.disabled).toBe(false)
+    let finishAlpha!: (formats: string[]) => void
+    mocks.formats.mockImplementation(async (file: globalThis.File) => file.name === 'alpha.png'
+      ? new Promise(resolve => { finishAlpha = resolve }) : ['jpeg', 'png', 'webp'])
+    const alpha = new File([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), new Uint8Array(100)], 'alpha.png', { type: 'image/png' }) as unknown as globalThis.File
+    await upload([alpha])
+    expect(container.querySelector('.workflowPhase')?.textContent).toBe('Checking images')
+    expect(primary()?.disabled).toBe(true)
+    await act(async () => { finishAlpha(['png', 'webp']); await flush(); await flush() })
+    expect(select.value).toBe('')
+    expect(container.querySelector('.formatNotice')?.textContent).toContain('JPG was cleared')
+    expect(primary()?.disabled).toBe(false)
+    expect(mocks.process).not.toHaveBeenCalled()
   })
 
   it('does not process through an implicit form submit while settings are open', async () => {
@@ -161,16 +216,18 @@ describe('original → draft → applied result journeys', () => {
   it('keeps explicit conversion distinct from the recommended default and restores the successful setup without reupload', async () => {
     const original = image()
     await mount(); await upload([original]); await click(primary()!)
+    await click(button('Settings')!)
     const select = container.querySelector<HTMLSelectElement>('.outputFormatField select')!
     await change(select, 'webp')
+    await click(button('Done')!)
     expect(primary()?.textContent).toContain('Convert to WEBP')
     expect(container.querySelector('.previousResultNotice')?.textContent).toContain('Convert again to apply them.')
     expect(container.querySelector('.fileMetrics')?.textContent).toContain('JPG')
     expect(container.querySelector('.workflowConfig')?.textContent).toContain('Recommended format')
-    await click(button('Restore applied')!)
+    await click(button('Settings')!); await click(button('Restore applied')!)
     expect(select.value).toBe('recommended')
     expect(container.querySelector('.previousResultNotice')).toBeNull()
-    await change(select, 'webp'); await click(primary()!)
+    await change(select, 'webp'); await click(button('Done')!); await click(primary()!)
     expect(container.querySelector('.fileMetrics')?.textContent).toContain('WEBP')
     expect(container.querySelector('.workflowConfig')?.textContent).toContain('WEBP output')
     await click(button('Download original')!)
@@ -369,13 +426,13 @@ describe('original → draft → applied result journeys', () => {
   it('reports each original image geometry without offering resize controls', async () => {
     await mount()
     await upload([image('landscape.jpg'), image('portrait.jpg')])
-    expect(mocks.formats).toHaveBeenCalledTimes(2)
+    expect(mocks.geometry).toHaveBeenCalledTimes(2)
     const sourceFacts = container.querySelectorAll('.filePendingFacts')
     expect(sourceFacts[0].textContent).toContain('4,000 × 3,000 px')
     expect(sourceFacts[1].textContent).toContain('3,000 × 4,000 px')
     expect(container.querySelector('.resizeToggle, .resizeFields, .resizePreview')).toBeNull()
     expect(container.querySelector('input[type=number]')).toBeNull()
-    expect(mocks.formats).toHaveBeenCalledTimes(2)
+    expect(mocks.formats).not.toHaveBeenCalled()
     expect(mocks.process).not.toHaveBeenCalled()
   })
 

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { File as NodeFile, Blob as NodeBlob } from 'node:buffer'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { availableOutputFormats, compressImage } from '@/lib/engines/image'
+import { availableOutputFormats, compressImage, getImageSourceGeometry } from '@/lib/engines/image'
 import { createCancelSignal, type ImageInspection } from '@/lib/types'
 
 function source(name = 'photo.jpg', type = 'image/jpeg') {
@@ -45,6 +45,27 @@ beforeEach(() => { vi.stubGlobal('File', NodeFile); vi.stubGlobal('Blob', NodeBl
 afterEach(() => { window.dispatchEvent(new Event('pagehide')); vi.useRealTimers(); vi.unstubAllGlobals(); ControlledWorker.instances = [] })
 
 describe('image worker ownership and truthful downloads', () => {
+  it.each(['misnamed', 'png8', 'png16'])('reads true container geometry without decoding or inventing alpha information for %s', async kind => {
+    vi.stubGlobal('Worker', ControlledWorker)
+    const file = kind === 'misnamed' ? source('misnamed.png', 'image/png') : pngSource(kind === 'png16' ? 16 : 8)
+    const original = new Uint8Array(await file.arrayBuffer())
+    const geometry = await getImageSourceGeometry(file)
+    expect(geometry).toMatchObject({ file, width: 200, height: 100 })
+    expect(geometry.format).toBe(file.name === 'misnamed.png' ? 'jpeg' : 'png')
+    expect(geometry).not.toHaveProperty('hasAlpha')
+    expect(geometry).not.toHaveProperty('jpegSafe')
+    expect(Object.isFrozen(geometry)).toBe(true)
+    expect(ControlledWorker.instances).toHaveLength(0)
+    expect(new Uint8Array(await file.arrayBuffer())).toEqual(original)
+  })
+
+  it('cancels optional geometry and rejects corrupt headers without starting a worker', async () => {
+    vi.stubGlobal('Worker', ControlledWorker)
+    const signal = createCancelSignal(); signal.cancel()
+    await expect(getImageSourceGeometry(pngSource(), signal)).rejects.toMatchObject({ code: 'cancelled' })
+    await expect(getImageSourceGeometry(new File(['not an image'], 'fake.png'))).rejects.toThrow()
+    expect(ControlledWorker.instances).toHaveLength(0)
+  })
   it('corrects a misleading original extension/MIME without changing the bytes', async () => {
     vi.stubGlobal('Worker', ControlledWorker)
     const file = source('misnamed.png', 'image/png')
@@ -261,6 +282,7 @@ describe('image worker ownership and truthful downloads', () => {
     const original = new Uint8Array(await source().arrayBuffer())
     const exif = new Uint8Array([255, 225, 0, 34, 69, 120, 105, 102, 0, 0, 73, 73, 42, 0, 8, 0, 0, 0, 1, 0, 18, 1, 3, 0, 1, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0])
     const file = new File([original.subarray(0, 2), exif, original.subarray(2)], 'oriented.jpg', { type: 'image/jpeg' })
+    expect(await getImageSourceGeometry(file)).toMatchObject({ file, format: 'jpeg', width: 100, height: 200 })
     const observer = vi.fn()
     await availableOutputFormats(file, undefined, observer)
     expect(observer.mock.calls[0][0]).toMatchObject({ width: 100, height: 200, hasAlpha: false, jpegSafe: true })
