@@ -170,7 +170,7 @@ export function pngQualityAccepted(metrics, mode) {
 
 /**
  * Bounded real-palette search; byte sizes and fidelity need not be monotonic.
- * @param {{ mode: string, targetBytes?: number, allowLosslessColorTrial?: boolean, structure?: string, sampledColors?: number, hasAlpha?: boolean }} options
+ * @param {{ mode: string, targetBytes?: number, allowLosslessColorTrial?: boolean, structure?: string, hasAlpha?: boolean }} options
  */
 export async function choosePngCandidate(lossless, options, { quantize, verify, unavailableNote = 'Color-reduction trials were unavailable; a verified lossless PNG was used.', cancelled = () => false, progress = () => {} }) {
   const { mode, targetBytes } = options
@@ -183,9 +183,8 @@ export async function choosePngCandidate(lossless, options, { quantize, verify, 
   if (mode === 'lossless' || mode === 'target' && best.blob.size <= targetBytes) return best
   if (!quantize) return { ...best, note: unavailableNote }
   let accepted = 0, tested = 0
-  // Opaque flat/edge content with >256 measured sample colors starts at16,
-  // recovering at64 then256 only after a quality rejection. Small/unknown
-  // sampled palettes start at64, protecting fine text and existing palettes.
+  // Opaque flat/edge content starts at64 and recovers at256 only after
+  // rejection. Lower-color defaults remain excluded without paired proof.
   // Other opaque inputs test192 then256 only after rejection. Alpha remains
   // at256. Smart tests one higher-color candidate. Maximum starts at64 colors and
   // searches 32/16 if fidelity permits; if 64 fails it tries 128/256 instead.
@@ -193,8 +192,7 @@ export async function choosePngCandidate(lossless, options, { quantize, verify, 
   // Compare actual tested sizes. This bounded heuristic is not an exhaustive
   // proof of the smallest possible PNG or of invisible color changes.
   const opaqueFlatRecommended = mode === 'recommended' && options.hasAlpha === false && options.structure === 'flat-edges'
-  const richFlatRecommended = opaqueFlatRecommended && Number.isInteger(options.sampledColors) && options.sampledColors > 256
-  const colorLimits = mode === 'recommended' ? options.hasAlpha !== false ? [256] : richFlatRecommended ? [16, 64, 256] : opaqueFlatRecommended ? [64, 256] : [192, 256] : mode === 'smart' ? [256] : mode === 'maximum' ? [64, 32, 16] : [...PNG_TARGET_COLOR_LIMITS]
+  const colorLimits = mode === 'recommended' ? options.hasAlpha !== false ? [256] : opaqueFlatRecommended ? [64, 256] : [192, 256] : mode === 'smart' ? [256] : mode === 'maximum' ? [64, 32, 16] : [...PNG_TARGET_COLOR_LIMITS]
   for (let index = 0; index < colorLimits.length; index++) {
     const colorLimit = colorLimits[index]
     assertActive()

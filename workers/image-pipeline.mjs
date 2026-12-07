@@ -90,7 +90,6 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
       const protectEdges = measured.structure === 'flat-edges'
       automaticPolicy = {
         structure: measured.structure,
-        sampledColors: measured.sampledColors,
         protectEdges,
         // Only measured low-variation continuous content gets a smaller first
         // trial. Actual decoded RGB detail, not this heuristic, admits output.
@@ -401,7 +400,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
         const stronger = await encode(undefined, 4)
         if (stronger.blob.size < lossless.blob.size) lossless = stronger
       }
-      candidate = await choosePngCandidate(lossless, { mode: pngMode, targetBytes, structure: automaticPolicy?.structure, sampledColors: automaticPolicy?.sampledColors, hasAlpha: decoded.hasAlpha, allowLosslessColorTrial: !header.hasProfile && !decoded.hasAlpha && header.orientation === 1 }, {
+      candidate = await choosePngCandidate(lossless, { mode: pngMode, targetBytes, structure: automaticPolicy?.structure, hasAlpha: decoded.hasAlpha, allowLosslessColorTrial: !header.hasProfile && !decoded.hasAlpha && header.orientation === 1 }, {
         // Cheap trial optimization happens before selection. The expensive
         // refinement below is performed only once for the chosen lossy file.
         quantize: header.bitDepth !== 16 && !header.hasHdrMetadata && !decoded.pngQuantizationUnavailableNote && typeof decoded.quantizePng === 'function' ? colorLimit => decoded.quantizePng(colorLimit, 1) : undefined,
