@@ -145,6 +145,10 @@
     {
       "text": "Why did my PDF stay almost the same size?",
       "_template": "h3"
+    },
+    {
+      "text": "Most likely it is a scan, or it already holds well-packed images. In that case, shrink the source images or scan again with lower settings.",
+      "_template": "p"
     }
   ]
 }
