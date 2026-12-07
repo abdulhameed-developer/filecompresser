@@ -109,6 +109,10 @@
     {
       "text": "Try this order:\n\n1. Compress the PDF with the PDF Compressor.\n2. If it barely changed, check whether the PDF is a scan or full of photos.\n3. Shrink the original images and rebuild the PDF.\n4. Remove pages you do not need.\n5. Split the file in two, if the receiver allows it.",
       "_template": "p"
+    },
+    {
+      "text": "A few safe habits",
+      "_template": "h3"
     }
   ]
 }
