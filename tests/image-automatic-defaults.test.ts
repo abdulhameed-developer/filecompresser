@@ -91,8 +91,8 @@ describe('Automatic source-aware image policy', () => {
 
   it.each([
     [.826664, 8.82474, true], [.89025, 6.41751, true], [.853404, 8.34711, true],
-    [.687378, 14.12629, false], [.597351, 18.33327, false], [.586333, 17.94739, false], [.683805, 9.80158, false],
-    [.75, 12, true], [.749999, 12, false], [.75, 12.00001, false], [NaN, 8, false], [.8, NaN, false],
+    [.687378, 14.12629, true], [.597351, 18.33327, false], [.586333, 17.94739, false], [.683805, 9.80158, true],
+    [.65, 15, true], [.649999, 15, false], [.65, 15.00001, false], [NaN, 8, false], [.8, NaN, false],
   ] as const)('bounds the smaller first JPEG trial using source variation %s/%s', async (flatFraction, neighbourRms, eligible) => {
     // Measured source variation selects a trial, not a quality verdict. The
     // separate real-output screen must still admit its decoded RGB detail.
@@ -104,7 +104,7 @@ describe('Automatic source-aware image policy', () => {
   })
 
   it.each([
-    [[.92], [.75]], [[.91999, .93], [.75, .80]], [[.901009, .91903], [.75, .80]],
+    [[.945], [.75]], [[.94499, .95], [.75, .80]], [[.94373344, .95], [.75, .80]], [[.901009, .91903], [.75, .80]],
     [[.90, .89, .96], [.75, .80, .90]],
   ] as const)('requires the stricter decoded screen before keeping the smaller JPEG trial %j', async (scores, qualities) => {
     const codec = adapter({ outputBytes: 0, flatFraction: .8, neighbourRms: 8, detailScores: [...scores] })
@@ -115,6 +115,19 @@ describe('Automatic source-aware image policy', () => {
     expect(codec.decode).toHaveBeenCalledOnce()
     expect(result.inspection).toMatchObject({ qualityUsed: qualities.at(-1), blockRgbSsim8: scores.at(-1) })
     expect(progress.mock.calls.map(([, message]) => message).join(' ')).not.toMatch(/quality\s+\d|RGB|SSIM|block/i)
+  })
+
+  it.each([
+    [.687378, 14.12629, .96373863, [.75]],
+    [.683805, 9.80158, .94373344, [.75, .80]],
+    [.826664, 8.82474, .94658696, [.75]],
+  ] as const)('separates source trial eligibility from the stricter decoded admission screen %s/%s/%s', async (flatFraction, neighbourRms, smallerScore, qualities) => {
+    const codec = adapter({ outputBytes: 0, flatFraction, neighbourRms, detailScores: [smallerScore, .95] })
+    const result = await runImagePipeline(await unknownQualitySource(), { mode: 'recommended' }, codec)
+    expect(codec.encode.mock.calls).toEqual(qualities.map(quality => ['jpeg', quality, 2]))
+    expect(result.inspection).toMatchObject({ qualityUsed: qualities.at(-1) })
+    // These hash-bound cohort measurements only define policy regressions;
+    // independently decoded actual browser downloads establish image quality.
   })
 
   it.each(['larger', 'failed'] as const)('continues the normal JPEG path when the smaller trial is %s', async failure => {

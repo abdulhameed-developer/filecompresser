@@ -94,8 +94,11 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
         // Only measured low-variation continuous content gets a smaller first
         // trial. Actual decoded RGB detail, not this heuristic, admits output.
         smoothJpeg: outputFormat === 'jpeg' && measured.structure === 'continuous-tone' &&
-          Number.isFinite(measured.flatFraction) && measured.flatFraction >= 0.75 &&
-          Number.isFinite(measured.neighbourRms) && measured.neighbourRms <= 12,
+          Number.isFinite(measured.flatFraction) && measured.flatFraction >= 0.65 &&
+          Number.isFinite(measured.neighbourRms) && measured.neighbourRms <= 15,
+        smallerWebpTrial: outputFormat === 'webp' && (protectEdges || measured.structure === 'continuous-tone' &&
+          Number.isFinite(measured.flatFraction) && measured.flatFraction >= 0.98 &&
+          Number.isFinite(measured.neighbourRms) && measured.neighbourRms <= 2),
         preserveChroma: outputFormat === 'jpeg' && measured.structure === 'mixed-detail',
         // Native WebP trials at 80 preserved photographic fine texture that
         // softened at 75; fixed presets and explicit quality remain separate.
@@ -225,7 +228,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
       if (automaticPolicy.smoothJpeg) {
         try {
           const smaller = await encodeTrial(0.75)
-          if (smaller.blob.size <= file.size * 0.98 && await verifyDetail(smaller, 0.92)) {
+          if (smaller.blob.size <= file.size * 0.98 && await verifyDetail(smaller, 0.945)) {
             automaticPolicy.note = 'Automatic compression selected a smaller JPEG after checking the decoded detail of sampled low-variation content.'
             return smaller
           }
@@ -450,6 +453,34 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
         }
       }
     } else {
+      // Flat graphics and exceptionally low-variation WebP sources may admit
+      // a smaller trial, but only a stricter decoded RGB/alpha screen selects
+      // it. A failed optional trial preserves the ordinary independent path.
+      let smallerWebp
+      if (header.format === 'webp' && outputFormat === 'webp' && !options.outputFormat && imageMode === 'recommended' &&
+        typeof options.quality !== 'number' && automaticPolicy?.smallerWebpTrial && (!header.hasProfile || header.colorProfile === 'srgb')) {
+        try {
+          const trial = await encode(0.75)
+          if (trial.blob.size <= file.size * 0.98) {
+            const actual = await inspectImageHeader(trial.blob, cancelled)
+            assertActive()
+            if (actual.format !== 'webp' || trial.blob.type !== IMAGE_MIME.webp || actual.width !== geometry.width || actual.height !== geometry.height)
+              throw new ImagePipelineError('The WebP encoder returned an incorrect format or dimensions. No altered output was returned.', 'invalid-output')
+            stage('Checking image detail…')
+            const verified = await decoded.verify(trial.blob, 'webp', { measureColorQuality: true })
+            assertActive()
+            if (verified.width === geometry.width && verified.height === geometry.height && verified.alphaEqual === true &&
+              (!decoded.hasAlpha || verified.hasAlpha) && typeof verified.compositePsnr === 'number' && verified.compositePsnr >= 38 &&
+              Number.isFinite(verified.blockRgbSsim8) && verified.blockRgbSsim8 >= 0.985) {
+              smallerWebp = { ...trial, verified, graphicQualityVerified: true }
+              automaticPolicy.note = 'Automatic compression selected a smaller WebP after a strict decoded color-detail and transparency check.'
+            }
+          }
+        } catch (error) {
+          assertActive()
+          if (error instanceof ImagePipelineError && error.code === 'cancelled') throw error
+        }
+      }
       // Recognized low-quality JPEGs are not blindly decoded/re-encoded
       // again in Automatic. Metadata-only cleanup keeps their image scans exact.
       // Unknown/custom tables do not acquire a fabricated source percentage.
@@ -460,7 +491,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
         assertActive()
         if (!candidate?.blob?.size) return unchanged('unchanged', `The JPEG already uses a recognized quantization setting of ${scanQualityCeiling} or below. Its original image scans were kept to avoid another lossy generation.`)
         candidate.note = `The JPEG already uses a recognized quantization setting of ${scanQualityCeiling} or below. Only metadata was removed; its encoded image scans were preserved.`
-      } else candidate = automaticJpegBaseline ?? (jpegDetailScreenAllowed ? await prepareAutomaticJpeg() : await encode(typeof options.quality === 'number' ? qualityFor(mode, options.quality) : automaticPolicy?.quality ?? qualityFor(mode, options.quality)))
+      } else candidate = smallerWebp ?? automaticJpegBaseline ?? (jpegDetailScreenAllowed ? await prepareAutomaticJpeg() : await encode(typeof options.quality === 'number' ? qualityFor(mode, options.quality) : automaticPolicy?.quality ?? qualityFor(mode, options.quality)))
       // A metadata-only alternative can preserve JPEG fidelity when a lossy
       // re-encode gives no useful reduction. It is never used for conversions.
       if (!keepJpegScans && !converted && decoded.losslessCandidate) {
@@ -469,7 +500,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
         if (lossless?.blob?.size > 0 && lossless.blob.size < candidate.blob.size) candidate = lossless
       }
       if (header.format === 'webp' && outputFormat === 'webp' && imageMode === 'recommended' && typeof options.quality !== 'number' &&
-        automaticPolicy?.structure === 'continuous-tone' && candidate.blob.size <= file.size * 0.98) {
+        automaticPolicy?.structure === 'continuous-tone' && !candidate.graphicQualityVerified && candidate.blob.size <= file.size * 0.98) {
         const verifyWebpDetail = async trial => {
           const actual = await inspectImageHeader(trial.blob, cancelled)
           assertActive()
