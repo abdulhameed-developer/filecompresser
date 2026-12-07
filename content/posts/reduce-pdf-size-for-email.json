@@ -113,6 +113,14 @@
     {
       "text": "A few safe habits",
       "_template": "h3"
+    },
+    {
+      "items": [
+        "Keep the original. Save a copy of your big file before you compress anything. If the smaller version looks wrong, you still have the first one.",
+        "Open the new file. Scroll through every page before you send it. Check that the text is readable and the stamps and signatures are clear.",
+        "Do not compress again and again. Running the same file through many tools can make pictures look rough. Do it once, and check the result."
+      ],
+      "_template": "ul"
     }
   ]
 }
