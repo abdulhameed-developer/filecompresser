@@ -67,7 +67,7 @@
       "_template": "h3"
     },
     {
-      "text": "",
+      "text": "If your PDF is big because of photos, the best fix is to shrink the photos before they go into the PDF.\n\n1. Take the original pictures (JPG or PNG).\n2. Run them through the [Image Compressor](https://filecompresser.com/image-compressor).\n3. Build the PDF again with the smaller pictures.\n\nThis works well for photo albums, portfolios, product catalogs and ID card scans. The picture size in pixels stays the same, so the pages look the same as before. Only the file weight goes down.",
       "_template": "p"
     }
   ]
