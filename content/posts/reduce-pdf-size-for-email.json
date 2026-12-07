@@ -38,6 +38,10 @@
     {
       "text": "How big can a file be?",
       "_template": "h2"
+    },
+    {
+      "text": "Every service has its own limit. A few common examples:",
+      "_template": "p"
     }
   ]
 }
