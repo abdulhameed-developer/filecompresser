@@ -149,6 +149,13 @@
     {
       "text": "Most likely it is a scan, or it already holds well-packed images. In that case, shrink the source images or scan again with lower settings.",
       "_template": "p"
+    },
+    {
+      "text": "Is it safe to compress a private document?",
+      "_template": "h3"
+    },
+    {
+      "_template": "p"
     }
   ]
 }
