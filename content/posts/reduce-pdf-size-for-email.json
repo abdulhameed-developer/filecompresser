@@ -141,6 +141,10 @@
     {
       "text": "Not always. Cleaning the structure of a PDF does not change how pages look. If images are made smaller, they can lose some detail, so always look at the new file before you send it.",
       "_template": "p"
+    },
+    {
+      "text": "Why did my PDF stay almost the same size?",
+      "_template": "h3"
     }
   ]
 }
