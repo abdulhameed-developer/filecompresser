@@ -1,0 +1,164 @@
+{
+  "status": "ACTUAL_FINAL_V5_FILES_RENDERED_AND_AGENT_INSPECTED_NOT_HOSTED_UI",
+  "scope": "Four actual V5 source/provider/default-download plates. Two crops use the same small portrait input; not two independent subjects.",
+  "colorManagement": "Each column ICC interpreted to sRGB and EXIF oriented; alpha retained. Native crops unscaled; overview labelled.",
+  "inspection": "Small portrait V5 shows mildly coarser fine grain than source/V4, comparable to iLoveIMG; text remains crisp/readable; gradient has mild lossy banding comparable to TinyPNG. These are agent observations, not independent human certification or proof of invisible changes.",
+  "figures": [
+    {
+      "figure": "text-ui-webp-v5-default",
+      "cropBox": [
+        70,
+        400,
+        430,
+        660
+      ],
+      "colorManagement": "ICC interpreted to sRGB; EXIF orientation normalized; alpha retained; native crops not resized",
+      "rendererSha256": "413c160372c9ee49df98f9a58a3c5625c47661b08c226efd849dc5b2d82cd857",
+      "files": [
+        {
+          "label": "Original WebP",
+          "sha256": "902439826f2463773af201331e6b982bd29f7e6373503debbb08428d5ae682c9",
+          "bytes": 110342,
+          "file": "text-ui.webp"
+        },
+        {
+          "label": "FileCompresser V4 default",
+          "sha256": "173a1e62392d2dd76c619166b63fa395268c71241245625e331a6319fb98c87e",
+          "bytes": 61984,
+          "file": "text-ui-webp-recommended-1.webp"
+        },
+        {
+          "label": "TinyPNG default",
+          "sha256": "6ffe11c87adf9c2ad1bb15da435dab57caa8271070d2379c8ab0358f9245e66d",
+          "bytes": 51410,
+          "file": "text-ui-webp-tinypng.webp"
+        },
+        {
+          "label": "FileCompresser V5 default",
+          "sha256": "72514af39d990d5014c043b2e6f20992cd09a5ea5b9805aa24913e08326f466b",
+          "bytes": 53646,
+          "file": "text-ui-webp-recommended-1.webp"
+        }
+      ],
+      "sheet": "text-ui-webp-v5-default.png",
+      "sheetSha256": "9b7e80c5756be86c8d93effb1cd5c4f694327a33156dd182842d0607b35895ca"
+    },
+    {
+      "figure": "gradient-webp-v5-default",
+      "cropBox": [
+        620,
+        320,
+        980,
+        580
+      ],
+      "colorManagement": "ICC interpreted to sRGB; EXIF orientation normalized; alpha retained; native crops not resized",
+      "rendererSha256": "413c160372c9ee49df98f9a58a3c5625c47661b08c226efd849dc5b2d82cd857",
+      "files": [
+        {
+          "label": "Original WebP",
+          "sha256": "820b2dff6c29612145290490de5308a9b3c358d44cc55987c7efc1547c4a1a68",
+          "bytes": 137286,
+          "file": "gradient.webp"
+        },
+        {
+          "label": "FileCompresser V4 default",
+          "sha256": "98ffc1b07fd32667114fd8e9fecf95a476af71bd4e047fbace0f3b6a0e89f698",
+          "bytes": 14462,
+          "file": "gradient-webp-recommended-1.webp"
+        },
+        {
+          "label": "TinyPNG default",
+          "sha256": "f3a4e349e7d809b9cafd30c82af3597b62b7f3e3578db085efd951e4fa8ad6d0",
+          "bytes": 11734,
+          "file": "gradient-webp-tinypng.webp"
+        },
+        {
+          "label": "FileCompresser V5 default",
+          "sha256": "a2caf06db2e80f20375c09af6a099bac189c6e3529c9e290ec0b97bf91d597fe",
+          "bytes": 12408,
+          "file": "gradient-webp-recommended-1.webp"
+        }
+      ],
+      "sheet": "gradient-webp-v5-default.png",
+      "sheetSha256": "c848f39da28f91aa2e3f139cbdd6713b9c7b05e6697c9c1c0deb5056a28dd328"
+    },
+    {
+      "figure": "small-portrait-v5-default",
+      "cropBox": [
+        140,
+        260,
+        500,
+        520
+      ],
+      "colorManagement": "ICC interpreted to sRGB; EXIF orientation normalized; alpha retained; native crops not resized",
+      "rendererSha256": "413c160372c9ee49df98f9a58a3c5625c47661b08c226efd849dc5b2d82cd857",
+      "files": [
+        {
+          "label": "Original JPEG",
+          "sha256": "e7e418517eff7a8b1c0fd672eff55ec7c497a7b2ab5ef1a9505f43a056c68161",
+          "bytes": 152054,
+          "file": "portrait-hq-640-q96.jpg"
+        },
+        {
+          "label": "FileCompresser V4 default",
+          "sha256": "6bc9613270347ac689195b23893aba8a328063f1902972a5c31f891f7b60dc12",
+          "bytes": 49731,
+          "file": "portrait-hq-640-q96-recommended-1.jpg"
+        },
+        {
+          "label": "iLoveIMG default",
+          "sha256": "38def5e00b6a71822002d3df2be3998f7bdcae08bf31694b39526578b68bb1a5",
+          "bytes": 38962,
+          "file": "portrait-hq-640-q96-iloveimg.jpg"
+        },
+        {
+          "label": "FileCompresser V5 default",
+          "sha256": "77ed8efb9afbe1d35ec1a0d99cf862b1413bb545e2cd60bdf4c05c4d008447c3",
+          "bytes": 36543,
+          "file": "portrait-hq-640-q96-recommended-1.jpg"
+        }
+      ],
+      "sheet": "small-portrait-v5-default.png",
+      "sheetSha256": "66a9883011e7d2b6c37f3ffa03babe1292a0a61f970b22c46c28758fdacf3608"
+    },
+    {
+      "figure": "small-portrait-face-v5-default",
+      "cropBox": [
+        76,
+        30,
+        436,
+        290
+      ],
+      "colorManagement": "ICC interpreted to sRGB; EXIF orientation normalized; alpha retained; native crops not resized",
+      "rendererSha256": "413c160372c9ee49df98f9a58a3c5625c47661b08c226efd849dc5b2d82cd857",
+      "files": [
+        {
+          "label": "Original JPEG",
+          "sha256": "e7e418517eff7a8b1c0fd672eff55ec7c497a7b2ab5ef1a9505f43a056c68161",
+          "bytes": 152054,
+          "file": "portrait-hq-640-q96.jpg"
+        },
+        {
+          "label": "FileCompresser V4 default",
+          "sha256": "6bc9613270347ac689195b23893aba8a328063f1902972a5c31f891f7b60dc12",
+          "bytes": 49731,
+          "file": "portrait-hq-640-q96-recommended-1.jpg"
+        },
+        {
+          "label": "iLoveIMG default",
+          "sha256": "38def5e00b6a71822002d3df2be3998f7bdcae08bf31694b39526578b68bb1a5",
+          "bytes": 38962,
+          "file": "portrait-hq-640-q96-iloveimg.jpg"
+        },
+        {
+          "label": "FileCompresser V5 default",
+          "sha256": "77ed8efb9afbe1d35ec1a0d99cf862b1413bb545e2cd60bdf4c05c4d008447c3",
+          "bytes": 36543,
+          "file": "portrait-hq-640-q96-recommended-1.jpg"
+        }
+      ],
+      "sheet": "small-portrait-face-v5-default.png",
+      "sheetSha256": "d1e1ec5818411ff94b93bf9950bfb165c076d7062804fe688c199e38b454a91e"
+    }
+  ]
+}

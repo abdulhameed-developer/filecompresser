@@ -1,0 +1,35 @@
+{
+  "byteAudit": {
+    "timestampUtc": "2026-12-07T07:33:29.428311+00:00",
+    "scope": "Current source byte measurement and transport audit; controlled worker response is not codec-quality or actual hosted download evidence",
+    "measurementDefect": "NOT_REPRODUCED",
+    "originalAuthority": "File.size; queue addFiles stores same original File and originalSize:file.size",
+    "workerInput": "Original File passed directly to postMessage; no bitmap/base64/intermediate conversion in client transport",
+    "outputAuthority": "Result Blob.size, artifact sourceBytes=sum(input.file.size), download summaries=sum(result.blob.size)",
+    "downloadTransport": "Individual object URL uses exact result Blob; ZIP entries materialized from result.blob.arrayBuffer",
+    "formatting": "Decimal KB=1000bytes, MB=1000000bytes; resource limits correctly labelled MiB/KiB",
+    "savings": "Computed using integer source/output byte counts before display rounding",
+    "hypothesisOnly": "A2,140,123-byte file displays2.14MB and is2.04098MiB; this does not establish the unidentified owner sample root cause",
+    "regression": {
+      "command": "npx vitest run tests/phase7-byte-integrity.test.tsx",
+      "result": "PASS",
+      "tests": 2,
+      "sourceBytes": 2140123,
+      "workerInputBytes": 2140123,
+      "outputBlobBytes": 315137,
+      "zipEntryBytes": 315137,
+      "sizeDisplay": "2.14 MB",
+      "savingsDisplay": "85.3% smaller",
+      "hashEquality": "source\u2192queue\u2192worker unchanged; output\u2192individual URL\u2192unzip entry unchanged"
+    },
+    "limitations": ["Exact latest owner image and competitor output not identified by this audit","Controlled worker transport fixture does not prove encoding fidelity","Object URL interception is not actual operating-system browser download evidence"]
+  },
+  "actualFileOutputProof": "Baseline and V1 archives were captured as real browser ZIP downloads. Each entry matches the actual output Blob size/hash; source File before/after hashes remain equal. All outputs independently decode with original oriented dimensions.",
+  "recovery": {
+    "baselineMain": "a287fdd53bb23fb6b16b26db6679c269efca7043",
+    "bundleFile": "baseline-a287fdd.bundle",
+    "bundleSha256": "e30612dcc66bc5562483a9106fcb1307937373de4e607465f6834d09474abe40",
+    "independentMirrorRestoration": "PASSED;113 exact refs and full object verification; existing owner archives retained"
+  },
+  "limitations": ["Controlled worker transport test does not measure codec quality.","The missing exact user file prevents a definitive explanation of its displayed2.14MB value.","Initial transport audit source hashes precede final implementation; final exact-head build/release gates remain separate."]
+}

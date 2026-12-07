@@ -1,0 +1,33 @@
+{
+  "timestampUtc": "2026-12-07T12:12:07.756040+00:00",
+  "status": "PASS",
+  "manifestSha256": "ca940c3b502afb515ce1c8710697d26d6300679a9cc245fbf40258bb6eb0bdcc",
+  "actualProviderRecords": 105,
+  "providers": [
+    {
+      "provider": "imagecompressor-quality",
+      "actualComparisons": 63,
+      "allSourceHashesBytesAndOrientedDimensionsMatchCanonicalManifest": true,
+      "metricLedgerSha256": "15b50a8315ce79e8fab801f0ebae0a651560773987b827694a9f127593f46e3c"
+    },
+    {
+      "provider": "tinypng-quality",
+      "actualComparisons": 20,
+      "allSourceHashesBytesAndOrientedDimensionsMatchCanonicalManifest": true,
+      "metricLedgerSha256": "244955fba09bfc98a557f43648a36ce608f56771dd5812948b67b97943a97d1e"
+    },
+    {
+      "provider": "iloveimg-quality",
+      "actualComparisons": 20,
+      "allSourceHashesBytesAndOrientedDimensionsMatchCanonicalManifest": true,
+      "metricLedgerSha256": "8770c9dfe9d48a53af2952e12e329603a3f2eb1ab8ce071338b7e880375e9d40"
+    },
+    {
+      "provider": "squoosh-quality",
+      "actualComparisons": 2,
+      "allSourceHashesBytesAndOrientedDimensionsMatchCanonicalManifest": true,
+      "metricLedgerSha256": "40cc72cec5093751b33b8ae0b90d4c21b889a8e7c3bfeecf84c0e1c8b16062e8"
+    }
+  ],
+  "scope": "Source identity cross-check only; qualifying output fidelity and paired quality remain separate screen."
+}

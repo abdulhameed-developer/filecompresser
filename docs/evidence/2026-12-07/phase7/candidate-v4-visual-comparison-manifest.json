@@ -1,0 +1,177 @@
+{
+  "status": "ACTUAL_FILES_NATIVE_CROPS_RENDERED_NOT_HOSTED_UI",
+  "scope": "Five actual V4 source/comparator/default-download plates, including three derivatives of the same portrait scene; not three independent subjects. V3 profile PNG16 was reverted; V4 plate uses actual PNG64.",
+  "colorManagement": "Each column ICC interpreted to sRGB and EXIF oriented. Alpha retained. Labelled overview; native crops not resized.",
+  "figures": [
+    {
+      "figure": "smooth-portrait-hq",
+      "cropBox": [460,330,820,590],
+      "colorManagement": "ICC interpreted to sRGB; EXIF orientation normalized; alpha retained; native crops not resized",
+      "rendererSha256": "413c160372c9ee49df98f9a58a3c5625c47661b08c226efd849dc5b2d82cd857",
+      "files": [
+        {
+          "label": "Original JPEG",
+          "sha256": "91916378d6001990a7d1df7159d2adc8361390aaeba09681f2e12f101c16d72f",
+          "bytes": 1097638,
+          "file": "portrait-hq.jpg"
+        },
+        {
+          "label": "ImageCompressor default",
+          "sha256": "9463ff41518bba6e06a070f99cb09a0663a7253a4560e76bd026bf02b0ba60f7",
+          "bytes": 201045,
+          "file": "portrait-hq-imagecompressor.jpg"
+        },
+        {
+          "label": "iLoveIMG default",
+          "sha256": "76e068535fcfabd0179269b75aa2b37fa16c89d45cd987019a72c6c16891e601",
+          "bytes": 156672,
+          "file": "portrait-hq-iloveimg.jpg"
+        },
+        {
+          "label": "FileCompresser V4 Recommended",
+          "sha256": "97e3e6b0aa7f1e2c60f240c9c2f6224f9f93029913706dc29a2f460fec92eecf",
+          "bytes": 144941,
+          "file": "portrait-hq-recommended-1.jpg"
+        }
+      ],
+      "sheet": "smooth-portrait-hq.png",
+      "sheetSha256": "f42e790d0d10b779d35421b4ceaa5c04abb268db7e42c283f1d0e6922b8b2488"
+    },
+    {
+      "figure": "smooth-portrait-large",
+      "cropBox": [1163,760,1523,1020],
+      "colorManagement": "ICC interpreted to sRGB; EXIF orientation normalized; alpha retained; native crops not resized",
+      "rendererSha256": "413c160372c9ee49df98f9a58a3c5625c47661b08c226efd849dc5b2d82cd857",
+      "files": [
+        {
+          "label": "Original JPEG",
+          "sha256": "3332e4c6d811160063b0c9b4afcce81c22a722f076156740ec1842f9eb727597",
+          "bytes": 2542820,
+          "file": "portrait-large.jpg"
+        },
+        {
+          "label": "ImageCompressor default",
+          "sha256": "8eb15ad6f064d96084304de804224c73a0ac7eda76b6c5e8b109ad394119046e",
+          "bytes": 823953,
+          "file": "portrait-large-imagecompressor.jpg"
+        },
+        {
+          "label": "iLoveIMG default",
+          "sha256": "8f000c801a136a5a9a4a5597f2f7c70f4a670862c0b7b38fa0b2d676eaa7a09c",
+          "bytes": 616494,
+          "file": "portrait-large-iloveimg.jpg"
+        },
+        {
+          "label": "FileCompresser V4 Recommended",
+          "sha256": "1340b6cac5574653ad4e05c3b36af97680650a3b67b8ced8358b7c6d33bb571e",
+          "bytes": 537904,
+          "file": "portrait-large-recommended-1.jpg"
+        }
+      ],
+      "sheet": "smooth-portrait-large.png",
+      "sheetSha256": "e9166f4d5111c54aa6d6eef19c438835bf0925cba3f71a281bce16e862d2ac0b"
+    },
+    {
+      "figure": "smooth-portrait-q90",
+      "cropBox": [460,330,820,590],
+      "colorManagement": "ICC interpreted to sRGB; EXIF orientation normalized; alpha retained; native crops not resized",
+      "rendererSha256": "413c160372c9ee49df98f9a58a3c5625c47661b08c226efd849dc5b2d82cd857",
+      "files": [
+        {
+          "label": "Original JPEG",
+          "sha256": "c8cfcd6e98f85e28dad1746f210c5913f00948a84f8f095ae45b59004267ddb8",
+          "bytes": 440784,
+          "file": "portrait-hq-1600-q90.jpg"
+        },
+        {
+          "label": "ImageCompressor default",
+          "sha256": "d8b57ec1bc49ea7a5638cec0f83b11f2177655c8b46f4656149e4b9c49ccad82",
+          "bytes": 206448,
+          "file": "portrait-hq-1600-q90-imagecompressor.jpg"
+        },
+        {
+          "label": "iLoveIMG default",
+          "sha256": "f8c5036f091dcf3c93813ec5640b49472dfa7806b62a92330bac5437e1e19c8c",
+          "bytes": 159587,
+          "file": "portrait-hq-1600-q90-iloveimg.jpg"
+        },
+        {
+          "label": "FileCompresser V4 Recommended",
+          "sha256": "2716088a0ddd3226d4344741cd6d1b355e849919dc471e509d9159534b244889",
+          "bytes": 147499,
+          "file": "portrait-hq-1600-q90-recommended-1.jpg"
+        }
+      ],
+      "sheet": "smooth-portrait-q90.png",
+      "sheetSha256": "9dd859c01ddca7c84ee2cb287ee7d7793c6410e0a96f2ec9fbd53374ea6aade5"
+    },
+    {
+      "figure": "jpeg-text-to-webp",
+      "cropBox": [60,390,420,650],
+      "colorManagement": "ICC interpreted to sRGB; EXIF orientation normalized; alpha retained; native crops not resized",
+      "rendererSha256": "413c160372c9ee49df98f9a58a3c5625c47661b08c226efd849dc5b2d82cd857",
+      "files": [
+        {
+          "label": "Original JPEG",
+          "sha256": "6bae6b903b50ea2886db1c13318023c2a75fb01d6dd3d5e6380577512f9d9cee",
+          "bytes": 348507,
+          "file": "text-high-quality.jpg"
+        },
+        {
+          "label": "ImageCompressor default",
+          "sha256": "8ff35d51de5fe8e051b6fd863c718571003884069a9169e243b564a0e836350e",
+          "bytes": 104089,
+          "file": "text-high-quality-imagecompressor.jpg"
+        },
+        {
+          "label": "iLoveIMG default",
+          "sha256": "196d848a88d4adb2a0c333e88278da3824e7925a77c93499bad9dabc5438128e",
+          "bytes": 81353,
+          "file": "text-high-quality-iloveimg.jpg"
+        },
+        {
+          "label": "FileCompresser V4 Recommended",
+          "sha256": "5f76ff7fc404e4e5cb31ceef85e3d10f1cc90fffb7a82dd5ab2e358b91ec2635",
+          "bytes": 74978,
+          "file": "text-high-quality-recommended-1.webp"
+        }
+      ],
+      "sheet": "jpeg-text-to-webp.png",
+      "sheetSha256": "2e25ae1a70d259b6167513016735091d42a05a2701ff589f3721b11123140d5f"
+    },
+    {
+      "figure": "profiled-flat-png64",
+      "cropBox": [40,255,400,515],
+      "colorManagement": "ICC interpreted to sRGB; EXIF orientation normalized; alpha retained; native crops not resized",
+      "rendererSha256": "413c160372c9ee49df98f9a58a3c5625c47661b08c226efd849dc5b2d82cd857",
+      "files": [
+        {
+          "label": "Original PNG",
+          "sha256": "0417e3254cf998e7d535b739e5bc371a18c1952eba15a7d936d2dae81ccf884b",
+          "bytes": 134325,
+          "file": "profiled-srgb.png"
+        },
+        {
+          "label": "ImageCompressor default",
+          "sha256": "835dae1f9f4f710ad2052ad63cc5a624d7c229e69a76b8af41ec38574809e942",
+          "bytes": 39618,
+          "file": "profiled-srgb-imagecompressor.png"
+        },
+        {
+          "label": "iLoveIMG default",
+          "sha256": "42d8b1d7eb09c1a3dfa8144673db83bc25db5671c65b45ef5edc798ff19e607b",
+          "bytes": 13079,
+          "file": "profiled-srgb-iloveimg.png"
+        },
+        {
+          "label": "FileCompresser V4 Recommended",
+          "sha256": "bce097ac9d0aa1f2ae5df8c10c70b708f640fc55bd7ad4f0b1aa11e7ab2b5401",
+          "bytes": 37753,
+          "file": "profiled-srgb-recommended-1.png"
+        }
+      ],
+      "sheet": "profiled-flat-png64.png",
+      "sheetSha256": "eb017c2227746034111aea61934f4b40f33be8190c66872f0857497cc8ff029b"
+    }
+  ]
+}

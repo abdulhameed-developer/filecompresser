@@ -1,0 +1,83 @@
+{
+  "status": "EXPLICIT_TRIAL_NATIVE_PLATES_NOT_FINAL_DEFAULT_ACCEPTANCE",
+  "figures": [
+    {
+      "figure": "text-ui-webp-q75-trial",
+      "cropBox": [
+        70,
+        400,
+        430,
+        660
+      ],
+      "colorManagement": "ICC interpreted to sRGB; EXIF orientation normalized; alpha retained; native crops not resized",
+      "rendererSha256": "413c160372c9ee49df98f9a58a3c5625c47661b08c226efd849dc5b2d82cd857",
+      "files": [
+        {
+          "label": "Original WebP",
+          "sha256": "902439826f2463773af201331e6b982bd29f7e6373503debbb08428d5ae682c9",
+          "bytes": 110342,
+          "file": "text-ui.webp"
+        },
+        {
+          "label": "FileCompresser V4 default",
+          "sha256": "173a1e62392d2dd76c619166b63fa395268c71241245625e331a6319fb98c87e",
+          "bytes": 61984,
+          "file": "text-ui-webp-recommended-1.webp"
+        },
+        {
+          "label": "TinyPNG default",
+          "sha256": "6ffe11c87adf9c2ad1bb15da435dab57caa8271070d2379c8ab0358f9245e66d",
+          "bytes": 51410,
+          "file": "text-ui-webp-tinypng.webp"
+        },
+        {
+          "label": "Explicit WebP75 trial",
+          "sha256": "72514af39d990d5014c043b2e6f20992cd09a5ea5b9805aa24913e08326f466b",
+          "bytes": 53646,
+          "file": "text-ui-webp-experiment-q75-1.webp"
+        }
+      ],
+      "sheet": "text-ui-webp-q75-trial.png",
+      "sheetSha256": "41ac222f07d8623dd345986a7a41b01350e8103699b43de31495347a066d54b6"
+    },
+    {
+      "figure": "gradient-webp-q75-trial",
+      "cropBox": [
+        620,
+        320,
+        980,
+        580
+      ],
+      "colorManagement": "ICC interpreted to sRGB; EXIF orientation normalized; alpha retained; native crops not resized",
+      "rendererSha256": "413c160372c9ee49df98f9a58a3c5625c47661b08c226efd849dc5b2d82cd857",
+      "files": [
+        {
+          "label": "Original WebP",
+          "sha256": "820b2dff6c29612145290490de5308a9b3c358d44cc55987c7efc1547c4a1a68",
+          "bytes": 137286,
+          "file": "gradient.webp"
+        },
+        {
+          "label": "FileCompresser V4 default",
+          "sha256": "98ffc1b07fd32667114fd8e9fecf95a476af71bd4e047fbace0f3b6a0e89f698",
+          "bytes": 14462,
+          "file": "gradient-webp-recommended-1.webp"
+        },
+        {
+          "label": "TinyPNG default",
+          "sha256": "f3a4e349e7d809b9cafd30c82af3597b62b7f3e3578db085efd951e4fa8ad6d0",
+          "bytes": 11734,
+          "file": "gradient-webp-tinypng.webp"
+        },
+        {
+          "label": "Explicit WebP75 trial",
+          "sha256": "a2caf06db2e80f20375c09af6a099bac189c6e3529c9e290ec0b97bf91d597fe",
+          "bytes": 12408,
+          "file": "gradient-webp-experiment-q75-1.webp"
+        }
+      ],
+      "sheet": "gradient-webp-q75-trial.png",
+      "sheetSha256": "74b54ce5ce3b1479e41869a28a9ca16580d52ad5eb6d1a683350f487dcc27696"
+    }
+  ]
+}

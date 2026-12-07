@@ -1,0 +1,26 @@
+{
+  "timestampUtc": "2026-12-07T12:08:31.054489+00:00",
+  "status": "PASSED_TARGET_BYTES_FORMAT_DIMENSIONS_ALPHA",
+  "scope": "Independently decoded actual downloaded UI output. User explicitly selected Target Size; this does not qualify as a default-quality result.",
+  "source": {
+    "file": "scene-hubble_deep_field.png",
+    "bytes": 1769956,
+    "sha256": "418beb4b0a70467aeab087bb7c08df385bc6260ce96776f96a6bb6d7a6b81045",
+    "format": "PNG",
+    "displayDimensions": [1000,872]
+  },
+  "output": {
+    "file": "png-target-100001.png",
+    "bytes": 84475,
+    "sha256": "d22e3ff97c22c96b85509147c7404cdf711fa281849e724cd61f85e0fbb0bae7",
+    "format": "PNG",
+    "displayDimensions": [1000,872]
+  },
+  "requestedMaximumBytes": 100001,
+  "targetMet": true,
+  "alphaExact": true,
+  "formatPreserved": true,
+  "dimensionsPreserved": true,
+  "receipt": "advanced-receipts.json",
+  "visualQuality": "NOT_A_DEFAULT_QUALITY_ACCEPTANCE_RESULT; explicit target can substantially reduce colors."
+}

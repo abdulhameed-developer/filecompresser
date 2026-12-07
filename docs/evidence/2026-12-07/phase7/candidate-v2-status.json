@@ -1,0 +1,23 @@
+{
+  "status": "IMPLEMENTED_AND_LOCAL_CORPUS_MEASURED_NOT_RELEASED",
+  "recordedAt": "2026-12-07T09:36:06.693459+00:00",
+  "same63": "PASSED:63actualdownloadintegrity/format/dimensions/alpha verified;37/50ImageCompressor and28/51all-provider",
+  "recommended63": "PASSED:63actualdownloadintegrity/format/dimensions/alpha verified;42/50ImageCompressor and33/51all-provider",
+  "allProvider80PercentTarget": {
+    "status": "NOT_MET",
+    "recommendedPassed": 33,
+    "recommendedEligible": 51,
+    "samePassed": 28,
+    "sameEligible": 51
+  },
+  "ci": "PENDING_EXACT_HEAD",
+  "hostedPreview": "NOT_TESTED",
+  "production": "NOT_RELEASED",
+  "requiredNext": "Actual v2 same/recommended output checks, unchanged quality screen, exact-head source gates, protected PR/preview and production identity/download verification.",
+  "ImageCompressorOnly": {
+    "passed": 42,
+    "eligible": 50,
+    "fraction": 0.84
+  },
+  "implementationLimit": "Further candidate changes/calibration after V2 require fresh source binding and real output verification."
+}
