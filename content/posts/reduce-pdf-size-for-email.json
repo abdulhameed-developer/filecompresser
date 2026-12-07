@@ -93,6 +93,10 @@
     {
       "text": "If you make PDFs with a scanner or a phone app, the scan settings matter a lot.\n\n1. Choose 200 DPI for normal documents. 600 DPI makes the file huge, and the extra detail is rarely needed.\n2. Use black and white for text pages. Colour is only needed when the page has colour you must keep.\n3. Scan only the pages you need.\n\nA few small changes here can cut the file size by a large amount, because the problem is fixed at the start.",
       "_template": "p"
+    },
+    {
+      "text": "Method 6: Put files in a ZIP",
+      "_template": "h3"
     }
   ]
 }
