@@ -12,6 +12,11 @@
   "seoDescription": "Your PDF is too big to send or upload? Here are simple ways to make it smaller, and why some PDFs refuse to shrink.",
   "body": [
     {
+      "src": "/uploads/pdf-compresser.png",
+      "alt": "pdf ompresser",
+      "_template": "image"
+    },
+    {
       "text": "You finish a document, attach it to an email, and get an error. The file is too big. Or you are filling in an online form and the website says \"maximum file size 2 MB\" while your PDF is 9 MB. This happens to almost everyone. The good news is that you can usually fix it in a few minutes. This guide shows you how, and also explains why some PDFs stay large no matter what you try.",
       "_template": "p"
     },
