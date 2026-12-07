@@ -34,6 +34,10 @@
     {
       "text": "Once you know what is inside your PDF, it is easier to pick the right fix.",
       "_template": "p"
+    },
+    {
+      "text": "How big can a file be?",
+      "_template": "h2"
     }
   ]
 }
