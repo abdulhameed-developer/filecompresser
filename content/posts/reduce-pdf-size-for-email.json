@@ -137,6 +137,10 @@
     {
       "text": "Will the PDF look worse after compression?",
       "_template": "h3"
+    },
+    {
+      "text": "Not always. Cleaning the structure of a PDF does not change how pages look. If images are made smaller, they can lose some detail, so always look at the new file before you send it.",
+      "_template": "p"
     }
   ]
 }
