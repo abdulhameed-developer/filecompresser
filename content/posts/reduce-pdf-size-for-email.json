@@ -61,6 +61,14 @@
     {
       "text": "This is the quickest way. Open the PDF Compressor on FileCompresser, choose your file, and start the process. When it finishes, you will see the old size and the new size side by side. Then you can download the result.\n\nTwo things are worth knowing:\n\n1. The tool works inside your browser. Your file is not sent to a server, so private papers such as bills, ID copies and contracts stay on your device.\n2. The tool cleans up the structure of the PDF and some extra data stored in it. It does not promise to shrink every file. If your PDF is already tight, or if it is a scan full of large images, the size may barely change. The tool shows you the real result, so you know what happened.",
       "_template": "p"
+    },
+    {
+      "text": "Method 2: Make the images smaller first",
+      "_template": "h3"
+    },
+    {
+      "text": "",
+      "_template": "p"
     }
   ]
 }
