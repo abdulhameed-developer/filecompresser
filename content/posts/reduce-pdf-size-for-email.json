@@ -133,6 +133,10 @@
     {
       "text": "Quick questions",
       "_template": "h2"
+    },
+    {
+      "text": "Will the PDF look worse after compression?",
+      "_template": "h3"
     }
   ]
 }
