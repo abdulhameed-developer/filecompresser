@@ -85,6 +85,10 @@
     {
       "text": "If every page matters, you can send the document in two parts. Send \"Part 1\" and \"Part 2\" in two emails, or upload them as two files. This is not perfect, but it works when a form has a strict limit and the file just will not fit.",
       "_template": "p"
+    },
+    {
+      "text": "Method 5: Scan in a smarter way",
+      "_template": "h3"
     }
   ]
 }
