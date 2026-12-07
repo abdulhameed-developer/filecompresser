@@ -155,6 +155,7 @@
       "_template": "h3"
     },
     {
+      "text": "On FileCompresser, files are processed in your browser and are not uploaded to the website's servers. It is still a good idea to keep a copy of the original.",
       "_template": "p"
     }
   ]
