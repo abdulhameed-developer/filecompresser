@@ -53,6 +53,10 @@
     {
       "text": "Always check the limit before you start. If the limit is 2 MB, there is no point in stopping at 4 MB.",
       "_template": "p"
+    },
+    {
+      "text": "Method 1: Use a PDF compressor",
+      "_template": "h2"
     }
   ]
 }
