@@ -18,6 +18,14 @@
     {
       "text": "Why are some PDFs so big?",
       "_template": "h2"
+    },
+    {
+      "text": "A PDF is like a box. What is inside the box decides how heavy it is.",
+      "_template": "p"
+    },
+    {
+      "items": [],
+      "_template": "ul"
     }
   ]
 }
