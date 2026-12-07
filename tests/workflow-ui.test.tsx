@@ -158,20 +158,23 @@ describe('original → draft → applied result journeys', () => {
     expect(container.textContent).toContain('80,000 bytes')
   })
 
-  it('makes conversion intentional and restores the successful setup without reupload', async () => {
-    await mount(); await upload([image()]); await click(primary()!)
+  it('keeps explicit conversion distinct from the recommended default and restores the successful setup without reupload', async () => {
+    const original = image()
+    await mount(); await upload([original]); await click(primary()!)
     const select = container.querySelector<HTMLSelectElement>('.outputFormatField select')!
     await change(select, 'webp')
     expect(primary()?.textContent).toContain('Convert to WEBP')
     expect(container.querySelector('.previousResultNotice')?.textContent).toContain('Convert again to apply them.')
     expect(container.querySelector('.fileMetrics')?.textContent).toContain('JPG')
-    expect(container.querySelector('.workflowConfig')?.textContent).toContain('Original format')
+    expect(container.querySelector('.workflowConfig')?.textContent).toContain('Recommended format')
     await click(button('Restore applied')!)
-    expect(select.value).toBe('')
+    expect(select.value).toBe('recommended')
     expect(container.querySelector('.previousResultNotice')).toBeNull()
     await change(select, 'webp'); await click(primary()!)
     expect(container.querySelector('.fileMetrics')?.textContent).toContain('WEBP')
     expect(container.querySelector('.workflowConfig')?.textContent).toContain('WEBP output')
+    await click(button('Download original')!)
+    expect(mocks.download).toHaveBeenCalledExactlyOnceWith(original, original.name)
     await click(button('Reset')!)
     expect(primary()?.textContent).toContain('Recompress')
     expect(container.querySelector('.previousResultNotice')).not.toBeNull()
@@ -465,7 +468,7 @@ it.each(['compress', 'image-compressor', 'jpg-compressor', 'jpeg-compressor', 'w
   expect(container.querySelector('dialog')?.open).not.toBe(true)
   await click(primary()!)
   expect(mocks.process).toHaveBeenCalledTimes(1)
-  expect(mocks.process.mock.calls[0][0].options).toEqual({ imageMode: 'recommended' })
+  expect(mocks.process.mock.calls[0][0].options).toEqual({ imageMode: 'recommended', outputPolicy: 'recommended' })
   expect(container.querySelector('dialog')?.open).not.toBe(true)
 })
 
@@ -473,7 +476,7 @@ it('uses adaptive Recommended on upload and reset without a fixed quality overri
   await mount(); await upload([image()])
   expect(container.querySelector('.imageModeOption[aria-pressed=true]')?.textContent).toBe('Recommended')
   expect(container.querySelector('.qualityControl output')?.textContent).toBe('Automatic')
-  expect(container.querySelector('.imageOutputPolicy')?.textContent).toContain('encoding is lossy')
+  expect(container.querySelector('.imageOutputPolicy')?.textContent).toMatch(/lossy.*WebP|WebP.*lossy/)
   await click(button('Maximum')!)
   expect((container.querySelector('input[type=range]') as HTMLInputElement).value).toBe('60')
   await click(primary()!)
@@ -482,7 +485,7 @@ it('uses adaptive Recommended on upload and reset without a fixed quality overri
   expect(container.querySelector('.imageModeOption[aria-pressed=true]')?.textContent).toBe('Recommended')
   expect(primary()?.textContent).toContain('Recompress')
   await click(primary()!)
-  expect(mocks.process.mock.calls[1][0].options).toEqual({ imageMode: 'recommended' })
+  expect(mocks.process.mock.calls[1][0].options).toEqual({ imageMode: 'recommended', outputPolicy: 'recommended' })
   expect(mocks.process.mock.calls[1][0].options).not.toHaveProperty('quality')
 })
 
@@ -516,16 +519,55 @@ it('defaults PNG to disclosed Recommended and keeps exact Lossless as an explici
   await mount('png-compressor')
   await upload([new File([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10])], 'graphic.png', { type: 'image/png' }) as unknown as globalThis.File])
   expect(container.querySelector('.pngModeBlock .imageModeOption[aria-pressed=true]')?.textContent).toBe('Recommended')
-  expect(container.querySelector('.imageOutputPolicy')?.textContent).toContain('Recommended can reduce colors')
+  expect(container.querySelector('.imageOutputPolicy')?.textContent).toMatch(/colors.*detail/)
+  expect(container.querySelector('.imageOutputPolicy')?.textContent).toMatch(/lossy.*WebP|WebP.*lossy/)
   expect(container.querySelector('input[type=range]')).toBeNull()
   expect(container.querySelector('dialog')?.open).not.toBe(true)
   await click(primary()!)
-  expect(mocks.process.mock.calls[0][0].options).toEqual({ pngMode: 'recommended' })
+  expect(mocks.process.mock.calls[0][0].options).toEqual({ pngMode: 'recommended', outputPolicy: 'recommended' })
   await click(button('Lossless')!)
   expect(container.querySelector('.pngModeBlock .imageModeOption[aria-pressed=true]')?.textContent).toBe('Lossless')
   expect(container.querySelector('.imageOutputPolicy')?.textContent).toContain('Lossless keeps decoded pixels unchanged')
   await click(button('Reset')!)
   expect(container.querySelector('.pngModeBlock .imageModeOption[aria-pressed=true]')?.textContent).toBe('Recommended')
+})
+
+it('lets the user explicitly keep the original format instead of automatic format selection', async () => {
+  await mount(); const original = image(); await upload([original])
+  const select = container.querySelector<HTMLSelectElement>('.outputFormatField select')!
+  expect(select.value).toBe('recommended')
+  await change(select, '')
+  expect(select.value).toBe('')
+  expect(container.querySelector('.imageOutputPolicy strong')?.textContent).toBe('Original format')
+  await click(primary()!)
+  expect(mocks.process.mock.calls[0][0].file).toBe(original)
+  expect(mocks.process.mock.calls[0][0].options).toEqual({ imageMode: 'recommended', outputPolicy: 'original' })
+  expect(container.querySelector('.workflowConfig')?.textContent).toContain('Original format')
+})
+
+it('discloses automatic formats for a mixed general queue without activating hidden custom settings', async () => {
+  await mount('compress')
+  await upload([image(), new File(['%PDF-1.7\n'], 'document.pdf') as unknown as globalThis.File])
+  const disclosure = [...container.querySelectorAll('.workflowOutput')].find(element => element.textContent?.includes('Image dimensions'))!
+  expect(disclosure.textContent).toContain('Recommended may select WebP')
+  expect(disclosure.textContent).toContain('may change colors or detail')
+  expect(disclosure.textContent).toContain('Actual output formats are shown before download')
+  expect(container.querySelector('.workspaceSettings')).toBeNull()
+  await click(primary()!)
+  expect(mocks.process.mock.calls[0][0].options).toEqual({ imageMode: 'recommended', outputPolicy: 'recommended' })
+  expect(mocks.process.mock.calls[1][0].options).toEqual({})
+})
+
+it('discloses a partly automatic image batch while keeping PNG Lossless and JPEG Recommended independent', async () => {
+  await mount('image-compressor')
+  const png = new File([new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10])], 'graphic.png', { type: 'image/png' }) as unknown as globalThis.File
+  await upload([png, image()])
+  await click(button('Lossless')!)
+  expect(container.querySelector('.imageOutputPolicy strong')?.textContent).toBe('Recommended format')
+  expect(container.querySelector('.imageOutputPolicy')?.textContent).toContain('Fixed modes and Target Size keep the selected format')
+  await click(primary()!)
+  expect(mocks.process.mock.calls[0][0].options).toEqual({ pngMode: 'lossless' })
+  expect(mocks.process.mock.calls[1][0].options).toEqual({ imageMode: 'recommended', outputPolicy: 'recommended' })
 })
 
 describe('archive recovery controls', () => {

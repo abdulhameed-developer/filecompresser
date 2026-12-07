@@ -66,6 +66,7 @@ export interface ImageCompressOptions {
   /** Explicit 0–1 override in ordinary modes. Target mode has its own search. */
   quality?: number
   outputFormat?: ImageFormat
+  outputPolicy?: 'recommended' | 'original'
   /** Strict maximum bytes, never a rounded display value. */
   targetSize?: number
 }
@@ -243,7 +244,7 @@ export async function compressImage(file: File, options: ImageCompressOptions = 
     // compression/conversion always preserves the source display dimensions.
     const result = await runImageJob(file, {
       level: options.level, mode, pngMode: options.pngMode, quality: options.quality,
-      outputFormat: options.outputFormat, targetSize: options.targetSize,
+      outputFormat: options.outputFormat, outputPolicy: options.outputPolicy, targetSize: options.targetSize,
     }, onProgress, signal)
     assertNotCancelled(signal)
     if (!('blob' in result)) throw new ProcessingError('The image worker produced no encoded file.')

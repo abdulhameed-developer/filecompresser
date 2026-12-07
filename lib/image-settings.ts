@@ -3,7 +3,7 @@ import type { ProcessingOptions, QueueItem, ToolDefinition } from './types'
 export const MAX_IMAGE_TARGET_BYTES = 200_000_000
 // Image dimensions are always preserved; resizing is intentionally not exposed.
 
-const IMAGE_OPTION_KEYS = ['imageMode', 'quality', 'targetSize', 'outputFormat'] as const
+const IMAGE_OPTION_KEYS = ['imageMode', 'quality', 'targetSize', 'outputFormat', 'outputPolicy'] as const
 
 /** Hidden image controls must never affect a generic mixed-file batch. */
 export function optionsForQueue(tool: ToolDefinition, items: QueueItem[], options: ProcessingOptions): ProcessingOptions {

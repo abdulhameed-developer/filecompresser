@@ -4,7 +4,7 @@
   "sections": [
     {
       "heading": "Recommended image compression without setup",
-      "body": "For JPG, JPEG and WebP, upload a file and choose Compress to use automatic quality. PNG uses Recommended optimization, which may reduce colors after quality checks and preserves checked transparency values. Images keep their original formats and display dimensions. These image defaults also apply in mixed batches; unrelated settings and hidden conversions do not carry over. Select only images to choose fixed presets, Lossless PNG, a format conversion or a separate Target Size."
+      "body": "Upload supported files and choose Compress. Images use Recommended quality and may become WebP, or JPG for an opaque PNG, after quality checks. Actual result formats and exact bytes are shown before download. Display dimensions and checked transparency are preserved. These defaults also apply to images in mixed batches; other file types keep their own processing settings. Select only images to choose Keep original format, fixed presets, PNG Lossless or a separate Target Size."
     },
     {
       "heading": "What Is the Compress Any File Tool?",

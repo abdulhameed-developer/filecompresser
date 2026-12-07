@@ -37,6 +37,8 @@ export function unchangedResult(
       outputWidth: attempted.inspection.inputWidth,
       outputHeight: attempted.inspection.inputHeight,
       outputFormat: attempted.inspection.inputFormat,
+      inputBytes: original.size,
+      outputBytes: original.size,
       metadataNote: 'Original bytes and metadata retained unchanged.',
     } : undefined,
   }

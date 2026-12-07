@@ -27,7 +27,7 @@ export function configurationLabel(config: ConfigurationSnapshot, sourceFormat?:
   else if (format !== 'png' && mode === 'recommended' && !customQuality) parts.push('Automatic quality')
   else if (format !== 'png') parts.push(`Quality ${Math.round((typeof options.quality === 'number' ? options.quality : mode === 'high-quality' ? .93 : mode === 'maximum' ? .60 : .82) * 100)}%`)
   if (options.outputFormat) parts.push(`${format === 'jpeg' ? 'JPG' : format.toUpperCase()} output`)
-  else parts.push('Original format')
+  else parts.push(options.outputPolicy === 'recommended' ? 'Recommended format' : 'Original format')
   parts.push('Original dimensions')
   return parts.join(' · ')
 }

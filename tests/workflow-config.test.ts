@@ -14,7 +14,7 @@ describe('effective workflow configuration', () => {
   it('never injects the old quality override into the adaptive default', () => {
     for (const format of ['jpeg', 'webp']) {
       const defaults = normalizedWorkflowOptions('image-compress', format, workflowDefaults(tool))
-      expect(defaults).toEqual({ imageMode: 'recommended' })
+      expect(defaults).toEqual({ imageMode: 'recommended', outputPolicy: 'recommended' })
       expect(defaults).not.toHaveProperty('quality')
       expect(defaults).not.toHaveProperty('targetSize')
     }
@@ -73,7 +73,7 @@ describe('effective workflow configuration', () => {
     const mixed = [{ inputFormat: 'png' }, { inputFormat: 'pdf' }] as QueueItem[]
     expect(scopeWorkflowOptions(getTool('compress')!, mixed, 'maximum', {
       imageMode: 'target', pngMode: 'target', targetSize: 50000, quality: 0.4,
-    })).toEqual({ level: 'recommended', imageMode: 'recommended', pngMode: 'recommended' })
+    })).toEqual({ level: 'recommended', imageMode: 'recommended', pngMode: 'recommended', outputPolicy: 'recommended' })
   })
 
   it('uses the same disclosed image defaults in a mixed batch without inheriting hidden conversions', () => {
@@ -81,7 +81,7 @@ describe('effective workflow configuration', () => {
     const options = scopeWorkflowOptions(getTool('compress')!, mixed, 'maximum', {
       imageMode: 'maximum', pngMode: 'maximum', outputFormat: 'webp', quality: 0.1,
     })
-    expect(normalizedWorkflowOptions('image-compress', 'png', options)).toEqual({ pngMode: 'recommended' })
-    expect(normalizedWorkflowOptions('image-compress', 'jpeg', options)).toEqual({ imageMode: 'recommended' })
+    expect(normalizedWorkflowOptions('image-compress', 'png', options)).toEqual({ pngMode: 'recommended', outputPolicy: 'recommended' })
+    expect(normalizedWorkflowOptions('image-compress', 'jpeg', options)).toEqual({ imageMode: 'recommended', outputPolicy: 'recommended' })
   })
 })

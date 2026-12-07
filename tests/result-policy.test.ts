@@ -5,6 +5,13 @@ import type { ProcessedResult } from '@/lib/types'
 const input = () => new File([new Uint8Array([1, 2, 3, 4])], 'original.mp3', { type: 'audio/mpeg' })
 const candidate = (size: number): ProcessedResult => ({ blob: new Blob([new Uint8Array(size)], { type: 'audio/mpeg' }), filename: 'encoded.mp3', mimeType: 'audio/mpeg' })
 describe('honest reduction and explicit transformation policy', () => {
+  it('replaces rejected candidate byte metadata with the actual retained source size', () => {
+    const original = new File([new Uint8Array(20)], 'photo.png', { type: 'image/png' })
+    const attempted = { ...candidate(30), mimeType: 'image/png', inspection: { inputWidth: 1, inputHeight: 1, outputWidth: 1, outputHeight: 1, inputFormat: 'png', outputFormat: 'png', inputBytes: 20, outputBytes: 30, elapsedMs: 0, encoder: 'Test', metadataNote: '' } }
+    const result = unchangedResult(original, 'image/png', undefined, attempted)
+    expect(result.inspection).toMatchObject({ inputBytes: 20, outputBytes: 20 })
+    expect(result.blob.size).toBe(20)
+  })
   it.each([4, 5, 100])('retains the exact original for a non-beneficial %s-byte reduction candidate', async size => {
     const original = input()
     const result = applyResultPolicy(original, candidate(size))

@@ -1,6 +1,6 @@
 import { cleanJpegMetadata, ImagePipelineError } from './image-metadata.mjs'
 import { IMAGE_MIME } from './image-pipeline.mjs'
-import { createPngComparison, PNG_HIGH_PRECISION_NOTE, pngDecodedSamplesEqual, pngOriginalSamplesEqual, quantizePngPixels } from './image-png.mjs'
+import { createPngComparison, encodeExactPngPalette, hasExactPngPalette, PNG_HDR_NOTE, PNG_HIGH_PRECISION_NOTE, pngDecodedSamplesEqual, pngOriginalSamplesEqual, quantizePngPixels } from './image-png.mjs'
 
 let jpegCodec, pngCodec, quantizerCodec
 
@@ -75,6 +75,68 @@ export function sampleImageStructure(data, width, height, cancelled = () => fals
   return { structure, sampledColors: colors.size, flatFraction, sharpFraction, neighbourRms: samples ? Math.sqrt(squaredDifference / samples) : 0, samples }
 }
 
+/** Local encoded-luma SSIM on black over non-overlapping 8×8 blocks. This is a bounded
+ * runtime rejection screen, not Gaussian SSIM/MS-SSIM or a perceptual proof.
+ * It reads the existing source raster and one verification tile, without
+ * allocating another full-resolution image. */
+export function imageBlockSimilarity(original, actual, sourceWidth, x, y, width, height, cancelled = () => false) {
+  let total = 0, blocks = 0
+  const luma = (data, offset) => (0.2126 * data[offset] + 0.7152 * data[offset + 1] + 0.0722 * data[offset + 2]) * data[offset + 3] / 255
+  for (let by = 0; by < height; by += 8) for (let bx = 0; bx < width; bx += 8) {
+    if ((blocks & 127) === 0 && cancelled()) throw new ImagePipelineError('Processing was cancelled.', 'cancelled')
+    let count = 0, sourceSum = 0, outputSum = 0, sourceSquares = 0, outputSquares = 0, products = 0
+    for (let row = by; row < Math.min(by + 8, height); row++) for (let column = bx; column < Math.min(bx + 8, width); column++) {
+      const source = luma(original, ((y + row) * sourceWidth + x + column) * 4)
+      const output = luma(actual, (row * width + column) * 4)
+      count++; sourceSum += source; outputSum += output
+      sourceSquares += source * source; outputSquares += output * output; products += source * output
+    }
+    const sourceMean = sourceSum / count, outputMean = outputSum / count
+    const sourceVariance = Math.max(0, sourceSquares / count - sourceMean * sourceMean)
+    const outputVariance = Math.max(0, outputSquares / count - outputMean * outputMean)
+    const covariance = products / count - sourceMean * outputMean
+    const c1 = (0.01 * 255) ** 2, c2 = (0.03 * 255) ** 2
+    total += ((2 * sourceMean * outputMean + c1) * (2 * covariance + c2)) /
+      ((sourceMean * sourceMean + outputMean * outputMean + c1) * (sourceVariance + outputVariance + c2))
+    blocks++
+  }
+  return { total, blocks }
+}
+
+/** Color-aware counterpart used for JPEG detail checks. RGB channels are
+ * measured separately so chroma loss cannot hide behind similar luma. This
+ * non-overlapping8×8 population method is not Gaussian SSIM/MS-SSIM. */
+export function imageBlockRgbSimilarity(original, actual, sourceWidth, x, y, width, height, cancelled = () => false) {
+  let total = 0, blocks = 0
+  const sourceSums = [0, 0, 0], outputSums = [0, 0, 0], sourceSquares = [0, 0, 0], outputSquares = [0, 0, 0], products = [0, 0, 0]
+  for (let by = 0; by < height; by += 8) for (let bx = 0; bx < width; bx += 8) {
+    if ((blocks & 127) === 0 && cancelled()) throw new ImagePipelineError('Processing was cancelled.', 'cancelled')
+    sourceSums.fill(0); outputSums.fill(0); sourceSquares.fill(0); outputSquares.fill(0); products.fill(0)
+    let count = 0
+    for (let row = by; row < Math.min(by + 8, height); row++) for (let column = bx; column < Math.min(bx + 8, width); column++) {
+      const source = ((y + row) * sourceWidth + x + column) * 4, output = (row * width + column) * 4
+      const sourceAlpha = original[source + 3] / 255, outputAlpha = actual[output + 3] / 255
+      for (let channel = 0; channel < 3; channel++) {
+        const first = original[source + channel] * sourceAlpha, second = actual[output + channel] * outputAlpha
+        sourceSums[channel] += first; outputSums[channel] += second
+        sourceSquares[channel] += first * first; outputSquares[channel] += second * second; products[channel] += first * second
+      }
+      count++
+    }
+    for (let channel = 0; channel < 3; channel++) {
+      const sourceMean = sourceSums[channel] / count, outputMean = outputSums[channel] / count
+      const sourceVariance = Math.max(0, sourceSquares[channel] / count - sourceMean * sourceMean)
+      const outputVariance = Math.max(0, outputSquares[channel] / count - outputMean * outputMean)
+      const covariance = products[channel] / count - sourceMean * outputMean
+      const c1 = (0.01 * 255) ** 2, c2 = (0.03 * 255) ** 2
+      total += ((2 * sourceMean * outputMean + c1) * (2 * covariance + c2)) /
+        ((sourceMean * sourceMean + outputMean * outputMean + c1) * (sourceVariance + outputVariance + c2))
+      blocks++
+    }
+  }
+  return { total, blocks }
+}
+
 function makeCanvas(width, height, mainThread) {
   const canvas = typeof OffscreenCanvas === 'function'
     ? new OffscreenCanvas(width, height)
@@ -140,6 +202,7 @@ export function createImageCanvasAdapter({ mainThread = false, cancelled = () =>
         analyze: () => sampleImageStructure(pixels.data, geometry.width, geometry.height, cancelled),
         pngQuantizationUnavailableNote: header.format === 'png' && header.bitDepth === 16
           ? PNG_HIGH_PRECISION_NOTE
+          : header.hasHdrMetadata ? PNG_HDR_NOTE
           : mainThread ? 'Color reduction requires a browser worker; only the lossless PNG path was available.' : undefined,
         async encode(format, quality, effort, policy) {
           if (cancelled()) throw new ImagePipelineError('Processing was cancelled.', 'cancelled')
@@ -224,6 +287,39 @@ export function createImageCanvasAdapter({ mainThread = false, cancelled = () =>
             metadataNote: `Encoded image scans are unchanged. Ancillary EXIF, camera, GPS and text metadata were removed; the color profile and minimal orientation tag are retained when needed.${fallbackNote}`,
           } : null
         },
+        async exactPngPaletteCandidate() {
+          if (mainThread || header.format !== 'png' || header.bitDepth !== 8 || header.hasProfile || header.hasHdrMetadata || header.orientation !== 1 || !hasExactPngPalette(pixels.data, cancelled)) return null
+          let original, encoded
+          try {
+            const codec = await upng()
+            original = new Uint8Array(await file.arrayBuffer())
+            const exact = encodeExactPngPalette(original, codec, cancelled)
+            if (!exact || exact.width !== geometry.width || exact.height !== geometry.height) return null
+            encoded = exact.bytes
+            try {
+              const optimizer = await oxipng()
+              const refined = optimizer.optimise(encoded, 2, false, false)
+              if (refined.length < encoded.length && pngDecodedSamplesEqual(original, refined, codec, cancelled)) encoded = refined
+            } catch (error) {
+              if (cancelled()) throw new ImagePipelineError('Processing was cancelled.', 'cancelled')
+              if (error instanceof ImagePipelineError && error.code === 'cancelled') throw error
+              // The independently checked UPNG candidate remains usable.
+            }
+            return {
+              blob: new Blob([encoded], { type: IMAGE_MIME.png }),
+              encoder: 'Exact PNG palette (UPNG1.0.1, no color reduction) + optional Oxipng2.3.0',
+              metadataNote: 'Lossless PNG palette encoding. Every original decoded RGBA byte, including hidden RGB and alpha, and protected color/orientation chunks was checked unchanged. Ancillary unprotected metadata is not copied.',
+              originalSamplesEqual: true,
+              colorCount: exact.colorCount,
+            }
+          } catch (error) {
+            if (cancelled()) throw new ImagePipelineError('Processing was cancelled.', 'cancelled')
+            if (error instanceof ImagePipelineError && error.code === 'cancelled') throw error
+            return null
+          } finally {
+            original = encoded = null
+          }
+        },
         async quantizePng(colorLimit, effort) {
           // No new synchronous color-reduction work is introduced on the UI
           // thread. The normal worker is terminated immediately on cancel.
@@ -265,18 +361,19 @@ export function createImageCanvasAdapter({ mainThread = false, cancelled = () =>
             return null
           }
         },
-        async verify(blob, format) {
+        async verify(blob, format, options = {}) {
           const result = await decode(blob, mainThread)
           let verificationCanvas
           try {
             const width = result.width, height = result.height
             if (width !== geometry.width || height !== geometry.height) return { width, height, hasAlpha: false, pixelsEqual: false }
-            if (format !== 'png' && !hasAlpha) return { width, height, hasAlpha: false, pixelsEqual: true }
+            if (format !== 'png' && !hasAlpha && !options.measureQuality && !options.measureColorQuality) return { width, height, hasAlpha: false }
             verificationCanvas = makeCanvas(256, 256, mainThread)
             const verificationContext = verificationCanvas.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' })
             if (!verificationContext) throw new ImagePipelineError('This browser cannot verify image pixels.', 'canvas-limit')
             let outputHasAlpha = false
             const comparison = createPngComparison(cancelled)
+            let similaritySum = 0, similarityBlocks = 0
             // Verify in tiles while leaving the original encoding canvas intact.
             for (let y = 0; y < height; y += 256) for (let x = 0; x < width; x += 256) {
               if (cancelled()) throw new ImagePipelineError('Processing was cancelled.', 'cancelled')
@@ -285,10 +382,16 @@ export function createImageCanvasAdapter({ mainThread = false, cancelled = () =>
               verificationContext.drawImage(result.image ?? result, x, y, w, h, 0, 0, w, h)
               const actual = verificationContext.getImageData(0, 0, w, h).data
               if (alphaPresent(actual, cancelled)) outputHasAlpha = true
-              if (format === 'png' || hasAlpha) for (let row = 0; row < h; row++)
+              if (format === 'png' || hasAlpha || options.measureQuality || options.measureColorQuality) for (let row = 0; row < h; row++)
                 comparison.add(pixels.data, actual, ((y + row) * width + x) * 4, row * w * 4, w)
+              if (options.measureQuality || options.measureColorQuality) {
+                const similarity = options.measureColorQuality
+                  ? imageBlockRgbSimilarity(pixels.data, actual, width, x, y, w, h, cancelled)
+                  : imageBlockSimilarity(pixels.data, actual, width, x, y, w, h, cancelled)
+                similaritySum += similarity.total; similarityBlocks += similarity.blocks
+              }
             }
-            return { width, height, hasAlpha: outputHasAlpha, ...comparison.result() }
+            return { width, height, hasAlpha: outputHasAlpha, ...comparison.result(), ...(options.measureColorQuality ? { blockRgbSsim8: similarityBlocks ? similaritySum / similarityBlocks : 0 } : options.measureQuality ? { blockLumaSsim8: similarityBlocks ? similaritySum / similarityBlocks : 0 } : {}) }
           } finally { result.close(); if (verificationCanvas) verificationCanvas.width = verificationCanvas.height = 0 }
         },
         close() { canvas.width = canvas.height = 0; pixels = null; context = null },
