@@ -129,6 +129,10 @@
     {
       "text": "A PDF that is too big is annoying, but it is rarely a hard problem. Find out what makes the file heavy, pick the matching fix, and check the result before you send it. For most people, a [PDF compressor](https://filecompresser.com/pdf-compressor) plus smaller images is enough.\n\nIf you want to try it now, open the PDF Compressor and see how much space you can save. It is free, needs no sign-up, and your file stays on your device.",
       "_template": "p"
+    },
+    {
+      "text": "Quick questions",
+      "_template": "h2"
     }
   ]
 }
