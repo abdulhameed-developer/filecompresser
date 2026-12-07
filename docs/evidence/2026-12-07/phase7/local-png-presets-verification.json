@@ -1,0 +1,63 @@
+{
+  "timestampUtc": "2026-12-07T12:31:30.550341+00:00",
+  "status": "PASSED_NATIVE_PNG_PRESETS_AND_LOSSLESS_PIXEL_CHECKS",
+  "scope": "Actual local compiled UI outputs for explicitly selected PNG modes. Not Recommended-default or production acceptance.",
+  "sourceReceipt": "png-preset-receipts.json",
+  "sourceReceiptSha256": "b96dd184b47c53ed95523f0b8a580c36b7d0f4c0dbbb02deab195064a0ce2409",
+  "actualOutputs": 3,
+  "losslessAndSmartOutputsByteIdentical": true,
+  "smartActualResult": "Lossless fallback; decoded RGBA pixels exact on this source.",
+  "cases": [
+    {
+      "mode": "lossless",
+      "inputFile": "scene-camera.png",
+      "sourceBytes": 245123,
+      "sourceSha256": "205062f163b08dd9ac86d7e8a6e7ce21ff7e8411099dd78b63d99a751494ec7d",
+      "downloadFile": "png-lossless.png",
+      "outputBytes": 137995,
+      "outputSha256": "0b625a3fc504cdd2b3ba6c2b0ddb5762337802f8a63c94f342f923bdc562fd9f",
+      "format": "PNG",
+      "dimensions": [512,512],
+      "dimensionsPreserved": true,
+      "alphaExact": true,
+      "decodedRgbaPixelsExact": true,
+      "sourceMode": "RGB",
+      "outputMode": "L",
+      "reductionPercent": 43.703773207736525
+    },
+    {
+      "mode": "smart",
+      "inputFile": "scene-camera.png",
+      "sourceBytes": 245123,
+      "sourceSha256": "205062f163b08dd9ac86d7e8a6e7ce21ff7e8411099dd78b63d99a751494ec7d",
+      "downloadFile": "png-smart.png",
+      "outputBytes": 137995,
+      "outputSha256": "0b625a3fc504cdd2b3ba6c2b0ddb5762337802f8a63c94f342f923bdc562fd9f",
+      "format": "PNG",
+      "dimensions": [512,512],
+      "dimensionsPreserved": true,
+      "alphaExact": true,
+      "decodedRgbaPixelsExact": true,
+      "sourceMode": "RGB",
+      "outputMode": "L",
+      "reductionPercent": 43.703773207736525
+    },
+    {
+      "mode": "maximum",
+      "inputFile": "scene-camera.png",
+      "sourceBytes": 245123,
+      "sourceSha256": "205062f163b08dd9ac86d7e8a6e7ce21ff7e8411099dd78b63d99a751494ec7d",
+      "downloadFile": "png-maximum.png",
+      "outputBytes": 47484,
+      "outputSha256": "24e119f1d65b486a9a32cbc54060a9ead2b55b30b33b1d27b430b3a1677d0981",
+      "format": "PNG",
+      "dimensions": [512,512],
+      "dimensionsPreserved": true,
+      "alphaExact": true,
+      "decodedRgbaPixelsExact": false,
+      "sourceMode": "RGB",
+      "outputMode": "P",
+      "reductionPercent": 80.62850079347919
+    }
+  ]
+}

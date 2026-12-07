@@ -1,0 +1,27 @@
+[
+  {
+    "mode": "balanced",
+    "input": "portrait-hq-640-q96.jpg",
+    "output": "jpeg-balanced.jpg",
+    "state": "Your files\n\nMax 50 MiB / file\nAdd more files\n\nor choose from your device\n\nFiles stay on your device.\n500 files / 300 MiB per queue · 32 MP per image\n\n1 file\nOriginal source retained\nClear all\nResults ready\n\n152.1 KB → 52.1 KB · 65.8% smaller\n\nSettings\nDownload file\n\nYour browser is handling the download.\n\nOutput: Original format · Original dimensions\nJPG / WebP use lossy encoding; compare the result.\n\nFiles & results\nJPG\nportrait-hq-640-q96.jpg\nReduced\n\nSource · 152.1 KB · JPG · 512 × 640 px\n\n152.1 KB\n52.1 KB\n65.8% smaller\n\nOutput · JPG · Lossy encoding\n\nDetails\nfor portrait-hq-640-q96.jpg\nCompare\noriginal and current result for portrait-hq-640-q96.jpg\nShowing 1–1 of 1 files\nAll files on this page\n1 job finished. Results stay in this tab until you remove them.\n\n1 job finished. Results stay in this tab until you remove them."
+  },
+  {
+    "mode": "high-quality",
+    "input": "portrait-hq-640-q96.jpg",
+    "output": "jpeg-high-quality.jpg",
+    "state": "Your files\n\nMax 50 MiB / file\nAdd more files\n\nor choose from your device\n\nFiles stay on your device.\n500 files / 300 MiB per queue · 32 MP per image\n\n1 file\nOriginal source retained\nClear all\nResults ready\n\n152.1 KB → 108.5 KB · 28.6% smaller\n\nSettings\nDownload file\n\nYour browser is handling the download.\n\nOutput: Original format · Original dimensions\nJPG / WebP use lossy encoding; compare the result.\n\nFiles & results\nJPG\nportrait-hq-640-q96.jpg\nReduced\n\nSource · 152.1 KB · JPG · 512 × 640 px\n\n152.1 KB\n108.5 KB\n28.6% smaller\n\nOutput · JPG · Lossy encoding\n\nDetails\nfor portrait-hq-640-q96.jpg\nCompare\noriginal and current result for portrait-hq-640-q96.jpg\nShowing 1–1 of 1 files\nAll files on this page\n1 job finished. Results stay in this tab until you remove them.\n\n1 job finished. Results stay in this tab until you remove them."
+  },
+  {
+    "mode": "maximum",
+    "input": "portrait-hq-640-q96.jpg",
+    "output": "jpeg-maximum.jpg",
+    "state": "Your files\n\nMax 50 MiB / file\nAdd more files\n\nor choose from your device\n\nFiles stay on your device.\n500 files / 300 MiB per queue · 32 MP per image\n\n1 file\nOriginal source retained\nClear all\nResults ready\n\n152.1 KB → 27.6 KB · 81.8% smaller\n\nSettings\nDownload file\n\nYour browser is handling the download.\n\nOutput: Original format · Original dimensions\nJPG / WebP use lossy encoding; compare the result.\n\nFiles & results\nJPG\nportrait-hq-640-q96.jpg\nReduced\n\nSource · 152.1 KB · JPG · 512 × 640 px\n\n152.1 KB\n27.6 KB\n81.8% smaller\n\nOutput · JPG · Lossy encoding\n\nDetails\nfor portrait-hq-640-q96.jpg\nCompare\noriginal and current result for portrait-hq-640-q96.jpg\nShowing 1–1 of 1 files\nAll files on this page\n1 job finished. Results stay in this tab until you remove them.\n\n1 job finished. Results stay in this tab until you remove them."
+  },
+  {
+    "mode": "target",
+    "targetBytes": 20001,
+    "input": "portrait-hq-640-q96.jpg",
+    "output": "jpeg-target-20001.jpg",
+    "state": "Your files\n\nMax 50 MiB / file\nAdd more files\n\nor choose from your device\n\nFiles stay on your device.\n500 files / 300 MiB per queue · 32 MP per image\n\n1 file\nOriginal source retained\nClear all\nResults ready\n\n152.1 KB → 19.8 KB · 87% smaller\n\nSettings\nDownload file\n\nYour browser is handling the download.\n\nOutput: Original format · Original dimensions\nJPG / WebP use lossy encoding; compare the result.\n\nFiles & results\nJPG\nportrait-hq-640-q96.jpg\nTarget met\n\nSource · 152.1 KB · JPG · 512 × 640 px\n\n152.1 KB\n19.8 KB\n87% smaller\n\nOutput · JPG · Lossy encoding\n\nDetails\nfor portrait-hq-640-q96.jpg\nCompare\noriginal and current result for portrait-hq-640-q96.jpg\nShowing 1–1 of 1 files\nAll files on this page\n1 job finished. Results stay in this tab until you remove them.\n\n1 job finished. Results stay in this tab until you remove them."
+  }
+]

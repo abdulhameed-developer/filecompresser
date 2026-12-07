@@ -2,7 +2,7 @@
 
 7 December 2026. Starting production/main: `a287fdd53bb23fb6b16b26db6679c269efca7043`. Working branch: `feat/phase7-images-20261207`.
 
-**Documentation checkpoint: implementation and local experiments are recorded below; Phase 7 is not yet released. V1–V5 measurements do not meet the all-provider competitive objective. The latest V5 Recommended result is 40/51 (78.43%), up from the production baseline's 22/51 (43.14%). V3's global PNG 16 policy was rejected and reverted. V5 retains demonstrated improvements and all measured exceptions; production verification remains pending.** A local build, browser-worker ZIP or preview is not production evidence. The release engineer must update the final verification section after the exact source passes its checks.
+**Engine production verification: PASSED on `1d6ac3cbed44c810045b313002309d23c53b5ee8`. All 63 actual public default outputs match the frozen candidate, and all seven image routes produced independently verified downloads. The competitive objective remains NOT MET: Recommended is 40/51 (78.43%), up from baseline 22/51 (43.14%).** Historical V1–V4 experiments and rejected policies remain below. The subsequent optional-preflight performance improvement is a separate protected review with unchanged worker/codec bytes; its UI/build/release checks must not be confused with the earlier engine release.
 
 ## Exact owner sample and file-size accounting
 
@@ -181,9 +181,9 @@ The baseline bundle `baseline-a287fdd.bundle` has SHA-256 `e30612dcc66bc5562483a
 | V4 all-provider 80% objective | NOT MET: Recommended 37/51; same-format 31/51 |
 | V5 implementation | Both fresh 63-output tracks and exact worker source independently verified |
 | V5 all-provider 80% objective | NOT MET: Recommended 40/51 (78.43%); same-format 34/51 (66.67%) |
-| Full local source/build/Target/route/UI gates | Release engineer to append exact final-source results |
-| Protected GitHub PR / CI / Cloudflare preview | PENDING |
-| Actual production release identity and downloads | NOT RELEASED / NOT TESTED |
+| Full local source/build/Target/route/UI gates | Engine release:2,141 tests / 107 files, lint/types/CMS/build/export/package pass; actual Target/preset/route/UI proof below |
+| Protected GitHub PR / CI / Cloudflare preview | PR 22 normally merged; exacta225b21 CI 47819195703 and preview 7df77a2f passed |
+| Actual production release identity and downloads | Engine release 1d6ac3c: CI 47820164433, Cloudflare 3842ddd3, public marker/five worker hashes/63 default outputs/all 7 image routes PASS |
 
 No external user-file processing endpoint, filename/content analytics or RUM change is introduced. Normal application publication must retain the existing protected PR/strict CI process, expected-head safeguard, Cloudflare security and exact public release/output verification. Any changed implementation invalidates earlier exact-source acceptance until the relevant checks are repeated. The final main/CI/Cloudflare/public source, actual downloads, remaining exceptions and rollback identity must be appended before release success is reported.
 
@@ -198,3 +198,37 @@ Responsive checks now record actual `innerWidth` and document widths on each of 
 The final numerical review remains **40/51, below the 80% objective**. Native visual review accepted the modest portrait grain and WebP gradient banding trade-offs as comparable to their qualifying captured competitors. This permits a useful measured improvement, not a claim that every quality/size goal has passed. Remaining fine-detail and PNG exceptions stay in the numerical ledger. No default was lowered solely to force the requested percentage.
 
 Local resource-contention timeouts and restricted child-Git failures are retained in QA logs. The same unchanged archive and native Tina cases passed isolated reruns; no unrelated CMS test assertion or timeout was weakened. Final local build/full-source results and actual production downloads must still be appended as a separate release receipt.
+
+## Actual public release and independently decoded downloads
+
+[PR 22](https://github.com/abdulhameed-developer/filecompresser/pull/22) merged normally at 12:26:50UTC on 7 December 2026, producing main `1d6ac3cbed44c810045b313002309d23c53b5ee8` with parents `a287fdd` and `a225b21`. All five feature commits are ancestors and its tree matches the reviewed head. No administrator bypass or protection change was used. Required exact-head CI 47819195703 and protected preview 7df77a2f-d414-4fbb-b11a-0a815b1e3def passed before merge.
+
+Main [CI 47820164433](https://github.com/abdulhameed-developer/filecompresser/actions/runs/47820164433) passed. Cloudflare production `3842ddd3-2c1a-484f-a4fd-6476e8b8aec8` published at 12:36:43UTC. Independent normal-HTTPS and built-in-browser `/release.json` reads returned exact main 1d6ac3c. All five public worker modules match frozen Current5 byte-for-byte and retain revalidation cache headers. See [production source identity](evidence/2026-12-07/phase7/production-release-identity.json).
+
+The public Image Compressor then processed all 63 original corpus inputs in one untouched-default batch. The actual ZIP was downloaded, safely extracted and every entry independently decoded: all 63 match the approved candidate's exact bytes and SHA-256, retain oriented dimensions and checked alpha, preserve the 16-bit fixture samples, and avoid enlargement. An already-optimized JPEG remains exactly its original409,170bytes. Thus the published Recommended corpus has the same 40/51 competitive result, including the same exceptions; this is actual live output proof, not an inference solely from a successful build.
+
+Dedicated public `/compress`, `/jpg-compressor`, `/jpeg-compressor`, `/png-compressor`, `/webp-compressor` and `/gif-compressor` workflows also produced actual downloads. Across ten download artifacts there are 78 output files, including the full 63-file batch, repeated checks and byte-exact original downloads; this is not 78 unique fixtures or78 successful re-encodes. Native format, file integrity, dimensions, alpha, ZIP safety and exact expected output hashes pass. GIF preserves all 12 frames, each delay, loop 2 and exact alpha at 160×96 while reducing 72,775 to 67,354 bytes. [Independent production results](evidence/2026-12-07/phase7/production-independent.json) contain the complete mapping.
+
+| Public operation | Actual source → output bytes | Verified outcome |
+|---|---:|---|
+| Default portrait JPEG |1,097,638→144,941 | JPEG,86.8% smaller; dimensions retained |
+| Default photographic PNG |1,769,956→537,479 | Explicit PNG→JPG result,69.6% smaller; opaque, dimensions retained |
+| Default WebP text fixture |110,342→53,646 | WebP,51.4% smaller; exact candidate hash |
+| Public JPEG Target Size |1,097,638→99,684 | Within100,001-byte maximum; original dimensions/format |
+| Original download after PNG conversion |1,769,956→1,769,956 | Exact original SHA-256, not the converted JPEG |
+
+The public details panel observed 940 ms for the WebP text fixture and 3.40 s for the Hubble PNG conversion. These are individual on-device processing observations, not cross-provider timings, cold/warm medians or a universal speed guarantee. Physical-device, Safari/Firefox and touch certification remain untested. The exact owner 2 MB source and competitor output remain unavailable.
+
+## Additional batch-start bottleneck and narrow follow-up
+
+The63-file public exercise exposed unnecessary work before Compress: the closed Settings dialog sequentially decoded each PNG/WebP to populate format choices, then the processing worker decoded it again. No precise before/after duration is claimed from the interrupted automation observations. Source inspection confirms that this optional alpha preflight blocked the primary action despite the worker independently enforcing alpha, format, dimensions and output integrity.
+
+The follow-up at `a1588ba25482397be2bf918537c346e27b97a875` defers full alpha probes until Settings is opened or an explicit JPG choice requires them. Selection-specific cached checks, cancellation and transparent-to-JPG safeguards remain. Header-only source geometry is read separately without inventing alpha information or blocking compression. No image-worker module, encoder parameter, Target Size enforcement or file-byte contract changes.158 focused regressions, full type checking and lint pass, including a 63-file mixed-format test that keeps optional geometry pending while the primary operation remains usable and starts no alpha-probe workers. The follow-up must pass its own complete CI, compiled-browser and production gates through the normal PR workflow; earlier1d6identity is not assigned to a changed UI.
+
+## Recovery and retained limitations
+
+The final reviewed-source bundle `candidate-a225b21.bundle` is 23,495,627 bytes, SHA-256 `9ac0f8742e96d6c1bf729a536b8c6220a262336b8c67151cf0fb2305cf44d63e`; an independent mirror restore and full object check pass. It preserves the reviewed application tree and full prior history, while the later merge object is separately identified above. The baseline bundle/recovery refs remain intact.
+
+`benchmark-current5-verified.tar` is 117,934,080 bytes, SHA-256 `799142286fe47b44c5abbbeaa88a45b4aa7a871051d39a9d444af001554db049`. Its independent safe extraction verifies 334 payload files plus manifest, all 63 source hashes, downloaded candidate/provider files, quality evidence and native plates. The original QA workspace remains intact; private owner files are excluded. [Archive proof](evidence/2026-12-07/phase7/benchmark-archive-verification.json) and [source/history recovery proof](evidence/2026-12-07/phase7/release-recovery-and-merge-verification.json) record exact boundaries. Previous production a287fdd / Cloudflare72fda0d0-2094-46e5-9a79-04350be89132 remains the rollback identity.
+
+Remaining limitations: the 80% pooled byte/quality objective is not met; eight independent photographic scenes do not certify every image category; unknown profiles and high precision deliberately restrict conversion; some PNGs remain slower or materially larger than competitors; low-quality outputs were rejected rather than forced to a byte target. AVIF, SSIMULACRA2, physical mobile memory/performance and cross-browser certification are not implemented or claimed. Current tests cannot establish perfection or universal superiority. The raw dependency audit retains its documented verified Zod-backport disposition and framework deprecation warning; zero production advisories is not a claim that every development advisory is absent.

@@ -1,0 +1,61 @@
+{
+  "timestamp": "2026-12-07T12:24:19.327077+00:00",
+  "scope": "Local source and static build gates; not hosted UI or production publication proof.",
+  "engineCommit": "0273908aee44ca0190d673c648ffc34b02a67791",
+  "documentationHeadAtReadback": "a225b215cca769a7fb4fe8901d6bf91e79093d37",
+  "unchangedAssertionsAndTimeouts": true,
+  "tests": {
+    "status": "PASS",
+    "files": 107,
+    "tests": 2141,
+    "skipped": 0,
+    "seconds": 327.15,
+    "execution": "Normal host Git access, maxWorkers=1. No source/test/config changes to make the run pass."
+  },
+  "passed": ["Lint","TypeScript full checking","CMS semantic29 records /27 canonical routes /65 references","CMS JSON29 records /186297 bytes","Installed Zod backport integrity and runtime probes","Editorial27 source records /30 generated HTML pages","Source secret heuristic849 repository paths","Current dependency audit: zero production findings; explicit verified Zod backport disposition for raw dev advisory","Next production Webpack build and static export","Public assets, codecs, upload policy and redirects","Content/export parity28 served views","Route crawl27 canonical sitemap URLs and28 internal targets","Package export and credential scan","All five source/public/frozenCurrent5/export worker module hashes match"],
+  "retainedFailures": [
+    {
+      "log": "full-tests-v5.log",
+      "reason": "Two unchanged heavy tests exceeded30s under host resource contention; isolated native Tina42tests and archive13tests subsequently passed."
+    },
+    {
+      "log": "test-timeout-recheck-v5.log",
+      "reason": "Parallel heavy focused run retained a native Tina vendor-transpilation30s timeout; isolated rerun passed11.57s without edits."
+    },
+    {
+      "log": "full-tests-v5-serial.log",
+      "reason": "Restricted child Git EPERM; run stopped only after identity matching owned process."
+    },
+    {
+      "log": "test-git-boundary-v5.log",
+      "reason": "Focused reproduction confirms spawnSync git EPERM in content-parity; host full suite then passed."
+    },
+    {
+      "log": "source-secrets-v5.log",
+      "reason": "Restricted child Git inventory failed; supported git-ls-files stdin mode passed without changing scan rules."
+    }
+  ],
+  "warnings": ["Existing Next16 React18 deprecation warning remains; no unrelated framework upgrade.","Raw all-dependency audit high8/critical0/moderate10/low2 remains visible; verified local-backport policy passed, not a claim of zero raw advisories."],
+  "notClaimed": ["Fresh local CMS editor rebuild forV5 (unchanged schema; previous local CMS build retained; exact-head CI is separate).","Hosted preview acceptance","Cross-browser or physical mobile acceptance","Production deployment or live compression verification"],
+  "localReleaseMarker": "local-uncommitted",
+  "logEvidence": [
+    {"file":"full-tests-v5.log","sha256":"7ac14ad79d27857b2b8f90f79d254da5466668677b84009fa70dc07537fe99e6","bytes":2577},
+    {"file":"test-timeout-recheck-v5.log","sha256":"01474526c175d9542c23dc3378d29d5eb592c8a02624a02713f4f6c655eb92aa","bytes":1386},
+    {"file":"test-tina-isolated-v5.log","sha256":"614a03f176d50741b081f7fba59ccf063484c7e733dff3907da13c3a5c7ed922","bytes":229},
+    {"file":"full-tests-v5-serial.log","sha256":"c94cd865004d3f0549d8b653417f4d8b6f9690f292cb9fb8f855b2ea47bac56d","bytes":1516},
+    {"file":"test-git-boundary-v5.log","sha256":"ff441750e21e26627798877d47012135cc7452b3d291490653dc561c1125f71f","bytes":1170},
+    {"file":"full-tests-v5-host.log","sha256":"381708c4431878c89abc60518d64c0eb3da51b6f0033c9e4b17b3cddaea4e2a7","bytes":565},
+    {"file":"lint-v5.log","sha256":"55da4ae1ac4a63d94aeed794e4304fde703670f2411805c6e4f7283324bd5de5","bytes":41},
+    {"file":"types-v5.log","sha256":"5ef856e5e8fa3b74918977b955aac415f414b9526fdbb950b9e3cc0773067f06","bytes":50},
+    {"file":"cms-inputs-v5.log","sha256":"6b0722ac057c099c475b2f163aa97514013ecefd14473a50e4a1ce0532508391","bytes":265},
+    {"file":"cms-security-v5.log","sha256":"340f375c4129f67157a0a21859c02a4225d941849e69b537be5fbddc666ed2db","bytes":286},
+    {"file":"editorial-v5.log","sha256":"59ff29e4b8413cc918b63162384317ebbdb702b98ef783a53ab850477a95afeb","bytes":139},
+    {"file":"source-secrets-v5.log","sha256":"2d8617eb8e1f337d2a61a0330c3c603150cc87661db20076b0ead328c43febe5","bytes":131},
+    {"file":"source-secrets-v5-recheck.log","sha256":"347df66cfd9500c8fee72cf2fc533ef880dd082db6cd95d7bdbefb923294bb10","bytes":118},
+    {"file":"dependencies-v5.log","sha256":"d717e50f273dd3b45255e6dba45cc5b363573cb2460ff32fa5ad75f36680f4e2","bytes":530},
+    {"file":"build-site-v5.log","sha256":"cc765992eac5565e011763dc03f29a21d0c384fcb2baa69600d61a32af90a328","bytes":1936},
+    {"file":"public-v5.log","sha256":"e30f90302545724c5f0ada6030773ff3af631c07f53a2e95a0e740c954bc1068","bytes":158},
+    {"file":"export-v5.log","sha256":"a305798933467a9ed466a11f7f296182306a9ccf2f17d7a6e36ac031aa5599fb","bytes":448},
+    {"file":"package-v5.log","sha256":"e57839b9aa2c5feb6075b6b6a86a0dae60fec44086bcb52e59f744ce297596dd","bytes":109}
+  ]
+}

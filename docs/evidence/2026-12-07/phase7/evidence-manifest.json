@@ -3,13 +3,18 @@
   "files": [
     {
       "file": "README.md",
-      "bytes": 5356,
-      "sha256": "f1d64dede5ab41c3f851fe516d74f3717d065a367ffacaac1f5edc4cafd7604b"
+      "bytes": 6088,
+      "sha256": "44b79667d83078635fad13dade90285944115bbc230f50bcbe2c0aec5519cec5"
     },
     {
       "file": "baseline-v1-summary.json",
       "bytes": 335036,
       "sha256": "278da4e6f6166842b0a87f4c66927770bc668b25127355d0da4af7832c5b1746"
+    },
+    {
+      "file": "benchmark-archive-verification.json",
+      "bytes": 1148,
+      "sha256": "b584e6ee81d520a46fd5ed989472ffda986bd722888406c29e661243fd057e8d"
     },
     {
       "file": "byte-and-recovery-audit.json",
@@ -102,6 +107,26 @@
       "sha256": "905401f309b074b47c829fd29ebee15e8ce55778127e2d02dc5b22320f1fbaad"
     },
     {
+      "file": "jpeg-preset-receipts.json",
+      "bytes": 4109,
+      "sha256": "bcb08b77f010528bee502c89b75ad5de6bf4852d4b0816d0187bc695e047e0e4"
+    },
+    {
+      "file": "local-gates-v5-final.json",
+      "bytes": 5055,
+      "sha256": "4293a6d69212ed278aa296794dfa75fc1f5c6ce3fcf3e66dee09e587e8b1c3b8"
+    },
+    {
+      "file": "local-jpeg-preset-quality.json",
+      "bytes": 9376,
+      "sha256": "a6106d85df25ba6ac7e61c7ef18e93593c30ca3ab932af6ea8ade36d64146823"
+    },
+    {
+      "file": "local-jpeg-presets-verification.json",
+      "bytes": 2919,
+      "sha256": "c9fe3ea9a970e540b88b57e075e371c4a4c12b37e53108e6429e01447fc03c18"
+    },
+    {
       "file": "local-mobile-compare-image-proof.json",
       "bytes": 598,
       "sha256": "21cb19c0c9f86c2394ecc3f248c035585f5f366b32c6616f40fe506501789e3a"
@@ -112,6 +137,36 @@
       "sha256": "1357c77e87e0ba6524c028a2386380bf785b72079916a2fda61e2f8873953082"
     },
     {
+      "file": "local-png-preset-quality.json",
+      "bytes": 6723,
+      "sha256": "6081aa17a84691bd2337e848f69bd2a0b4fc7f0989197507843f28682399825d"
+    },
+    {
+      "file": "local-png-presets-verification.json",
+      "bytes": 2385,
+      "sha256": "9b4e374f66433c1844c279e68e55ce64f7f8ea8700c60a316bb6f1e2023728f3"
+    },
+    {
+      "file": "local-responsive-verification.json",
+      "bytes": 997,
+      "sha256": "b3040ae1c3781da153056e8535286778ec8bdd4c2e37edab9ad40c117f52b9aa"
+    },
+    {
+      "file": "png-preset-receipts.json",
+      "bytes": 3001,
+      "sha256": "b96dd184b47c53ed95523f0b8a580c36b7d0f4c0dbbb02deab195064a0ce2409"
+    },
+    {
+      "file": "production-independent.json",
+      "bytes": 98875,
+      "sha256": "77dfe9963d4c7e9b748b1562f2fe6dd822b0ba45684fbceafbbff19d506156f0"
+    },
+    {
+      "file": "production-release-identity.json",
+      "bytes": 3616,
+      "sha256": "15b92c23ea7270d9ae8f64b5bceb1f927c8d634a17f2e9d9974856b145f7b877"
+    },
+    {
       "file": "provider-output-summary.json",
       "bytes": 79097,
       "sha256": "de1ffcb2bdc43721e6b4ce0d88b8391e798c442522b27256aef0a24353f4a631"
@@ -120,6 +175,16 @@
       "file": "rejected-experiments.json",
       "bytes": 25923,
       "sha256": "a76363e80a9bd25c94926dd793ff7aec8b141d38655c33af6b17cbfa17212945"
+    },
+    {
+      "file": "release-recovery-and-merge-verification.json",
+      "bytes": 1943,
+      "sha256": "53b95ed86c711d5884f69057413d0308ffd4c8e8472be39a2b3b49f14a15f054"
+    },
+    {
+      "file": "responsive-corrected.json",
+      "bytes": 11023,
+      "sha256": "aa9db9eca79082ffe90e98da5c931d83f4c0a62d741ebe6d4ecb877e891bddfc"
     },
     {
       "file": "responsive-evidence-correction.json",

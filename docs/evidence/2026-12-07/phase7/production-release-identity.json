@@ -1,0 +1,80 @@
+{
+  "observedAt": "2026-12-07T12:37:34.414050+00:00",
+  "expectedMain": "1d6ac3cbed44c810045b313002309d23c53b5ee8",
+  "actualMain": "1d6ac3cbed44c810045b313002309d23c53b5ee8",
+  "githubCi": {
+    "id": 47820164433,
+    "event": "push",
+    "head_sha": "1d6ac3cbed44c810045b313002309d23c53b5ee8",
+    "head_branch": "main",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-07T12:26:52Z",
+    "updated_at": "2026-12-07T12:37:06Z",
+    "html_url": "https://github.com/abdulhameed-developer/filecompresser/actions/runs/47820164433"
+  },
+  "cloudflare": {
+    "id": 146638116861,
+    "name": "Cloudflare Pages",
+    "head_sha": "1d6ac3cbed44c810045b313002309d23c53b5ee8",
+    "status": "completed",
+    "conclusion": "success",
+    "details_url": "https://dash.cloudflare.com/?to=/708c1ba74477f0b298e759aa29cb2b8b/pages/view/filecompresser/3842ddd3-2c1a-484f-a4fd-6476e8b8aec8",
+    "started_at": "2026-12-07T12:36:43Z",
+    "completed_at": "2026-12-07T12:36:43Z"
+  },
+  "cloudflareDeploymentId": "3842ddd3-2c1a-484f-a4fd-6476e8b8aec8",
+  "publicMarkerSha": "1d6ac3cbed44c810045b313002309d23c53b5ee8",
+  "publicMarkerSha256": "2f9a39ecc26a9100f5456aeb13c1605c1f8b48a51493aa562f1379b2102f293e",
+  "transport": "Python urllib default SSL certificate and hostname verification; regular HTTPS, no TLS or browser security changes.",
+  "result": "PASSED_PRODUCTION_RELEASE_IDENTITY",
+  "modules": [
+    {
+      "file": "image-canvas.mjs",
+      "publicSha256": "824c5578703c920c61b4faa576592b17ce7379d290f693361692c0ab09659cb2",
+      "frozenCurrent5Sha256": "824c5578703c920c61b4faa576592b17ce7379d290f693361692c0ab09659cb2",
+      "bytes": 25154,
+      "matches": true,
+      "contentType": "application/javascript",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "file": "image-engine.mjs",
+      "publicSha256": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a",
+      "frozenCurrent5Sha256": "5179b8034f0272e92d54b8b9e2bb6aea6844658d66f1eab372fefb9ea6361f5a",
+      "bytes": 1174,
+      "matches": true,
+      "contentType": "application/javascript",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "file": "image-metadata.mjs",
+      "publicSha256": "a1b1afb0520ead8aa982fbfd9e7bc2167ecb6a2bf2b989b3e091265c89336610",
+      "frozenCurrent5Sha256": "a1b1afb0520ead8aa982fbfd9e7bc2167ecb6a2bf2b989b3e091265c89336610",
+      "bytes": 14459,
+      "matches": true,
+      "contentType": "application/javascript",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "file": "image-pipeline.mjs",
+      "publicSha256": "e1e2e72947fa14df1ac18971cb021d99a9d9be0919d0e9933e1f9396d1cce80f",
+      "frozenCurrent5Sha256": "e1e2e72947fa14df1ac18971cb021d99a9d9be0919d0e9933e1f9396d1cce80f",
+      "bytes": 42409,
+      "matches": true,
+      "contentType": "application/javascript",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    },
+    {
+      "file": "image-png.mjs",
+      "publicSha256": "b58c35e9d29d43b6150fcb07fb2b98905543f532bf832c58a512ad82e8c6e07c",
+      "frozenCurrent5Sha256": "b58c35e9d29d43b6150fcb07fb2b98905543f532bf832c58a512ad82e8c6e07c",
+      "bytes": 17138,
+      "matches": true,
+      "contentType": "application/javascript",
+      "cacheControl": "public, max-age=0, must-revalidate"
+    }
+  ],
+  "scope": "Sanitized exact-production identity and asset hash readback; raw response/reporting headers omitted. Actual browser/download behaviour is separate.",
+  "originalQaReceiptSha256": "55ccd6a17787937f66ad98b26dcd81639c7a5cde204a33461c4af30f25cd9aeb"
+}

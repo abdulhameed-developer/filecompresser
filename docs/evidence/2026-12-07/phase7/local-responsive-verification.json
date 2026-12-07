@@ -1,0 +1,25 @@
+{
+  "timestampUtc": "2026-12-07T12:24:15.455694+00:00",
+  "status": "PASSED_RECORDED_ACTUAL_VIEWPORT_AND_OVERFLOW_CHECKS",
+  "sourceReceipt": "responsive-corrected.json",
+  "sourceReceiptSha256": "aa9db9eca79082ffe90e98da5c931d83f4c0a62d741ebe6d4ecb877e891bddfc",
+  "observations": 21,
+  "routes": ["/compress","/gif-compressor","/image-compressor","/jpeg-compressor","/jpg-compressor","/png-compressor","/webp-compressor"],
+  "testedViewports": [
+    {
+      "width": 320,
+      "height": 740
+    },
+    {
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "width": 1440,
+      "height": 900
+    }
+  ],
+  "allActualViewportsEqualRequested": true,
+  "horizontalDocumentOverflow": false,
+  "scope": "Independent review of actual browser DOM receipt. PNG tested populated result; six other routes tested populated uploads. This is not physical-device, touch or cross-browser verification, nor a substitute for visual inspection. Earlier invalid1722px matrix remains retained as failure."
+}

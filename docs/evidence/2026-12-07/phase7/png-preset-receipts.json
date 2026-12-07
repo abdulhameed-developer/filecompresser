@@ -1,0 +1,20 @@
+[
+  {
+    "mode": "lossless",
+    "input": "scene-camera.png",
+    "output": "png-lossless.png",
+    "state": "Your files\n\nMax 50 MiB / file\nAdd more files\n\nor choose from your device\n\nFiles stay on your device.\n500 files / 300 MiB per queue · 32 MP per image\n\n1 file\nOriginal source retained\nClear all\nResults ready\n\n245.1 KB → 138.0 KB · 43.7% smaller\n\nSettings\nDownload file\n\nYour browser is handling the download.\n\nOutput: Original format · Original dimensions\nPNG: Lossless keeps decoded pixels unchanged.\n\nFiles & results\nPNG\nscene-camera.png\nReduced\n\nSource · 245.1 KB · PNG · 512 × 512 px\n\n245.1 KB\n138.0 KB\n43.7% smaller\n\nOutput · PNG · Lossless\n\nDetails\nfor scene-camera.png\nCompare\noriginal and current result for scene-camera.png\nShowing 1–1 of 1 files\nAll files on this page\n1 job finished. Results stay in this tab until you remove them.\n\n1 job finished. Results stay in this tab until you remove them."
+  },
+  {
+    "mode": "smart",
+    "input": "scene-camera.png",
+    "output": "png-smart.png",
+    "state": "Your files\n\nMax 50 MiB / file\nAdd more files\n\nor choose from your device\n\nFiles stay on your device.\n500 files / 300 MiB per queue · 32 MP per image\n\n1 file\nOriginal source retained\nClear all\nResults ready\n\n245.1 KB → 138.0 KB · 43.7% smaller\n\nSettings\nDownload file\n\nYour browser is handling the download.\n\nOutput: Original format · Original dimensions\nPNG: Smart can reduce colors. Transparency is preserved; compare the result.\n\nFiles & results\nPNG\nscene-camera.png\nReduced\n\nSource · 245.1 KB · PNG · 512 × 512 px\n\n245.1 KB\n138.0 KB\n43.7% smaller\n\nOutput · PNG · Lossless\n\nDetails\nfor scene-camera.png\nCompare\noriginal and current result for scene-camera.png\nShowing 1–1 of 1 files\nAll files on this page\n1 job finished. Results stay in this tab until you remove them.\n\n1 job finished. Results stay in this tab until you remove them."
+  },
+  {
+    "mode": "maximum",
+    "input": "scene-camera.png",
+    "output": "png-maximum.png",
+    "state": "Your files\n\nMax 50 MiB / file\nAdd more files\n\nor choose from your device\n\nFiles stay on your device.\n500 files / 300 MiB per queue · 32 MP per image\n\n1 file\nOriginal source retained\nClear all\nResults ready\n\n245.1 KB → 47.5 KB · 80.6% smaller\n\nSettings\nDownload file\n\nYour browser is handling the download.\n\nOutput: Original format · Original dimensions\nPNG: Maximum can reduce colors. Transparency is preserved; compare the result.\n\nFiles & results\nPNG\nscene-camera.png\nReduced\n\nSource · 245.1 KB · PNG · 512 × 512 px\n\n245.1 KB\n47.5 KB\n80.6% smaller\n\nOutput · PNG · Color-reduced\n\nDetails\nfor scene-camera.png\nCompare\noriginal and current result for scene-camera.png\nShowing 1–1 of 1 files\nAll files on this page\n1 job finished. Results stay in this tab until you remove them.\n\n1 job finished. Results stay in this tab until you remove them."
+  }
+]

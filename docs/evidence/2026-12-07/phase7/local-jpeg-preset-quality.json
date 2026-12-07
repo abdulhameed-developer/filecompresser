@@ -1,0 +1,256 @@
+{
+  "method": "Independent Phase5 output verification and native RGB SSIM/PSNR plus luma MS-SSIM.\nUsage: QA_PYTHON scripts/phase5-quality.py CORPUS RESULTS_JSON OUTPUT_DIR\nMS-SSIM: five scales, standard weights .0448,.2856,.3001,.2363,.1333;\n11x11 Gaussian sigma1.5 population moments, 2x2 average downsampling;\nBT709 encoded-sRGB luma, black/white composites. Weights are normalized over usable scales; fewer scales are used if a downsampled dimension is below11. No Butteraugli claim.\n",
+  "fixtureManifestSha256": "ca940c3b502afb515ce1c8710697d26d6300679a9cc245fbf40258bb6eb0bdcc",
+  "benchmarkSha256": "dd591d41efbfdcdcace9229bef06e20d6596daca55674cf4975309c338d1fc94",
+  "results": [
+    {
+      "id": "ui-jpeg-balanced",
+      "input": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "storedDimensions": [512,640],
+        "displayDimensions": [512,640],
+        "bytes": 152054,
+        "sha256": "e7e418517eff7a8b1c0fd672eff55ec7c497a7b2ab5ef1a9505f43a056c68161",
+        "iccProfileSha256": null,
+        "exifOrientation": 1,
+        "rawSampleSha256": "72612c41feb04011c96782f28a03886fa4637fe979cb02562cff8f5c8cb08ea0"
+      },
+      "output": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "storedDimensions": [512,640],
+        "displayDimensions": [512,640],
+        "bytes": 52068,
+        "sha256": "eb7cfaaa339e1e7b08c07c5c391c215c6f0abf6bf86f47a17f67b79010de2f39",
+        "iccProfileSha256": null,
+        "exifOrientation": 1,
+        "rawSampleSha256": "f318298839ff85432bea0122d79b435ddbf2288f94f1afa5437c654c1fb074bd"
+      },
+      "dimensionsPreserved": true,
+      "sameFormat": true,
+      "reductionPercent": 65.75690215318242,
+      "alphaExact": true,
+      "pixelsExact": false,
+      "white": {
+        "rgbMse": 11.118284098307292,
+        "rgbPsnrDb": 37.670425937781765,
+        "infinitePsnr": false,
+        "rgbMeanAbsoluteError": 2.108040364583333,
+        "rgbMaximumAbsoluteError": 62.0,
+        "rgbGaussianSsim": 0.9657163046400902,
+        "lumaGaussianSsim": 0.9787512530725989,
+        "lumaMsSsim": 0.9972934472757505
+      },
+      "black": {
+        "rgbMse": 11.118284098307292,
+        "rgbPsnrDb": 37.670425937781765,
+        "infinitePsnr": false,
+        "rgbMeanAbsoluteError": 2.108040364583333,
+        "rgbMaximumAbsoluteError": 62.0,
+        "rgbGaussianSsim": 0.9657163046400902,
+        "lumaGaussianSsim": 0.9787512530725989,
+        "lumaMsSsim": 0.9972934472757505
+      },
+      "fixture": "portrait-hq-640-q96",
+      "options": {
+        "mode": "balanced"
+      },
+      "elapsedMs": null,
+      "inspection": {
+        "inputBytes": 152054,
+        "outputBytes": 52068,
+        "outputFormat": "jpeg",
+        "qualitySetting": "Unknown to independent file auditor; selected mode recorded in actual UI receipt."
+      },
+      "rawSamplesExact": false
+    },
+    {
+      "id": "ui-jpeg-high-quality",
+      "input": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "storedDimensions": [512,640],
+        "displayDimensions": [512,640],
+        "bytes": 152054,
+        "sha256": "e7e418517eff7a8b1c0fd672eff55ec7c497a7b2ab5ef1a9505f43a056c68161",
+        "iccProfileSha256": null,
+        "exifOrientation": 1,
+        "rawSampleSha256": "72612c41feb04011c96782f28a03886fa4637fe979cb02562cff8f5c8cb08ea0"
+      },
+      "output": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "storedDimensions": [512,640],
+        "displayDimensions": [512,640],
+        "bytes": 108537,
+        "sha256": "57dc3a3d0045400062627bb43ad51a8e976ae9b2245dcff182afa321892df452",
+        "iccProfileSha256": null,
+        "exifOrientation": 1,
+        "rawSampleSha256": "a0e797e8709ecc5fc281a849bced41b3b2bc083843e6745e7a08d7c8ac14238e"
+      },
+      "dimensionsPreserved": true,
+      "sameFormat": true,
+      "reductionPercent": 28.61943783129678,
+      "alphaExact": true,
+      "pixelsExact": false,
+      "white": {
+        "rgbMse": 2.9929799397786456,
+        "rgbPsnrDb": 43.36976554843835,
+        "infinitePsnr": false,
+        "rgbMeanAbsoluteError": 1.084034220377604,
+        "rgbMaximumAbsoluteError": 30.0,
+        "rgbGaussianSsim": 0.9875749801888408,
+        "lumaGaussianSsim": 0.9896746651182482,
+        "lumaMsSsim": 0.9990333796381331
+      },
+      "black": {
+        "rgbMse": 2.9929799397786456,
+        "rgbPsnrDb": 43.36976554843835,
+        "infinitePsnr": false,
+        "rgbMeanAbsoluteError": 1.084034220377604,
+        "rgbMaximumAbsoluteError": 30.0,
+        "rgbGaussianSsim": 0.9875749801888408,
+        "lumaGaussianSsim": 0.9896746651182482,
+        "lumaMsSsim": 0.9990333796381331
+      },
+      "fixture": "portrait-hq-640-q96",
+      "options": {
+        "mode": "high-quality"
+      },
+      "elapsedMs": null,
+      "inspection": {
+        "inputBytes": 152054,
+        "outputBytes": 108537,
+        "outputFormat": "jpeg",
+        "qualitySetting": "Unknown to independent file auditor; selected mode recorded in actual UI receipt."
+      },
+      "rawSamplesExact": false
+    },
+    {
+      "id": "ui-jpeg-maximum",
+      "input": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "storedDimensions": [512,640],
+        "displayDimensions": [512,640],
+        "bytes": 152054,
+        "sha256": "e7e418517eff7a8b1c0fd672eff55ec7c497a7b2ab5ef1a9505f43a056c68161",
+        "iccProfileSha256": null,
+        "exifOrientation": 1,
+        "rawSampleSha256": "72612c41feb04011c96782f28a03886fa4637fe979cb02562cff8f5c8cb08ea0"
+      },
+      "output": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "storedDimensions": [512,640],
+        "displayDimensions": [512,640],
+        "bytes": 27626,
+        "sha256": "0ca4ea7787f3b5cda6aea143e1d2bcf5e8809fdc7a94403dabc8746057bbacd8",
+        "iccProfileSha256": null,
+        "exifOrientation": 1,
+        "rawSampleSha256": "c7e18932ecf6e155634fb8669248889b82d9b734aa72b5cd33e081e2baddd707"
+      },
+      "dimensionsPreserved": true,
+      "sameFormat": true,
+      "reductionPercent": 81.8314546148079,
+      "alphaExact": true,
+      "pixelsExact": false,
+      "white": {
+        "rgbMse": 23.58029988606771,
+        "rgbPsnrDb": 34.405310368672694,
+        "infinitePsnr": false,
+        "rgbMeanAbsoluteError": 3.0959431966145834,
+        "rgbMaximumAbsoluteError": 80.0,
+        "rgbGaussianSsim": 0.941151643951202,
+        "lumaGaussianSsim": 0.9623661400574368,
+        "lumaMsSsim": 0.9937264330617586
+      },
+      "black": {
+        "rgbMse": 23.58029988606771,
+        "rgbPsnrDb": 34.405310368672694,
+        "infinitePsnr": false,
+        "rgbMeanAbsoluteError": 3.0959431966145834,
+        "rgbMaximumAbsoluteError": 80.0,
+        "rgbGaussianSsim": 0.941151643951202,
+        "lumaGaussianSsim": 0.9623661400574368,
+        "lumaMsSsim": 0.9937264330617586
+      },
+      "fixture": "portrait-hq-640-q96",
+      "options": {
+        "mode": "maximum"
+      },
+      "elapsedMs": null,
+      "inspection": {
+        "inputBytes": 152054,
+        "outputBytes": 27626,
+        "outputFormat": "jpeg",
+        "qualitySetting": "Unknown to independent file auditor; selected mode recorded in actual UI receipt."
+      },
+      "rawSamplesExact": false
+    },
+    {
+      "id": "ui-jpeg-target",
+      "input": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "storedDimensions": [512,640],
+        "displayDimensions": [512,640],
+        "bytes": 152054,
+        "sha256": "e7e418517eff7a8b1c0fd672eff55ec7c497a7b2ab5ef1a9505f43a056c68161",
+        "iccProfileSha256": null,
+        "exifOrientation": 1,
+        "rawSampleSha256": "72612c41feb04011c96782f28a03886fa4637fe979cb02562cff8f5c8cb08ea0"
+      },
+      "output": {
+        "format": "JPEG",
+        "mode": "RGB",
+        "storedDimensions": [512,640],
+        "displayDimensions": [512,640],
+        "bytes": 19817,
+        "sha256": "3a9ece57a0dc23ab3d85f0d6fd89e66f97dad0e6fba98d0adb28ea8e3fa84a44",
+        "iccProfileSha256": null,
+        "exifOrientation": 1,
+        "rawSampleSha256": "06b3fd692cf4228544d9ec237faebbc550b3bf198136d764f1b7a9e147fd81af"
+      },
+      "dimensionsPreserved": true,
+      "sameFormat": true,
+      "reductionPercent": 86.96713009851763,
+      "alphaExact": true,
+      "pixelsExact": false,
+      "white": {
+        "rgbMse": 36.4106201171875,
+        "rgbPsnrDb": 32.518522853072355,
+        "infinitePsnr": false,
+        "rgbMeanAbsoluteError": 3.9319478352864583,
+        "rgbMaximumAbsoluteError": 97.0,
+        "rgbGaussianSsim": 0.9177050362223192,
+        "lumaGaussianSsim": 0.9440143660172843,
+        "lumaMsSsim": 0.988504743523044
+      },
+      "black": {
+        "rgbMse": 36.4106201171875,
+        "rgbPsnrDb": 32.518522853072355,
+        "infinitePsnr": false,
+        "rgbMeanAbsoluteError": 3.9319478352864583,
+        "rgbMaximumAbsoluteError": 97.0,
+        "rgbGaussianSsim": 0.9177050362223192,
+        "lumaGaussianSsim": 0.9440143660172843,
+        "lumaMsSsim": 0.988504743523044
+      },
+      "fixture": "portrait-hq-640-q96",
+      "options": {
+        "mode": "target",
+        "targetBytes": 20001
+      },
+      "elapsedMs": null,
+      "inspection": {
+        "inputBytes": 152054,
+        "outputBytes": 19817,
+        "outputFormat": "jpeg",
+        "qualitySetting": "Unknown to independent file auditor; selected mode recorded in actual UI receipt."
+      },
+      "rawSamplesExact": false
+    }
+  ]
+}
