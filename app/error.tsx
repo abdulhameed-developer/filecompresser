@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import Link from 'next/link'
+import { isModuleLoadError, reloadCurrentPage } from '@/lib/route-error-recovery'
 
 /**
  * Route-level error boundary.
@@ -21,6 +22,7 @@ export default function Error({
   error: Error & { digest?: string }
   reset: () => void
 }) {
+  const moduleLoadFailed = isModuleLoadError(error)
   useEffect(() => {
     // Surfaces in the browser console for the visitor and in platform logs for
     // us; the message itself is not put on the page.
@@ -29,11 +31,12 @@ export default function Error({
 
   return (
     <div className="notFoundPage">
-      <p className="notFoundCode">Something went wrong</p>
-      <h1>This page could not finish.</h1>
+      <p className="notFoundCode">{moduleLoadFailed ? 'Page loading interrupted' : 'Something went wrong'}</p>
+      <h1>{moduleLoadFailed ? 'Part of this page could not load.' : 'This page could not finish.'}</h1>
       <p className="notFoundLead">
-        An unexpected error interrupted this page. Try again, or return home to choose a tool.
-        Your original files stay on your device.
+        {moduleLoadFailed
+          ? 'Reload the page to try loading it again. You will need to add your files again. Your original files stay unchanged on your device.'
+          : 'An unexpected error interrupted this page. Try again, or return home to choose a tool. Your original files stay on your device.'}
       </p>
 
       {error.digest && (
@@ -43,8 +46,8 @@ export default function Error({
       )}
 
       <div className="notFoundActions">
-        <button type="button" className="navbtn" onClick={reset}>
-          Try again
+        <button type="button" className="navbtn" onClick={moduleLoadFailed ? reloadCurrentPage : reset}>
+          {moduleLoadFailed ? 'Reload page' : 'Try again'}
         </button>
         <Link className="navbtn secondary" href="/">
           Back home

@@ -1,5 +1,14 @@
 # FileCompresser product overhaul — engineering progress
 
+## CMS article publication and application recovery — 9 December 2026
+
+- The PDF post was an unfinished saved draft. Its required publication fields were completed, and the supplied video guide was imported with headings, table, lists, links and reviewed accuracy corrections. One native scheduled run [48239372741](https://github.com/abdulhameed-developer/filecompresser/actions/runs/48239372741) created [PR 25](https://github.com/abdulhameed-developer/filecompresser/pull/25) for two articles and three assets. Provider delivery was delayed **35m49s**; this remains a documented limitation.
+- Normal merge `a7296ac0f677a84510157dcae1013a2fa4d049f1`, main CI 48240184986 and Cloudflare production `64b01f61-be2a-49e9-80d4-d2073b6ffe00` passed. Exact public-source and image checks passed; all seven published articles have live covers. All 31 unrelated authoring records remain byte-identical.
+- Successful reconciliation acknowledged only captured authoring `d85d47e8bdb285c9e63d7551342c2d5a385de996`, generation 4, with no pending or in-flight batch. See [the publication record](docs/BLOG-PUBLICATION-20261209.md). This was a genuine native schedule event, not fallback or manual dispatch.
+- A hosted optional-module load failed; a separate navigation to that same resource reported `ERR_QUIC_PROTOCOL_ERROR`. The original fetch cause remains unconfirmed. Resetting the route left React's rejected lazy import cached. Known module-load failures now offer an explicit **Reload page** action with a clear warning to add files again, while ordinary errors retain **Try again**. Original files remain unchanged, raw error details stay out of the page and console evidence is preserved. The underlying transport failure is not claimed resolved.
+- Recovery validation: 25 tests across the new route-error and existing recovery UI files pass, including the exact captured chunk message, explicit reload, no automatic reload, hidden URL/stack, preserved console evidence and unchanged ordinary reset. Lint and type checking pass. These checks do not replace hosted recovery verification.
+- The green-link and recovery application release is still pending its own current-head CI, hosted preview and production checks. Final application publication will be verified separately through an exact-source receipt and recovery tag; this document does not preclaim those results.
+
 ## Blog presentation review — 9 December 2026
 
 - Implemented a scoped article-link treatment using the existing green accent (`#4d7a12`), permanent underlines and stronger hover/focus underlines. Calculated contrast is 5.11:1 on white, 4.79:1 on paper, 4.68:1 on callouts and 4.54:1 on table headings. Global keyboard focus styling is preserved.
