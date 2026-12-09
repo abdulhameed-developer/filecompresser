@@ -30,6 +30,16 @@ afterEach(async () => {
 })
 
 describe('route module-load recovery', () => {
+  it('moves focus to the error heading so the explanation is reached after a scrolled page fails', async () => {
+    const error = Object.assign(new Error('Loading chunk 993 failed.'), { name: 'ChunkLoadError' })
+    await act(async () => root.render(<RouteError error={error} reset={reset} />))
+    const heading = container.querySelector('h1')!
+    expect(heading.getAttribute('tabindex')).toBe('-1')
+    expect(document.activeElement).toBe(heading)
+    expect(reloadCurrentPage).not.toHaveBeenCalled()
+    expect(reset).not.toHaveBeenCalled()
+  })
+
   it('offers an explicit full reload for the rejected lazy chunk without leaking its URL or stack', async () => {
     const error = Object.assign(new Error('Loading chunk 993 failed.\n(error: https://39d8452d.filecompresser.pages.dev/_next/static/chunks/993.edce07796e48c10a.js)'), { name: 'ChunkLoadError' })
     error.stack = 'private internal stack and file path'
