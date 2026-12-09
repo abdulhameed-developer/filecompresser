@@ -1,32 +1,36 @@
 {
-  "published": false,
+  "published": true,
   "archived": false,
   "title": "How to Reduce PDF Size for Email and Online Forms",
-  "date": "",
-  "readingTime": "",
+  "date": "2026-12-09",
+  "readingTime": "6 min",
   "figure": "pipeline",
   "category": "PDF Compressor",
   "tags": [],
-  "relatedTools": [],
+  "relatedTools": [
+    "pdf-compressor",
+    "image-compressor",
+    "zip-compressor"
+  ],
   "seoTitle": "How to Reduce PDF Size for Email and Online Forms",
   "seoDescription": "Your PDF is too big to send or upload? Here are simple ways to make it smaller, and why some PDFs refuse to shrink.",
   "body": [
     {
       "src": "/uploads/pdf-compresser.png",
-      "alt": "pdf ompresser",
+      "alt": "FileCompresser PDF compressor upload workspace.",
       "_template": "image"
     },
     {
-      "text": "You finish a document, attach it to an email, and get an error. The file is too big. Or you are filling in an online form and the website says \"maximum file size 2 MB\" while your PDF is 9 MB. This happens to almost everyone. The good news is that you can usually fix it in a few minutes. This guide shows you how, and also explains why some PDFs stay large no matter what you try.",
-      "_template": "p"
+      "_template": "p",
+      "text": "You finish a document, attach it to an email, and get an error. The file is too big. Or you are filling in an online form and the website says \"maximum file size 2 MB\" while your PDF is 9 MB. This happens to almost everyone. The good news is that you can usually fix it in a few minutes. This guide shows you how, and also explains why some PDFs stay large no matter what you try."
     },
     {
       "text": "Why are some PDFs so big?",
       "_template": "h2"
     },
     {
-      "text": "A PDF is like a box. What is inside the box decides how heavy it is.",
-      "_template": "p"
+      "_template": "p",
+      "text": "A PDF is like a box. What is inside the box decides how heavy it is."
     },
     {
       "items": [
@@ -37,83 +41,132 @@
       "_template": "ul"
     },
     {
-      "text": "Once you know what is inside your PDF, it is easier to pick the right fix.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Once you know what is inside your PDF, it is easier to pick the right fix."
     },
     {
       "text": "How big can a file be?",
       "_template": "h2"
     },
     {
-      "text": "Every service has its own limit. A few common examples:",
-      "_template": "p"
+      "_template": "p",
+      "text": "Every service has its own limit. A few common examples:"
     },
     {
       "items": [
-        "Gmail allows attachments up to 25 MB. ",
+        "Personal Gmail accounts allow total attachments up to 25 MB; work and school limits can vary. ",
         "Many job portals, college forms and government websites allow only 1 MB to 5 MB."
       ],
       "_template": "ul"
     },
     {
-      "text": "Always check the limit before you start. If the limit is 2 MB, there is no point in stopping at 4 MB.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Always check the limit before you start. If the limit is 2 MB, there is no point in stopping at 4 MB."
     },
     {
       "text": "Method 1: Use a PDF compressor",
       "_template": "h3"
     },
     {
-      "text": "This is the quickest way. Open the PDF Compressor on FileCompresser, choose your file, and start the process. When it finishes, you will see the old size and the new size side by side. Then you can download the result.\n\nTwo things are worth knowing:\n\n1. The tool works inside your browser. Your file is not sent to a server, so private papers such as bills, ID copies and contracts stay on your device.\n2. The tool cleans up the structure of the PDF and some extra data stored in it. It does not promise to shrink every file. If your PDF is already tight, or if it is a scan full of large images, the size may barely change. The tool shows you the real result, so you know what happened.",
-      "_template": "p"
+      "_template": "p",
+      "text": "This is the quickest way. Open the [PDF Compressor](/pdf-compressor) on FileCompresser, choose your file, and start the process. When it finishes, you will see the old size and the new size side by side. Then you can download the result."
+    },
+    {
+      "_template": "p",
+      "text": "Two things are worth knowing:"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "The tool works inside your browser. Your file is not sent to a server, so private papers such as bills, ID copies and contracts stay on your device.",
+        "The tool cleans up the structure of the PDF and some extra data stored in it. It does not promise to shrink every file. If your PDF is already tight, or if it is a scan full of large images, the size may barely change. The tool shows you the real result, so you know what happened."
+      ]
     },
     {
       "text": "Method 2: Make the images smaller first",
       "_template": "h3"
     },
     {
-      "text": "If your PDF is big because of photos, the best fix is to shrink the photos before they go into the PDF.\n\n1. Take the original pictures (JPG or PNG).\n2. Run them through the [Image Compressor](https://filecompresser.com/image-compressor).\n3. Build the PDF again with the smaller pictures.\n\nThis works well for photo albums, portfolios, product catalogs and ID card scans. The picture size in pixels stays the same, so the pages look the same as before. Only the file weight goes down.",
-      "_template": "p"
+      "_template": "p",
+      "text": "If your PDF is big because of photos, the best fix is to shrink the photos before they go into the PDF."
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Take the original pictures (JPG or PNG).",
+        "Run them through the [Image Compressor](https://filecompresser.com/image-compressor).",
+        "Build the PDF again with the smaller pictures."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "This works well for photo albums, portfolios, product catalogs and ID card scans. Image dimensions stay the same by default, but recommended compression can change the format and lose some fine detail. Review the images and the rebuilt PDF before sending it."
     },
     {
       "text": "Method 3: Remove pages you do not need",
       "_template": "h3"
     },
     {
-      "text": "Sometimes the easiest fix is also the most obvious. Does the receiver really need all 40 pages? A blank back page, a cover sheet or a duplicate copy can be taken out. Fewer pages means a smaller file.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Sometimes the easiest fix is also the most obvious. Does the receiver really need all 40 pages? A blank back page, a cover sheet or a duplicate copy can be taken out. Fewer pages means a smaller file."
     },
     {
       "text": "Method 4: Split one big PDF into two",
       "_template": "h3"
     },
     {
-      "text": "If every page matters, you can send the document in two parts. Send \"Part 1\" and \"Part 2\" in two emails, or upload them as two files. This is not perfect, but it works when a form has a strict limit and the file just will not fit.",
-      "_template": "p"
+      "_template": "p",
+      "text": "If every page matters, you can send the document in two parts. Send \"Part 1\" and \"Part 2\" in two emails, or upload them as two files. This is not perfect, but it works when a form has a strict limit and the file just will not fit."
     },
     {
       "text": "Method 5: Scan in a smarter way",
       "_template": "h3"
     },
     {
-      "text": "If you make PDFs with a scanner or a phone app, the scan settings matter a lot.\n\n1. Choose 200 DPI for normal documents. 600 DPI makes the file huge, and the extra detail is rarely needed.\n2. Use black and white for text pages. Colour is only needed when the page has colour you must keep.\n3. Scan only the pages you need.\n\nA few small changes here can cut the file size by a large amount, because the problem is fixed at the start.",
-      "_template": "p"
+      "_template": "p",
+      "text": "If you make PDFs with a scanner or a phone app, the scan settings matter a lot."
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Try 200–300 DPI for normal documents if the receiving service allows it, and follow that service’s scan requirements. A higher setting such as 600 DPI can make the file much larger.",
+        "Use black and white for text pages. Colour is only needed when the page has colour you must keep.",
+        "Scan only the pages you need."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "A few small changes here can cut the file size by a large amount, because the problem is fixed at the start."
     },
     {
       "text": "Method 6: Put files in a ZIP",
       "_template": "h3"
     },
     {
-      "text": "A ZIP file bundles many files into one. It is handy when you have several PDFs and want to send them together. You can make one with the [ZIP Creator](https://filecompresser.com/zip-compressor).\n\nBe careful here. A ZIP does not always make the total size smaller, because a PDF is already packed fairly well. Think of a ZIP as a way to keep things tidy, not as a way to shrink a file. Also, some online forms do not accept ZIP files at all, so check first.",
-      "_template": "p"
+      "_template": "p",
+      "text": "A ZIP file bundles many files into one. It is handy when you have several PDFs and want to send them together. You can make one with the [ZIP Creator](https://filecompresser.com/zip-compressor)."
+    },
+    {
+      "_template": "p",
+      "text": "Be careful here. A ZIP does not always make the total size smaller, because a PDF is already packed fairly well. Think of a ZIP as a way to keep things tidy, not as a way to shrink a file. Also, some online forms do not accept ZIP files at all, so check first."
     },
     {
       "text": "What if the file is still too big?",
       "_template": "h2"
     },
     {
-      "text": "Try this order:\n\n1. Compress the PDF with the PDF Compressor.\n2. If it barely changed, check whether the PDF is a scan or full of photos.\n3. Shrink the original images and rebuild the PDF.\n4. Remove pages you do not need.\n5. Split the file in two, if the receiver allows it.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Try this order:"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Compress the PDF with the PDF Compressor.",
+        "If it barely changed, check whether the PDF is a scan or full of photos.",
+        "Shrink the original images and rebuild the PDF.",
+        "Remove pages you do not need.",
+        "Split the file in two, if the receiver allows it."
+      ]
     },
     {
       "text": "A few safe habits",
@@ -132,8 +185,12 @@
       "_template": "h2"
     },
     {
-      "text": "A PDF that is too big is annoying, but it is rarely a hard problem. Find out what makes the file heavy, pick the matching fix, and check the result before you send it. For most people, a [PDF compressor](https://filecompresser.com/pdf-compressor) plus smaller images is enough.\n\nIf you want to try it now, open the PDF Compressor and see how much space you can save. It is free, needs no sign-up, and your file stays on your device.",
-      "_template": "p"
+      "_template": "p",
+      "text": "A PDF that is too big is annoying, but it is rarely a hard problem. Find out what makes the file heavy, pick the matching fix, and check the result before you send it. For most people, a [PDF compressor](https://filecompresser.com/pdf-compressor) plus smaller images is enough."
+    },
+    {
+      "_template": "p",
+      "text": "If you want to try it now, open the PDF Compressor and see how much space you can save. It is free, needs no sign-up, and your file stays on your device."
     },
     {
       "text": "Quick questions",
@@ -144,24 +201,37 @@
       "_template": "h3"
     },
     {
-      "text": "Not always. Cleaning the structure of a PDF does not change how pages look. If images are made smaller, they can lose some detail, so always look at the new file before you send it.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Not always. Cleaning the structure of a PDF does not change how pages look. If images are made smaller, they can lose some detail, so always look at the new file before you send it."
     },
     {
       "text": "Why did my PDF stay almost the same size?",
       "_template": "h3"
     },
     {
-      "text": "Most likely it is a scan, or it already holds well-packed images. In that case, shrink the source images or scan again with lower settings.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Most likely it is a scan, or it already holds well-packed images. In that case, shrink the source images or scan again with lower settings."
     },
     {
       "text": "Is it safe to compress a private document?",
       "_template": "h3"
     },
     {
-      "text": "On FileCompresser, files are processed in your browser and are not uploaded to the website's servers. It is still a good idea to keep a copy of the original.",
-      "_template": "p"
+      "_template": "p",
+      "text": "On FileCompresser, files are processed in your browser and are not uploaded to the website's servers. It is still a good idea to keep a copy of the original."
+    }
+  ],
+  "description": "Reduce a PDF for email or an online form, understand what makes it large, and check the result before sending.",
+  "updated": "2026-12-09",
+  "featuredImage": {
+    "src": "/uploads/pdf-email-guide.webp",
+    "alt": "An illustrated PDF document sits behind an envelope and a check mark, representing email and form submissions.",
+    "caption": "Check the receiving service’s size limit, keep the original and review every page after processing."
+  },
+  "references": [
+    {
+      "title": "Google Gmail Help: send attachments and check account limits",
+      "url": "https://support.google.com/mail/answer/6584?hl=en"
     }
   ]
 }

@@ -1,0 +1,211 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "How to Make a Video Smaller Without Ruining It",
+  "description": "Make a video easier to send with suitable resolution settings, clear output checks and practical tips for keeping the original.",
+  "date": "2026-12-09",
+  "updated": "2026-12-09",
+  "readingTime": "5 min",
+  "figure": "pipeline",
+  "featuredImage": {
+    "src": "/uploads/video-sharing-guide.webp",
+    "alt": "An illustrated video player points toward a phone, with a check mark for reviewing playback.",
+    "caption": "Choose settings for the receiving screen, keep the original and play the result before sharing."
+  },
+  "category": "Video compression",
+  "tags": [
+    "Video compression",
+    "MP4",
+    "Video sharing"
+  ],
+  "relatedTools": [
+    "video-compressor",
+    "webm-to-mp4"
+  ],
+  "seoTitle": "How to Make a Video Smaller Without Ruining It",
+  "seoDescription": "Learn how to make a video smaller for email and sharing. Choose a resolution limit, keep the original, check playback and compare actual file sizes.",
+  "body": [
+    {
+      "_template": "p",
+      "text": "Last weekend you recorded a 3-minute clip at a family event. It looks great on your phone. Then you try to send it, and the app keeps loading, or the email says the attachment is too large."
+    },
+    {
+      "_template": "p",
+      "text": "Phone cameras record in very high quality now, and that quality has a price. A short clip can easily be hundreds of megabytes. The fix is to make the video smaller before you send it. With suitable settings, the difference may be hard to notice on a phone screen."
+    },
+    {
+      "_template": "p",
+      "text": "Let's go through it step by step."
+    },
+    {
+      "_template": "h2",
+      "text": "What makes a video heavy?"
+    },
+    {
+      "_template": "p",
+      "text": "Length, resolution, detail and movement all influence a video’s size. The selected bitrate and codec also matter."
+    },
+    {
+      "_template": "p",
+      "text": "Length. At the same average bitrate, a 10-minute video is about ten times larger than a 1-minute one."
+    },
+    {
+      "_template": "p",
+      "text": "Resolution. This is the number of pixels in each frame. A 4K video holds four times as many pixels as a 1080p video. More pixels, more data."
+    },
+    {
+      "_template": "p",
+      "text": "Detail and movement. At a comparable quality setting, a video of a person talking in front of a wall can be smaller than one of a crowded street with fast movement. The more that changes from frame to frame, the more data an encoder may need."
+    },
+    {
+      "_template": "p",
+      "text": "Resolution is a useful setting to adjust, alongside compression quality. Its effect depends on the source video and the encoder settings."
+    },
+    {
+      "_template": "h2",
+      "text": "Pick a resolution that matches where the video will be watched"
+    },
+    {
+      "_template": "p",
+      "text": "Most people keep the original resolution out of habit. You do not need to. Use this table as a rough guide."
+    },
+    {
+      "_template": "table",
+      "caption": "Resolution starting points: inspect readability and playback before sharing.",
+      "columns": [
+        "Where it will be watched",
+        "Good resolution",
+        "Why"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Chat apps on a phone",
+            "480p to 720p",
+            "A smaller screen may need fewer pixels; check text and detail"
+          ]
+        },
+        {
+          "cells": [
+            "Email or online form",
+            "720p",
+            "Good balance of clarity and size"
+          ]
+        },
+        {
+          "cells": [
+            "Website or school project",
+            "720p to 1080p",
+            "Looks clean on a laptop screen"
+          ]
+        },
+        {
+          "cells": [
+            "Big TV or a video you will edit later",
+            "Keep the original",
+            "Quality matters more than size"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "If you are not sure, try a 720p resolution limit and inspect the result. It can reduce the size of a higher-resolution source, though savings and visible quality vary."
+    },
+    {
+      "_template": "h2",
+      "text": "How to do it with FileCompresser"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Open the [Video Compressor](/video-compressor).",
+        "Add your MP4 or MOV file. A single file can be up to 200 MiB.",
+        "Open Settings and choose a Max resolution, for example 720p. The limit does not enlarge a smaller source. Close Settings when you are ready.",
+        "Start the process and wait. Longer videos take more time, because the work happens on your own device.",
+        "Compare the old size with the new size, then download the result."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "A newly encoded output is an MP4 file with H.264 video, a widely supported combination. If compression provides no smaller useful result, FileCompresser can retain the original instead. Check the result’s format and test playback on the receiving device."
+    },
+    {
+      "_template": "p",
+      "text": "Because the video is processed in your browser, it is not sent to the website's servers. If you have a private clip, that is a good thing to know."
+    },
+    {
+      "_template": "h2",
+      "text": "What if your video is a WebM file?"
+    },
+    {
+      "_template": "p",
+      "text": "Screen recordings made in a browser are often saved as WebM. Some phones and apps cannot open this format. The [WebM to MP4 Converter](/webm-to-mp4) produces a broadly compatible MP4. Conversion is separate from compression and can increase file size."
+    },
+    {
+      "_template": "h2",
+      "text": "Five mistakes to avoid"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Compressing the only copy. Always keep the original file. If the small version looks bad, you can try again with better settings.",
+        "Choosing the smallest setting every time. A very small file may look blurry, especially text on a screen. If the result looks soft, run the original again with a higher resolution.",
+        "Compressing the same video many times. Each round can lose a little more quality. Compress once from the original, not from an already compressed copy.",
+        "Forgetting the sound. A video with clear speech needs good audio more than it needs a sharp picture. Play the result with the volume on before you send it.",
+        "Not checking the result. Watch the first few seconds, the middle and the end. A quick look saves you from sending a broken file."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Trim first, then compress"
+    },
+    {
+      "_template": "p",
+      "text": "Here is a trick many people skip. Before you compress, cut away the parts you do not need: the shaky start, the long pause at the end, or the part where you were checking the camera. Use your phone’s gallery app or another editor to trim; FileCompresser does not provide a trimming control. A shorter clip usually needs less storage at the same settings. Whether trimming re-encodes the video depends on the editor."
+    },
+    {
+      "_template": "h2",
+      "text": "What if the new file is not much smaller?"
+    },
+    {
+      "_template": "p",
+      "text": "It can happen. If your video was already saved efficiently, there may be little left to remove without a quality trade-off. The tool shows the actual byte sizes. In that case, try a lower resolution limit in Settings, or trim the original in another editor before compressing it."
+    },
+    {
+      "_template": "h2",
+      "text": "A simple checklist"
+    },
+    {
+      "_template": "p",
+      "text": "Before you hit send, ask yourself:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Did I keep the original?",
+        "Did I choose a resolution that fits the screen it will be watched on?",
+        "Did I play the new file once from start to end?",
+        "Is the file under the size limit of the app or email service? Personal Gmail accounts, for example, allow total attachments up to 25 MB; work and school limits can vary."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "If all four answers are yes, you are done."
+    },
+    {
+      "_template": "h2",
+      "text": "Ready to share"
+    },
+    {
+      "_template": "p",
+      "text": "Keep the original, trim unwanted sections in your own editor, choose a suitable resolution limit, and check the result before you share it. Ready to try? Open the [Video Compressor](/video-compressor), pick your file, and compare the actual sizes. It is free, and there is nothing to install."
+    }
+  ],
+  "references": [
+    {
+      "title": "Google Gmail Help: send attachments and check account limits",
+      "url": "https://support.google.com/mail/answer/6584?hl=en"
+    }
+  ]
+}
