@@ -1,0 +1,22 @@
+{
+  "timestampUtc": "2026-12-07T12:38:36.730938+00:00",
+  "status": "PASSED_FULL_SELECTED_BENCHMARK_ARCHIVE_AND_INDEPENDENT_RESTORE",
+  "archive": "../phase7-recovery-20261207/benchmark-current5-verified.tar",
+  "archiveBytes": 117934080,
+  "archiveSha256": "799142286fe47b44c5abbbeaa88a45b4aa7a871051d39a9d444af001554db049",
+  "manifest": "../phase7-recovery-20261207/benchmark-current5-verified.manifest.json",
+  "manifestSha256": "c60231d25c7366270c96b7352272c331cb8bf3051245eabfc8c54bea310cb6d0",
+  "restoredDirectory": "../phase7-recovery-20261207/benchmark-current5-independent",
+  "payloadFiles": 334,
+  "payloadBytes": 117602659,
+  "restoredFileCountIncludingManifest": 335,
+  "allArchivedEntryHashesMatchManifest": true,
+  "allIndependentlyRestoredFileHashesMatchManifest": true,
+  "all63OriginalSourceHashesVerified": true,
+  "safeRegularPathsOnly": true,
+  "noOverwrite": true,
+  "compression": "None; plain TAR avoids unnecessary CPU compression.",
+  "ownerPrivateFixturesIncluded": false,
+  "originalQaWorkspaceModified": false,
+  "productionVerification": "Separate; archive is source-bound benchmark proof, not publication proof."
+}

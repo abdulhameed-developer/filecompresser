@@ -1,0 +1,35 @@
+{
+  "status": "NORMAL_PR_MERGE_AND_SOURCE_RECOVERY_VERIFIED",
+  "merge": {
+    "head": "a225b215cca769a7fb4fe8901d6bf91e79093d37",
+    "merge_commit_sha": "1d6ac3cbed44c810045b313002309d23c53b5ee8",
+    "merged": true,
+    "merged_at": "2026-12-07T12:26:50Z",
+    "number": 22,
+    "state": "closed"
+  },
+  "historyVerification": {
+    "status": "PASSED",
+    "normalTwoParentMerge": true,
+    "parents": ["a287fdd53bb23fb6b16b26db6679c269efca7043","a225b215cca769a7fb4fe8901d6bf91e79093d37"],
+    "allFiveFeatureCommitsAreMainAncestors": true,
+    "featureCommits": ["b9b7b2ded9a24c39392b7474922143b13196896c","82bb4823052c7a98f2c4ad555b9cfeadb851a705","dc87e7d4ffe90a14e95a98eaee48552d81d9136c","0273908aee44ca0190d673c648ffc34b02a67791","a225b215cca769a7fb4fe8901d6bf91e79093d37"],
+    "mainTreeEqualsVerifiedPRHeadTree": true,
+    "tree": "f619a169ef52667a2ded983c36e2dd553c8ee51d"
+  },
+  "sourceRecovery": {
+    "bundle": "../phase7-recovery-20261207/candidate-a225b21.bundle",
+    "bundleBytes": 23495627,
+    "sha256": "9ac0f8742e96d6c1bf729a536b8c6220a262336b8c67151cf0fb2305cf44d63e",
+    "completeHistoryVerified": true,
+    "independentlyRestoredRef": "a225b215cca769a7fb4fe8901d6bf91e79093d37",
+    "restoredRepository": "../phase7-recovery-20261207/candidate-a225b21-independent.git",
+    "freshIndependentFsckFull": "PASSED_EXIT0",
+    "fsckLog": "recovery-independent-recheck-fsck.log",
+    "fsckLogSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "previousProductionMain": "a287fdd53bb23fb6b16b26db6679c269efca7043",
+    "previousCloudflareDeployment": "72fda0d0-2094-46e5-9a79-04350be89132"
+  },
+  "benchmarkRecovery": "benchmark-archive-verification.json",
+  "scope": "Source recovery and normal merge history are verified separately from production output checks. The candidatea225source bundle predates the1d6merge object; final post-release history recovery must be appended separately."
+}

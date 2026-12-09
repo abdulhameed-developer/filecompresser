@@ -1,0 +1,323 @@
+[
+  {
+    "route": "/png-compressor",
+    "state": "populated-result",
+    "requested": {
+      "width": 320,
+      "height": 740
+    },
+    "actual": {
+      "client": 305,
+      "height": 740,
+      "scroll": 305,
+      "width": 320
+    }
+  },
+  {
+    "route": "/png-compressor",
+    "state": "populated-result",
+    "requested": {
+      "width": 768,
+      "height": 1024
+    },
+    "actual": {
+      "client": 753,
+      "height": 1024,
+      "scroll": 753,
+      "width": 768
+    }
+  },
+  {
+    "route": "/png-compressor",
+    "state": "populated-result",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "actual": {
+      "client": 1425,
+      "height": 900,
+      "scroll": 1425,
+      "width": 1440
+    }
+  },
+  {
+    "route": "/compress",
+    "state": "populated-upload",
+    "input": "portrait-hq.jpg",
+    "requested": {
+      "width": 320,
+      "height": 740
+    },
+    "actual": {
+      "client": 305,
+      "height": 740,
+      "queue": "Source filesJPGportrait-hq.jpgSource · 1.10 MB · JPGReadyDetails for portrait-hq.jpgportrait-hq.jpgSource: 1,097,638 bytes · JPGSource: 1,097,638 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 305,
+      "width": 320
+    }
+  },
+  {
+    "route": "/compress",
+    "state": "populated-upload",
+    "input": "portrait-hq.jpg",
+    "requested": {
+      "width": 768,
+      "height": 1024
+    },
+    "actual": {
+      "client": 753,
+      "height": 1024,
+      "queue": "Source filesJPGportrait-hq.jpgSource · 1.10 MB · JPG · 1,280 × 1,599 pxReadyDetails for portrait-hq.jpgportrait-hq.jpgSource: 1,097,638 bytes · JPG · 1,280 × 1,599 pxSource: 1,097,638 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 753,
+      "width": 768
+    }
+  },
+  {
+    "route": "/compress",
+    "state": "populated-upload",
+    "input": "portrait-hq.jpg",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "actual": {
+      "client": 1425,
+      "height": 900,
+      "queue": "Source filesJPGportrait-hq.jpgSource · 1.10 MB · JPG · 1,280 × 1,599 pxReadyDetails for portrait-hq.jpgportrait-hq.jpgSource: 1,097,638 bytes · JPG · 1,280 × 1,599 pxSource: 1,097,638 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 1425,
+      "width": 1440
+    }
+  },
+  {
+    "route": "/image-compressor",
+    "state": "populated-upload",
+    "input": "transparent.png",
+    "requested": {
+      "width": 320,
+      "height": 740
+    },
+    "actual": {
+      "client": 305,
+      "height": 740,
+      "queue": "Source filesPNGtransparent.pngSource · 74.5 KB · PNGReadyDetails for transparent.pngtransparent.pngSource: 74,504 bytes · PNGSource: 74,504 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 305,
+      "width": 320
+    }
+  },
+  {
+    "route": "/image-compressor",
+    "state": "populated-upload",
+    "input": "transparent.png",
+    "requested": {
+      "width": 768,
+      "height": 1024
+    },
+    "actual": {
+      "client": 753,
+      "height": 1024,
+      "queue": "Source filesPNGtransparent.pngSource · 74.5 KB · PNGReadyDetails for transparent.pngtransparent.pngSource: 74,504 bytes · PNGSource: 74,504 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 753,
+      "width": 768
+    }
+  },
+  {
+    "route": "/image-compressor",
+    "state": "populated-upload",
+    "input": "transparent.png",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "actual": {
+      "client": 1425,
+      "height": 900,
+      "queue": "Source filesPNGtransparent.pngSource · 74.5 KB · PNGReadyDetails for transparent.pngtransparent.pngSource: 74,504 bytes · PNGSource: 74,504 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 1425,
+      "width": 1440
+    }
+  },
+  {
+    "route": "/jpg-compressor",
+    "state": "populated-upload",
+    "input": "portrait-hq.jpg",
+    "requested": {
+      "width": 320,
+      "height": 740
+    },
+    "actual": {
+      "client": 305,
+      "height": 740,
+      "queue": "Source filesJPGportrait-hq.jpgSource · 1.10 MB · JPG · 1,280 × 1,599 pxReadyDetails for portrait-hq.jpgportrait-hq.jpgSource: 1,097,638 bytes · JPG · 1,280 × 1,599 pxSource: 1,097,638 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 305,
+      "width": 320
+    }
+  },
+  {
+    "route": "/jpg-compressor",
+    "state": "populated-upload",
+    "input": "portrait-hq.jpg",
+    "requested": {
+      "width": 768,
+      "height": 1024
+    },
+    "actual": {
+      "client": 753,
+      "height": 1024,
+      "queue": "Source filesJPGportrait-hq.jpgSource · 1.10 MB · JPG · 1,280 × 1,599 pxReadyDetails for portrait-hq.jpgportrait-hq.jpgSource: 1,097,638 bytes · JPG · 1,280 × 1,599 pxSource: 1,097,638 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 753,
+      "width": 768
+    }
+  },
+  {
+    "route": "/jpg-compressor",
+    "state": "populated-upload",
+    "input": "portrait-hq.jpg",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "actual": {
+      "client": 1425,
+      "height": 900,
+      "queue": "Source filesJPGportrait-hq.jpgSource · 1.10 MB · JPG · 1,280 × 1,599 pxReadyDetails for portrait-hq.jpgportrait-hq.jpgSource: 1,097,638 bytes · JPG · 1,280 × 1,599 pxSource: 1,097,638 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 1425,
+      "width": 1440
+    }
+  },
+  {
+    "route": "/gif-compressor",
+    "state": "populated-upload",
+    "requested": {
+      "width": 320,
+      "height": 740
+    },
+    "actual": {
+      "client": 305,
+      "height": 740,
+      "queue": "Source filesGIFanimated-generated.gifSource · 72.8 KB · GIFReadyDetails for animated-generated.gifanimated-generated.gifSource: 72,775 bytes · GIFSource: 72,775 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 305,
+      "width": 320
+    }
+  },
+  {
+    "route": "/gif-compressor",
+    "state": "populated-upload",
+    "requested": {
+      "width": 768,
+      "height": 1024
+    },
+    "actual": {
+      "client": 753,
+      "height": 1024,
+      "queue": "Source filesGIFanimated-generated.gifSource · 72.8 KB · GIFReadyDetails for animated-generated.gifanimated-generated.gifSource: 72,775 bytes · GIFSource: 72,775 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 753,
+      "width": 768
+    }
+  },
+  {
+    "route": "/gif-compressor",
+    "state": "populated-upload",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "actual": {
+      "client": 1425,
+      "height": 900,
+      "queue": "Source filesGIFanimated-generated.gifSource · 72.8 KB · GIFReadyDetails for animated-generated.gifanimated-generated.gifSource: 72,775 bytes · GIFSource: 72,775 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 1425,
+      "width": 1440
+    }
+  },
+  {
+    "route": "/jpeg-compressor",
+    "state": "populated-upload",
+    "requested": {
+      "width": 320,
+      "height": 740
+    },
+    "actual": {
+      "client": 305,
+      "height": 740,
+      "queue": "Source filesJPGorientation-6.jpgSource · 338.8 KB · JPG · 1,200 × 900 pxReadyDetails for orientation-6.jpgorientation-6.jpgSource: 338,842 bytes · JPG · 1,200 × 900 pxSource: 338,842 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 305,
+      "width": 320
+    }
+  },
+  {
+    "route": "/jpeg-compressor",
+    "state": "populated-upload",
+    "requested": {
+      "width": 768,
+      "height": 1024
+    },
+    "actual": {
+      "client": 753,
+      "height": 1024,
+      "queue": "Source filesJPGorientation-6.jpgSource · 338.8 KB · JPG · 1,200 × 900 pxReadyDetails for orientation-6.jpgorientation-6.jpgSource: 338,842 bytes · JPG · 1,200 × 900 pxSource: 338,842 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 753,
+      "width": 768
+    }
+  },
+  {
+    "route": "/jpeg-compressor",
+    "state": "populated-upload",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "actual": {
+      "client": 1425,
+      "height": 900,
+      "queue": "Source filesJPGorientation-6.jpgSource · 338.8 KB · JPG · 1,200 × 900 pxReadyDetails for orientation-6.jpgorientation-6.jpgSource: 338,842 bytes · JPG · 1,200 × 900 pxSource: 338,842 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 1425,
+      "width": 1440
+    }
+  },
+  {
+    "route": "/webp-compressor",
+    "state": "populated-upload",
+    "requested": {
+      "width": 320,
+      "height": 740
+    },
+    "actual": {
+      "client": 305,
+      "height": 740,
+      "queue": "Source filesWEBPtext-ui.webpSource · 110.3 KB · WEBPReadyDetails for text-ui.webptext-ui.webpSource: 110,342 bytes · WEBPSource: 110,342 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 305,
+      "width": 320
+    }
+  },
+  {
+    "route": "/webp-compressor",
+    "state": "populated-upload",
+    "requested": {
+      "width": 768,
+      "height": 1024
+    },
+    "actual": {
+      "client": 753,
+      "height": 1024,
+      "queue": "Source filesWEBPtext-ui.webpSource · 110.3 KB · WEBPReadyDetails for text-ui.webptext-ui.webpSource: 110,342 bytes · WEBPSource: 110,342 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 753,
+      "width": 768
+    }
+  },
+  {
+    "route": "/webp-compressor",
+    "state": "populated-upload",
+    "requested": {
+      "width": 1440,
+      "height": 900
+    },
+    "actual": {
+      "client": 1425,
+      "height": 900,
+      "queue": "Source filesWEBPtext-ui.webpSource · 110.3 KB · WEBP · 1,440 × 900 pxReadyDetails for text-ui.webptext-ui.webpSource: 110,342 bytes · WEBP · 1,440 × 900 pxSource: 110,342 bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.Showing 1–1 of 1 filesAll files on this page",
+      "scroll": 1425,
+      "width": 1440
+    }
+  }
+]

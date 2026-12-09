@@ -1,0 +1,197 @@
+{
+  "method": "Independent Phase5 output verification and native RGB SSIM/PSNR plus luma MS-SSIM.\nUsage: QA_PYTHON scripts/phase5-quality.py CORPUS RESULTS_JSON OUTPUT_DIR\nMS-SSIM: five scales, standard weights .0448,.2856,.3001,.2363,.1333;\n11x11 Gaussian sigma1.5 population moments, 2x2 average downsampling;\nBT709 encoded-sRGB luma, black/white composites. Weights are normalized over usable scales; fewer scales are used if a downsampled dimension is below11. No Butteraugli claim.\n",
+  "fixtureManifestSha256": "ca940c3b502afb515ce1c8710697d26d6300679a9cc245fbf40258bb6eb0bdcc",
+  "benchmarkSha256": "2c399615f7bc348ec1d9967890b68e8d9bd48b420da72e4f3e3b865420bf6211",
+  "results": [
+    {
+      "id": "ui-png-lossless",
+      "input": {
+        "format": "PNG",
+        "mode": "RGB",
+        "storedDimensions": [512,512],
+        "displayDimensions": [512,512],
+        "bytes": 245123,
+        "sha256": "205062f163b08dd9ac86d7e8a6e7ce21ff7e8411099dd78b63d99a751494ec7d",
+        "iccProfileSha256": null,
+        "exifOrientation": 1,
+        "rawSampleSha256": "13e2b4aa92cb1649b4aac5a4d48b38a8ea3a18b86e8abdf5a4871abf24c9d038"
+      },
+      "output": {
+        "format": "PNG",
+        "mode": "L",
+        "storedDimensions": [512,512],
+        "displayDimensions": [512,512],
+        "bytes": 137995,
+        "sha256": "0b625a3fc504cdd2b3ba6c2b0ddb5762337802f8a63c94f342f923bdc562fd9f",
+        "iccProfileSha256": null,
+        "exifOrientation": 1,
+        "rawSampleSha256": "5cb24482a53416f99052258be2b1ee38cd31c559a70c8a8b321cba231b332e21"
+      },
+      "dimensionsPreserved": true,
+      "sameFormat": true,
+      "reductionPercent": 43.70377320773653,
+      "alphaExact": true,
+      "pixelsExact": true,
+      "white": {
+        "rgbMse": 0.0,
+        "rgbPsnrDb": null,
+        "infinitePsnr": true,
+        "rgbMeanAbsoluteError": 0.0,
+        "rgbMaximumAbsoluteError": 0.0,
+        "rgbGaussianSsim": 1.0,
+        "lumaGaussianSsim": 1.0,
+        "lumaMsSsim": 1.0
+      },
+      "black": {
+        "rgbMse": 0.0,
+        "rgbPsnrDb": null,
+        "infinitePsnr": true,
+        "rgbMeanAbsoluteError": 0.0,
+        "rgbMaximumAbsoluteError": 0.0,
+        "rgbGaussianSsim": 1.0,
+        "lumaGaussianSsim": 1.0,
+        "lumaMsSsim": 1.0
+      },
+      "fixture": "scene-camera-png",
+      "options": {
+        "pngMode": "lossless",
+        "outputPolicy": "original"
+      },
+      "elapsedMs": null,
+      "inspection": {
+        "inputBytes": 245123,
+        "outputBytes": 137995,
+        "outputFormat": "png",
+        "selectedMode": "lossless"
+      },
+      "rawSamplesExact": false
+    },
+    {
+      "id": "ui-png-smart",
+      "input": {
+        "format": "PNG",
+        "mode": "RGB",
+        "storedDimensions": [512,512],
+        "displayDimensions": [512,512],
+        "bytes": 245123,
+        "sha256": "205062f163b08dd9ac86d7e8a6e7ce21ff7e8411099dd78b63d99a751494ec7d",
+        "iccProfileSha256": null,
+        "exifOrientation": 1,
+        "rawSampleSha256": "13e2b4aa92cb1649b4aac5a4d48b38a8ea3a18b86e8abdf5a4871abf24c9d038"
+      },
+      "output": {
+        "format": "PNG",
+        "mode": "L",
+        "storedDimensions": [512,512],
+        "displayDimensions": [512,512],
+        "bytes": 137995,
+        "sha256": "0b625a3fc504cdd2b3ba6c2b0ddb5762337802f8a63c94f342f923bdc562fd9f",
+        "iccProfileSha256": null,
+        "exifOrientation": 1,
+        "rawSampleSha256": "5cb24482a53416f99052258be2b1ee38cd31c559a70c8a8b321cba231b332e21"
+      },
+      "dimensionsPreserved": true,
+      "sameFormat": true,
+      "reductionPercent": 43.70377320773653,
+      "alphaExact": true,
+      "pixelsExact": true,
+      "white": {
+        "rgbMse": 0.0,
+        "rgbPsnrDb": null,
+        "infinitePsnr": true,
+        "rgbMeanAbsoluteError": 0.0,
+        "rgbMaximumAbsoluteError": 0.0,
+        "rgbGaussianSsim": 1.0,
+        "lumaGaussianSsim": 1.0,
+        "lumaMsSsim": 1.0
+      },
+      "black": {
+        "rgbMse": 0.0,
+        "rgbPsnrDb": null,
+        "infinitePsnr": true,
+        "rgbMeanAbsoluteError": 0.0,
+        "rgbMaximumAbsoluteError": 0.0,
+        "rgbGaussianSsim": 1.0,
+        "lumaGaussianSsim": 1.0,
+        "lumaMsSsim": 1.0
+      },
+      "fixture": "scene-camera-png",
+      "options": {
+        "pngMode": "smart",
+        "outputPolicy": "original"
+      },
+      "elapsedMs": null,
+      "inspection": {
+        "inputBytes": 245123,
+        "outputBytes": 137995,
+        "outputFormat": "png",
+        "selectedMode": "smart"
+      },
+      "rawSamplesExact": false,
+      "metricsReusedExactHashes": true
+    },
+    {
+      "id": "ui-png-maximum",
+      "input": {
+        "format": "PNG",
+        "mode": "RGB",
+        "storedDimensions": [512,512],
+        "displayDimensions": [512,512],
+        "bytes": 245123,
+        "sha256": "205062f163b08dd9ac86d7e8a6e7ce21ff7e8411099dd78b63d99a751494ec7d",
+        "iccProfileSha256": null,
+        "exifOrientation": 1,
+        "rawSampleSha256": "13e2b4aa92cb1649b4aac5a4d48b38a8ea3a18b86e8abdf5a4871abf24c9d038"
+      },
+      "output": {
+        "format": "PNG",
+        "mode": "P",
+        "storedDimensions": [512,512],
+        "displayDimensions": [512,512],
+        "bytes": 47484,
+        "sha256": "24e119f1d65b486a9a32cbc54060a9ead2b55b30b33b1d27b430b3a1677d0981",
+        "iccProfileSha256": null,
+        "exifOrientation": 1,
+        "rawSampleSha256": "9dfa2d5a2388b2a23cc13f13986cdf8bdacb40c0049a4015928824703893e682"
+      },
+      "dimensionsPreserved": true,
+      "sameFormat": true,
+      "reductionPercent": 80.62850079347919,
+      "alphaExact": true,
+      "pixelsExact": false,
+      "white": {
+        "rgbMse": 15.061653137207031,
+        "rgbPsnrDb": 36.35207719085227,
+        "infinitePsnr": false,
+        "rgbMeanAbsoluteError": 3.0121994018554688,
+        "rgbMaximumAbsoluteError": 17.0,
+        "rgbGaussianSsim": 0.9513280432344575,
+        "lumaGaussianSsim": 0.9513280432344636,
+        "lumaMsSsim": 0.9863959138601897
+      },
+      "black": {
+        "rgbMse": 15.061653137207031,
+        "rgbPsnrDb": 36.35207719085227,
+        "infinitePsnr": false,
+        "rgbMeanAbsoluteError": 3.0121994018554688,
+        "rgbMaximumAbsoluteError": 17.0,
+        "rgbGaussianSsim": 0.9513280432344575,
+        "lumaGaussianSsim": 0.9513280432344636,
+        "lumaMsSsim": 0.9863959138601897
+      },
+      "fixture": "scene-camera-png",
+      "options": {
+        "pngMode": "maximum",
+        "outputPolicy": "original"
+      },
+      "elapsedMs": null,
+      "inspection": {
+        "inputBytes": 245123,
+        "outputBytes": 47484,
+        "outputFormat": "png",
+        "selectedMode": "maximum"
+      },
+      "rawSamplesExact": false
+    }
+  ]
+}

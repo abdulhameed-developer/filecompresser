@@ -103,6 +103,19 @@ export interface ImageSourceProbe {
   readonly jpegSafe?: boolean
 }
 
+/** Header geometry is not proof of decoded pixels or opacity. */
+export type ImageSourceGeometry = Pick<ImageSourceProbe, 'file' | 'format' | 'width' | 'height'>
+
+/** Read oriented source dimensions without allocating a bitmap or probe worker.
+ * Actual processing independently validates and decodes the original File. */
+export async function getImageSourceGeometry(file: File, signal?: CancelSignal): Promise<ImageSourceGeometry> {
+  assertNotCancelled(signal)
+  const header = await inspectImageHeader(file, () => Boolean(signal?.cancelled))
+  assertNotCancelled(signal)
+  if (!isImageFormat(header.format)) throw new ProcessingError('This image format is not supported by the still-image tool.')
+  return Object.freeze({ file, format: header.format, width: header.width, height: header.height })
+}
+
 type WorkerOutput = PipelineResult | ImageProbe
 type WorkerMessage =
   | { jobId: number; type: 'progress'; progress: number; message: string }
