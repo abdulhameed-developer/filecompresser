@@ -1,6 +1,14 @@
 # FileCompresser product overhaul — engineering progress
 
-## Phase 7 —7December 2026 — engine live; batch-start follow-up under protected review
+## Blog presentation review — 9 December 2026
+
+- Implemented a scoped article-link treatment using the existing green accent (`#4d7a12`), permanent underlines and stronger hover/focus underlines. Calculated contrast is 5.11:1 on white, 4.79:1 on paper, 4.68:1 on callouts and 4.54:1 on table headings. Global keyboard focus styling is preserved.
+- Read-only cover audit: all five currently published articles already render curated responsive cover art; absence of an optional `featuredImage` field does not mean a missing image. No existing image or content record was changed in this styling branch.
+- Corrected the README's stale direct-main Save instructions to describe immediate Content Review saving and separate protected batch publication. Source checks and hosted visual verification are recorded separately; implementation alone is not a production pass.
+- Validation: lint, type checking and 96 existing article/link-safety/art/accessibility checks across seven files pass. Eight calculated default/hover contrast checks pass 4.5:1. Actual hosted appearance, focus and production deployment remain pending release verification.
+
+
+## Phase 7 — 7 December 2026 — engine live; batch-start follow-up under protected review
 
 - [PR 22](https://github.com/abdulhameed-developer/filecompresser/pull/22) normally merged into main `1d6ac3cbed44c810045b313002309d23c53b5ee8`; all five feature commits remain ancestors and the merge tree matches verified a225b21. Strict CI/protections unchanged.
 - Production: [CI 47820164433](https://github.com/abdulhameed-developer/filecompresser/actions/runs/47820164433) and Cloudflare `3842ddd3-2c1a-484f-a4fd-6476e8b8aec8` pass; actual public release marker and all five worker SHA-256s match Current5. Previous a287fdd/72fda0d0 remains identifiable for rollback.

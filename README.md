@@ -6,9 +6,9 @@ Browser-based file compression and conversion with a Git-backed editorial CMS. G
 
 Website: **https://filecompresser.com** · Content editor: **https://filecompresser.com/admin/**.
 
-- **Add a blog:** open **Blog posts → Add File**, complete the article and SEO fields, enable **Publish this post**, then save.
+- **Add a blog:** open **Blog posts → Add File** on **Content Review**, complete the article and SEO fields, enable **Include in approved publication**, then save.
 - **Edit below a tool:** open **Tool pages**, select the tool and update its supporting sections, FAQs or SEO fields.
-- **Publish:** each save commits to GitHub `main`; the change becomes public after its successful Cloudflare build.
+- **Save and publish:** Save stores edits immediately on `content-review`. Eligible content is published separately through the validated two-hour batch and protected pull request; a saved draft stays out of public pages. See [batch publishing](docs/TINACMS-BATCHED-PUBLISHING.md).
 
 Sign in with the existing authorized TinaCloud account. Its email sign-in flow offers **Reset password**; GitHub sign-in uses GitHub account recovery. Your requested account already has Owner access. Read the [editing and hosting guide](docs/SEO-AND-HOSTING.md) for images, drafts, recovery, domains, free-plan limits and maintenance. Verified production checks and their limits are recorded in the release review.
 
@@ -34,7 +34,9 @@ The CMS installer selects exact TinaCMS/CLI releases and updates the package man
 - `public/uploads/`: editor-managed raster images, at most 10 MiB each.
 - `tina/collections.mjs`: editor forms. `tina/config.js`: hosted editor configuration.
 
-Published content is read during the build and emitted as HTML. Drafts and archived posts are excluded from public pages, related articles, metadata and sitemaps. Committed source and its history remain visible in the public GitHub repository. Saving through TinaCloud commits to GitHub; Cloudflare rebuilds the website. A successful build is required before edits appear live. A malformed published document fails the new build instead of replacing the last good site. Editorial text is escaped, not executed as HTML.
+Published content is read during the build and emitted as HTML. Drafts and archived posts are excluded from public pages, related articles, metadata and sitemaps. Committed source and its history remain visible in the public GitHub repository. Saving through TinaCloud commits to the authoring branch without an individual production build. A successful validated batch and production deployment are required before edits appear live. A malformed published document fails the new build instead of replacing the last good site. Plain text is escaped; explicit HTML blocks pass the existing sanitization and validation.
+
+Article body links, table links, references and contents links use the site's readable green accent and a persistent underline. Hover and keyboard focus strengthen the underline; the existing visible focus ring remains. Existing curated responsive cover art is retained when an article has no custom featured image.
 
 ## Development and checks
 
