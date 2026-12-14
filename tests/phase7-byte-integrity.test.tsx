@@ -64,7 +64,7 @@ describe('exact image bytes across upload, queue, worker and downloads', () => {
     expect(queue.items[0].status).toBe('queued')
     expect(queue.items[0].file).toBe(original)
     expect(queue.items[0].originalSize).toBe(2_140_123)
-    expect(formatBytes(queue.items[0].originalSize)).toBe('2.14 MB')
+    expect(formatBytes(queue.items[0].originalSize)).toBe('2.04 MB')
     await act(async () => {
       queue.runAll()
       await vi.waitFor(() => expect(TransportWorker.instances).toHaveLength(1))
@@ -105,12 +105,12 @@ describe('exact image bytes across upload, queue, worker and downloads', () => {
   })
 
   it('calculates savings from integer bytes even when both rounded MB labels are identical', () => {
-    expect(formatBytes(2_140_123)).toBe('2.14 MB')
-    expect(formatBytes(2_140_122)).toBe('2.14 MB')
+    expect(formatBytes(2_140_123)).toBe('2.04 MB')
+    expect(formatBytes(2_140_122)).toBe('2.04 MB')
     expect(savingsLabel(2_140_123, 2_140_122)).toBe('<0.1% smaller')
     expect(savingsLabel(2_140_122, 2_140_123)).toBe('<0.1% larger')
     expect(savingsLabel(2_140_123, 2_140_123)).toBe('0% reduction')
-    expect(formatBytes(1_048_576)).toBe('1.05 MB')
-    expect(formatBytes(1_000_000)).toBe('1.00 MB')
+    expect(formatBytes(1_048_576)).toBe('1.00 MB')
+    expect(formatBytes(1_000_000)).toBe('976.6 KB')
   })
 })

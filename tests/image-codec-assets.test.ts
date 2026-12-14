@@ -36,7 +36,7 @@ describe('reviewed static image codec assets', () => {
   it('prepares the real pinned browser quantizer with its upstream and bundled dependency licenses', async () => {
     const directory = await mkdtemp(path.join(tmpdir(), 'filecompresser-codec-preparation-'))
     temporaryDirectories.push(directory)
-    expect((await prepareImageCodecs(process.cwd(), directory)).files).toBe(20)
+    expect((await prepareImageCodecs(process.cwd(), directory)).files).toBe(21)
     const manifest = await checkImageCodecs(directory)
     const quantizer = manifest.files.find((entry: { file: string }) => entry.file === 'codecs/upng/UPNG.js')!
     expect(quantizer.sha256).toBe('911872ae298adadf47d9ae29f21441e6a5c823f6e550445da5bb2a03840239c2')
@@ -50,7 +50,7 @@ describe('reviewed static image codec assets', () => {
   it('requires the module worker, both codec engines and their license files', async () => {
     const { directory, manifest } = await fixture()
     expect(await checkImageCodecs(directory)).toEqual(manifest)
-    expect(manifest.files).toHaveLength(20)
+    expect(manifest.files).toHaveLength(21)
     for (const file of ['image-engine.mjs', 'image-png.mjs', 'codecs/upng/UPNG.js', 'codecs/upng/LICENSE', 'codecs/upng/pako.LICENSE', 'codecs/upng/pako.ZLIB.LICENSE', 'codecs/jpeg/codec/enc/mozjpeg_enc.wasm', 'codecs/oxipng/codec/pkg/squoosh_oxipng_bg.wasm', 'codecs/jpeg/codec/LICENSE.codec.md'])
       expect(manifest.files.some(entry => entry.file === file)).toBe(true)
   })
