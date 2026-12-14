@@ -3,7 +3,7 @@
   "archived": false,
   "title": "WebM vs MP4: Differences, Compatibility and When to Convert",
   "date": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "pipeline",
   "category": "Video and audio",
   "tags": [
@@ -20,9 +20,8 @@
   "seoDescription": "WebM and MP4 are video containers with different codecs and support. Learn the differences, why WebM files will not open on some devices, and how to convert.",
   "description": "WebM and MP4 are both video containers, but they carry different codecs and enjoy different support. Here is how they compare and when converting to MP4 helps.",
   "featuredImage": {
-    "src": "/uploads/webm-vs-mp4-cover.webp",
-    "alt": "Two video file cards labelled WebM and MP4 sit on either side of a two-way arrow, with a phone and a laptop below.",
-    "caption": "The container decides compatibility as much as the codec inside it."
+    "src": "/uploads/webm-vs-mp4-photo.webp",
+    "alt": "A flat-screen television on a stand in a bright room."
   },
   "body": [
     {
@@ -245,6 +244,34 @@
     {
       "_template": "p",
       "text": "WebM and MP4 are containers. WebM usually carries open VP9 or AV1 video with Opus audio and is popular for browser recordings. MP4 usually carries H.264 with AAC and is accepted almost everywhere. Keep WebM where it already works, and convert to MP4 when you need the widest compatibility. For more on the codecs themselves, read our comparison of [H.264, H.265 and AV1](/blog/h264-vs-h265-vs-av1-video-codecs)."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Is WebM smaller than MP4?"
+    },
+    {
+      "_template": "p",
+      "text": "Not automatically. File size depends on the codec and bitrate inside the container. VP9 or AV1 in WebM can be efficient, but an H.264 MP4 at a similar quality can be close in size."
+    },
+    {
+      "_template": "h3",
+      "text": "Why won't my WebM video play?"
+    },
+    {
+      "_template": "p",
+      "text": "Some editors, phones, older systems and upload forms do not accept WebM. Converting to MP4 with H.264 video and AAC audio gives the widest compatibility."
+    },
+    {
+      "_template": "h3",
+      "text": "Does converting WebM to MP4 lose quality?"
+    },
+    {
+      "_template": "p",
+      "text": "The video is re-encoded, so some change is possible. At sensible settings the difference is usually hard to see, but keep the original WebM if you may need to convert again."
     }
   ],
   "references": [
@@ -260,5 +287,6 @@
       "title": "The WebM Project",
       "url": "https://www.webmproject.org/"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

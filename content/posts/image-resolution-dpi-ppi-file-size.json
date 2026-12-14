@@ -3,7 +3,7 @@
   "archived": false,
   "title": "Image Resolution, DPI and File Size: What Really Matters",
   "date": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "pipeline",
   "category": "Image compression",
   "tags": [
@@ -21,9 +21,8 @@
   "seoDescription": "Pixels, megapixels, DPI and PPI explained in plain language. Learn which one affects file size, which one affects print size, and what upload forms really mean.",
   "description": "Pixel dimensions, megapixels, DPI and file size are often confused. Learn which number controls sharpness on screen, which matters for printing and which affects file size.",
   "featuredImage": {
-    "src": "/uploads/image-resolution-dpi-ppi-file-size-cover.webp",
-    "alt": "A pixel grid enlarges from a small square to a large one beside a printed page and a ruler marked in inches.",
-    "caption": "Pixel dimensions decide detail and file size. DPI only matters when the image meets paper."
+    "src": "/uploads/image-resolution-dpi-ppi-file-size-photo.webp",
+    "alt": "A fanned-out printer's color swatch guide."
   },
   "body": [
     {
@@ -170,6 +169,34 @@
         "Need a specific DPI value? Change the label without resampling.",
         "Need a specific byte limit? Use a byte target, as described in [how to compress an image to a specific size](/blog/compress-image-to-specific-size)."
       ]
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Does changing DPI reduce file size?"
+    },
+    {
+      "_template": "p",
+      "text": "No. DPI is a label telling a printer how large to print the image. Changing it without changing the pixel dimensions leaves the file size almost exactly the same."
+    },
+    {
+      "_template": "h3",
+      "text": "What resolution do I need for a 4×6 inch print?"
+    },
+    {
+      "_template": "p",
+      "text": "At 300 pixels per inch, a 4×6 inch print needs about 1200×1800 pixels. Viewed at arm's length, prints made at a somewhat lower pixel density usually still look sharp."
+    },
+    {
+      "_template": "h3",
+      "text": "A form asks for a 300 DPI photo. What does it want?"
+    },
+    {
+      "_template": "p",
+      "text": "Usually it wants enough pixels for good print quality. Check whether the form also gives pixel dimensions or a file size limit, because those are the numbers it can actually verify."
     }
   ],
   "references": [
@@ -185,5 +212,6 @@
       "title": "CIPA: camera industry standards, including Exif",
       "url": "https://www.cipa.jp/e/std/std-sec.html"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

@@ -3,7 +3,7 @@
   "archived": false,
   "title": "How to Open ZIP Files Safely: Zip Bombs, Path Tricks and Malware",
   "date": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "pipeline",
   "category": "ZIP and archives",
   "tags": [
@@ -20,9 +20,8 @@
   "seoDescription": "ZIP archives can hide zip bombs, path traversal tricks and malware. Learn the warning signs, safe extraction habits, and what a browser extractor checks.",
   "description": "Most ZIP files are harmless, but archives can carry zip bombs, path tricks and disguised programs. Learn the warning signs and the habits that keep extraction safe.",
   "featuredImage": {
-    "src": "/uploads/open-zip-files-safely-cover.webp",
-    "alt": "A ZIP folder opens behind a shield, with safe files passing through and a warning sign stopping an oversized file and a file with an arrow pointing outside the folder.",
-    "caption": "Safe extraction checks names, sizes and ratios before writing anything."
+    "src": "/uploads/open-zip-files-safely-photo.webp",
+    "alt": "A weathered padlock on a green painted door."
   },
   "body": [
     {
@@ -200,6 +199,34 @@
     {
       "_template": "p",
       "text": "Most ZIP files are safe, but archives can deliver malware, expand into zip bombs or try to write files outside their folder. Check the sender, preview the contents, extract into an empty folder and use tools that enforce size, ratio and path limits. Never run unexpected programs from an archive."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Can a ZIP file contain a virus?"
+    },
+    {
+      "_template": "p",
+      "text": "A ZIP can carry harmful files, but opening the archive to list its contents does not run them. The risk comes from running programs, macros or scripts inside it. Be cautious with executables and Office files with macros."
+    },
+    {
+      "_template": "h3",
+      "text": "What is a zip bomb?"
+    },
+    {
+      "_template": "p",
+      "text": "A small archive designed to expand to an enormous size when extracted, filling disk space or memory. Careful extractors set limits on total size and compression ratio to stop it."
+    },
+    {
+      "_template": "h3",
+      "text": "Is it safe to open a ZIP someone emailed me?"
+    },
+    {
+      "_template": "p",
+      "text": "Check that you expected it and know the sender. Scan it with security software, look at the file list before extracting, and do not open unexpected programs or documents that ask you to enable macros."
     }
   ],
   "references": [
@@ -219,5 +246,6 @@
       "title": "PKWARE: ZIP file format specification (APPNOTE)",
       "url": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

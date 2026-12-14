@@ -3,7 +3,7 @@
   "archived": false,
   "title": "Video Bitrate, Resolution and File Size: How They Fit Together",
   "date": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "pipeline",
   "category": "Video and audio",
   "tags": [
@@ -21,9 +21,8 @@
   "seoDescription": "Calculate video file size from bitrate and duration, understand how resolution, frame rate and CRF affect it, and choose settings that keep quality.",
   "description": "Video file size comes down to bitrate multiplied by duration. Learn how resolution, frame rate, motion and quality settings change the bitrate you need.",
   "featuredImage": {
-    "src": "/uploads/video-bitrate-resolution-file-size-cover.webp",
-    "alt": "A film strip runs into a gauge labelled bitrate, with resolution boxes for 1080p, 720p and 480p stacked beside it.",
-    "caption": "Bitrate times duration gives the size. Resolution and motion decide how much bitrate looks good."
+    "src": "/uploads/video-bitrate-resolution-file-size-photo.webp",
+    "alt": "A video editor working at a monitor in a dark room."
   },
   "body": [
     {
@@ -206,6 +205,34 @@
     {
       "_template": "p",
       "text": "These figures are rough starting points. Always watch the result, especially fast-moving scenes and dark areas, before sharing it."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "How do I calculate video file size?"
+    },
+    {
+      "_template": "p",
+      "text": "Multiply the total bitrate by the duration and divide by 8 to get bytes. For example, 5 Mbps for 60 seconds is about 300 megabits, or roughly 37.5 MB, plus a small amount of container overhead."
+    },
+    {
+      "_template": "h3",
+      "text": "Does lowering resolution always reduce file size?"
+    },
+    {
+      "_template": "p",
+      "text": "Usually, because fewer pixels need fewer bits for similar quality. With a fixed bitrate, though, the file size stays the same and the extra bits simply go to fewer pixels."
+    },
+    {
+      "_template": "h3",
+      "text": "What bitrate is good for 1080p video?"
+    },
+    {
+      "_template": "p",
+      "text": "For typical H.264 video, about 4 to 8 Mbps suits most 1080p content. Fast motion, grain or high frame rates need more, while simple screen recordings can look fine with less."
     }
   ],
   "references": [
@@ -221,5 +248,6 @@
       "title": "YouTube Help: recommended upload encoding settings",
       "url": "https://support.google.com/youtube/answer/1722171"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

@@ -3,7 +3,7 @@
   "archived": false,
   "title": "Photo Metadata and EXIF: What Your Images Reveal and How to Check",
   "date": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "pipeline",
   "category": "File basics",
   "tags": [
@@ -20,9 +20,8 @@
   "seoDescription": "Photos can carry GPS location, camera details and timestamps. Learn what EXIF metadata contains, which apps remove it, and how to check a file before sharing.",
   "description": "Photos can carry location, device details and timestamps you never see. Learn what EXIF contains, when it is removed automatically, and how to check before sharing.",
   "featuredImage": {
-    "src": "/uploads/photo-metadata-exif-privacy-cover.webp",
-    "alt": "A photo card is turned over to reveal a label listing a location pin, a camera, a date and a clock.",
-    "caption": "Metadata travels inside the file. Check it before sharing images publicly."
+    "src": "/uploads/photo-metadata-exif-privacy-photo.webp",
+    "alt": "Hands holding a tablet that shows a street map with location pins."
   },
   "body": [
     {
@@ -152,6 +151,34 @@
         "Have you checked the actual file you are about to share?",
         "Does the picture itself reveal more than the metadata, such as a house number or a document in the background?"
       ]
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Can someone find my location from a photo?"
+    },
+    {
+      "_template": "p",
+      "text": "Yes, if the photo contains GPS coordinates in its EXIF data and the service you shared it on did not remove them. Many social networks strip location on upload, but email, cloud links and messaging as files often keep it."
+    },
+    {
+      "_template": "h3",
+      "text": "Does compressing a photo remove its metadata?"
+    },
+    {
+      "_template": "p",
+      "text": "With FileCompresser, re-encoded image outputs do not copy the source EXIF, GPS or ICC metadata. Other tools behave differently, so check the result if privacy matters."
+    },
+    {
+      "_template": "h3",
+      "text": "How can I check if a photo has location data?"
+    },
+    {
+      "_template": "p",
+      "text": "On Windows, open Properties and the Details tab. On a Mac, use Get Info or Preview's inspector. On phones, the photo's information panel often shows a map when location is stored."
     }
   ],
   "references": [
@@ -163,5 +190,6 @@
       "title": "MDN: image file type and format guide",
       "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

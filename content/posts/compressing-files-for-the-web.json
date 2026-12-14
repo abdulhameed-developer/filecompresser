@@ -4,7 +4,7 @@
   "title": "Choosing the right format for smaller web files",
   "date": "2026-09-20",
   "updated": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "formattree",
   "category": "Image formats",
   "tags": [
@@ -196,6 +196,34 @@
     {
       "_template": "p",
       "text": "Inspect a file at the scale where people will use it. For a transparent logo, compare edges on light and dark backgrounds using the [PNG compressor](/png-compressor). For a photograph, compare the [JPG](/jpg-compressor) or [WebP](/webp-compressor) output. Use a separate image editor when you need different pixel dimensions; the image tools here keep the original display dimensions."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "What file size should images be for a website?"
+    },
+    {
+      "_template": "p",
+      "text": "There is no single correct number, but most content images can stay well under 200 KB when they are sized for the layout and saved as WebP or a well-compressed JPG. Large hero images may need more; icons and thumbnails need far less."
+    },
+    {
+      "_template": "h3",
+      "text": "Is WebP better than JPG for websites?"
+    },
+    {
+      "_template": "p",
+      "text": "For most photos WebP produces a smaller file at similar visible quality, and every current major browser supports it. JPG remains the safer choice for files you send to people or upload to older systems."
+    },
+    {
+      "_template": "h3",
+      "text": "Should I compress files before uploading them to a website builder?"
+    },
+    {
+      "_template": "p",
+      "text": "Yes, when the builder does not optimize images for you or when you want control over quality. Upload images close to the size they will be displayed at, because extra pixels add weight that visitors still download."
     }
   ],
   "references": [
@@ -215,5 +243,9 @@
       "title": "MDN: web video codecs",
       "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs"
     }
-  ]
+  ],
+  "featuredImage": {
+    "src": "/uploads/compressing-files-for-the-web-photo.webp",
+    "alt": "A laptop showing colorful charts next to a tablet on a desk."
+  }
 }
