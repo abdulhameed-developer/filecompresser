@@ -55,7 +55,7 @@
 @media (max-width: 680px) {
   .blogPage .blogGrid { grid-template-columns: minmax(0, 1fr); }
   [data-filter='all'] > .blogGrid > .postCard:first-child a { display: flex; }
-  [data-filter='all'] > .blogGrid > .postCard:first-child .postCardArt { aspect-ratio: 16 / 9; }
+  [data-filter='all'] > .blogGrid > .postCard:first-child .postCardArt { aspect-ratio: 16 / 9; min-height: 0; }
   [data-filter='all'] > .blogGrid > .postCard:first-child .postCardBody { padding: 20px 22px 22px; }
   .topicBar { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 2px 20px 8px; scrollbar-width: thin; }
   .topicBar button { flex: 0 0 auto; }
