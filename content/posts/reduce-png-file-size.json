@@ -3,7 +3,7 @@
   "archived": false,
   "title": "Why Is My PNG So Large? 7 Ways to Reduce PNG File Size",
   "date": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "pipeline",
   "category": "Image compression",
   "tags": [
@@ -21,9 +21,8 @@
   "seoDescription": "PNG files can be huge for photos, screenshots and exports. Learn why, and how palette reduction, lossless optimization and format choice shrink them safely.",
   "description": "PNG files balloon for predictable reasons. Here are seven practical ways to make screenshots, logos and graphics smaller while keeping transparency and sharp text.",
   "featuredImage": {
-    "src": "/uploads/reduce-png-file-size-cover.webp",
-    "alt": "A heavy PNG card with a checkerboard transparency pattern shrinks into a lighter card while a color palette strip narrows from many swatches to a few.",
-    "caption": "PNG size depends on content, color count and how efficiently the file was written."
+    "src": "/uploads/reduce-png-file-size-photo.webp",
+    "alt": "A desktop computer monitor on a bright desk with a small plant."
   },
   "body": [
     {
@@ -192,6 +191,34 @@
     {
       "_template": "p",
       "text": "Small PNG files come from matching the format and color count to the content. Compression settings matter, but the biggest savings usually come from the first two steps."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Why are PNG files so large?"
+    },
+    {
+      "_template": "p",
+      "text": "PNG stores images losslessly, so photographs and images with noise or gradients keep a lot of unique detail. PNG is efficient for flat graphics and text, but not for photos."
+    },
+    {
+      "_template": "h3",
+      "text": "Does reducing colors hurt PNG quality?"
+    },
+    {
+      "_template": "p",
+      "text": "Sometimes. Screenshots and graphics with few colors often look identical with a reduced palette. Gradients, shadows and photos can show banding, so compare the result before replacing the original."
+    },
+    {
+      "_template": "h3",
+      "text": "Should I convert a PNG to JPG or WebP?"
+    },
+    {
+      "_template": "p",
+      "text": "Convert when the image is a photo or has no transparency that matters. Keep PNG for text, interface screenshots, line art and images that need exact pixels."
     }
   ],
   "references": [
@@ -207,5 +234,6 @@
       "title": "Oxipng project",
       "url": "https://github.com/shssoichiro/oxipng"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

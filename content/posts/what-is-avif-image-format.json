@@ -3,7 +3,7 @@
   "archived": false,
   "title": "What Is AVIF? A Clear Guide to the Newer Image Format",
   "date": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "pipeline",
   "category": "Image formats",
   "tags": [
@@ -20,9 +20,8 @@
   "seoDescription": "AVIF is an image format based on the AV1 video codec. Learn how it compares with JPG and WebP, where it is supported and when it makes sense to use it.",
   "description": "AVIF is built on the AV1 video codec and can store photos in fewer bytes than older formats. Here is how it works, where it is supported and when to use it.",
   "featuredImage": {
-    "src": "/uploads/what-is-avif-image-format-cover.webp",
-    "alt": "A layered image card labelled AVIF sits beside smaller cards for JPG and WebP, with a film strip hinting at its video codec origins.",
-    "caption": "AVIF comes from the AV1 video codec. It is efficient for photos, but compatibility outside browsers still varies."
+    "src": "/uploads/what-is-avif-image-format-photo.webp",
+    "alt": "A wooden pier over calm water at sunrise."
   },
   "body": [
     {
@@ -211,6 +210,34 @@
       "_template": "callout",
       "title": "Keep the original",
       "text": "Whatever delivery format you choose, keep the highest-quality source. A future encoder may do better with it, and converting from one lossy format to another always adds a generation of loss."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Is AVIF better than WebP?"
+    },
+    {
+      "_template": "p",
+      "text": "AVIF often produces smaller files than WebP at similar visible quality, especially for photos. It is slower to encode, and some older software cannot open it, so WebP remains a simpler choice in many cases."
+    },
+    {
+      "_template": "h3",
+      "text": "Do all browsers support AVIF?"
+    },
+    {
+      "_template": "p",
+      "text": "Current versions of Chrome, Edge, Firefox and Safari can display AVIF. Older browsers and many desktop programs cannot, so provide a fallback when you use AVIF on a website."
+    },
+    {
+      "_template": "h3",
+      "text": "Can FileCompresser convert to AVIF?"
+    },
+    {
+      "_template": "p",
+      "text": "No. FileCompresser's image tools read and write JPG, PNG and WebP. AVIF is not supported as an input or output format."
     }
   ],
   "references": [
@@ -230,5 +257,6 @@
       "title": "Can I use: AVIF image format",
       "url": "https://caniuse.com/avif"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

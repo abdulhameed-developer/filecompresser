@@ -3,7 +3,7 @@
   "archived": false,
   "title": "How ZIP Compression Works, and Why It Cannot Shrink Every File",
   "date": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "pipeline",
   "category": "ZIP and archives",
   "tags": [
@@ -20,9 +20,8 @@
   "seoDescription": "Learn how ZIP and DEFLATE compression work, why text shrinks well while JPG, MP4 and PDF files barely change, and when a ZIP archive is still useful.",
   "description": "ZIP files bundle and losslessly compress files with DEFLATE. Learn how it works, which files shrink, which do not, and when an archive is still worth making.",
   "featuredImage": {
-    "src": "/uploads/how-zip-compression-works-cover.webp",
-    "alt": "Several document cards fold into a zipped folder, while a photo card and a film card pass through almost unchanged in size.",
-    "caption": "ZIP finds repetition. Text has plenty; already-compressed media has very little."
+    "src": "/uploads/how-zip-compression-works-photo.webp",
+    "alt": "Close-up of a pair of blue jeans showing the waistband and zipper area."
   },
   "body": [
     {
@@ -231,6 +230,34 @@
     {
       "_template": "p",
       "text": "ZIP bundles files and compresses each one losslessly with DEFLATE, which removes repetition. Text-like files shrink well; images, video, audio and most documents are already compressed and barely change. Use ZIP for convenience and integrity, and compress media in its own format before archiving it."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Why does zipping photos barely reduce their size?"
+    },
+    {
+      "_template": "p",
+      "text": "JPG, PNG, MP4 and MP3 files are already compressed, so DEFLATE finds very little repetition left to remove. A ZIP of photos is mainly useful for bundling many files into one download."
+    },
+    {
+      "_template": "h3",
+      "text": "What compresses well in a ZIP file?"
+    },
+    {
+      "_template": "p",
+      "text": "Text-based files compress best: plain text, CSV, HTML, logs, source code and uncompressed formats such as BMP or WAV. These often shrink to a fraction of their size."
+    },
+    {
+      "_template": "h3",
+      "text": "Is ZIP the same as compressing a file?"
+    },
+    {
+      "_template": "p",
+      "text": "Not exactly. ZIP is an archive format that can also compress each file inside it. Format-specific compression, such as re-encoding an image, usually saves far more than putting that image in a ZIP."
     }
   ],
   "references": [
@@ -246,5 +273,6 @@
       "title": "fflate JavaScript compression library",
       "url": "https://github.com/101arrowz/fflate"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

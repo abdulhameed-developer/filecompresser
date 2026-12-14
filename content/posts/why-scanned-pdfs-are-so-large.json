@@ -3,7 +3,7 @@
   "archived": false,
   "title": "Why Scanned PDFs Are So Large, and How to Scan Smaller",
   "date": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "pipeline",
   "category": "PDF and documents",
   "tags": [
@@ -20,9 +20,8 @@
   "seoDescription": "Scanned PDFs are really stacks of images. Learn why they get so big, which scanner and phone settings make them smaller, and when compression can and cannot help.",
   "description": "A scanned PDF is a stack of page photos, so its size follows the scan settings. Learn which settings matter, how to rescan smaller and what PDF optimization can do.",
   "featuredImage": {
-    "src": "/uploads/why-scanned-pdfs-are-so-large-cover.webp",
-    "alt": "A scanner lid lifts over a stack of heavy page images that feed into a single thick PDF file.",
-    "caption": "Every scanned page is an image. Resolution and color mode decide most of the size."
+    "src": "/uploads/why-scanned-pdfs-are-so-large-photo.webp",
+    "alt": "Hands holding a sheet of paper beside an office scanner."
   },
   "body": [
     {
@@ -199,6 +198,34 @@
     {
       "_template": "p",
       "text": "Scanned PDFs are large because each page is an image. Resolution, color mode and the scanner's image quality decide almost all of the size. Scanning text at 200 to 300 DPI in black and white or grayscale, skipping blank pages and using a document-scanning app usually produces files that are small enough without any later compression."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "What resolution should I scan documents at?"
+    },
+    {
+      "_template": "p",
+      "text": "For text documents, 200 to 300 DPI in grayscale or black and white is usually enough. Use color only when the page has color that matters, because color scans are much larger."
+    },
+    {
+      "_template": "h3",
+      "text": "Does OCR make a PDF bigger?"
+    },
+    {
+      "_template": "p",
+      "text": "Only slightly. OCR adds an invisible text layer, which is small compared with the scanned images. The images themselves remain the main source of file size."
+    },
+    {
+      "_template": "h3",
+      "text": "Can a PDF compressor shrink a scanned PDF?"
+    },
+    {
+      "_template": "p",
+      "text": "A structural optimizer helps little with scans because the weight is in the page images. Rescanning at a lower resolution or in grayscale usually gives the biggest reduction."
     }
   ],
   "references": [
@@ -210,5 +237,6 @@
       "title": "Library of Congress: PDF file format family",
       "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000030.shtml"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

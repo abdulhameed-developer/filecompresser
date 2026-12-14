@@ -4,7 +4,7 @@
   "title": "Why compressed files sometimes get bigger",
   "date": "2026-09-08",
   "updated": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "sizebars",
   "category": "File basics",
   "tags": [
@@ -141,6 +141,38 @@
     {
       "_template": "p",
       "text": "A rounded display can hide a few bytes near an upload limit. For example, a 100,001-byte file exceeds a decimal 100 KB maximum even if a compact label rounds it to 100 KB. The comparison must use the actual integer byte count. Try a maximum-byte target in the [image compressor](/image-compressor), then check the saved file before submitting it elsewhere."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Why does my compressed file show 0% saved?"
+    },
+    {
+      "_template": "p",
+      "text": "When FileCompresser cannot produce a smaller result for that file and setting, it returns the original rather than a larger file. That usually means the file was already well compressed."
+    },
+    {
+      "_template": "h3",
+      "text": "Can compression make a file bigger?"
+    },
+    {
+      "_template": "p",
+      "text": "Yes, in general. Re-encoding an already-optimized file or converting it to another format can add bytes. A tool should tell you when that happens instead of presenting the result as a saving."
+    },
+    {
+      "_template": "h3",
+      "text": "Why does my computer show a different size than the tool?"
+    },
+    {
+      "_template": "p",
+      "text": "Systems use different units. Some divide by 1,000 and some by 1,024, while still writing KB or MB. The exact byte count is the reliable number to compare."
     }
-  ]
+  ],
+  "featuredImage": {
+    "src": "/uploads/honest-file-size-reporting-photo.webp",
+    "alt": "An opened hard disk drive showing its platter and read arm."
+  }
 }

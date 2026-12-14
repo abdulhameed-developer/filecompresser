@@ -3,7 +3,7 @@
   "archived": false,
   "title": "GIF vs MP4 for Animations: Which Should You Use?",
   "date": "2026-12-14",
-  "readingTime": "5 min",
+  "readingTime": "6 min",
   "figure": "pipeline",
   "category": "Video and audio",
   "tags": [
@@ -21,9 +21,8 @@
   "seoDescription": "Compare GIF and MP4 for short animations. See why video is usually much smaller, where GIF still works better, and how to make a video behave like a GIF.",
   "description": "An MP4 clip is usually far smaller and smoother than the same animation as a GIF. Learn the trade-offs and where each format still makes sense.",
   "featuredImage": {
-    "src": "/uploads/gif-vs-mp4-for-animations-cover.webp",
-    "alt": "A bulky GIF frame stack sits beside a slim video card with a play button, both showing the same looping animation.",
-    "caption": "The same loop can weigh far less as video. Compatibility decides where GIF still wins."
+    "src": "/uploads/gif-vs-mp4-for-animations-photo.webp",
+    "alt": "A curled strip of photographic film lying on a table."
   },
   "body": [
     {
@@ -219,6 +218,34 @@
       "_template": "callout",
       "title": "Check accessibility either way",
       "text": "Animations that flash more than three times per second can trigger seizures in some people. Avoid rapid flashing in any format, and give viewers a way to pause long animations."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Why is an MP4 so much smaller than the same GIF?"
+    },
+    {
+      "_template": "p",
+      "text": "MP4 video codecs store only what changes between frames and use full color with efficient compression. GIF stores each frame as a limited 256-color image, so long or detailed animations grow very quickly."
+    },
+    {
+      "_template": "h3",
+      "text": "Can an MP4 loop and autoplay like a GIF?"
+    },
+    {
+      "_template": "p",
+      "text": "Yes. On a web page, a video element with the autoplay, muted, loop and playsinline attributes behaves much like a GIF. Browsers generally only allow autoplay when the video is muted."
+    },
+    {
+      "_template": "h3",
+      "text": "When is a GIF still the better choice?"
+    },
+    {
+      "_template": "p",
+      "text": "Use GIF where video is not accepted, such as some email clients, chat tools, forums and documentation systems. For very short, small animations with few colors, a GIF can also be acceptably small."
     }
   ],
   "references": [
@@ -234,5 +261,6 @@
       "title": "MDN: autoplay guide for media",
       "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

@@ -20,9 +20,8 @@
   "seoDescription": "Choose the right MP3 bitrate for music, podcasts and voice notes. Compare 96, 128, 192, 256 and 320 kbps by quality and file size, with simple size math.",
   "description": "Bitrate decides an MP3's size and how much detail survives. Compare common bitrates for music, speech and podcasts, and learn why re-encoding can backfire.",
   "featuredImage": {
-    "src": "/uploads/mp3-bitrate-guide-cover.webp",
-    "alt": "An audio waveform passes through a dial marked 96 to 320 kbps, with headphones and a file size scale beside it.",
-    "caption": "Higher bitrates keep more detail and make larger files. Speech needs far less than music."
+    "src": "/uploads/mp3-bitrate-guide-photo.webp",
+    "alt": "Over-ear headphones resting on a dark surface."
   },
   "body": [
     {
@@ -249,6 +248,34 @@
       "_template": "callout",
       "title": "Listen before deleting anything",
       "text": "Compare the MP3 with the source on the headphones or speakers your audience will use, paying attention to cymbals, applause, reverb and sibilant speech. Those are where low bitrates show first."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "What MP3 bitrate is good enough for music?"
+    },
+    {
+      "_template": "p",
+      "text": "For most listeners, 192 kbps is a sound default and the one FileCompresser starts with. Choose 256 or 320 kbps for critical listening or if you will edit again, and 128 kbps when size matters more."
+    },
+    {
+      "_template": "h3",
+      "text": "What bitrate should I use for a podcast or voice recording?"
+    },
+    {
+      "_template": "p",
+      "text": "Speech needs much less data than music. 96 kbps is usually enough for a single voice, and 128 kbps leaves headroom for music beds and several speakers."
+    },
+    {
+      "_template": "h3",
+      "text": "Does converting a 128 kbps MP3 to 320 kbps improve it?"
+    },
+    {
+      "_template": "p",
+      "text": "No. Re-encoding cannot restore detail removed by the earlier encode. The file gets larger without sounding better."
     }
   ],
   "references": [
@@ -260,5 +287,6 @@
       "title": "Fraunhofer IIS: the story of MP3",
       "url": "https://www.iis.fraunhofer.de/en/ff/amm/consumer-electronics/mp3.html"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

@@ -3,7 +3,7 @@
   "archived": false,
   "title": "Lossy vs Lossless Compression: What Actually Gets Lost?",
   "date": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "pipeline",
   "category": "File basics",
   "tags": [
@@ -21,9 +21,8 @@
   "seoDescription": "Learn the difference between lossy and lossless compression, which file formats use each, and how to choose without damaging photos, audio or documents.",
   "description": "Lossless compression rebuilds the original exactly; lossy compression throws information away on purpose. Learn how each works, which formats use them and how to choose.",
   "featuredImage": {
-    "src": "/uploads/lossy-vs-lossless-compression-cover.webp",
-    "alt": "Two paths from one image card: a lossless path returns identical pixels, while a lossy path drops small squares of detail to make a smaller card.",
-    "caption": "Lossless keeps every bit of the original. Lossy keeps what matters most and discards the rest."
+    "src": "/uploads/lossy-vs-lossless-compression-photo.webp",
+    "alt": "A blue and white patterned ceramic tile."
   },
   "body": [
     {
@@ -213,6 +212,34 @@
     {
       "_template": "p",
       "text": "Lossless compression is about packing the same information more efficiently. Lossy compression is about deciding what information you can live without. Neither is better in general. The right choice depends on whether the file must be exact and whether you will work on it again. When in doubt, keep a lossless original and make lossy copies for sharing."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Is lossless compression always better?"
+    },
+    {
+      "_template": "p",
+      "text": "No. Lossless keeps every pixel or sample, but the files are larger. For photos, music and video, lossy compression at sensible settings is usually invisible or inaudible and saves far more space."
+    },
+    {
+      "_template": "h3",
+      "text": "Can I convert a lossy file back to lossless?"
+    },
+    {
+      "_template": "p",
+      "text": "You can save it in a lossless format, but the detail removed earlier does not come back. The new file is simply a larger, exact copy of the lossy version."
+    },
+    {
+      "_template": "h3",
+      "text": "Is PNG lossless?"
+    },
+    {
+      "_template": "p",
+      "text": "Standard PNG compression is lossless. Some tools reduce the number of colors before saving, which is a lossy step, even though the final file is still a PNG."
     }
   ],
   "references": [
@@ -228,5 +255,6 @@
       "title": "ITU-T T.81: JPEG standard",
       "url": "https://www.w3.org/Graphics/JPEG/itu-t81.pdf"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }
