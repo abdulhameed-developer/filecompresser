@@ -1,17 +1,17 @@
 import Icon from '@/components/Icon'
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { allPostSlugs, getPost, postAuthor, postImage, postRelatedTools, postsByDate } from '@/lib/blog'
+import { allPostSlugs, categorySlug, getPost, postAuthor, postCategory, postImage, postRelatedTools, relatedPosts } from '@/lib/blog'
+import { articleToc, articleWordCount } from '@/lib/blog-toc'
+import ArticleToc from '@/components/ArticleToc'
+import PostCover from '@/components/PostCover'
 import { postDateLabel, postUpdatedDate } from '@/lib/blog-dates'
 import { ORGANIZATION_NAME, SITE_NAME, SITE_WORDMARK, SITE_INDEXABLE, absoluteUrl, breadcrumbJsonLd, jsonLdScript } from '@/lib/seo'
 import BlogContent from '@/components/BlogContent'
-import BlogImage from '@/components/BlogImage'
-import { BLOG_ART } from '@/lib/blog-art'
 import { getTool } from '@/lib/tools'
-import { stockBlogFigure } from '@/lib/stock-blog-art'
 import ArticleAdvertisingBoundary from '@/components/advertising/ArticleAdvertisingBoundary'
+import '../../blog.css'
 
 export function generateStaticParams() {
   return allPostSlugs().map((slug) => ({ slug }))
@@ -68,12 +68,10 @@ export default async function BlogPostPage({
   if (!post) notFound()
   const image = postImage(post)
   const author = postAuthor(post)
-  const responsiveFigure = post.featuredImage ? stockBlogFigure(image.src) : post.figure
-
-  const others = postsByDate()
-    .filter((p) => p.slug !== post.slug)
-    .slice(0, 3)
-  const sections = post.body.flatMap((block, index) => block.type === 'h2' ? [{ index, text: block.text }] : [])
+  const category = postCategory(post)
+  const others = relatedPosts(post, 3)
+  const toc = articleToc(post.body)
+  const tools = postRelatedTools(post)
 
   // Truthful only: headline, dates, author and description. No ratings, review
   // counts, awards or user numbers, because none of those exist here.
@@ -97,8 +95,9 @@ export default async function BlogPostPage({
         name: ORGANIZATION_NAME,
         url: absoluteUrl('/'),
       },
+      articleSection: postCategory(post),
+      wordCount: articleWordCount(post.body),
       image: absoluteUrl(image.src),
-      articleSection: post.category ?? BLOG_ART[post.figure].category,
       ...(post.tags?.length ? { keywords: post.tags.join(', ') } : {}),
       isPartOf: {
         '@type': 'Blog',
@@ -114,7 +113,7 @@ export default async function BlogPostPage({
   ]
 
   return (
-    <article className="blogPage postPage">
+    <div className="blogPage postPage">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(structuredData) }}
@@ -128,41 +127,65 @@ export default async function BlogPostPage({
         <span aria-current="page">{post.title}</span>
       </nav>
 
-      <div className="sectionLabel postHeaderMeta">
-        <time className="postMetaUnit postMetaDate" dateTime={postUpdatedDate(post)}>Updated {postDateLabel(postUpdatedDate(post))}</time>
-        <span className="postMetaUnit">{post.readingTime} read</span>
-        <span className="postMetaAuthor">By {author.url ? <Link prefetch={false} href={author.url}>{author.name}</Link> : author.name}</span>
+      <div className="articleLayout">
+        <article className="articleMain" aria-labelledby="article-title">
+          <div className="articleHeader">
+            <Link prefetch={false} className="articleCategory" href={`/blog?topic=${categorySlug(category)}`}>{category}</Link>
+            <h1 id="article-title">{post.title}</h1>
+            <p className="toolIntro articleDek">{post.description}</p>
+            <div className="sectionLabel postHeaderMeta">
+              <span className="postMetaAuthor">By {author.url ? <Link prefetch={false} href={author.url}>{author.name}</Link> : author.name}</span>
+              <time className="postMetaUnit postMetaDate" dateTime={postUpdatedDate(post)}>Updated {postDateLabel(postUpdatedDate(post))}</time>
+              <span className="postMetaUnit">{post.readingTime} read</span>
+            </div>
+          </div>
+
+          <figure className="articleHero">
+            <PostCover post={post} priority sizes="(max-width: 1040px) calc(100vw - 40px), 760px" />
+            {image.caption && <figcaption>{image.caption}</figcaption>}
+          </figure>
+
+          {toc.length > 0 && <ArticleToc entries={toc} variant="mobile" />}
+
+          <div className="articleBody">
+            <BlogContent blocks={post.body} />
+          </div>
+
+          {post.tags?.length ? <ul className="postTags" aria-label="Article topics">{post.tags.map(tag => <li key={tag}>{tag}</li>)}</ul> : null}
+
+          {post.references && post.references.length > 0 && <section className="articleReferences" aria-labelledby="references-heading"><h2 id="references-heading">Sources and further reading</h2><ul>{post.references.map(reference => <li key={reference.url}><a href={reference.url} rel="noopener">{reference.title}</a></li>)}</ul></section>}
+          <ArticleAdvertisingBoundary pathname={`/blog/${post.slug}`} contentState="published" />
+          <aside className="articleToolCta" aria-label="Try these tools">
+            <h2>Put this guide into practice</h2>
+            <p>Choose a tool and process your files on your own device.</p>
+            <div>{tools.map(slug => <Link prefetch={false} key={slug} href={`/${slug}`}>{getTool(slug)?.title}<Icon name="arrow" /></Link>)}</div>
+          </aside>
+        </article>
+
+        <aside className="articleSidebar" aria-label="Article navigation">
+          <div className="articleSidebarInner">
+            {toc.length > 0 && <ArticleToc entries={toc} variant="sidebar" />}
+            <nav className="sidebarCard sidebarTools" aria-labelledby="sidebar-tools-heading">
+              <p id="sidebar-tools-heading" className="sidebarHeading">Tools for this guide</p>
+              <ul>{tools.map(slug => <li key={slug}><Link prefetch={false} href={`/${slug}`}>{getTool(slug)?.title}<Icon name="arrow" /></Link></li>)}</ul>
+            </nav>
+          </div>
+        </aside>
       </div>
 
-      <h1>{post.title}</h1>
-      <p className="toolIntro">{post.description}</p>
-
-      <figure className="articleHero">
-        {responsiveFigure ? <BlogImage figure={responsiveFigure} sizes="(max-width: 900px) calc(100vw - 40px), 860px" priority alt={image.alt} fallbackSrc={post.featuredImage ? image.src : undefined} /> : <Image src={image.src} alt={image.alt} width={1200} height={800} sizes="(max-width: 900px) calc(100vw - 40px), 860px" loading="eager" fetchPriority="high" style={{ width: '100%', height: 'auto' }} />}
-        {image.caption && <figcaption>{image.caption}</figcaption>}
-      </figure>
-      {post.tags?.length ? <ul className="postTags" aria-label="Article topics">{post.tags.map(tag => <li key={tag}>{tag}</li>)}</ul> : null}
-      {sections.length > 0 && <nav className="articleContents" aria-label="On this page">
-        <strong>In this guide</strong>
-        <ol>{sections.map(section => <li key={section.index}><a href={`#section-${section.index}`}>{section.text}</a></li>)}</ol>
-      </nav>}
-      <BlogContent blocks={post.body} />
-
-      {post.references && <section className="articleReferences" aria-labelledby="references-heading"><h2 id="references-heading">Further reading</h2><ul>{post.references.map(reference => <li key={reference.url}><a href={reference.url}>{reference.title}</a></li>)}</ul></section>}
-      <ArticleAdvertisingBoundary pathname={`/blog/${post.slug}`} contentState="published" />
-      <aside className="articleToolCta" aria-label="Try these tools">
-        <h2>Put this guide into practice</h2>
-        <p>Choose a tool and process your files on your own device.</p>
-        <div>{postRelatedTools(post).map(slug => <Link prefetch={false} key={slug} href={`/${slug}`}>{getTool(slug)?.title}<Icon name="arrow" /></Link>)}</div>
-      </aside>
-      <nav className="relatedTools postRelated" aria-labelledby="more-posts">
-        <h2 id="more-posts">More from the blog</h2>
+      <nav className="postRelatedGrid" aria-labelledby="more-posts">
+        <div className="sectionHeading">
+          <h2 id="more-posts">Related guides</h2>
+          <Link prefetch={false} className="textLink" href="/blog">All guides<Icon name="arrow" /></Link>
+        </div>
         <ul>
           {others.map((other) => (
             <li key={other.slug}>
               <Link prefetch={false} href={`/blog/${other.slug}`}>
-                {other.title}
-                <small><time dateTime={postUpdatedDate(other)}>Updated {postDateLabel(postUpdatedDate(other))}</time> · {other.description}</small>
+                <div className="postCardArt"><PostCover post={other} decorative sizes="(max-width: 640px) calc(100vw - 40px), 360px" /></div>
+                <span className="articleCategory">{postCategory(other)}</span>
+                <strong>{other.title}</strong>
+                <small><time dateTime={postUpdatedDate(other)}>Updated {postDateLabel(postUpdatedDate(other))}</time> · {other.readingTime} read</small>
               </Link>
             </li>
           ))}
@@ -174,6 +197,6 @@ export default async function BlogPostPage({
           <Icon name="arrow-left" />All posts
         </Link>
       </p>
-    </article>
+    </div>
   )
 }

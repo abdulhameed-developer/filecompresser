@@ -83,16 +83,16 @@ describe('topic-based article tool suggestions', () => {
     expect(editorialReferences({ collection: 'post', path: 'content/posts/png-guide.json', values })).toContainEqual({ kind: 'link', href: '/png-compressor', field: 'relatedTools[0]', reference: false })
     expect(editorialReferences({ collection: 'post', path: 'content/posts/png-guide.json', values: { ...values, published: false } })).toEqual([])
   })
-  it('renders the selected PNG action on the actual article server component and keeps the existing article private', async () => {
-    const slug = 'png-lossless-smart-maximum-measured', stored = JSON.parse(readFileSync(`content/posts/${slug}.json`, 'utf8'))
-    expect(stored.published).toBe(false); expect(stored.relatedTools).toEqual(['png-compressor'])
-    expect(allPostSlugs()).not.toContain(slug)
-    expect(parsePublishedPost(stored, slug)).toBeUndefined()
+  it('renders the selected PNG action on the actual article server component and hides the article while it is a draft', async () => {
+    const slug = 'png-lossless-smart-maximum-measured', source = readFileSync(`content/posts/${slug}.json`, 'utf8'), stored = JSON.parse(source)
+    expect(stored.relatedTools).toEqual(['png-compressor'])
+    expect(parsePublishedPost({ ...stored, published: false }, slug)).toBeUndefined()
+    if (stored.published === false) expect(allPostSlugs()).not.toContain(slug)
     state.post = parsePublishedPost({ ...stored, published: true }, slug)!
     const rendered = view(renderToStaticMarkup(await BlogPostPage({ params: Promise.resolve({ slug }) })))
     expect([...rendered.querySelectorAll('.articleToolCta a')].map(link => link.getAttribute('href'))).toEqual(['/png-compressor'])
     expect(rendered.querySelector('.articleToolCta')!.textContent).toContain('PNG Compressor')
     expect(state.post.figure).toBe('qualitycurve')
-    expect(JSON.parse(readFileSync(`content/posts/${slug}.json`, 'utf8')).published).toBe(false)
+    expect(readFileSync(`content/posts/${slug}.json`, 'utf8')).toBe(source)
   })
 })

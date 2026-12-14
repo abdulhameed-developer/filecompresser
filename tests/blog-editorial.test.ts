@@ -44,7 +44,7 @@ describe('blog editorial features', () => {
     expect(postImage(post).src).toBe('/uploads/guide%20photos/comparison.final.png')
     expect(postImage(post).alt).toBe('Two image outputs compared.')
     expect(postAuthor(BLOG_POSTS[0])).toEqual({ name: ORGANIZATION_NAME, url: '/', kind: 'Organization' })
-    expect(postImage(BLOG_POSTS[0]).src).toMatch(/^\/blog\/.*\.jpg$/)
+    expect(postImage(BLOG_POSTS[0]).src).toMatch(/^\/(?:blog|uploads)\/[^?#]+\.(?:jpe?g|png|webp)$/)
   })
 
   it.each(['javascript:alert(1)', '//evil.example/photo.png', 'https://evil.example/photo.png', '/uploads/../outside.png', '/uploads/%2e%2e/outside.png', '/uploads/graphic.svg', '/uploads/photo.png?tracking=1'])('rejects unsafe or unmanaged featured image %s', src => {

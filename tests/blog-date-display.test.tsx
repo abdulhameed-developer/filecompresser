@@ -49,7 +49,7 @@ describe('one public article update date with truthful original metadata', () =>
       expect(view.querySelectorAll('.sectionLabel time')).toHaveLength(1)
       expect(view.querySelector('.sectionLabel time')!.getAttribute('dateTime')).toBe(post.updated ?? post.date)
       expect(view.querySelector('.sectionLabel time')!.textContent).toBe(`Updated ${postDateLabel(postUpdatedDate(post))}`)
-      for (const time of view.querySelectorAll('.postRelated time')) expect(time.textContent).toMatch(/^Updated \w+ \d+, \d{4}$/)
+      for (const time of view.querySelectorAll('.postRelated time, .postRelatedGrid time')) expect(time.textContent).toMatch(/^Updated \w+ \d+, \d{4}$/)
       expect(view.querySelector('.postUpdated')).toBeNull()
       expect(sitemap).toContain(`/blog/${post.slug}</loc><lastmod>${post.updated ?? post.date}</lastmod>`)
     }

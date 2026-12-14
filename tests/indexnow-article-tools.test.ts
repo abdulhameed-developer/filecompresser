@@ -23,7 +23,7 @@ const LEGACY_BLOG_ART_SOURCE = [
   '',
 ].join('\n')
 const LEGACY_BLOG_ART_SHA256 = 'd25f4d1a261327d75b468a0e04a8fadcdce6debce02381e549507f42a998fda0'
-const article = 'content/posts/how-browser-compression-works.json', draft = 'content/posts/png-lossless-smart-maximum-measured.json'
+const article = 'content/posts/how-browser-compression-works.json', draft = 'content/posts/owned-draft-tools-fixture.json'
 let fixture: string
 let baseline: Awaited<ReturnType<typeof buildContentManifest>>
 const originals = new Map<string, Buffer>()
@@ -49,6 +49,8 @@ beforeAll(async () => {
   copyImages('public')
   // Resolver fixtures must not require a live article to stay published or keep its illustration.
   writeFileSync(path.join(fixture, article), JSON.stringify(ownedArticle('pipeline'), null, 2) + '\n')
+  // An owned draft: the test must not depend on any live article staying unpublished.
+  writeFileSync(path.join(fixture, draft), JSON.stringify({ ...ownedArticle('qualitycurve'), published: false, relatedTools: ['png-compressor'] }, null, 2) + '\n')
   for (const file of [article, draft, 'lib/blog-art.ts', 'lib/blog-related-tools.mjs']) originals.set(file, readFileSync(path.join(fixture, file)))
   git(['init', '-q', '-b', 'main']); commit('Owned article CTA fixture')
   baseline = await manifest()
@@ -81,7 +83,7 @@ describe('effective published article tool notifications', () => {
   it('ignores draft-only article tool choices and never creates its public route', async () => {
     edit(draft, record => { record.relatedTools = ['pdf-compressor'] })
     const after = await manifest()
-    expect(after.canonicalRoutes).not.toContain('/blog/png-lossless-smart-maximum-measured')
+    expect(after.canonicalRoutes).not.toContain('/blog/owned-draft-tools-fixture')
     expect(changes(after)).toEqual([])
   }, 30000)
 
