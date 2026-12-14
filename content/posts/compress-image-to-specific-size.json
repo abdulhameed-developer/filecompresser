@@ -1,7 +1,7 @@
 {
   "published": true,
   "archived": false,
-  "title": "How to Compress an Image to 100 KB, 50 KB or Another Exact Limit",
+  "title": "How to Compress an Image to 100KB, 50KB or 20KB",
   "date": "2026-12-14",
   "readingTime": "6 min",
   "figure": "pipeline",
@@ -17,7 +17,7 @@
     "jpg-compressor",
     "png-compressor"
   ],
-  "seoTitle": "Compress an Image to 100 KB or 50 KB – Step-by-Step Guide",
+  "seoTitle": "Compress Image to 100KB, 50KB or 20KB – Free, Private Guide",
   "seoDescription": "Meet a strict upload limit such as 100 KB or 50 KB. Learn how target-size compression works, why some limits fail, and how to check the saved file.",
   "description": "Meet a strict upload limit such as 100 KB or 50 KB without guessing. Learn how a byte target works, which images reach it easily and what to do when one does not.",
   "featuredImage": {

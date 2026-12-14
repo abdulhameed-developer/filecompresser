@@ -1,7 +1,7 @@
 {
   "published": true,
   "archived": false,
-  "title": "Lossy vs Lossless Compression: What Actually Gets Lost?",
+  "title": "Lossy vs Lossless Compression: What Is the Difference?",
   "date": "2026-12-14",
   "readingTime": "5 min",
   "figure": "pipeline",
@@ -17,7 +17,7 @@
     "png-compressor",
     "jpg-compressor"
   ],
-  "seoTitle": "Lossy vs Lossless Compression Explained With Examples",
+  "seoTitle": "Lossy vs Lossless Compression – The Difference Explained",
   "seoDescription": "Learn the difference between lossy and lossless compression, which file formats use each, and how to choose without damaging photos, audio or documents.",
   "description": "Lossless compression rebuilds the original exactly; lossy compression throws information away on purpose. Learn how each works, which formats use them and how to choose.",
   "featuredImage": {

@@ -1,7 +1,7 @@
 {
   "published": true,
   "archived": false,
-  "title": "H.264 vs H.265 vs AV1: Video Codecs Compared",
+  "title": "H.264 vs H.265 vs AV1: Which Video Codec Should You Use?",
   "date": "2026-12-14",
   "readingTime": "5 min",
   "figure": "pipeline",
@@ -17,7 +17,7 @@
     "video-compressor",
     "webm-to-mp4"
   ],
-  "seoTitle": "H.264 vs H.265 (HEVC) vs AV1 – Video Codec Comparison",
+  "seoTitle": "H.264 vs H.265 vs AV1 – Which Video Codec to Use",
   "seoDescription": "Compare H.264, H.265 (HEVC), VP9 and AV1 for compression efficiency, compatibility, licensing and encoding speed, and see which codec to use for sharing.",
   "description": "Newer codecs make smaller videos, but compatibility and encoding time still matter. Compare H.264, H.265, VP9 and AV1, and learn which to choose for sharing and the web.",
   "featuredImage": {

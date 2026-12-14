@@ -1,7 +1,7 @@
 {
   "published": true,
   "archived": false,
-  "title": "MP3 Bitrate Guide: 96, 128, 192, 256 or 320 kbps?",
+  "title": "What MP3 Bitrate Is Best? 128 vs 192 vs 320 kbps",
   "date": "2026-12-14",
   "readingTime": "5 min",
   "figure": "pipeline",
@@ -16,7 +16,7 @@
     "mp3-compressor",
     "wav-compressor"
   ],
-  "seoTitle": "MP3 Bitrate Guide – Which kbps to Choose for Music and Voice",
+  "seoTitle": "Best MP3 Bitrate – 128 vs 192 vs 320 kbps Compared",
   "seoDescription": "Choose the right MP3 bitrate for music, podcasts and voice notes. Compare 96, 128, 192, 256 and 320 kbps by quality and file size, with simple size math.",
   "description": "Bitrate decides an MP3's size and how much detail survives. Compare common bitrates for music, speech and podcasts, and learn why re-encoding can backfire.",
   "featuredImage": {
