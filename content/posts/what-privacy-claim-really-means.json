@@ -1,12 +1,24 @@
 {
-  "updated": "2026-11-28",
+  "published": true,
+  "archived": false,
   "title": "What \"your file never leaves your device\" does and does not cover",
-  "description": "A precise account of the privacy claim: what never happens, what is still fetched from the network, and how to verify it yourself.",
   "date": "2026-09-16",
-  "readingTime": "7 min",
+  "updated": "2026-12-14",
+  "readingTime": "4 min",
   "figure": "dataflow",
+  "category": "File basics",
+  "tags": [
+    "Privacy",
+    "Browser processing",
+    "Network requests"
+  ],
+  "relatedTools": [
+    "compress",
+    "archive-compressor"
+  ],
   "seoTitle": "File Privacy: What Stays on Your Device",
-  "seoDescription": "A precise breakdown of the browser-side privacy claim: which network requests never happen, which page and engine requests still occur, and how to check.",
+  "seoDescription": "What \"your file never leaves your device\" covers, what still uses the network, and how to verify file privacy yourself in your browser.",
+  "description": "A precise account of the privacy claim: what never happens, what is still fetched from the network, and how to verify it yourself.",
   "body": [
     {
       "_template": "p",
@@ -75,6 +87,63 @@
     },
     {
       "_template": "h2",
+      "text": "Why architecture is a stronger guarantee than a promise"
+    },
+    {
+      "_template": "p",
+      "text": "A server-based service can promise to delete uploads after an hour, and many honest services do exactly that. But you cannot check what happens on someone else's server, and any stored copy, however brief, can be exposed by a bug, a misconfiguration or a breach. An application with no upload path removes that category of risk for the files you process: there is no copy to leak because none is made."
+    },
+    {
+      "_template": "p",
+      "text": "This is also why some features are deliberately absent. Cloud history, server-side conversion of very large files and \"send by link\" sharing all require storing your file somewhere. FileCompresser does not offer them for the public tools."
+    },
+    {
+      "_template": "h2",
+      "text": "Practical privacy habits that still matter"
+    },
+    {
+      "_template": "p",
+      "text": "On-device processing protects the file during processing. Everything around it still depends on you:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Your device.** Malware or a shared computer can see files regardless of how a website processes them.",
+        "**Browser extensions.** Extensions with broad permissions can read page content. Use a clean browser profile for sensitive work if you rely on many extensions.",
+        "**Where the result goes next.** Emailing or uploading the compressed file to another service is governed by that service's privacy practices.",
+        "**Metadata inside files.** Photos and documents can carry location, author and device details. Read [photo metadata and EXIF](/blog/photo-metadata-exif-privacy) for how to check them."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Questions people often ask"
+    },
+    {
+      "_template": "h3",
+      "text": "Does closing the tab delete my file?"
+    },
+    {
+      "_template": "p",
+      "text": "Your original file was never copied anywhere: it stays where it was on your device. Results that exist only in the page are released when you close the tab, which is also why you should save anything you need first."
+    },
+    {
+      "_template": "h3",
+      "text": "Can FileCompresser see which files I processed?"
+    },
+    {
+      "_template": "p",
+      "text": "The public tools do not send file names, contents or processing results to the site. Ordinary page requests, such as loading the HTML and engine files, are handled by Cloudflare as described in the Privacy Policy."
+    },
+    {
+      "_template": "h3",
+      "text": "Does this work offline?"
+    },
+    {
+      "_template": "p",
+      "text": "Once the page and the engine you need have loaded, processing itself does not need a connection. Reloading the page, or starting a tool whose engine is not yet cached, does."
+    },
+    {
+      "_template": "h2",
       "text": "Page requests, support and editor sessions"
     },
     {
@@ -82,7 +151,6 @@
       "text": "Cloudflare still handles ordinary website requests and may process connection and security data. Automatic analytics/RUM is disabled for the public site. Support email and the authenticated TinaCMS editor have separate service providers and data handling; neither is required to process a file in a public tool. Read the [Privacy Policy](/privacy) for these distinctions, or use the [contact page](/contact) for a question without sending private files."
     }
   ],
-  "published": true,
   "references": [
     {
       "title": "MDN: using files from web applications",

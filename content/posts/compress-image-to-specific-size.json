@@ -1,0 +1,234 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "How to Compress an Image to 100 KB, 50 KB or Another Exact Limit",
+  "date": "2026-12-14",
+  "readingTime": "6 min",
+  "figure": "pipeline",
+  "category": "Image compression",
+  "tags": [
+    "Target size",
+    "Upload limits",
+    "JPG",
+    "Online forms"
+  ],
+  "relatedTools": [
+    "image-compressor",
+    "jpg-compressor",
+    "png-compressor"
+  ],
+  "seoTitle": "Compress an Image to 100 KB or 50 KB – Step-by-Step Guide",
+  "seoDescription": "Meet a strict upload limit such as 100 KB or 50 KB. Learn how target-size compression works, why some limits fail, and how to check the saved file.",
+  "description": "Meet a strict upload limit such as 100 KB or 50 KB without guessing. Learn how a byte target works, which images reach it easily and what to do when one does not.",
+  "featuredImage": {
+    "src": "/uploads/compress-image-to-specific-size-cover.webp",
+    "alt": "A large photo card passes through a gauge set to 100 KB and comes out as a smaller card with a check mark.",
+    "caption": "A byte target is a maximum. Check the saved file, not only the percentage on screen."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "Application portals, exam registrations, visa forms and many HR systems ask for a photo or a signature \"under 100 KB\" or \"between 20 KB and 50 KB\". A phone photo is usually several megabytes, so the first upload attempt fails. You do not need to guess at quality sliders until something fits. This guide explains how to reach a specific limit on purpose, why some images reach it easily and others do not, and how to confirm that the file you upload really is small enough."
+    },
+    {
+      "_template": "h2",
+      "text": "Read the limit before you compress"
+    },
+    {
+      "_template": "p",
+      "text": "Three details in the form's instructions decide what you should do:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**The maximum size.** \"Up to 100 KB\" means any file at or below that number is fine. You do not need to land exactly on 100 KB.",
+        "**A minimum size, if there is one.** Some forms reject files below a floor such as 10 KB or 20 KB, usually to block blank or extremely low-quality scans. If a minimum exists, aim for the middle of the range rather than the bottom.",
+        "**The required format and dimensions.** Forms often specify JPG only, or a pixel size such as 200 × 230 for a passport-style photo. A byte limit and a pixel requirement are separate rules, and you must meet both."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "There is also a units question. Most websites use decimal units, where 1 KB is 1,000 bytes. Some older systems use binary units, where 1 KiB is 1,024 bytes and is still loosely called \"KB\". The difference is small, about 2.4%, but it matters when a file is right at the edge. If you leave a little room, for example aiming for 95 KB under a 100 KB limit, the unit question stops mattering."
+    },
+    {
+      "_template": "h2",
+      "text": "Why some photos are hard to shrink"
+    },
+    {
+      "_template": "p",
+      "text": "File size depends on how much visual information the encoder has to describe. Two images with the same pixel dimensions can produce very different file sizes at the same quality setting."
+    },
+    {
+      "_template": "table",
+      "caption": "What makes an image easy or hard to fit under a byte limit",
+      "columns": [
+        "Image type",
+        "Typical behaviour",
+        "Practical note"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Portrait on a plain background",
+            "Compresses well",
+            "Flat areas cost very few bytes in JPEG or WebP"
+          ]
+        },
+        {
+          "cells": [
+            "Signature scanned on white paper",
+            "Compresses very well",
+            "Mostly empty background; a PNG or high-contrast JPG works"
+          ]
+        },
+        {
+          "cells": [
+            "Outdoor photo with foliage or gravel",
+            "Compresses poorly",
+            "Fine random texture needs many bytes at any quality"
+          ]
+        },
+        {
+          "cells": [
+            "Screenshot with text",
+            "Depends on format",
+            "PNG keeps text sharp; JPEG can blur letter edges"
+          ]
+        },
+        {
+          "cells": [
+            "Very large photo (for example 4000 × 3000 pixels)",
+            "Hard at small limits",
+            "Twelve million pixels must share the whole byte budget"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "The last row is the one people miss. Pixel count is often the deciding factor. If a form wants 50 KB and your photo has 12 megapixels, each pixel gets well under one bit of data. The encoder can only get there by discarding a great deal of detail, and the result may look poor or the limit may not be reachable at all."
+    },
+    {
+      "_template": "h2",
+      "text": "Step by step: use a byte target"
+    },
+    {
+      "_template": "p",
+      "text": "The [Image Compressor](/image-compressor) has a Target size mode built for this job. It measures real encoded outputs instead of predicting them."
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Open the Image Compressor, or the [JPG Compressor](/jpg-compressor) if the form demands JPG.",
+        "Add your image. JPG, PNG and WebP files are supported.",
+        "Open Settings and choose **Target size**. Pick a preset or type your own maximum, such as 95 KB for a 100 KB limit.",
+        "Start compression. For JPG and WebP, the tool runs a bounded quality search and keeps the highest-quality candidate it finds that fits under your maximum.",
+        "Read the result label. **Target met** means the actual output bytes are at or below your maximum. **Target not met** means no supported candidate fitted, and the tool does not hand you an oversized file labelled as a success.",
+        "Open the comparison view, check faces, text and edges, then download."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Because processing happens in your browser, the photo is not uploaded to a FileCompresser server while you work on it. That is useful for ID photos and signatures."
+    },
+    {
+      "_template": "callout",
+      "title": "A target is a maximum, not an exact size",
+      "text": "A 92,000-byte result meets a 100,000-byte limit. The tool does not pad a file to land exactly on the number, because extra bytes add nothing useful."
+    },
+    {
+      "_template": "h2",
+      "text": "What to do when the target is not met"
+    },
+    {
+      "_template": "p",
+      "text": "A failed target is information, not a dead end. Work through these options in order:"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "**Raise the target slightly if the form allows it.** If the form allows 100 KB and you asked for 60 KB, try 95 KB.",
+        "**Reduce the pixel dimensions in an image editor.** FileCompresser keeps the original display dimensions and does not offer a resize option, so use your phone's photo editor, Windows Photos, macOS Preview or a similar app. For a form photo, match the pixel size the form asks for. Then run Target size again on the smaller image.",
+        "**Crop away what the form does not need.** A passport-style photo needs the head and shoulders, not the whole room. Cropping removes pixels and the bytes that describe them.",
+        "**Check the format.** A photograph saved as PNG can be many times larger than the same photo as JPG. If the form accepts JPG, convert a photo to JPG. Keep PNG for signatures, logos and screenshots with sharp edges.",
+        "**Start from the original, not from an earlier compressed copy.** Each lossy round adds artefacts. Recompress from the source file with new settings."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Signatures and scanned documents"
+    },
+    {
+      "_template": "p",
+      "text": "Signature uploads often have the tightest limits, sometimes 10 KB to 20 KB. Signatures are well suited to them because most of the image is blank paper. A few tips help:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Sign with a dark pen on plain white paper, and photograph it in even daylight without shadows.",
+        "Crop tightly around the signature before compressing.",
+        "If the form accepts PNG, try PNG compression first. A clean black-and-white signature needs very few colors, so PNG color reduction can produce a small, sharp file.",
+        "If the form requires JPG, use Target size with a JPG output and inspect the strokes for blur at 100% zoom."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Check the file you will actually upload"
+    },
+    {
+      "_template": "p",
+      "text": "Before you submit, check the downloaded file itself:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "On Windows, right-click the file, choose Properties, and read **Size** (not \"Size on disk\"). On macOS, select the file and press Command-I. On Android and iPhone, the Files app shows the size in the file details.",
+        "Compare the byte count, not a rounded label. A file of 100,001 bytes is over a 100,000-byte limit even though it may be displayed as \"100 KB\".",
+        "Open the image once at full size. Make sure the face or signature is clear and the colors look natural.",
+        "Keep the original. If the form later asks for a different size, you can start again from the best source."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Common questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Why does the size reported by my computer differ from the tool?"
+    },
+    {
+      "_template": "p",
+      "text": "Operating systems differ in units. Windows Explorer divides by 1,024 and still writes \"KB\", while macOS Finder uses 1,000. A file of 97,000 bytes shows as 95 KB on Windows and 97 KB on macOS. Both are describing the same file. Our guide to [KB, KiB, MB and MiB](/blog/kb-vs-kib-file-size-units) explains the difference in detail."
+    },
+    {
+      "_template": "h3",
+      "text": "Will a smaller target always look worse?"
+    },
+    {
+      "_template": "p",
+      "text": "Usually, yes, at the same pixel dimensions. That is why reducing dimensions to what the form needs often gives a better-looking result than forcing a very low quality onto a large photo."
+    },
+    {
+      "_template": "h3",
+      "text": "Can I reach a minimum size as well as a maximum?"
+    },
+    {
+      "_template": "p",
+      "text": "If a form rejects tiny files, set your target nearer to the top of the allowed range. A target controls the maximum. It never inflates a file with empty data, so an already small image stays small."
+    },
+    {
+      "_template": "p",
+      "text": "For the wider picture of quality presets and how PNG modes differ, read [choosing image compression modes and target sizes](/blog/choosing-a-compression-mode)."
+    }
+  ],
+  "references": [
+    {
+      "title": "MDN: image file type and format guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+    },
+    {
+      "title": "NIST: prefixes for binary multiples",
+      "url": "https://physics.nist.gov/cuu/Units/binary.html"
+    }
+  ]
+}

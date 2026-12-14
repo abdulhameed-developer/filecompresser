@@ -1,0 +1,250 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "How ZIP Compression Works, and Why It Cannot Shrink Every File",
+  "date": "2026-12-14",
+  "readingTime": "4 min",
+  "figure": "pipeline",
+  "category": "ZIP and archives",
+  "tags": [
+    "ZIP",
+    "DEFLATE",
+    "Archives",
+    "Compression basics"
+  ],
+  "relatedTools": [
+    "zip-compressor",
+    "archive-compressor"
+  ],
+  "seoTitle": "How ZIP Compression Works – DEFLATE Explained Simply",
+  "seoDescription": "Learn how ZIP and DEFLATE compression work, why text shrinks well while JPG, MP4 and PDF files barely change, and when a ZIP archive is still useful.",
+  "description": "ZIP files bundle and losslessly compress files with DEFLATE. Learn how it works, which files shrink, which do not, and when an archive is still worth making.",
+  "featuredImage": {
+    "src": "/uploads/how-zip-compression-works-cover.webp",
+    "alt": "Several document cards fold into a zipped folder, while a photo card and a film card pass through almost unchanged in size.",
+    "caption": "ZIP finds repetition. Text has plenty; already-compressed media has very little."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "ZIP is one of the oldest file formats still in daily use. It was introduced by Phil Katz's PKWARE in 1989, and today every major operating system can open ZIP files without extra software. People often expect zipping to make anything smaller. Sometimes it does, dramatically. Sometimes it changes almost nothing. The reason lies in how ZIP compresses data."
+    },
+    {
+      "_template": "h2",
+      "text": "A ZIP file is two things at once"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**An archive.** It bundles many files and folders, with their names, dates and directory structure, into one file that is easy to send or store.",
+        "**A compressor.** Each file inside can be compressed independently, usually with the DEFLATE method."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Because each entry is compressed separately, you can extract one file without decompressing the others. The trade-off is that ZIP cannot use similarities between different files to save space, unlike some formats that compress everything as one stream."
+    },
+    {
+      "_template": "h2",
+      "text": "How DEFLATE works"
+    },
+    {
+      "_template": "p",
+      "text": "DEFLATE, documented in RFC 1951, combines two techniques:"
+    },
+    {
+      "_template": "h3",
+      "text": "1. LZ77: replace repeats with references"
+    },
+    {
+      "_template": "p",
+      "text": "The compressor reads through the data and keeps a window of the most recent 32 KB. When it finds a sequence that already appeared in that window, it writes a short reference instead: \"go back 1,200 bytes and copy 18 bytes\". Text, source code, spreadsheets, logs and HTML repeat words, tags and patterns constantly, so this step removes a lot."
+    },
+    {
+      "_template": "h3",
+      "text": "2. Huffman coding: short codes for common symbols"
+    },
+    {
+      "_template": "p",
+      "text": "The output of step one still contains literal characters and references. Huffman coding assigns shorter bit patterns to frequent symbols and longer ones to rare symbols, similar in spirit to Morse code using a single dot for the common letter E."
+    },
+    {
+      "_template": "p",
+      "text": "Decompression reverses both steps exactly. DEFLATE is lossless: you always get back the original bytes, which ZIP verifies with a CRC-32 checksum for each file."
+    },
+    {
+      "_template": "h2",
+      "text": "Which files compress well"
+    },
+    {
+      "_template": "table",
+      "caption": "How different file types typically respond to ZIP compression",
+      "columns": [
+        "File type",
+        "Typical result",
+        "Why"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Plain text, CSV, logs, source code",
+            "Large reduction",
+            "Lots of repeated words and patterns"
+          ]
+        },
+        {
+          "cells": [
+            "HTML, XML, JSON",
+            "Large reduction",
+            "Repetitive tags and keys"
+          ]
+        },
+        {
+          "cells": [
+            "Uncompressed BMP or WAV",
+            "Moderate reduction",
+            "Some repetition in raw samples"
+          ]
+        },
+        {
+          "cells": [
+            "Microsoft Office files (.docx, .xlsx)",
+            "Little or none",
+            "Already ZIP archives internally"
+          ]
+        },
+        {
+          "cells": [
+            "JPG, PNG, WebP, GIF",
+            "Little or none",
+            "Already compressed"
+          ]
+        },
+        {
+          "cells": [
+            "MP3, MP4, MOV",
+            "Little or none",
+            "Already compressed"
+          ]
+        },
+        {
+          "cells": [
+            "PDF",
+            "Usually little",
+            "Internal streams are typically already compressed"
+          ]
+        },
+        {
+          "cells": [
+            "Encrypted files",
+            "None",
+            "Encrypted data looks random"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Why already-compressed files do not shrink"
+    },
+    {
+      "_template": "p",
+      "text": "Compression works by finding and removing redundancy. A JPEG, MP4 or MP3 encoder has already removed most of it. What remains looks close to random to a general-purpose compressor, and random data cannot be compressed further. A ZIP of photos may even be a few bytes larger than the photos themselves, because the archive adds headers and a directory."
+    },
+    {
+      "_template": "p",
+      "text": "This is also why \"zip it twice\" never helps. The second pass finds no redundancy in the first ZIP's compressed data."
+    },
+    {
+      "_template": "h2",
+      "text": "When a ZIP is still worth making"
+    },
+    {
+      "_template": "p",
+      "text": "Even without saving space, a ZIP is useful:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**One attachment instead of many.** Easier to send, download and keep together.",
+        "**Folder structure is preserved**, so recipients see the same organization.",
+        "**Integrity checks.** CRC values reveal if a file was corrupted in transit.",
+        "**Some upload systems accept only a single file.**"
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "To make files smaller, compress them in their own format first: images with an [image compressor](/image-compressor), videos with the [Video Compressor](/video-compressor), PDFs by fixing their images. Then bundle the results in a ZIP."
+    },
+    {
+      "_template": "h2",
+      "text": "Creating and opening ZIPs with FileCompresser"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "The [ZIP Creator](/zip-compressor) builds a ZIP archive in your browser using DEFLATE at a standard compression level through the fflate library. Files stay on your device. If the archive is larger than the inputs, which can happen with already-compressed media, the result is labelled as larger rather than presented as a saving.",
+        "The [ZIP Extractor](/archive-compressor) opens ZIP archives in your browser with safety checks for unsafe paths, archive bombs and corrupted entries. Read [how to open ZIP files safely](/blog/open-zip-files-safely) for what those checks mean."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "ZIP compared with other archive formats"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**7z** uses stronger methods such as LZMA2 and can compress across files, often producing smaller archives, but needs extra software on some systems.",
+        "**tar.gz** bundles files into one stream and then compresses it with gzip, which also uses DEFLATE. Common on Linux and in software distribution.",
+        "**RAR** is a proprietary format with good compression; creating RAR files requires licensed software."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "ZIP's advantage is simply that everyone can open it."
+    },
+    {
+      "_template": "callout",
+      "title": "ZIP passwords are not all equal",
+      "text": "The original ZIP encryption, often called ZipCrypto, is weak. If you need to protect sensitive files, use AES encryption in a dedicated tool, or share them through a service with proper access controls."
+    },
+    {
+      "_template": "h2",
+      "text": "Compression levels and speed"
+    },
+    {
+      "_template": "p",
+      "text": "DEFLATE encoders offer levels, commonly from 0 (store without compression) to 9 (maximum effort). Higher levels search harder for matches and produce slightly smaller files, but take longer. The gains between a middle level such as 6 and the maximum are usually small for typical documents. Level 0 is useful when the files are already compressed: the archive is created faster and is no larger than with compression, because there is nothing left to remove."
+    },
+    {
+      "_template": "h2",
+      "text": "A note on file names and character sets"
+    },
+    {
+      "_template": "p",
+      "text": "Older ZIP tools stored file names in a legacy code page, so names with accented letters or non-Latin scripts could appear garbled on another system. The ZIP specification added a flag for UTF-8 names, which modern tools set. If you send archives to people on older software, plain ASCII file names avoid surprises."
+    },
+    {
+      "_template": "h2",
+      "text": "Summary"
+    },
+    {
+      "_template": "p",
+      "text": "ZIP bundles files and compresses each one losslessly with DEFLATE, which removes repetition. Text-like files shrink well; images, video, audio and most documents are already compressed and barely change. Use ZIP for convenience and integrity, and compress media in its own format before archiving it."
+    }
+  ],
+  "references": [
+    {
+      "title": "PKWARE: ZIP file format specification (APPNOTE)",
+      "url": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT"
+    },
+    {
+      "title": "IETF RFC 1951: DEFLATE compressed data format",
+      "url": "https://www.rfc-editor.org/rfc/rfc1951"
+    },
+    {
+      "title": "fflate JavaScript compression library",
+      "url": "https://github.com/101arrowz/fflate"
+    }
+  ]
+}

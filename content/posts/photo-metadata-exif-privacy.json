@@ -1,0 +1,167 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "Photo Metadata and EXIF: What Your Images Reveal and How to Check",
+  "date": "2026-12-14",
+  "readingTime": "4 min",
+  "figure": "pipeline",
+  "category": "File basics",
+  "tags": [
+    "EXIF",
+    "Metadata",
+    "Location data",
+    "Privacy"
+  ],
+  "relatedTools": [
+    "image-compressor",
+    "jpg-compressor"
+  ],
+  "seoTitle": "EXIF Photo Metadata – What It Reveals and How to Remove It",
+  "seoDescription": "Photos can carry GPS location, camera details and timestamps. Learn what EXIF metadata contains, which apps remove it, and how to check a file before sharing.",
+  "description": "Photos can carry location, device details and timestamps you never see. Learn what EXIF contains, when it is removed automatically, and how to check before sharing.",
+  "featuredImage": {
+    "src": "/uploads/photo-metadata-exif-privacy-cover.webp",
+    "alt": "A photo card is turned over to reveal a label listing a location pin, a camera, a date and a clock.",
+    "caption": "Metadata travels inside the file. Check it before sharing images publicly."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "A photo file contains more than pixels. Most cameras and phones also write metadata: when the photo was taken, which device took it, the camera settings and, often, the GPS coordinates of where you were standing. That information is useful for organizing your library. It can also reveal more than you intended when you share a picture. This guide explains what is stored, when it is removed for you, and how to check."
+    },
+    {
+      "_template": "h2",
+      "text": "What is EXIF?"
+    },
+    {
+      "_template": "p",
+      "text": "EXIF (Exchangeable Image File Format) is a standard maintained by Japanese camera industry association CIPA. It defines a set of tags stored inside JPEG, and also used in formats such as HEIC, TIFF, PNG and WebP. Common tags include:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Date and time** the photo was taken, sometimes with the time zone.",
+        "**Device make and model**, and sometimes the lens.",
+        "**Camera settings** such as exposure time, aperture, ISO and focal length.",
+        "**Orientation**, which tells software how to rotate the image for display.",
+        "**GPS latitude, longitude and altitude**, when location tagging is enabled.",
+        "**A small embedded thumbnail**, which in rare cases may not match the edited main image."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Other metadata systems can sit alongside EXIF: XMP from editing software, IPTC fields used by news organizations, and embedded color profiles."
+    },
+    {
+      "_template": "h2",
+      "text": "Why it matters for privacy"
+    },
+    {
+      "_template": "p",
+      "text": "The GPS tag is the main concern. A photo taken at home with location enabled can reveal your address to anyone who downloads the original file. Timestamps and device details can also help link images together. For most everyday photos this is harmless, but it matters for:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Photos of your home, children or regular routines posted publicly.",
+        "Images sold or listed online, such as items photographed at home.",
+        "Documents and screenshots shared with people you do not know.",
+        "Journalism, activism or any situation where location is sensitive."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Do apps remove metadata automatically?"
+    },
+    {
+      "_template": "p",
+      "text": "Many large platforms remove most metadata from images they publish, but behaviour differs and can change. Messaging apps that recompress photos usually drop EXIF from the compressed copy, while sending a photo \"as a document\" or \"as a file\" often preserves the original bytes, metadata included. Email attachments and cloud-storage links normally deliver the original file exactly as it was."
+    },
+    {
+      "_template": "p",
+      "text": "The safe rule: assume the original file keeps its metadata unless you have checked."
+    },
+    {
+      "_template": "h2",
+      "text": "How to check a photo's metadata"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Windows:** right-click the file, choose Properties, then the Details tab. Location appears under GPS if present.",
+        "**macOS:** open the image in Preview and choose Tools, then Show Inspector. The information tab shows EXIF and, if present, GPS.",
+        "**iPhone:** open the photo in Photos and swipe up, or tap the info button, to see the location and camera details.",
+        "**Android:** in Google Photos or most gallery apps, open the photo and swipe up or tap the details icon."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "How to remove or reduce metadata"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "**Turn off location tagging** in your camera app if you rarely need it. On iPhone this is under Settings, Privacy and Security, Location Services, Camera. On Android, look in the camera app's own settings.",
+        "**Remove location when sharing.** iPhone's share sheet has an Options control that can exclude location from a shared photo. Some Android galleries offer a similar option.",
+        "**Use the operating system's remove-properties option.** Windows lets you remove properties and personal information from the Details tab.",
+        "**Export a copy from an editor** with metadata export switched off.",
+        "**Re-encode the image.** A newly encoded image built from decoded pixels does not automatically carry over the original EXIF block."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "What FileCompresser does with metadata"
+    },
+    {
+      "_template": "p",
+      "text": "FileCompresser's image tools decode your image in the browser and encode new output from the pixels. Re-encoded outputs do not copy the source EXIF, GPS or ICC profile data, and EXIF orientation is applied so the image still displays upright. For some JPEGs that are already compressed strongly, the tool can instead keep the encoded image data exactly and remove only the metadata. The result details include a short note describing which of these happened. Two caveats matter:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "If no smaller candidate is found, the tool returns **your original unchanged**, with all of its metadata, and labels it as the original.",
+        "The tools are built for compression, not as a certified metadata-removal service. If removing metadata is the reason you are processing a file, check the downloaded copy with one of the methods above before you share it."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Processing happens in your browser, so the photo itself is not sent to a FileCompresser server. You can read exactly what that claim covers in [what \"your file never leaves your device\" does and does not cover](/blog/what-privacy-claim-really-means)."
+    },
+    {
+      "_template": "callout",
+      "title": "Orientation is metadata too",
+      "text": "Removing EXIF from a photo that relied on an orientation tag can make it appear sideways in some software. Tools that apply the rotation to the pixels first, as FileCompresser does, avoid that problem."
+    },
+    {
+      "_template": "h2",
+      "text": "Documents and other files"
+    },
+    {
+      "_template": "p",
+      "text": "Images are not the only files with hidden information. Office documents store author names and revision details, PDFs store author, creator software and dates, and audio files carry ID3 tags. The [PDF Compressor](/pdf-compressor) removes selected document metadata as part of its structural rewrite, but like the image tools it is not a full sanitization tool: it does not inspect or clean embedded content."
+    },
+    {
+      "_template": "h2",
+      "text": "A quick checklist before posting photos publicly"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Is location tagging needed for this photo? If not, remove it.",
+        "Will the platform recompress the image, or deliver the original file?",
+        "Have you checked the actual file you are about to share?",
+        "Does the picture itself reveal more than the metadata, such as a house number or a document in the background?"
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "CIPA: Exif standard documents",
+      "url": "https://www.cipa.jp/e/std/std-sec.html"
+    },
+    {
+      "title": "MDN: image file type and format guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+    }
+  ]
+}

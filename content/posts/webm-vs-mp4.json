@@ -1,0 +1,264 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "WebM vs MP4: Differences, Compatibility and When to Convert",
+  "date": "2026-12-14",
+  "readingTime": "4 min",
+  "figure": "pipeline",
+  "category": "Video and audio",
+  "tags": [
+    "WebM",
+    "MP4",
+    "Containers",
+    "Screen recordings"
+  ],
+  "relatedTools": [
+    "webm-to-mp4",
+    "video-compressor"
+  ],
+  "seoTitle": "WebM vs MP4 – Which Video Format to Use and How to Convert",
+  "seoDescription": "WebM and MP4 are video containers with different codecs and support. Learn the differences, why WebM files will not open on some devices, and how to convert.",
+  "description": "WebM and MP4 are both video containers, but they carry different codecs and enjoy different support. Here is how they compare and when converting to MP4 helps.",
+  "featuredImage": {
+    "src": "/uploads/webm-vs-mp4-cover.webp",
+    "alt": "Two video file cards labelled WebM and MP4 sit on either side of a two-way arrow, with a phone and a laptop below.",
+    "caption": "The container decides compatibility as much as the codec inside it."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "You record your screen in a browser, download a clip from a web app, or export from a video tool, and the file ends in .webm. It plays fine in Chrome, but a colleague's phone refuses to open it and an upload form rejects it. Meanwhile MP4 files seem to work everywhere. This guide explains what actually differs between the two, and when converting makes sense."
+    },
+    {
+      "_template": "h2",
+      "text": "Containers and codecs"
+    },
+    {
+      "_template": "p",
+      "text": "A video file has two layers:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**The container** (.webm, .mp4, .mov, .mkv) is the wrapper. It holds the video stream, the audio stream, timing information and metadata.",
+        "**The codecs** are the compression methods used for the streams inside, such as H.264, VP9 or AV1 for video and AAC or Opus for audio."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "The file extension tells you the container, not necessarily the codec. Two MP4 files can contain different codecs, and a device might play one and not the other."
+    },
+    {
+      "_template": "h2",
+      "text": "What WebM is"
+    },
+    {
+      "_template": "p",
+      "text": "WebM is an open, royalty-free container based on Matroska, started by Google in 2010 for the web. It is designed to carry:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Video:** VP8, VP9 or AV1.",
+        "**Audio:** Vorbis or Opus."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Browsers often use WebM for recordings made with the MediaRecorder API, which is why browser screen recorders, meeting tools and web apps frequently produce .webm files."
+    },
+    {
+      "_template": "h2",
+      "text": "What MP4 is"
+    },
+    {
+      "_template": "p",
+      "text": "MP4 (MPEG-4 Part 14) is a container standardized by ISO, derived from Apple's QuickTime format. It most often carries:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Video:** H.264 (AVC), H.265 (HEVC) or AV1.",
+        "**Audio:** AAC, sometimes MP3 or others."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "MP4 with H.264 video and AAC audio is the closest thing video has to a universal format. Phones, televisions, editing software, social networks, messaging apps and upload forms almost all accept it."
+    },
+    {
+      "_template": "h2",
+      "text": "Side-by-side comparison"
+    },
+    {
+      "_template": "table",
+      "caption": "WebM and MP4 at a glance",
+      "columns": [
+        "Property",
+        "WebM",
+        "MP4"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Typical video codecs",
+            "VP8, VP9, AV1",
+            "H.264, H.265, AV1"
+          ]
+        },
+        {
+          "cells": [
+            "Typical audio codecs",
+            "Opus, Vorbis",
+            "AAC"
+          ]
+        },
+        {
+          "cells": [
+            "Licensing",
+            "Royalty-free",
+            "Container is open; codecs such as H.264 and H.265 are patent-licensed"
+          ]
+        },
+        {
+          "cells": [
+            "Browser playback",
+            "Chrome, Edge, Firefox; Safari in recent versions",
+            "All major browsers with H.264"
+          ]
+        },
+        {
+          "cells": [
+            "Phones and TVs",
+            "Varies by device and app",
+            "Very wide support"
+          ]
+        },
+        {
+          "cells": [
+            "Editing software",
+            "Support varies",
+            "Almost universal"
+          ]
+        },
+        {
+          "cells": [
+            "Upload forms and platforms",
+            "Sometimes rejected",
+            "Almost always accepted"
+          ]
+        },
+        {
+          "cells": [
+            "Transparency",
+            "VP8 and VP9 can carry alpha",
+            "Not with H.264"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Is WebM smaller than MP4?"
+    },
+    {
+      "_template": "p",
+      "text": "Not inherently. File size depends on the codec, its settings and the bitrate, not on the container. VP9 and AV1 are more efficient than H.264, so a WebM using VP9 can be smaller than an MP4 using H.264 at similar quality. An MP4 using AV1 or H.265 can likewise be smaller than a WebM using VP8. Converting WebM to MP4 is about compatibility; the result can be larger."
+    },
+    {
+      "_template": "h2",
+      "text": "When to keep WebM"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "The video will play on a website you control, perhaps as one of several sources in a video element.",
+        "You need transparency in a web animation (VP9 with alpha).",
+        "Your audience uses modern browsers and you are happy with the size."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "When to convert to MP4"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Someone needs to open it on a phone, a TV or an older computer.",
+        "You want to edit it in software that does not import WebM.",
+        "An upload form or platform rejects WebM.",
+        "You are sending it through a messaging app that only previews MP4."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "How to convert WebM to MP4 in your browser"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Open the [WebM to MP4 Converter](/webm-to-mp4).",
+        "Add your .webm file. Files up to 200 MiB are accepted.",
+        "Start the conversion. The tool re-encodes the video to H.264 and the audio to AAC, keeping the source display dimensions.",
+        "Play the result before sharing it."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "The conversion runs entirely on your device using a WebAssembly build of FFmpeg. The first run downloads the engine, around 21 MB, from the site; later runs can use your browser's cache. Long recordings take time, because the video is re-encoded rather than just repackaged."
+    },
+    {
+      "_template": "callout",
+      "title": "Conversion is not compression",
+      "text": "The converter's goal is compatibility, so the MP4 can be larger than the WebM. If you also need a smaller file, run the MP4 through the [Video Compressor](/video-compressor) and consider a 720p height limit."
+    },
+    {
+      "_template": "h2",
+      "text": "Tips for screen recordings"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Record only the window or area you need. Smaller dimensions mean smaller files in any format.",
+        "If your recording tool offers MP4 output directly, choose it to skip a conversion step.",
+        "For tutorials with mostly static screens, a lower frame rate keeps files small without visible harm.",
+        "Keep the original WebM until you have checked the converted file plays correctly, including audio sync."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Common problems after converting"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Audio out of sync.** Variable frame rate recordings, common from screen recorders and phones, can drift if a converter forces a constant frame rate. FileCompresser's converter preserves the source timing, but always check the end of a long recording.",
+        "**No sound.** Some WebM files contain no audio track at all, for example screen recordings made without microphone permission. The converted MP4 will also be silent.",
+        "**Odd dimensions.** H.264 encoders usually require even width and height. A recording of 1281 × 721 pixels may need a one-pixel adjustment; the Video Compressor's height cap handles this explicitly.",
+        "**Larger file than expected.** Expected when moving from VP9 or AV1 to H.264. Compress the MP4 afterwards if size matters."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Quick summary"
+    },
+    {
+      "_template": "p",
+      "text": "WebM and MP4 are containers. WebM usually carries open VP9 or AV1 video with Opus audio and is popular for browser recordings. MP4 usually carries H.264 with AAC and is accepted almost everywhere. Keep WebM where it already works, and convert to MP4 when you need the widest compatibility. For more on the codecs themselves, read our comparison of [H.264, H.265 and AV1](/blog/h264-vs-h265-vs-av1-video-codecs)."
+    }
+  ],
+  "references": [
+    {
+      "title": "MDN: media container formats",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers"
+    },
+    {
+      "title": "MDN: web video codec guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs"
+    },
+    {
+      "title": "The WebM Project",
+      "url": "https://www.webmproject.org/"
+    }
+  ]
+}

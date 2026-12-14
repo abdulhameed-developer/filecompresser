@@ -1,0 +1,211 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "Why Is My PNG So Large? 7 Ways to Reduce PNG File Size",
+  "date": "2026-12-14",
+  "readingTime": "4 min",
+  "figure": "pipeline",
+  "category": "Image compression",
+  "tags": [
+    "PNG",
+    "Screenshots",
+    "Transparency",
+    "Color palette"
+  ],
+  "relatedTools": [
+    "png-compressor",
+    "image-compressor",
+    "webp-compressor"
+  ],
+  "seoTitle": "Why Is My PNG So Large? How to Reduce PNG File Size",
+  "seoDescription": "PNG files can be huge for photos, screenshots and exports. Learn why, and how palette reduction, lossless optimization and format choice shrink them safely.",
+  "description": "PNG files balloon for predictable reasons. Here are seven practical ways to make screenshots, logos and graphics smaller while keeping transparency and sharp text.",
+  "featuredImage": {
+    "src": "/uploads/reduce-png-file-size-cover.webp",
+    "alt": "A heavy PNG card with a checkerboard transparency pattern shrinks into a lighter card while a color palette strip narrows from many swatches to a few.",
+    "caption": "PNG size depends on content, color count and how efficiently the file was written."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "PNG is the right format for screenshots, logos, diagrams and anything with transparency. It can also be surprisingly heavy: a single screenshot can be several megabytes and a transparent product cut-out can be larger than the original photo. The causes are predictable, and so are the fixes."
+    },
+    {
+      "_template": "h2",
+      "text": "Why PNG files get large"
+    },
+    {
+      "_template": "p",
+      "text": "PNG is lossless. It stores every pixel exactly, using prediction filters followed by DEFLATE compression. That makes the file size depend on how predictable the pixels are."
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Photographic content.** Natural photos contain random fine variation that PNG cannot predict well. A photo saved as PNG is often several times larger than a good JPG.",
+        "**Many colors.** A full-color PNG can store millions of colors. Screenshots with gradients, shadows and anti-aliased text use far more distinct colors than they appear to.",
+        "**High resolution.** A screenshot from a high-density display has four times the pixels of the same screenshot at standard density.",
+        "**Inefficient encoding.** Many apps save PNGs quickly rather than compactly. The same pixels can often be stored in fewer bytes with better filter choices and stronger DEFLATE settings.",
+        "**Extra chunks.** Embedded color profiles, text metadata and other chunks add some bytes, usually a small share."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "1. Re-encode losslessly first"
+    },
+    {
+      "_template": "p",
+      "text": "Lossless optimization rewrites the file with better compression choices without changing a single pixel. Tools such as Oxipng try different filters and compression strategies and keep the smallest valid result."
+    },
+    {
+      "_template": "p",
+      "text": "Savings vary widely. A PNG exported by a quick screenshot tool can shrink dramatically. A PNG that was already optimized may not shrink at all. In our own measured test, described in [PNG Lossless, Smart or Maximum](/blog/png-lossless-smart-maximum-measured), one inefficiently encoded screenshot became far smaller with lossless optimization alone."
+    },
+    {
+      "_template": "h2",
+      "text": "2. Reduce the number of colors"
+    },
+    {
+      "_template": "p",
+      "text": "Many PNG images do not need millions of colors. Converting to an indexed palette of 256 colors or fewer can cut size substantially. This step is lossy: some colors are replaced by close neighbours. Good palette tools measure the color error and use dithering carefully so the change is hard to see."
+    },
+    {
+      "_template": "p",
+      "text": "Palette reduction works best on screenshots, flat illustrations, charts, icons and logos. It works less well on smooth gradients and photos, where banding can appear."
+    },
+    {
+      "_template": "h2",
+      "text": "3. Keep transparency, but check it on dark and light backgrounds"
+    },
+    {
+      "_template": "p",
+      "text": "Transparency in PNG is stored as an alpha value for each pixel. Palette reduction can keep exact alpha values while changing RGB colors, so a logo can keep its soft edges while its color shifts slightly. Always preview a transparent image on both a light and a dark background after compression, especially around text and shadows."
+    },
+    {
+      "_template": "h2",
+      "text": "4. Use JPG or WebP for photographs"
+    },
+    {
+      "_template": "p",
+      "text": "If a PNG contains a photograph and does not need transparency, it should probably not be a PNG. Converting it to JPG or lossy WebP is often the single largest saving available. If it needs transparency, lossy WebP with alpha can be much smaller than PNG."
+    },
+    {
+      "_template": "h2",
+      "text": "5. Capture at the size you need"
+    },
+    {
+      "_template": "p",
+      "text": "Screenshots on high-density displays are captured at double or triple resolution. If the image will be shown at half that size in a document or web page, scale it down in an editor before compressing. Fewer pixels always means fewer bytes. FileCompresser keeps original dimensions, so do this step in your screenshot tool or image editor first."
+    },
+    {
+      "_template": "h2",
+      "text": "6. Crop out what is not needed"
+    },
+    {
+      "_template": "p",
+      "text": "Blank margins, browser chrome and desktop backgrounds add pixels without adding information. A tight crop is free compression."
+    },
+    {
+      "_template": "h2",
+      "text": "7. Simplify the source"
+    },
+    {
+      "_template": "p",
+      "text": "For charts and diagrams you create yourself, flat colors compress better than gradients, and solid backgrounds compress better than subtle textures or noise. If you design graphics for the web, these small style decisions affect file size."
+    },
+    {
+      "_template": "h2",
+      "text": "How the FileCompresser PNG modes map to these steps"
+    },
+    {
+      "_template": "p",
+      "text": "The [PNG Compressor](/png-compressor) offers named modes rather than a quality slider:"
+    },
+    {
+      "_template": "table",
+      "caption": "PNG compression modes in FileCompresser",
+      "columns": [
+        "Mode",
+        "What it does",
+        "Pixels identical?"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Recommended",
+            "Default. Tries guarded color reduction alongside lossless optimization and keeps the smaller accepted result. It may also choose WebP or JPG when that is smaller and suitable, using JPG only for opaque images.",
+            "Not necessarily"
+          ]
+        },
+        {
+          "cells": [
+            "Lossless",
+            "Rewrites the PNG without changing any decoded pixel",
+            "Yes"
+          ]
+        },
+        {
+          "cells": [
+            "Smart",
+            "More conservative color reduction with stricter color-error checks",
+            "Not necessarily"
+          ]
+        },
+        {
+          "cells": [
+            "Maximum",
+            "Tries smaller palettes; color changes may be visible",
+            "No guarantee"
+          ]
+        },
+        {
+          "cells": [
+            "Target size",
+            "Prioritizes your byte limit with stronger color reduction if needed",
+            "No guarantee"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "If you need PNG output specifically, choose **Keep original format**. If no candidate is smaller than your original, the original is returned unchanged with 0% reduction. Checked transparency values and original dimensions are preserved in every mode."
+    },
+    {
+      "_template": "callout",
+      "title": "When to insist on Lossless",
+      "text": "Choose Lossless for images that will be edited again, used as design masters, or inspected closely, such as medical, technical or legal screenshots. Choose the other modes for images that will simply be viewed."
+    },
+    {
+      "_template": "h2",
+      "text": "A practical workflow"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Crop and, if needed, scale the screenshot in your editor.",
+        "Run it through the PNG Compressor with Recommended, keeping the original format if PNG is required.",
+        "Compare the result at full size, checking text edges and gradients.",
+        "If colors shifted too much, recompress from the original with Smart or Lossless.",
+        "If the image is really a photo, compare with a JPG or WebP output instead."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Small PNG files come from matching the format and color count to the content. Compression settings matter, but the biggest savings usually come from the first two steps."
+    }
+  ],
+  "references": [
+    {
+      "title": "W3C: Portable Network Graphics (PNG) specification",
+      "url": "https://www.w3.org/TR/png-3/"
+    },
+    {
+      "title": "MDN: image file type and format guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+    },
+    {
+      "title": "Oxipng project",
+      "url": "https://github.com/shssoichiro/oxipng"
+    }
+  ]
+}

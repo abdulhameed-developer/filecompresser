@@ -1,0 +1,234 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "What Is AVIF? A Clear Guide to the Newer Image Format",
+  "date": "2026-12-14",
+  "readingTime": "4 min",
+  "figure": "pipeline",
+  "category": "Image formats",
+  "tags": [
+    "AVIF",
+    "WebP",
+    "Image formats",
+    "Web performance"
+  ],
+  "relatedTools": [
+    "image-compressor",
+    "webp-compressor"
+  ],
+  "seoTitle": "What Is AVIF? Benefits, Browser Support and When to Use It",
+  "seoDescription": "AVIF is an image format based on the AV1 video codec. Learn how it compares with JPG and WebP, where it is supported and when it makes sense to use it.",
+  "description": "AVIF is built on the AV1 video codec and can store photos in fewer bytes than older formats. Here is how it works, where it is supported and when to use it.",
+  "featuredImage": {
+    "src": "/uploads/what-is-avif-image-format-cover.webp",
+    "alt": "A layered image card labelled AVIF sits beside smaller cards for JPG and WebP, with a film strip hinting at its video codec origins.",
+    "caption": "AVIF comes from the AV1 video codec. It is efficient for photos, but compatibility outside browsers still varies."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "AVIF is an image format that has moved from experiment to mainstream over the past few years. Website performance guides recommend it, image CDNs generate it automatically and phone cameras are starting to save in related formats. If you have seen a file ending in .avif and wondered whether you should be using it, this guide explains what it is, what it is good at and where it still causes problems."
+    },
+    {
+      "_template": "h2",
+      "text": "Where AVIF comes from"
+    },
+    {
+      "_template": "p",
+      "text": "AVIF stands for **AV1 Image File Format**. It was published by the Alliance for Open Media, the industry group behind the AV1 video codec, with members including Google, Mozilla, Microsoft, Apple, Netflix and Amazon. The idea is simple: a modern video codec spends years of engineering on compressing individual frames efficiently, so the same techniques can compress still images."
+    },
+    {
+      "_template": "p",
+      "text": "An AVIF file stores one or more AV1-coded images inside a HEIF container, the same container structure used by Apple's HEIC photos. AV1 itself is designed to be royalty-free, which is a major reason browser makers adopted AVIF more readily than HEIC."
+    },
+    {
+      "_template": "h2",
+      "text": "What AVIF can do"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Lossy and lossless compression.** Most AVIF on the web is lossy, aimed at photographs.",
+        "**Transparency.** AVIF supports a full alpha channel, unlike JPEG.",
+        "**High bit depth and HDR.** AVIF can store 10-bit and 12-bit images and wide color gamuts, which matters for HDR displays.",
+        "**Animation and image sequences.** An AVIF can hold multiple frames, much like an animated WebP."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "How small are AVIF files?"
+    },
+    {
+      "_template": "p",
+      "text": "At similar visual quality, AVIF is often smaller than JPEG and frequently smaller than WebP, especially for photographs with smooth gradients such as skies and skin. The size of the gain depends heavily on the image and on the encoder settings, so treat published percentages as examples rather than promises."
+    },
+    {
+      "_template": "p",
+      "text": "AVIF tends to handle low bitrates gracefully: instead of the blocky artefacts JPEG produces when pushed hard, it usually smooths fine detail. That can look pleasing, but it can also remove texture you wanted to keep, such as fabric, hair or film grain. Compare results at full size."
+    },
+    {
+      "_template": "table",
+      "caption": "AVIF compared with JPG and WebP",
+      "columns": [
+        "Property",
+        "JPG",
+        "WebP",
+        "AVIF"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Typical photo size at similar quality",
+            "Largest of the three",
+            "Smaller than JPG",
+            "Often smallest"
+          ]
+        },
+        {
+          "cells": [
+            "Transparency",
+            "No",
+            "Yes",
+            "Yes"
+          ]
+        },
+        {
+          "cells": [
+            "HDR and high bit depth",
+            "No (8-bit)",
+            "No (8-bit)",
+            "Yes"
+          ]
+        },
+        {
+          "cells": [
+            "Encoding speed",
+            "Fast",
+            "Fast",
+            "Slower, especially at high effort settings"
+          ]
+        },
+        {
+          "cells": [
+            "Browser support",
+            "Universal",
+            "All current major browsers",
+            "All current major browsers"
+          ]
+        },
+        {
+          "cells": [
+            "Support outside browsers",
+            "Universal",
+            "Good",
+            "Improving, still uneven"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Browser and software support"
+    },
+    {
+      "_template": "p",
+      "text": "All current versions of Chrome, Edge, Firefox and Safari can display AVIF. Chrome added support in 2020, Firefox in 2021 and Safari with iOS 16 and macOS Ventura in 2022, with Edge following later. Older devices that no longer receive browser updates may not display it, so most websites still provide a fallback."
+    },
+    {
+      "_template": "p",
+      "text": "Outside the browser the picture is more mixed. Recent versions of Windows, macOS, Android and popular editors open AVIF, but many upload forms, content systems, email clients and print services still accept only JPG and PNG. Before sending an AVIF to someone else, check that their software can open it."
+    },
+    {
+      "_template": "h2",
+      "text": "The trade-offs"
+    },
+    {
+      "_template": "h3",
+      "text": "Encoding is slower"
+    },
+    {
+      "_template": "p",
+      "text": "AV1 encoders do more analysis than JPEG encoders. Converting a large batch of photos to AVIF at high effort can take noticeably longer, and in-browser encoding is heavier still. For a website, that cost is paid once at build or upload time, which is usually acceptable."
+    },
+    {
+      "_template": "h3",
+      "text": "Fine texture can be smoothed"
+    },
+    {
+      "_template": "p",
+      "text": "The same tools that save bytes can soften detail. Product photos where texture matters, such as fabric or wood grain, need careful quality settings."
+    },
+    {
+      "_template": "h3",
+      "text": "Workflows still assume JPG"
+    },
+    {
+      "_template": "p",
+      "text": "If you edit an AVIF in a tool that does not support it, you may be forced to convert, possibly losing quality or metadata in the process."
+    },
+    {
+      "_template": "h2",
+      "text": "How to use AVIF safely on a website"
+    },
+    {
+      "_template": "p",
+      "text": "The standard approach is the picture element, which lets the browser choose the first format it supports:"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "List an AVIF source first.",
+        "List a WebP source second.",
+        "Provide a JPG in the img element as the final fallback.",
+        "Give the image explicit width and height so the layout does not shift while it loads."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Many image CDNs and frameworks do this automatically by checking the browser's Accept header. If yours does, you may only need to upload a high-quality original."
+    },
+    {
+      "_template": "h2",
+      "text": "Should you use AVIF?"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**For your own website:** yes, if your build tools or CDN generate it with a fallback. It is one of the more effective ways to reduce image weight.",
+        "**For sharing with other people:** usually not yet. JPG remains the safest format for email, messaging and forms.",
+        "**For archiving originals:** keep the camera original or a lossless master. Use AVIF for delivery copies."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "AVIF and FileCompresser"
+    },
+    {
+      "_template": "p",
+      "text": "FileCompresser currently outputs JPG, PNG and WebP. It does not create AVIF files, and its image tools do not accept AVIF input. If you need a compact format for the web today, lossy WebP from the [WebP Compressor](/webp-compressor) or [Image Compressor](/image-compressor) is widely supported and produces small files. For help choosing between the formats it does support, read [JPG vs PNG vs WebP](/blog/jpg-vs-png-vs-webp)."
+    },
+    {
+      "_template": "callout",
+      "title": "Keep the original",
+      "text": "Whatever delivery format you choose, keep the highest-quality source. A future encoder may do better with it, and converting from one lossy format to another always adds a generation of loss."
+    }
+  ],
+  "references": [
+    {
+      "title": "AOMedia: AV1 Image File Format (AVIF) specification",
+      "url": "https://aomediacodec.github.io/av1-avif/"
+    },
+    {
+      "title": "web.dev: AVIF image format",
+      "url": "https://web.dev/learn/images/avif"
+    },
+    {
+      "title": "MDN: image file type and format guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+    },
+    {
+      "title": "Can I use: AVIF image format",
+      "url": "https://caniuse.com/avif"
+    }
+  ]
+}

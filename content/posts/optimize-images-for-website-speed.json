@@ -1,0 +1,255 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "How to Optimize Images for a Faster Website",
+  "date": "2026-12-14",
+  "readingTime": "5 min",
+  "figure": "pipeline",
+  "category": "Image compression",
+  "tags": [
+    "Web performance",
+    "Core Web Vitals",
+    "LCP",
+    "Responsive images"
+  ],
+  "relatedTools": [
+    "image-compressor",
+    "webp-compressor",
+    "png-compressor"
+  ],
+  "seoTitle": "Optimize Images for Website Speed and Core Web Vitals",
+  "seoDescription": "Practical image optimization for faster pages: format choice, compression, responsive srcset, lazy loading, LCP priority and preventing layout shift.",
+  "description": "Images are often the heaviest part of a web page. This checklist covers format, compression, responsive sizes, loading priority and layout stability, in the order that saves the most.",
+  "featuredImage": {
+    "src": "/uploads/optimize-images-for-website-speed-cover.webp",
+    "alt": "A browser window loads a hero image quickly beside a speedometer and three smaller responsive image cards.",
+    "caption": "Faster pages start with the right size, format and loading priority for each image."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "On many websites, images account for most of the bytes a visitor downloads. They also decide one of Google's Core Web Vitals: on a large share of pages, the Largest Contentful Paint element is an image. Image optimization is therefore one of the most effective performance improvements available, and most of it needs no special infrastructure. This guide works through the steps in roughly the order of the savings they bring."
+    },
+    {
+      "_template": "h2",
+      "text": "Why images affect speed and search"
+    },
+    {
+      "_template": "p",
+      "text": "Core Web Vitals measure what visitors experience. The thresholds, measured at the 75th percentile of real visits, are:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Largest Contentful Paint (LCP):** good at 2.5 seconds or less. A large hero image that downloads slowly delays it directly.",
+        "**Cumulative Layout Shift (CLS):** good at 0.1 or less. Images without reserved space push text down as they load.",
+        "**Interaction to Next Paint (INP):** good at 200 milliseconds or less. Images affect it less directly, but heavy decoding and scripts that manage images can add delay."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Search engines use these signals as part of page experience, but the stronger reason to care is that visitors leave slow pages."
+    },
+    {
+      "_template": "h2",
+      "text": "Step 1: Do not serve more pixels than the screen can show"
+    },
+    {
+      "_template": "p",
+      "text": "The most common mistake is uploading a camera original, perhaps 4000 pixels wide, and displaying it in a 700-pixel column. The browser downloads all of those pixels and then throws most of them away."
+    },
+    {
+      "_template": "p",
+      "text": "Work out the largest size each image is shown at, multiply by 2 for high-density screens, and export at that width. A 700 CSS pixel content image needs roughly 1400 pixels. A thumbnail shown at 300 pixels needs about 600."
+    },
+    {
+      "_template": "h2",
+      "text": "Step 2: Choose the right format"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Photographs:** WebP is a strong default for the web and is supported by all current major browsers. AVIF is often smaller still if your tools produce it. JPG remains a safe fallback.",
+        "**Screenshots, diagrams and UI:** PNG or lossless WebP keeps text crisp.",
+        "**Logos and icons:** SVG when the artwork is vector, otherwise PNG or WebP.",
+        "**Animations:** a short muted video is usually far smaller than an animated GIF. See [GIF vs MP4 for animations](/blog/gif-vs-mp4-for-animations)."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Our comparison of [JPG, PNG and WebP](/blog/jpg-vs-png-vs-webp) covers the trade-offs in detail."
+    },
+    {
+      "_template": "h2",
+      "text": "Step 3: Compress, then look"
+    },
+    {
+      "_template": "p",
+      "text": "After resizing and choosing a format, compress the file. For photos, a mid-to-high quality lossy setting usually removes a large share of the bytes with little visible change. For PNG graphics, palette reduction can make a large difference."
+    },
+    {
+      "_template": "p",
+      "text": "The [Image Compressor](/image-compressor) does this in your browser. Its Recommended mode picks quality per image and can select WebP or JPG when that gives a smaller suitable result, while keeping transparency and dimensions intact. Always compare the result at the size it will be shown and check text, faces and gradients."
+    },
+    {
+      "_template": "h2",
+      "text": "Step 4: Serve responsive sizes with srcset"
+    },
+    {
+      "_template": "p",
+      "text": "A single image file cannot be right for both a phone and a large desktop monitor. The srcset and sizes attributes let the browser pick:"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Export the same image at several widths, for example 480, 800 and 1200 pixels.",
+        "List them in srcset with their widths, such as \"photo-480.webp 480w, photo-800.webp 800w, photo-1200.webp 1200w\".",
+        "In sizes, describe how wide the image is displayed, such as \"(max-width: 700px) 100vw, 700px\"."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "The browser combines this with the screen's pixel density and downloads only the file it needs. Many site builders and frameworks generate these variants automatically."
+    },
+    {
+      "_template": "h2",
+      "text": "Step 5: Reserve space to prevent layout shift"
+    },
+    {
+      "_template": "p",
+      "text": "Always give images width and height attributes that match their aspect ratio, or set an aspect-ratio in CSS. Modern browsers use these to reserve the right amount of space before the file arrives, so text does not jump. This one change fixes many CLS problems."
+    },
+    {
+      "_template": "h2",
+      "text": "Step 6: Load the important image first"
+    },
+    {
+      "_template": "p",
+      "text": "The image that forms your LCP element, usually a hero image near the top, should start downloading as early as possible:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Do **not** lazy-load it.",
+        "Put it in the HTML as a normal img element rather than a CSS background or a script-inserted element, so the browser's preload scanner can find it.",
+        "Add fetchpriority=\"high\" to tell the browser it matters more than other images."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Step 7: Lazy-load everything below the fold"
+    },
+    {
+      "_template": "p",
+      "text": "For images further down the page, add loading=\"lazy\". The browser then delays downloading them until the visitor scrolls near them, saving data for people who never get that far. Adding decoding=\"async\" lets the browser decode those images without holding up other rendering work."
+    },
+    {
+      "_template": "h2",
+      "text": "Step 8: Cache images for a long time"
+    },
+    {
+      "_template": "p",
+      "text": "Images rarely change once published. If file names change when content changes, for example by including a version or a content hash, you can send a long Cache-Control lifetime so repeat visitors load images from their own cache. CDNs such as Cloudflare also serve images from locations close to the visitor."
+    },
+    {
+      "_template": "h2",
+      "text": "A checklist for each image"
+    },
+    {
+      "_template": "table",
+      "caption": "Image optimization checklist",
+      "columns": [
+        "Check",
+        "Goal"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Pixel width",
+            "No more than about twice the largest displayed width"
+          ]
+        },
+        {
+          "cells": [
+            "Format",
+            "WebP or AVIF for photos, PNG or lossless WebP for graphics"
+          ]
+        },
+        {
+          "cells": [
+            "Compression",
+            "Lowest size that still looks right at display size"
+          ]
+        },
+        {
+          "cells": [
+            "Responsive variants",
+            "srcset with two or three widths for large images"
+          ]
+        },
+        {
+          "cells": [
+            "Dimensions",
+            "width and height attributes, or CSS aspect-ratio"
+          ]
+        },
+        {
+          "cells": [
+            "Hero image",
+            "Eager loading with fetchpriority=\"high\""
+          ]
+        },
+        {
+          "cells": [
+            "Other images",
+            "loading=\"lazy\" and decoding=\"async\""
+          ]
+        },
+        {
+          "cells": [
+            "Alt text",
+            "Describes the image's purpose for screen-reader users"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Measure before and after"
+    },
+    {
+      "_template": "p",
+      "text": "Use PageSpeed Insights or Lighthouse in Chrome DevTools to see which element is your LCP and how large your images are. Lighthouse lab scores vary between runs, so compare several runs rather than a single number, and look at real-user data in Search Console's Core Web Vitals report once enough visits are recorded."
+    },
+    {
+      "_template": "h2",
+      "text": "Alt text is part of optimization"
+    },
+    {
+      "_template": "p",
+      "text": "Fast images still need to be understandable. Write alternative text that describes what the image shows or what it is for. Leave alt empty only for purely decorative images that a screen-reader user would not miss. Good alt text also helps search engines understand image content."
+    }
+  ],
+  "references": [
+    {
+      "title": "web.dev: optimize Largest Contentful Paint",
+      "url": "https://web.dev/articles/optimize-lcp"
+    },
+    {
+      "title": "web.dev: how the Core Web Vitals thresholds were defined",
+      "url": "https://web.dev/articles/defining-core-web-vitals-thresholds"
+    },
+    {
+      "title": "MDN: responsive images",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images"
+    },
+    {
+      "title": "MDN: lazy loading",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Lazy_loading"
+    },
+    {
+      "title": "web.dev: Fetch Priority API",
+      "url": "https://web.dev/articles/fetch-priority"
+    }
+  ]
+}
