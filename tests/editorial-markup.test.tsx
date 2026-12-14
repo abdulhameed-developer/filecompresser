@@ -77,6 +77,16 @@ describe('safe editorial formatting', () => {
     expect(view.textContent).toBe(value)
   })
 
+  it('renders **bold** as strong text in inline editorial text and keeps it out of FAQ structured data', () => {
+    const value = '**Work on copies.** Keep the [original](/privacy) and ** stray markers.'
+    const view = document.createElement('div')
+    view.innerHTML = renderToStaticMarkup(createElement(InlineEditorialText, { value }))
+    expect(view.querySelector('strong')?.textContent).toBe('Work on copies.')
+    expect(view.querySelector('a')?.getAttribute('href')).toBe('/privacy')
+    expect(view.textContent).toBe('Work on copies. Keep the original and ** stray markers.')
+    expect(faqJsonLd([{ q: 'Why?', a: value }]).mainEntity[0].acceptedAnswer.text).toBe('Work on copies. Keep the original and ** stray markers.')
+  })
+
   it('provides working section links for long editorial content without collapsing its body', () => {
     const content = parseEditorialContent({ ...section('First section.'), sections: Array.from({ length: 5 }, (_, i) => ({ heading: `Section ${i + 1}`, body: `Visible paragraph ${i + 1}.` })) }, 'test')
     const view = document.createElement('div')

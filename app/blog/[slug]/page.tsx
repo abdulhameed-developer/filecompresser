@@ -3,11 +3,11 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { allPostSlugs, categorySlug, getPost, postAuthor, postCategory, postImage, postRelatedTools, relatedPosts } from '@/lib/blog'
-import { articleToc, articleWordCount } from '@/lib/blog-toc'
+import { articleFaq, articleToc, articleWordCount } from '@/lib/blog-toc'
 import ArticleToc from '@/components/ArticleToc'
 import PostCover from '@/components/PostCover'
 import { postDateLabel, postUpdatedDate } from '@/lib/blog-dates'
-import { ORGANIZATION_NAME, SITE_NAME, SITE_WORDMARK, SITE_INDEXABLE, absoluteUrl, breadcrumbJsonLd, jsonLdScript } from '@/lib/seo'
+import { ORGANIZATION_NAME, SITE_NAME, SITE_WORDMARK, SITE_INDEXABLE, absoluteUrl, breadcrumbJsonLd, faqJsonLd, jsonLdScript } from '@/lib/seo'
 import BlogContent from '@/components/BlogContent'
 import { getTool } from '@/lib/tools'
 import ArticleAdvertisingBoundary from '@/components/advertising/ArticleAdvertisingBoundary'
@@ -75,7 +75,7 @@ export default async function BlogPostPage({
 
   // Truthful only: headline, dates, author and description. No ratings, review
   // counts, awards or user numbers, because none of those exist here.
-  const structuredData = [
+  const structuredData: object[] = [
     {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
@@ -111,6 +111,8 @@ export default async function BlogPostPage({
       { name: post.title, path: `/blog/${post.slug}` },
     ]),
   ]
+  const faq = articleFaq(post.body)
+  if (faq.length) structuredData.push(faqJsonLd(faq))
 
   return (
     <div className="blogPage postPage">

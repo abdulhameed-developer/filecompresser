@@ -90,7 +90,7 @@ export function faqJsonLd(faq: FaqEntry[]) {
       '@type': 'Question',
       name: entry.q,
       acceptedAnswer: { '@type': 'Answer', text: splitEditorialLinks(entry.a).map(part => {
-        if (typeof part === 'string') return part
+        if (typeof part === 'string') return part.replace(/\*\*([^*\n]+?)\*\*/g, '$1')
         try { safeEditorialHref(part.href); return part.label }
         catch { return part.source }
       }).join('') },

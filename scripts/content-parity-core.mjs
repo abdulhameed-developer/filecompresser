@@ -19,6 +19,19 @@ export function domText(node) {
 }
 
 /** Independent Markdown-link reader, not the production parser/renderer. */
+/** Mirrors components/EditorialText.tsx: `**text**` renders as <strong>text</strong>. */
+function appendText(document, parent, text) {
+  let start = 0
+  for (const match of text.matchAll(/\*\*([^*\n]+?)\*\*/g)) {
+    parent.append(document.createTextNode(text.slice(start, match.index)))
+    const strong = document.createElement('strong')
+    strong.textContent = match[1]
+    parent.append(strong)
+    start = match.index + match[0].length
+  }
+  parent.append(document.createTextNode(text.slice(start)))
+}
+
 export function inlineFragment(document, value) {
   const result = document.createDocumentFragment()
   let start = 0
@@ -32,7 +45,7 @@ export function inlineFragment(document, value) {
       else if (value[cursor] === ')') depth--
     }
     if (depth) continue
-    result.append(document.createTextNode(value.slice(start, match.index)))
+    appendText(document, result, value.slice(start, match.index))
     const anchor = document.createElement('a')
     anchor.setAttribute('href', value.slice(pattern.lastIndex, cursor - 1))
     anchor.textContent = match[1]
@@ -40,7 +53,7 @@ export function inlineFragment(document, value) {
     start = cursor
     pattern.lastIndex = cursor
   }
-  result.append(document.createTextNode(value.slice(start)))
+  appendText(document, result, value.slice(start))
   return result
 }
 
