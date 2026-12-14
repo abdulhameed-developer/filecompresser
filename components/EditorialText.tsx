@@ -2,11 +2,26 @@ import { createElement, Fragment } from 'react'
 import Link from 'next/link'
 import { parseEditorialHtml, safeEditorialHref, splitEditorialLinks, type EditorialNode } from '@/lib/editorial-markup'
 
-/** Inline Markdown links remain useful inside paragraphs, lists and tables. */
+const BOLD = /\*\*([^*\n]+?)\*\*/g
+
+/** `**text**` inside plain editorial text becomes <strong>; unmatched markers stay literal. */
+function InlineBold({ value }: { value: string }) {
+  const nodes: React.ReactNode[] = []
+  let start = 0
+  for (const match of value.matchAll(BOLD)) {
+    if (match.index > start) nodes.push(value.slice(start, match.index))
+    nodes.push(<strong key={match.index}>{match[1]}</strong>)
+    start = match.index + match[0].length
+  }
+  if (start < value.length) nodes.push(value.slice(start))
+  return <>{nodes}</>
+}
+
+/** Inline Markdown links and bold remain useful inside paragraphs, lists and tables. */
 export function InlineEditorialText({ value }: { value: string }) {
   const parts = splitEditorialLinks(value)
   return <>{parts.map((part, i) => {
-    if (typeof part === 'string') return <Fragment key={i}>{part}</Fragment>
+    if (typeof part === 'string') return <InlineBold key={i} value={part} />
     try { return <Link prefetch={false} className="editorialLink" key={i} href={safeEditorialHref(part.href)}>{part.label}</Link> }
     catch { return <Fragment key={i}>{part.source}</Fragment> }
   })}</>

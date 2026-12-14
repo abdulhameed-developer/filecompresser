@@ -39,3 +39,22 @@ export function articleWordCount(blocks: Block[]): number {
   }
   return words
 }
+
+const FAQ_HEADING = /^(?:frequently asked questions|faqs?)$/i
+
+/**
+ * Question-and-answer pairs from a visible "Frequently asked questions" section:
+ * each H3 is a question and the paragraphs up to the next heading are its answer.
+ * Structured data is derived only from text readers can see on the page.
+ */
+export function articleFaq(blocks: Block[]): { q: string; a: string }[] {
+  const start = blocks.findIndex(block => block.type === 'h2' && FAQ_HEADING.test(block.text.trim()))
+  if (start < 0) return []
+  const faq: { q: string; a: string }[] = []
+  for (const block of blocks.slice(start + 1)) {
+    if (block.type === 'h2') break
+    if (block.type === 'h3') faq.push({ q: block.text, a: '' })
+    else if (block.type === 'p' && faq.length) faq[faq.length - 1].a = [faq[faq.length - 1].a, block.text].filter(Boolean).join(' ')
+  }
+  return faq.filter(entry => entry.q && entry.a)
+}
