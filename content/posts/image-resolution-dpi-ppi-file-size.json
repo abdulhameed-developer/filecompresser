@@ -1,0 +1,189 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "Image Resolution, DPI and File Size: What Really Matters",
+  "date": "2026-12-14",
+  "readingTime": "4 min",
+  "figure": "pipeline",
+  "category": "Image compression",
+  "tags": [
+    "Resolution",
+    "DPI",
+    "PPI",
+    "Megapixels",
+    "Printing"
+  ],
+  "relatedTools": [
+    "image-compressor",
+    "jpg-compressor"
+  ],
+  "seoTitle": "Image Resolution vs DPI vs File Size – A Clear Explanation",
+  "seoDescription": "Pixels, megapixels, DPI and PPI explained in plain language. Learn which one affects file size, which one affects print size, and what upload forms really mean.",
+  "description": "Pixel dimensions, megapixels, DPI and file size are often confused. Learn which number controls sharpness on screen, which matters for printing and which affects file size.",
+  "featuredImage": {
+    "src": "/uploads/image-resolution-dpi-ppi-file-size-cover.webp",
+    "alt": "A pixel grid enlarges from a small square to a large one beside a printed page and a ruler marked in inches.",
+    "caption": "Pixel dimensions decide detail and file size. DPI only matters when the image meets paper."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "\"Upload a 300 DPI photo.\" \"Images must be at least 1080 pixels wide.\" \"Maximum 2 MB.\" These requirements sound related, and people often try to solve one by changing another. In fact they describe three different properties of an image. Once you can tell them apart, it becomes obvious which setting to change."
+    },
+    {
+      "_template": "h2",
+      "text": "Three different numbers"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Pixel dimensions** describe how many dots the image contains, for example 4000 × 3000 pixels. This is the real amount of picture information.",
+        "**DPI or PPI** is a label that says how densely those pixels should be printed, for example 300 pixels per inch. It does not change the pixels themselves.",
+        "**File size** is how many bytes the saved file takes on disk, for example 2.4 MB. It depends on pixel dimensions, image content, format and compression settings."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Pixels and megapixels"
+    },
+    {
+      "_template": "p",
+      "text": "A digital image is a grid of pixels. Multiply the width by the height to get the total: 4000 × 3000 is 12,000,000 pixels, or 12 megapixels."
+    },
+    {
+      "_template": "p",
+      "text": "Each extra pixel needs data. Before compression, a typical 8-bit RGB image uses 3 bytes per pixel, so a 12-megapixel photo is about 36 MB of raw pixel data in memory. JPEG compression typically brings that down to a few megabytes. Halving both the width and the height leaves a quarter of the pixels, which usually reduces file size substantially at the same quality setting."
+    },
+    {
+      "_template": "h2",
+      "text": "DPI and PPI: a printing instruction"
+    },
+    {
+      "_template": "p",
+      "text": "PPI (pixels per inch) and DPI (dots per inch) are often used interchangeably, although strictly DPI describes printer ink dots. In an image file, the value is stored as metadata. It answers one question: when this image is printed, how large should it be?"
+    },
+    {
+      "_template": "table",
+      "caption": "Print size of a 3000 × 2000 pixel image at different PPI values",
+      "columns": [
+        "PPI setting",
+        "Print width",
+        "Print height",
+        "Typical use"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "72",
+            "41.7 in (105.8 cm)",
+            "27.8 in (70.6 cm)",
+            "Large poster viewed from a distance"
+          ]
+        },
+        {
+          "cells": [
+            "150",
+            "20 in (50.8 cm)",
+            "13.3 in (33.9 cm)",
+            "Posters and banners"
+          ]
+        },
+        {
+          "cells": [
+            "300",
+            "10 in (25.4 cm)",
+            "6.7 in (16.9 cm)",
+            "Photo prints and brochures"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "The pixel data is identical in all three rows. Changing the PPI value from 72 to 300 without resampling does not make the file larger or sharper. It only tells the printer to pack the same pixels into a smaller area."
+    },
+    {
+      "_template": "callout",
+      "title": "The 72 DPI myth",
+      "text": "Screens do not read a DPI value. A website displays an image according to its pixel dimensions and the CSS size the page gives it. Setting a web image to 72 DPI does not make it load faster."
+    },
+    {
+      "_template": "h2",
+      "text": "What forms mean when they ask for DPI"
+    },
+    {
+      "_template": "p",
+      "text": "When a form asks for \"300 DPI\", it usually means \"enough pixels to print well at the intended size\". For a passport photo printed at 35 × 45 mm, 300 PPI works out to about 413 × 531 pixels. A camera photo has far more than that, so you are usually fine."
+    },
+    {
+      "_template": "p",
+      "text": "If an online system checks the DPI tag itself, you can change it in many image editors without resampling. Look for an option such as \"resample\" or \"resize image\" and make sure it is switched off so only the label changes."
+    },
+    {
+      "_template": "h2",
+      "text": "What actually controls file size"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "**Pixel count.** The biggest lever. Fewer pixels, fewer bytes.",
+        "**Image content.** Fine texture, noise and many small details are harder to compress than smooth surfaces. Low-light photos with sensor noise are often surprisingly large.",
+        "**Format.** A photo stored as PNG is far larger than the same photo as JPG. A screenshot may be the opposite.",
+        "**Quality settings.** Lower quality settings in lossy formats remove more detail and produce smaller files.",
+        "**Metadata.** Camera information, thumbnails and color profiles add bytes, usually a small amount compared with the pixels."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "How many pixels do you actually need?"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Social media and messaging:** platforms resize uploads to their own limits, often around 1080 to 2048 pixels on the long side. Sending more pixels mostly adds upload time.",
+        "**Website content images:** the displayed size multiplied by the screen's pixel density. A 700 CSS pixel wide image on a high-density screen with a device pixel ratio of 2 benefits from about 1400 actual pixels.",
+        "**Email attachments:** around 1600 to 2000 pixels on the long side is plenty for viewing on any screen.",
+        "**Printing:** print size in inches multiplied by 300 for close viewing, or less for posters."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Reducing file size without losing visible quality"
+    },
+    {
+      "_template": "p",
+      "text": "Start by matching pixel dimensions to the job in an image editor, then compress. The [Image Compressor](/image-compressor) and [JPG Compressor](/jpg-compressor) preserve the original display dimensions. They reduce bytes through better encoding and quality choices rather than by silently shrinking the picture. That means a very large original stays large in pixels, so resizing first in your photo editor is the right move when the dimensions are far bigger than you need."
+    },
+    {
+      "_template": "p",
+      "text": "Remember that EXIF orientation can be applied during processing: an upright photo may report swapped width and height compared with the camera file while looking exactly the same."
+    },
+    {
+      "_template": "h2",
+      "text": "Quick reference"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Need a smaller file? Reduce pixel dimensions or compress more strongly.",
+        "Need a sharper print? You need more pixels, not a higher DPI label.",
+        "Need a specific DPI value? Change the label without resampling.",
+        "Need a specific byte limit? Use a byte target, as described in [how to compress an image to a specific size](/blog/compress-image-to-specific-size)."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "MDN: image file type and format guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+    },
+    {
+      "title": "MDN: devicePixelRatio",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/devicePixelRatio"
+    },
+    {
+      "title": "CIPA: camera industry standards, including Exif",
+      "url": "https://www.cipa.jp/e/std/std-sec.html"
+    }
+  ]
+}

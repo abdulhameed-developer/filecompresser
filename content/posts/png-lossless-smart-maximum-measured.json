@@ -1,15 +1,29 @@
 {
-  "published": false,
+  "published": true,
   "archived": false,
   "title": "PNG Lossless, Smart or Maximum: what changes in a real test?",
-  "description": "Three generated PNGs show how file size, exact pixels and visible color changes differ between Lossless, Smart and Maximum compression.",
   "date": "2026-11-27",
-  "readingTime": "5 min",
+  "updated": "2026-12-14",
+  "readingTime": "4 min",
   "figure": "qualitycurve",
   "category": "Image compression",
-  "tags": ["PNG", "lossless compression", "image quality"],
+  "tags": [
+    "PNG",
+    "Lossless compression",
+    "Image quality",
+    "Measured test"
+  ],
+  "relatedTools": [
+    "png-compressor"
+  ],
   "seoTitle": "PNG Lossless vs Smart vs Maximum: Measured Results",
   "seoDescription": "Compare actual PNG byte sizes for a screenshot, transparent graphic and gradient. Learn when to keep exact pixels or explicitly allow color reduction.",
+  "description": "Three generated PNGs show how file size, exact pixels and visible color changes differ between Lossless, Smart and Maximum compression.",
+  "featuredImage": {
+    "src": "/uploads/png-lossless-smart-maximum-measured-cover.webp",
+    "alt": "Three transparent PNG cards labelled Lossless, Smart and Maximum, each with a progressively larger colored block, above a size bar.",
+    "caption": "A conceptual illustration of three PNG modes, not the measured test files."
+  },
   "body": [
     {
       "_template": "callout",
@@ -18,7 +32,12 @@
     },
     {
       "_template": "p",
-      "text": "A smaller PNG is not automatically a better result. Lossless compression preserves decoded pixels; color reduction can save more bytes by changing those pixels. FileCompresser starts in Lossless mode, with Smart and Maximum available when you explicitly accept that trade-off. Original display dimensions are preserved in all three modes."
+      "text": "A smaller PNG is not automatically a better result. Lossless compression preserves decoded pixels; color reduction can save more bytes by changing those pixels. This test compares three of the PNG modes, run separately on the same originals. Original display dimensions are preserved in all three modes."
+    },
+    {
+      "_template": "callout",
+      "title": "Defaults have changed since this test",
+      "text": "When we ran this test on 27 November 2026, Lossless was the default PNG mode. The current default is Recommended, which compares guarded color reduction with lossless optimization and keeps the smaller accepted result; it can also suggest WebP or JPG output when that is smaller and suitable. The measured byte counts below are for the three explicitly selected modes and remain valid for those modes in that build."
     },
     {
       "_template": "h2",
@@ -31,11 +50,41 @@
     {
       "_template": "table",
       "caption": "Actual byte counts. All outputs retained the source display dimensions. Smaller numbers do not imply equal image quality.",
-      "columns": ["Generated PNG", "Original bytes", "Lossless bytes", "Smart bytes", "Maximum bytes"],
+      "columns": [
+        "Generated PNG",
+        "Original bytes",
+        "Lossless bytes",
+        "Smart bytes",
+        "Maximum bytes"
+      ],
       "rows": [
-        { "cells": ["Screenshot, 1440 × 900", "3,890,236", "83,020", "44,357", "31,045"] },
-        { "cells": ["Transparent graphic, 768 × 512", "74,504", "29,945", "29,945", "11,216"] },
-        { "cells": ["Gradient, 1600 × 900", "239,911", "82,808", "82,808", "82,808"] }
+        {
+          "cells": [
+            "Screenshot, 1440 × 900",
+            "3,890,236",
+            "83,020",
+            "44,357",
+            "31,045"
+          ]
+        },
+        {
+          "cells": [
+            "Transparent graphic, 768 × 512",
+            "74,504",
+            "29,945",
+            "29,945",
+            "11,216"
+          ]
+        },
+        {
+          "cells": [
+            "Gradient, 1600 × 900",
+            "239,911",
+            "82,808",
+            "82,808",
+            "82,808"
+          ]
+        }
       ]
     },
     {
@@ -74,9 +123,9 @@
     {
       "_template": "ol",
       "items": [
-        "Open the PNG compressor and choose your original file. Start with the default Lossless mode.",
+        "Open the PNG compressor and choose your original file. If you need PNG output, choose Keep original format. Choose Lossless in Settings when you need exact pixels.",
         "Download and compare the actual byte count. An already efficient source may remain unchanged, with 0% reduction.",
-        "If you need a smaller file, open Settings and explicitly choose Smart or Maximum. Recompress from the retained original.",
+        "If you need a smaller file, try the default Recommended mode, or explicitly choose Smart or Maximum. Recompress from the retained original.",
         "Use Compare and inspect the downloaded file at its intended display size. Check text, edges, gradients and transparency on light and dark backgrounds.",
         "Keep the source. If an upload form has a strict byte limit, use the separate Target size mode and check whether the result is marked Target met."
       ]
@@ -88,14 +137,33 @@
     },
     {
       "_template": "h2",
+      "text": "How to repeat a test like this yourself"
+    },
+    {
+      "_template": "p",
+      "text": "You can run a small comparison on your own images in a few minutes:"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Pick three or four images that represent your real work, such as a typical screenshot, a logo with transparency and a chart.",
+        "Process each original once per mode, always starting from the original file rather than from a previous output.",
+        "Write down the original size and each output size in bytes, not rounded megabytes.",
+        "Open each output at 100% zoom next to the original. For transparent images, view them on both light and dark backgrounds.",
+        "Note where differences first become visible to you, then choose the least aggressive mode that meets your size needs."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "A table of real byte counts from your own files is more useful than any general percentage, because PNG results depend so heavily on content."
+    },
+    {
+      "_template": "h2",
       "text": "What this test does not establish"
     },
     {
       "_template": "p",
       "text": "Three generated 8-bit PNGs do not represent every photograph, color profile, high-precision image or device. Numerical color-error guards are heuristics, not guarantees of invisible changes. Exact decoded pixels also do not imply identical file bytes or complete metadata preservation. The test ran locally in Chrome 156 on a Linux desktop with an Intel Core i5-2400; it does not establish processing times on phones or production networks. We do not promise universal savings, microsecond processing or the best possible encoding."
     }
-  ],
-  "relatedTools": [
-    "png-compressor"
   ]
 }

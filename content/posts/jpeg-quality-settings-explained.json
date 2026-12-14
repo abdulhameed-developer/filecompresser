@@ -1,0 +1,211 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "JPEG Quality Settings Explained: What 60, 80 and 95 Really Mean",
+  "date": "2026-12-14",
+  "readingTime": "4 min",
+  "figure": "pipeline",
+  "category": "Image compression",
+  "tags": [
+    "JPG",
+    "JPEG quality",
+    "Chroma subsampling",
+    "Progressive JPEG"
+  ],
+  "relatedTools": [
+    "jpg-compressor",
+    "jpeg-compressor",
+    "image-compressor"
+  ],
+  "seoTitle": "JPEG Quality Settings Explained – Choosing 60, 80 or 95",
+  "seoDescription": "What a JPEG quality number actually controls, why 100 is rarely worth it, how chroma subsampling and progressive encoding work, and how to pick a setting.",
+  "description": "A JPEG quality number is not a percentage of quality. Learn what it controls, how much it affects file size, and how to choose a setting for photos, products and text.",
+  "featuredImage": {
+    "src": "/uploads/jpeg-quality-settings-explained-cover.webp",
+    "alt": "A quality dial with marks at 60, 80 and 95 sits beside three versions of the same photo card with progressively finer detail.",
+    "caption": "The quality number scales how coarsely detail is rounded. It is an encoder control, not a score."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "Every image editor that saves JPEG asks for a quality value, usually between 0 and 100. It is tempting to read 80 as \"80% of the original quality\", but that is not what the number means. Understanding what it does control makes it much easier to choose a value that gives small files without visible damage."
+    },
+    {
+      "_template": "h2",
+      "text": "What the quality number controls"
+    },
+    {
+      "_template": "p",
+      "text": "JPEG compresses an image in steps:"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Color is converted from RGB into one brightness channel and two color channels.",
+        "The color channels are often stored at reduced resolution, known as chroma subsampling.",
+        "Each channel is split into 8 × 8 pixel blocks, and each block is transformed into 64 frequency coefficients, from smooth gradients to fine detail.",
+        "Each coefficient is divided by a value from a **quantization table** and rounded. Larger divisors mean more rounding and more discarded detail.",
+        "The rounded numbers are packed losslessly."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "The quality number is a scaling factor for those quantization tables. A high value uses small divisors and keeps fine detail. A low value uses large divisors and rounds away most high-frequency information. Different encoders map the number to tables differently, so quality 80 in one program is not identical to quality 80 in another."
+    },
+    {
+      "_template": "h2",
+      "text": "How quality affects file size"
+    },
+    {
+      "_template": "p",
+      "text": "The relationship is not linear. For a typical photograph, moving from 95 down to around 85 often removes a large share of the bytes with little visible change, because the top of the scale spends many bytes preserving detail that is hard to see. Lower down, each step saves less while artefacts become easier to notice."
+    },
+    {
+      "_template": "table",
+      "caption": "How quality ranges typically behave for photographs",
+      "columns": [
+        "Quality range",
+        "Typical result",
+        "Good for"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "90–100",
+            "Very large files; changes hard to see even when zoomed",
+            "Masters you will edit again, print files"
+          ]
+        },
+        {
+          "cells": [
+            "75–89",
+            "Much smaller; differences usually invisible at normal viewing size",
+            "Websites, sharing, most everyday photos"
+          ]
+        },
+        {
+          "cells": [
+            "60–74",
+            "Small; mild blurring in fine texture, slight ringing on edges",
+            "Thumbnails, previews, strict upload limits"
+          ]
+        },
+        {
+          "cells": [
+            "Below 60",
+            "Very small; visible blocking and color smearing",
+            "Only when size matters far more than appearance"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "These are general tendencies, not guarantees. A photo of a smooth sky tolerates lower quality than a photo of foliage or fabric."
+    },
+    {
+      "_template": "h2",
+      "text": "Why quality 100 is rarely worth it"
+    },
+    {
+      "_template": "p",
+      "text": "Quality 100 still applies chroma subsampling in many encoders and still rounds values, so it is not lossless. It can produce a file several times larger than quality 90 with almost no visible benefit. If you need a truly exact copy, use a lossless format such as PNG instead."
+    },
+    {
+      "_template": "h2",
+      "text": "Chroma subsampling"
+    },
+    {
+      "_template": "p",
+      "text": "The eye is more sensitive to brightness than to color detail. Most JPEG encoders store the color channels at half resolution horizontally and vertically, often written as 4:2:0. This saves a lot of space in photographs."
+    },
+    {
+      "_template": "p",
+      "text": "The cost appears on sharp, saturated color edges: red text on a white background, thin colored lines in a chart or colored UI elements in a screenshot. These can look smudged. If you must use JPEG for such content, a setting that keeps full color resolution (4:4:4) helps, but PNG is usually the better choice."
+    },
+    {
+      "_template": "h2",
+      "text": "Baseline and progressive JPEG"
+    },
+    {
+      "_template": "p",
+      "text": "A baseline JPEG is stored top to bottom, so a slow connection shows the image appearing line by line. A progressive JPEG stores a low-detail version of the whole image first and refines it in passes. Progressive files are often slightly smaller for larger images, and many people prefer the way they appear on slow connections. Both are supported by every modern browser."
+    },
+    {
+      "_template": "h2",
+      "text": "Smarter encoders"
+    },
+    {
+      "_template": "p",
+      "text": "Encoders differ in how cleverly they make rounding decisions. MozJPEG, developed by Mozilla, adds techniques such as trellis quantization and tuned quantization tables that produce smaller files than a basic encoder at similar visual quality, while still writing standard JPEG files any viewer can open. FileCompresser uses a MozJPEG build for JPEG output."
+    },
+    {
+      "_template": "h2",
+      "text": "How to choose a setting"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "**Start around 80 to 85** for photos you will share or publish.",
+        "**Look at the result at 100% zoom** in areas with fine detail, faces and edges.",
+        "**Lower the quality** until you start to see changes, then step back up a little.",
+        "**Use a higher setting** for product photography, artwork and images people will zoom into.",
+        "**Use a byte target** instead when a form gives you a fixed limit."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Quality settings in FileCompresser"
+    },
+    {
+      "_template": "p",
+      "text": "The [JPG Compressor](/jpg-compressor) does not ask you to guess a number unless you want to:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Recommended**, the default, chooses quality for each image using measured image structure and available source information.",
+        "**Balanced**, **High quality** and **Maximum** are fixed presets for when you want predictable behaviour.",
+        "**Target size** searches for the highest quality that fits under a byte limit you set."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "If a re-encoded JPG would not be smaller than your original, the tool keeps the original unchanged. Dimensions are preserved. Compression is lossy, so keep your source file, and avoid recompressing an image that has already been compressed heavily: each pass adds a generation of loss. For more on that, see [lossy vs lossless compression](/blog/lossy-vs-lossless-compression)."
+    },
+    {
+      "_template": "h2",
+      "text": "Quick answers"
+    },
+    {
+      "_template": "h3",
+      "text": "Is 72 or 300 DPI related to JPEG quality?"
+    },
+    {
+      "_template": "p",
+      "text": "No. DPI is a print-size label and has nothing to do with compression. See [image resolution, DPI and file size](/blog/image-resolution-dpi-ppi-file-size)."
+    },
+    {
+      "_template": "h3",
+      "text": "Can I improve a low-quality JPEG by saving it at 100?"
+    },
+    {
+      "_template": "p",
+      "text": "No. The detail removed earlier is gone. Saving at a higher quality only preserves the existing artefacts in a larger file."
+    }
+  ],
+  "references": [
+    {
+      "title": "ITU-T T.81: JPEG standard",
+      "url": "https://www.w3.org/Graphics/JPEG/itu-t81.pdf"
+    },
+    {
+      "title": "MozJPEG project",
+      "url": "https://github.com/mozilla/mozjpeg"
+    },
+    {
+      "title": "MDN: image file type and format guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+    }
+  ]
+}

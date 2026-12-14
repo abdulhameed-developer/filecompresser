@@ -1,0 +1,214 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "Why Scanned PDFs Are So Large, and How to Scan Smaller",
+  "date": "2026-12-14",
+  "readingTime": "4 min",
+  "figure": "pipeline",
+  "category": "PDF and documents",
+  "tags": [
+    "Scanned PDF",
+    "Scan settings",
+    "DPI",
+    "OCR"
+  ],
+  "relatedTools": [
+    "pdf-compressor",
+    "image-compressor"
+  ],
+  "seoTitle": "Why Are Scanned PDFs So Large? Scan Settings That Help",
+  "seoDescription": "Scanned PDFs are really stacks of images. Learn why they get so big, which scanner and phone settings make them smaller, and when compression can and cannot help.",
+  "description": "A scanned PDF is a stack of page photos, so its size follows the scan settings. Learn which settings matter, how to rescan smaller and what PDF optimization can do.",
+  "featuredImage": {
+    "src": "/uploads/why-scanned-pdfs-are-so-large-cover.webp",
+    "alt": "A scanner lid lifts over a stack of heavy page images that feed into a single thick PDF file.",
+    "caption": "Every scanned page is an image. Resolution and color mode decide most of the size."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "A typed ten-page report exported to PDF might be 200 KB. The same ten pages printed and scanned can easily be 20 MB or more. The difference is not a mystery or a defect: a scanned PDF stores each page as a photograph, and photographs of paper are large. Once you know which scan settings drive the size, you can produce scans that are small enough for email and online forms from the start."
+    },
+    {
+      "_template": "h2",
+      "text": "A scan is an image inside a PDF"
+    },
+    {
+      "_template": "p",
+      "text": "When you export a document from a word processor, the PDF stores text as characters with font information and lines as vector instructions. That is extremely compact."
+    },
+    {
+      "_template": "p",
+      "text": "When you scan a page, the scanner or phone app captures a raster image of the paper. The PDF is then just a wrapper around one image per page. Its size is the sum of those images. Paper texture, slight shadows, color tints and scanner noise all become pixels the PDF must store."
+    },
+    {
+      "_template": "h2",
+      "text": "The settings that decide scan size"
+    },
+    {
+      "_template": "h3",
+      "text": "Resolution (DPI)"
+    },
+    {
+      "_template": "p",
+      "text": "Resolution is how many pixels are captured per inch of paper. Doubling the DPI quadruples the number of pixels."
+    },
+    {
+      "_template": "table",
+      "caption": "Pixels per A4 page at common scan resolutions",
+      "columns": [
+        "Scan resolution",
+        "Pixels per A4 page",
+        "Relative pixel count"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "150 DPI",
+            "about 1240 × 1754 (2.2 MP)",
+            "1×"
+          ]
+        },
+        {
+          "cells": [
+            "200 DPI",
+            "about 1654 × 2339 (3.9 MP)",
+            "1.8×"
+          ]
+        },
+        {
+          "cells": [
+            "300 DPI",
+            "about 2480 × 3508 (8.7 MP)",
+            "4×"
+          ]
+        },
+        {
+          "cells": [
+            "600 DPI",
+            "about 4961 × 7016 (34.8 MP)",
+            "16×"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "For ordinary text documents, 200 to 300 DPI is usually readable and works well with text recognition. 600 DPI is for fine print, archival work or images you will enlarge. Always follow the receiving organization's requirements if they specify a resolution."
+    },
+    {
+      "_template": "h3",
+      "text": "Color mode"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Black and white (1-bit):** each pixel is black or white. Text pages in this mode can be tiny, especially with efficient compression schemes such as CCITT Group 4 or JBIG2.",
+        "**Grayscale:** good for pages with pencil, light handwriting or photos where color does not matter.",
+        "**Color:** needed for stamps, signatures in colored ink, highlighted text and photos. It produces the largest files."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Scanning a plain black text page in full color can make it many times larger than necessary."
+    },
+    {
+      "_template": "h3",
+      "text": "Image compression inside the PDF"
+    },
+    {
+      "_template": "p",
+      "text": "Scanner software usually stores color and grayscale pages as JPEG inside the PDF. A higher JPEG quality setting in the scanner app means larger pages. Some apps offer \"small\", \"medium\" and \"high\" file size options that control this."
+    },
+    {
+      "_template": "h3",
+      "text": "Number of pages and blank pages"
+    },
+    {
+      "_template": "p",
+      "text": "Every page, including blank backs from duplex scanning, adds an image. Many scanner apps can detect and skip blank pages automatically."
+    },
+    {
+      "_template": "h2",
+      "text": "How to scan smaller from the start"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Choose 200 or 300 DPI for text unless a higher value is required.",
+        "Use black and white or grayscale for text-only pages.",
+        "Use color only for pages that genuinely need it. Some apps let you set color per page.",
+        "Turn on blank-page removal for double-sided scanning.",
+        "Pick a \"standard\" or \"small\" file size option if your app has one.",
+        "On a phone, use the document-scanning mode of a scanner app rather than taking a regular photo. It crops to the page, corrects perspective and usually produces a cleaner, smaller result.",
+        "Scan in good, even light to reduce shadows and noise."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Text recognition (OCR) and file size"
+    },
+    {
+      "_template": "p",
+      "text": "OCR adds an invisible text layer so you can search and copy the text. That layer is small compared with the page images. Some tools can also convert clean text pages to more compact representations, but basic OCR does not shrink the images."
+    },
+    {
+      "_template": "h2",
+      "text": "What PDF compression can and cannot do with scans"
+    },
+    {
+      "_template": "p",
+      "text": "PDF compressors work in two broad ways:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Structural optimization:** rewriting the PDF to remove redundant objects, compress internal streams better and remove unneeded metadata. This helps PDFs exported from office software but often makes little difference to scans, because almost all the bytes are in the page images.",
+        "**Image downsampling:** reducing the resolution of embedded images and re-encoding them at lower JPEG quality. This can shrink scans dramatically but permanently lowers quality and can make small text harder to read."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "The FileCompresser [PDF Compressor](/pdf-compressor) performs the first kind. It runs in your browser, rewrites the PDF structure, removes selected document metadata, checks that the page count is unchanged and returns your original if the result is not smaller. It deliberately does not downsample scanned pages, because that would visibly degrade text. For a scanned PDF, that means the size may barely change."
+    },
+    {
+      "_template": "callout",
+      "title": "The best fix for a heavy scan",
+      "text": "Rescan with better settings, or export the page images, compress them with the [Image Compressor](/image-compressor), and rebuild the PDF. Fixing the source gives you control over readability."
+    },
+    {
+      "_template": "h2",
+      "text": "If you cannot rescan"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Remove unnecessary pages, such as blank backs or duplicate copies, in a PDF editor.",
+        "Split a long document into parts if the recipient accepts several files.",
+        "Use a desktop PDF editor's \"reduce file size\" or \"optimize scanned PDF\" feature, and check every page afterwards for readability."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "For a broader walk-through of email and form limits, read [how to reduce PDF size for email and online forms](/blog/reduce-pdf-size-for-email)."
+    },
+    {
+      "_template": "h2",
+      "text": "Summary"
+    },
+    {
+      "_template": "p",
+      "text": "Scanned PDFs are large because each page is an image. Resolution, color mode and the scanner's image quality decide almost all of the size. Scanning text at 200 to 300 DPI in black and white or grayscale, skipping blank pages and using a document-scanning app usually produces files that are small enough without any later compression."
+    }
+  ],
+  "references": [
+    {
+      "title": "ISO 32000-2: Document management, Portable Document Format, PDF 2.0",
+      "url": "https://www.iso.org/standard/75839.html"
+    },
+    {
+      "title": "Library of Congress: PDF file format family",
+      "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000030.shtml"
+    }
+  ]
+}

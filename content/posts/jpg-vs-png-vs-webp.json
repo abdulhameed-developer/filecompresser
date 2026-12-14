@@ -1,0 +1,253 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "JPG vs PNG vs WebP: Which Image Format Should You Use?",
+  "date": "2026-12-14",
+  "readingTime": "5 min",
+  "figure": "pipeline",
+  "category": "Image formats",
+  "tags": [
+    "JPG",
+    "PNG",
+    "WebP",
+    "Image formats"
+  ],
+  "relatedTools": [
+    "image-compressor",
+    "webp-compressor",
+    "png-compressor"
+  ],
+  "seoTitle": "JPG vs PNG vs WebP – Which Image Format to Use and When",
+  "seoDescription": "Compare JPG, PNG and WebP for photos, screenshots, logos and websites. See how each format handles quality, transparency, file size and compatibility.",
+  "description": "A practical comparison of the three everyday still-image formats, with clear rules for photos, screenshots, logos, websites and uploads.",
+  "featuredImage": {
+    "src": "/uploads/jpg-vs-png-vs-webp-cover.webp",
+    "alt": "Three image cards labelled JPG, PNG and WebP stand side by side, each showing a different kind of picture.",
+    "caption": "Each format suits a different kind of image. The right choice depends on content, transparency and where the file will be used."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "Most images you handle every day are JPG, PNG or WebP. All three display in current browsers, yet they store pictures in very different ways. Choosing the wrong one is the most common reason an image is several times larger than it needs to be, or looks blurry where it should be crisp. This guide compares the three formats and gives simple rules you can apply without thinking about codecs."
+    },
+    {
+      "_template": "h2",
+      "text": "The short answer"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Photographs:** JPG for the widest compatibility, WebP when you control where the image is shown, such as your own website.",
+        "**Screenshots, diagrams and text:** PNG, or lossless WebP on the web.",
+        "**Logos and graphics with transparency:** PNG, or WebP when every place you publish supports it.",
+        "**Uploads to forms and older systems:** JPG unless the form asks for something else."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "The rest of this article explains why."
+    },
+    {
+      "_template": "h2",
+      "text": "How each format stores a picture"
+    },
+    {
+      "_template": "h3",
+      "text": "JPG (JPEG)"
+    },
+    {
+      "_template": "p",
+      "text": "JPEG dates from the early 1990s and is designed for photographs. It is **lossy**: the encoder divides the picture into small blocks, converts them into frequency information and discards detail the eye is less likely to notice. A quality setting controls how much is thrown away. JPEG also usually stores color at lower resolution than brightness, which works well for natural scenes but can smear sharp colored edges, such as red text on white."
+    },
+    {
+      "_template": "p",
+      "text": "JPEG cannot store transparency. Every pixel is fully opaque."
+    },
+    {
+      "_template": "h3",
+      "text": "PNG"
+    },
+    {
+      "_template": "p",
+      "text": "PNG is **lossless**: decoding a PNG returns exactly the pixels that were saved. It compresses by predicting each row of pixels from its neighbours and then packing the result with DEFLATE, the same family of compression used in ZIP files. That approach is excellent for flat colors, sharp edges and repeated patterns, and poor for the random fine texture of a photograph."
+    },
+    {
+      "_template": "p",
+      "text": "PNG supports full alpha transparency, so soft shadows and anti-aliased edges blend cleanly onto any background. It can also use an indexed palette of up to 256 colors, which is why simple graphics can be very small as PNG."
+    },
+    {
+      "_template": "h3",
+      "text": "WebP"
+    },
+    {
+      "_template": "p",
+      "text": "WebP, developed at Google and documented by the IETF as RFC 9649, has two modes in one format. **Lossy WebP** is based on VP8 video intra-frame coding and competes with JPEG for photos. **Lossless WebP** competes with PNG for graphics. Both modes can carry an alpha channel, and WebP can also hold animation. Current versions of Chrome, Edge, Firefox and Safari display WebP."
+    },
+    {
+      "_template": "h2",
+      "text": "Side-by-side comparison"
+    },
+    {
+      "_template": "table",
+      "caption": "JPG, PNG and WebP at a glance",
+      "columns": [
+        "Feature",
+        "JPG",
+        "PNG",
+        "WebP"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Compression",
+            "Lossy",
+            "Lossless (palette reduction optional)",
+            "Lossy or lossless"
+          ]
+        },
+        {
+          "cells": [
+            "Transparency",
+            "No",
+            "Yes, full alpha",
+            "Yes, full alpha"
+          ]
+        },
+        {
+          "cells": [
+            "Animation",
+            "No",
+            "APNG extension",
+            "Yes"
+          ]
+        },
+        {
+          "cells": [
+            "Best for",
+            "Photos",
+            "Screenshots, text, logos",
+            "Photos and graphics on the web"
+          ]
+        },
+        {
+          "cells": [
+            "Weak spot",
+            "Text and sharp edges",
+            "Large photographs",
+            "Some older software and upload forms"
+          ]
+        },
+        {
+          "cells": [
+            "Compatibility",
+            "Almost universal",
+            "Almost universal",
+            "Modern browsers; patchier in desktop apps and forms"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Which format for which job"
+    },
+    {
+      "_template": "h3",
+      "text": "Photos for sharing or uploading"
+    },
+    {
+      "_template": "p",
+      "text": "Use JPG. Every phone, operating system, email client and upload form accepts it. A reasonable quality setting gives a small file with little visible loss. WebP can be smaller at similar quality, but a recipient on older software may not be able to open it."
+    },
+    {
+      "_template": "h3",
+      "text": "Photos on your own website"
+    },
+    {
+      "_template": "p",
+      "text": "WebP is a strong default because you control the page. Lossy WebP is often smaller than a comparable JPEG. Results vary by image, so compare the actual output instead of assuming a fixed saving. If you need to support very old browsers, serve WebP with a JPG fallback using the HTML picture element."
+    },
+    {
+      "_template": "h3",
+      "text": "Screenshots and anything with text"
+    },
+    {
+      "_template": "p",
+      "text": "Use PNG. JPEG compression creates faint ringing around letters, which is easy to spot in screenshots of documents or code. A screenshot with large flat areas also compresses well losslessly. If the PNG is still large, try color reduction: a screenshot rarely needs millions of colors."
+    },
+    {
+      "_template": "h3",
+      "text": "Logos, icons and transparent artwork"
+    },
+    {
+      "_template": "p",
+      "text": "Use PNG or WebP. If the logo is a simple shape, an SVG file can be even better because it scales without blurring, though SVG is a vector format and outside the scope of this comparison. Never save a logo as JPG if it sits on colored backgrounds: JPG fills transparent areas with a solid color."
+    },
+    {
+      "_template": "h2",
+      "text": "Common mistakes that waste space"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Saving photos as PNG.** A 12-megapixel photo as PNG can be many megabytes, while a good JPG of the same image may be a fraction of that size.",
+        "**Saving screenshots as JPG.** The file may be small, but text becomes fuzzy and colors bleed around edges.",
+        "**Re-saving JPGs repeatedly.** Each lossy save adds artefacts. Edit from the original and export once.",
+        "**Converting a JPG to PNG to \"improve quality\".** A PNG copy preserves the JPEG artefacts exactly and is usually much larger. Lost detail cannot be recovered by changing the format."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Converting between formats with FileCompresser"
+    },
+    {
+      "_template": "p",
+      "text": "The [Image Compressor](/image-compressor) accepts JPG, PNG and WebP and can output JPG, PNG or WebP. Its default Recommended setting may choose WebP or JPG when that produces a smaller suitable result, and it only uses JPG for opaque images so transparency is protected. If you need a specific format, choose it explicitly. A requested conversion can make a file larger, and the tool labels that clearly rather than calling it a saving."
+    },
+    {
+      "_template": "p",
+      "text": "For individual formats there are dedicated pages: the [JPG Compressor](/jpg-compressor), the [PNG Compressor](/png-compressor) and the [WebP Compressor](/webp-compressor). All of them keep the original display dimensions and process files in your browser."
+    },
+    {
+      "_template": "callout",
+      "title": "What about AVIF and other newer formats?",
+      "text": "AVIF can produce smaller photos than WebP in many cases and is supported by current major browsers. It is not yet as widely accepted by upload forms and desktop software. Read [what AVIF is and when to use it](/blog/what-is-avif-image-format) for the details. FileCompresser does not currently output AVIF."
+    },
+    {
+      "_template": "h2",
+      "text": "A quick decision checklist"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Is it a photograph? Choose JPG for sharing, WebP for your own site.",
+        "Does it contain text, UI or sharp lines? Choose PNG or lossless WebP.",
+        "Does it need transparency? Rule out JPG.",
+        "Will it go to an upload form or someone else's software? Prefer JPG or PNG unless WebP is clearly accepted.",
+        "Compare the actual output size and look at the image at full size before replacing the original."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Choosing the format first and compressing second usually saves more space than any quality setting. To see how the same logic applies to audio, video and documents, read [choosing the right format for smaller web files](/blog/compressing-files-for-the-web)."
+    }
+  ],
+  "references": [
+    {
+      "title": "MDN: image file type and format guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+    },
+    {
+      "title": "IETF RFC 9649: WebP image format",
+      "url": "https://www.rfc-editor.org/rfc/rfc9649.html"
+    },
+    {
+      "title": "W3C: Portable Network Graphics (PNG) specification",
+      "url": "https://www.w3.org/TR/png-3/"
+    },
+    {
+      "title": "web.dev: image formats, WebP",
+      "url": "https://web.dev/learn/images/webp"
+    }
+  ]
+}
