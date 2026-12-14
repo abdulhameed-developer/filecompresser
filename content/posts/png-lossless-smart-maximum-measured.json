@@ -4,7 +4,7 @@
   "title": "PNG Lossless, Smart or Maximum: what changes in a real test?",
   "date": "2026-11-27",
   "updated": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "qualitycurve",
   "category": "Image compression",
   "tags": [
@@ -20,9 +20,8 @@
   "seoDescription": "Compare actual PNG byte sizes for a screenshot, transparent graphic and gradient. Learn when to keep exact pixels or explicitly allow color reduction.",
   "description": "Three generated PNGs show how file size, exact pixels and visible color changes differ between Lossless, Smart and Maximum compression.",
   "featuredImage": {
-    "src": "/uploads/png-lossless-smart-maximum-measured-cover.webp",
-    "alt": "Three transparent PNG cards labelled Lossless, Smart and Maximum, each with a progressively larger colored block, above a size bar.",
-    "caption": "A conceptual illustration of three PNG modes, not the measured test files."
+    "src": "/uploads/png-lossless-smart-maximum-measured-photo.webp",
+    "alt": "Close-up of a colorful abstract painting with thick brush strokes."
   },
   "body": [
     {
@@ -164,6 +163,34 @@
     {
       "_template": "p",
       "text": "Three generated 8-bit PNGs do not represent every photograph, color profile, high-precision image or device. Numerical color-error guards are heuristics, not guarantees of invisible changes. Exact decoded pixels also do not imply identical file bytes or complete metadata preservation. The test ran locally in Chrome 156 on a Linux desktop with an Intel Core i5-2400; it does not establish processing times on phones or production networks. We do not promise universal savings, microsecond processing or the best possible encoding."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Which PNG mode should I choose?"
+    },
+    {
+      "_template": "p",
+      "text": "Use Lossless when every pixel must stay exact, such as for diagrams you will edit again. Try Recommended or Smart for screenshots and graphics. Use Maximum only after viewing the result, because it reduces colors more aggressively."
+    },
+    {
+      "_template": "h3",
+      "text": "Do the PNG modes keep transparency?"
+    },
+    {
+      "_template": "p",
+      "text": "Yes. The PNG modes preserve transparency in the output. Check edges against both light and dark backgrounds, because reduced colors can show around soft shadows."
+    },
+    {
+      "_template": "h3",
+      "text": "Why did a PNG mode return my original file?"
+    },
+    {
+      "_template": "p",
+      "text": "If no setting produces a smaller file than the original, FileCompresser returns the original instead of a larger one. That usually means the PNG was already well optimized."
     }
   ]
 }

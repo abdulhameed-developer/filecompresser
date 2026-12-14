@@ -3,7 +3,7 @@
   "archived": false,
   "title": "JPG vs PNG vs WebP: Which Image Format Should You Use?",
   "date": "2026-12-14",
-  "readingTime": "5 min",
+  "readingTime": "6 min",
   "figure": "pipeline",
   "category": "Image formats",
   "tags": [
@@ -21,9 +21,8 @@
   "seoDescription": "Compare JPG, PNG and WebP for photos, screenshots, logos and websites. See how each format handles quality, transparency, file size and compatibility.",
   "description": "A practical comparison of the three everyday still-image formats, with clear rules for photos, screenshots, logos, websites and uploads.",
   "featuredImage": {
-    "src": "/uploads/jpg-vs-png-vs-webp-cover.webp",
-    "alt": "Three image cards labelled JPG, PNG and WebP stand side by side, each showing a different kind of picture.",
-    "caption": "Each format suits a different kind of image. The right choice depends on content, transparency and where the file will be used."
+    "src": "/uploads/jpg-vs-png-vs-webp-photo.webp",
+    "alt": "A desk seen from above with a laptop, a camera and a notebook."
   },
   "body": [
     {
@@ -230,6 +229,34 @@
     {
       "_template": "p",
       "text": "Choosing the format first and compressing second usually saves more space than any quality setting. To see how the same logic applies to audio, video and documents, read [choosing the right format for smaller web files](/blog/compressing-files-for-the-web)."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Which image format is best for photos?"
+    },
+    {
+      "_template": "p",
+      "text": "JPG for sharing and uploading, because everything opens it. WebP for your own website, because it is usually smaller at similar quality. PNG is rarely a good choice for photographs because the files are large."
+    },
+    {
+      "_template": "h3",
+      "text": "Which format keeps a transparent background?"
+    },
+    {
+      "_template": "p",
+      "text": "PNG and WebP both support transparency. JPG does not, so a transparent logo saved as JPG gets a solid background color."
+    },
+    {
+      "_template": "h3",
+      "text": "Is converting PNG to JPG lossless?"
+    },
+    {
+      "_template": "p",
+      "text": "No. JPG uses lossy compression, so some detail changes. For photos the difference is often invisible, but text, sharp edges and screenshots can show artefacts."
     }
   ],
   "references": [
@@ -249,5 +276,6 @@
       "title": "web.dev: image formats, WebP",
       "url": "https://web.dev/learn/images/webp"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

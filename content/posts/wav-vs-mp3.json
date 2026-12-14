@@ -3,7 +3,7 @@
   "archived": false,
   "title": "WAV vs MP3: Quality, File Size and When to Convert",
   "date": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "pipeline",
   "category": "Video and audio",
   "tags": [
@@ -20,9 +20,8 @@
   "seoDescription": "WAV is uncompressed and large; MP3 is lossy and small. Learn when to keep WAV, when to convert to MP3, which bitrate to pick and how much space you save.",
   "description": "WAV keeps every sample; MP3 trades detail for much smaller files. Learn the differences, how much space conversion saves, and which recordings should stay as WAV.",
   "featuredImage": {
-    "src": "/uploads/wav-vs-mp3-cover.webp",
-    "alt": "A tall stack of sound wave cards labelled WAV beside a single compact card labelled MP3, with a pair of headphones between them.",
-    "caption": "WAV preserves every sample for editing. MP3 is built for listening and sharing."
+    "src": "/uploads/wav-vs-mp3-photo.webp",
+    "alt": "An audio mixing console with faders and knobs in a studio."
   },
   "body": [
     {
@@ -260,6 +259,34 @@
     {
       "_template": "p",
       "text": "WAV is the working format: exact, simple and large. MP3 is the delivery format: compact, universal and lossy. Record and edit in WAV, keep a lossless master of anything important, and convert a copy to MP3 at a bitrate suited to the content when you are ready to share it."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Is WAV better quality than MP3?"
+    },
+    {
+      "_template": "p",
+      "text": "WAV is usually uncompressed, so it keeps every sample exactly. A well-encoded MP3 at 192 kbps or more sounds very close for most listeners while being much smaller."
+    },
+    {
+      "_template": "h3",
+      "text": "When should I keep a WAV file?"
+    },
+    {
+      "_template": "p",
+      "text": "Keep WAV while you are still recording, editing or mixing, and as an archive master. Convert to MP3 for sharing and listening once the audio is finished."
+    },
+    {
+      "_template": "h3",
+      "text": "How much smaller is an MP3 than a WAV?"
+    },
+    {
+      "_template": "p",
+      "text": "A CD-quality stereo WAV uses about 1,411 kbps. A 192 kbps MP3 is roughly one seventh of that size, and a 128 kbps MP3 about one eleventh."
     }
   ],
   "references": [
@@ -275,5 +302,6 @@
       "title": "Library of Congress: MP3 file format",
       "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000012.shtml"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

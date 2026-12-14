@@ -3,8 +3,8 @@
   "archived": false,
   "title": "How to Make a Video Smaller Without Ruining It",
   "date": "2026-12-09",
-  "updated": "2026-12-09",
-  "readingTime": "4 min",
+  "updated": "2026-12-14",
+  "readingTime": "5 min",
   "figure": "pipeline",
   "category": "Video and audio",
   "tags": [
@@ -20,9 +20,8 @@
   "seoDescription": "Learn how to make a video smaller for email and sharing. Choose a resolution limit, keep the original, check playback and compare actual file sizes.",
   "description": "Make a video easier to send with suitable resolution settings, clear output checks and practical tips for keeping the original.",
   "featuredImage": {
-    "src": "/uploads/video-sharing-guide.webp",
-    "alt": "An illustrated video player points toward a phone, with a check mark for reviewing playback.",
-    "caption": "Choose settings for the receiving screen, keep the original and play the result before sharing."
+    "src": "/uploads/how-to-make-a-video-smaller-photo.webp",
+    "alt": "A video camera with its flip-out screen showing the scene being recorded."
   },
   "body": [
     {
@@ -200,6 +199,34 @@
     {
       "_template": "p",
       "text": "Keep the original, trim unwanted sections in your own editor, choose a suitable resolution limit, and check the result before you share it. Ready to try? Open the [Video Compressor](/video-compressor), pick your file, and compare the actual sizes. It is free, and there is nothing to install."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "What is the easiest way to make a video smaller?"
+    },
+    {
+      "_template": "p",
+      "text": "Lower the resolution to match where the video will be watched, and shorten it if you can. On FileCompresser, the Video Compressor re-encodes to H.264 MP4 and can cap the height at 1080, 720 or 480 pixels."
+    },
+    {
+      "_template": "h3",
+      "text": "How big a video can I compress in the browser?"
+    },
+    {
+      "_template": "p",
+      "text": "The Video Compressor accepts MP4, MOV and M4V files up to 200 MiB. Longer or larger videos are better handled with a desktop app."
+    },
+    {
+      "_template": "h3",
+      "text": "Will compressing a video remove the sound?"
+    },
+    {
+      "_template": "p",
+      "text": "No. Audio is kept and re-encoded as AAC alongside the video."
     }
   ],
   "references": [

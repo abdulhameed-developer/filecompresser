@@ -3,7 +3,7 @@
   "archived": false,
   "title": "How to Reduce GIF File Size Without Breaking the Animation",
   "date": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "pipeline",
   "category": "Video and audio",
   "tags": [
@@ -20,9 +20,8 @@
   "seoDescription": "Make animated GIFs smaller by reducing colors, dimensions and frames. Learn why GIFs are large, what each fix costs, and when a video works better.",
   "description": "Animated GIFs grow quickly with size, length and color. Learn which changes shrink a GIF the most and how to keep timing, looping and readability intact.",
   "featuredImage": {
-    "src": "/uploads/reduce-gif-file-size-cover.webp",
-    "alt": "A strip of animation frames narrows into a shorter strip beside a palette that shrinks from many colors to fewer.",
-    "caption": "GIF size depends on dimensions, frame count and colors. Each fix has a visible cost to check."
+    "src": "/uploads/reduce-gif-file-size-photo.webp",
+    "alt": "Vintage film projectors with large film reels."
   },
   "body": [
     {
@@ -213,6 +212,34 @@
     {
       "_template": "p",
       "text": "Keep the original recording. If you need a different size later, start from that rather than from an already reduced GIF."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "What is the fastest way to make a GIF smaller?"
+    },
+    {
+      "_template": "p",
+      "text": "Reduce the number of colors and the frame count, then crop to the area that moves. On FileCompresser, Recommended uses a 128-color palette and Maximum uses 64 colors, while keeping frame delays and looping."
+    },
+    {
+      "_template": "h3",
+      "text": "Why does my GIF look grainy after compression?"
+    },
+    {
+      "_template": "p",
+      "text": "Fewer colors means smooth gradients are represented with dithering, a pattern of dots. If the grain is distracting, use a setting with more colors or convert the animation to MP4."
+    },
+    {
+      "_template": "h3",
+      "text": "Is there a size limit for GIFs?"
+    },
+    {
+      "_template": "p",
+      "text": "FileCompresser's GIF tool accepts files up to 50 MiB with at most 1,000 frames and a 32-megapixel canvas. Many platforms have stricter limits of their own, so check where you will post it."
     }
   ],
   "references": [
@@ -228,5 +255,6 @@
       "title": "web.dev: replace animated GIFs with video",
       "url": "https://web.dev/articles/replace-gifs-with-videos"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

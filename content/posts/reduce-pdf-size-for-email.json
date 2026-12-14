@@ -3,7 +3,7 @@
   "archived": false,
   "title": "How to Reduce PDF Size for Email and Online Forms",
   "date": "2026-12-09",
-  "updated": "2026-12-09",
+  "updated": "2026-12-14",
   "readingTime": "5 min",
   "figure": "pipeline",
   "category": "PDF and documents",
@@ -22,9 +22,8 @@
   "seoDescription": "Your PDF is too big to send or upload? Here are simple ways to make it smaller, and why some PDFs refuse to shrink.",
   "description": "Reduce a PDF for email or an online form, understand what makes it large, and check the result before sending.",
   "featuredImage": {
-    "src": "/uploads/pdf-email-guide.webp",
-    "alt": "An illustrated PDF document sits behind an envelope and a check mark, representing email and form submissions.",
-    "caption": "Check the receiving service’s size limit, keep the original and review every page after processing."
+    "src": "/uploads/reduce-pdf-size-for-email-photo.webp",
+    "alt": "Two people working at laptops while one writes notes on paper."
   },
   "body": [
     {
@@ -206,7 +205,7 @@
     },
     {
       "_template": "h2",
-      "text": "Quick questions"
+      "text": "Frequently asked questions"
     },
     {
       "_template": "h3",

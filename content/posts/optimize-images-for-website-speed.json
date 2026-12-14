@@ -21,9 +21,8 @@
   "seoDescription": "Practical image optimization for faster pages: format choice, compression, responsive srcset, lazy loading, LCP priority and preventing layout shift.",
   "description": "Images are often the heaviest part of a web page. This checklist covers format, compression, responsive sizes, loading priority and layout stability, in the order that saves the most.",
   "featuredImage": {
-    "src": "/uploads/optimize-images-for-website-speed-cover.webp",
-    "alt": "A browser window loads a hero image quickly beside a speedometer and three smaller responsive image cards.",
-    "caption": "Faster pages start with the right size, format and loading priority for each image."
+    "src": "/uploads/optimize-images-for-website-speed-photo.webp",
+    "alt": "The speedometer and gauges of a car dashboard."
   },
   "body": [
     {
@@ -228,6 +227,34 @@
     {
       "_template": "p",
       "text": "Fast images still need to be understandable. Write alternative text that describes what the image shows or what it is for. Leave alt empty only for purely decorative images that a screen-reader user would not miss. Good alt text also helps search engines understand image content."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Do images affect Google rankings?"
+    },
+    {
+      "_template": "p",
+      "text": "Image weight affects loading speed, and page experience signals such as Largest Contentful Paint are among many factors search engines consider. Faster pages also tend to keep visitors. Optimizing images helps, but it does not guarantee a ranking."
+    },
+    {
+      "_template": "h3",
+      "text": "Should I lazy-load every image?"
+    },
+    {
+      "_template": "p",
+      "text": "No. Lazy-load images below the first screen, but load the main above-the-fold image normally and consider giving it high fetch priority. Lazy-loading the largest visible image can delay it."
+    },
+    {
+      "_template": "h3",
+      "text": "What size should a hero image be?"
+    },
+    {
+      "_template": "p",
+      "text": "Size it for the largest width it is displayed at, multiplied for high-density screens where needed, and provide smaller versions with srcset. Many hero images work well around 1600 to 2000 pixels wide."
     }
   ],
   "references": [
@@ -251,5 +278,6 @@
       "title": "web.dev: Fetch Priority API",
       "url": "https://web.dev/articles/fetch-priority"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

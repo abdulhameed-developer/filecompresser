@@ -3,7 +3,7 @@
   "archived": false,
   "title": "KB vs KiB, MB vs MiB: Why File Sizes Look Different Everywhere",
   "date": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "pipeline",
   "category": "File basics",
   "tags": [
@@ -21,9 +21,8 @@
   "seoDescription": "Why does the same file show 97 KB on a Mac and 95 KB on Windows? Learn decimal and binary units, how operating systems differ, and how to read upload limits.",
   "description": "The same file can show different sizes on Windows, macOS and websites. Learn the difference between decimal and binary units and how to read upload limits correctly.",
   "featuredImage": {
-    "src": "/uploads/kb-vs-kib-file-size-units-cover.webp",
-    "alt": "Two rulers compare decimal and binary units, one marked in steps of 1000 and the other in steps of 1024, with a file card between them.",
-    "caption": "Decimal units count in thousands; binary units count in powers of two. Both describe the same bytes."
+    "src": "/uploads/kb-vs-kib-file-size-units-photo.webp",
+    "alt": "A USB flash drive, a card reader and memory cards on a dark surface."
   },
   "body": [
     {
@@ -226,6 +225,34 @@
         "macOS and iOS write KB and mean KB.",
         "When a limit matters, compare bytes."
       ]
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Is 1 MB 1,000 KB or 1,024 KB?"
+    },
+    {
+      "_template": "p",
+      "text": "Both conventions exist. In SI units, 1 MB is 1,000,000 bytes. In binary units, 1 MiB is 1,048,576 bytes. Windows uses binary math but labels it MB, which is why sizes differ between systems."
+    },
+    {
+      "_template": "h3",
+      "text": "Why does my 1 TB drive show about 931 GB?"
+    },
+    {
+      "_template": "p",
+      "text": "The drive maker counts 1 TB as 1,000,000,000,000 bytes. Windows divides by 1,024 three times and shows about 931, still labelled GB. Nothing is missing."
+    },
+    {
+      "_template": "h3",
+      "text": "How do I make sure a file is under an upload limit?"
+    },
+    {
+      "_template": "p",
+      "text": "Compare exact bytes when you can, and leave a safety margin of a few percent. A file reported as 1.0 MB on one system may be slightly over a strict 1,000,000-byte limit."
     }
   ],
   "references": [
@@ -237,5 +264,6 @@
       "title": "Apple Support: how storage capacity is measured on Apple devices",
       "url": "https://support.apple.com/en-us/102119"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

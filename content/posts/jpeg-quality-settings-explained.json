@@ -3,7 +3,7 @@
   "archived": false,
   "title": "JPEG Quality Settings Explained: What 60, 80 and 95 Really Mean",
   "date": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "pipeline",
   "category": "Image compression",
   "tags": [
@@ -21,9 +21,8 @@
   "seoDescription": "What a JPEG quality number actually controls, why 100 is rarely worth it, how chroma subsampling and progressive encoding work, and how to pick a setting.",
   "description": "A JPEG quality number is not a percentage of quality. Learn what it controls, how much it affects file size, and how to choose a setting for photos, products and text.",
   "featuredImage": {
-    "src": "/uploads/jpeg-quality-settings-explained-cover.webp",
-    "alt": "A quality dial with marks at 60, 80 and 95 sits beside three versions of the same photo card with progressively finer detail.",
-    "caption": "The quality number scales how coarsely detail is rounded. It is an encoder control, not a score."
+    "src": "/uploads/jpeg-quality-settings-explained-photo.webp",
+    "alt": "Close-up of a camera lens on a vintage camera body."
   },
   "body": [
     {
@@ -175,7 +174,7 @@
     },
     {
       "_template": "h2",
-      "text": "Quick answers"
+      "text": "Frequently asked questions"
     },
     {
       "_template": "h3",
@@ -207,5 +206,6 @@
       "title": "MDN: image file type and format guide",
       "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }

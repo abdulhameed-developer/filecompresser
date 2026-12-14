@@ -4,7 +4,7 @@
   "title": "Choosing image compression modes and target sizes",
   "date": "2026-09-12",
   "updated": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "qualitycurve",
   "category": "Image compression",
   "tags": [
@@ -194,6 +194,34 @@
       "text": "Set an image mode or target",
       "href": "/image-compressor",
       "_template": "link"
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Which compression mode should I start with?"
+    },
+    {
+      "_template": "p",
+      "text": "Start with Recommended. It aims for a smaller file that still looks right and may switch to WebP or JPG when that format is clearly smaller. Move to High quality if you see softening, or to Maximum when size matters more than detail."
+    },
+    {
+      "_template": "h3",
+      "text": "What is the difference between Maximum and Target size?"
+    },
+    {
+      "_template": "p",
+      "text": "Maximum pushes for the smallest practical file without a fixed goal. Target size works toward a specific number of bytes, such as 100 KB, and reports whether that limit was reached. Use Target size when a form or service states an exact limit."
+    },
+    {
+      "_template": "h3",
+      "text": "Can a compression mode make the image dimensions smaller?"
+    },
+    {
+      "_template": "p",
+      "text": "No. The image tools keep the original width and height. If a file must become much smaller, crop or resize it first in an editor, then compress it."
     }
   ],
   "references": [
@@ -201,5 +229,9 @@
       "title": "MDN: image file formats and their uses",
       "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
     }
-  ]
+  ],
+  "featuredImage": {
+    "src": "/uploads/choosing-a-compression-mode-photo.webp",
+    "alt": "Close-up of the mode dial on a digital camera."
+  }
 }

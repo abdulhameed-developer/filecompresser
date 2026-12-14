@@ -3,7 +3,7 @@
   "archived": false,
   "title": "How to Batch Compress Images and Download Them as One ZIP",
   "date": "2026-12-14",
-  "readingTime": "4 min",
+  "readingTime": "5 min",
   "figure": "pipeline",
   "category": "Image compression",
   "tags": [
@@ -21,9 +21,8 @@
   "seoDescription": "Compress many photos at once in your browser, check results, and save them together as one ZIP. Includes queue limits, naming tips and a review workflow.",
   "description": "Compress a folder of photos in one pass, review the results and save everything as a single ZIP, with practical tips for naming, limits and quality checks.",
   "featuredImage": {
-    "src": "/uploads/batch-compress-images-cover.webp",
-    "alt": "A stack of photo cards moves along a conveyor into a single ZIP folder marked with a download arrow.",
-    "caption": "Batch processing applies one set of choices to many files. Review a sample before saving them all."
+    "src": "/uploads/batch-compress-images-photo.webp",
+    "alt": "Hands sorting through a large pile of printed photographs."
   },
   "body": [
     {
@@ -187,6 +186,34 @@
     {
       "_template": "p",
       "text": "Prepare copies, group similar images, choose one setting per group, review the risky files and save the batch as one ZIP. With that routine, compressing hundreds of images becomes a short, predictable task instead of an afternoon of repetitive clicking."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "How many images can I compress at once?"
+    },
+    {
+      "_template": "p",
+      "text": "The FileCompresser queue accepts up to 500 files with a combined size of 300 MiB, and each image can be up to 50 MiB and 32 megapixels. For very large sets, work in a few smaller batches so you can review results as you go."
+    },
+    {
+      "_template": "h3",
+      "text": "Do all images in a batch get the same settings?"
+    },
+    {
+      "_template": "p",
+      "text": "Yes. The mode you choose applies to every image in the queue. If one group needs different treatment, such as screenshots that should stay PNG, compress that group as a separate batch with its own setting."
+    },
+    {
+      "_template": "h3",
+      "text": "Does batch compression change file names?"
+    },
+    {
+      "_template": "p",
+      "text": "Each result keeps its original name with a -compressed suffix, so you can tell outputs from originals. Downloading everything as one ZIP keeps those names inside the archive."
     }
   ],
   "references": [
@@ -198,5 +225,6 @@
       "title": "MDN: the download attribute",
       "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#download"
     }
-  ]
+  ],
+  "updated": "2026-12-14"
 }
