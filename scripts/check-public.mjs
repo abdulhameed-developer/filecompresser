@@ -53,6 +53,13 @@ for (const asset of blogAssets) {
   if (!(await readFile(new URL(`../public/blog/${asset}`, import.meta.url))).length) throw new Error(`Missing or empty editorial asset: ${asset}`)
 }
 for (const entry of await readdir(new URL('../public/blog/', import.meta.url), { withFileTypes: true })) {
+  if (entry.isDirectory() && entry.name === 'covers') continue
   if (!entry.isFile() || !blogAssets.has(entry.name)) throw new Error(`Unreviewed editorial asset: ${entry.name}`)
+}
+// Responsive cover copies: named <sha256-16 of the upload>-<width>.webp by lib/blog-covers.ts.
+for (const entry of await readdir(new URL('../public/blog/covers/', import.meta.url), { withFileTypes: true })) {
+  if (!entry.isFile() || !/^[0-9a-f]{16}-(?:480|800)\.webp$/.test(entry.name)) throw new Error(`Unreviewed cover variant: ${entry.name}`)
+  const bytes = await readFile(new URL(`../public/blog/covers/${entry.name}`, import.meta.url))
+  if (bytes.length < 64 || bytes.length > 200_000 || bytes.toString('latin1', 0, 4) !== 'RIFF' || bytes.toString('latin1', 8, 12) !== 'WEBP') throw new Error(`Cover variant is not a small WebP file: ${entry.name}`)
 }
 console.log('Public asset allowlist, image codec integrity, raster uploads and URL redirects passed.')

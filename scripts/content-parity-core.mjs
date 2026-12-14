@@ -253,8 +253,8 @@ export function inspectPageHtml(page, html, { origin = 'https://filecompresser.c
   if (page.managed) {
     const value = page.managed
     const root = document.querySelector('main > div')
-    if (value.introduction) text('introduction', page.kind === 'legal' ? '.legal > h1 + p:not(.legalUpdated),.legal > .legalUpdated + p' : '.productIntro > p,.blogPage > .toolIntro', value.introduction)
-    if (value.label) text('label', page.kind === 'blog' ? '.blogPage > .sectionLabel' : '.productIntro > .sectionLabel', value.label)
+    if (value.introduction) text('introduction', page.kind === 'legal' ? '.legal > h1 + p:not(.legalUpdated),.legal > .legalUpdated + p' : '.productIntro > p,.blogPage > .toolIntro,.blogIndexHeader > .toolIntro', value.introduction)
+    if (value.label) text('label', page.kind === 'blog' ? '.blogPage > .sectionLabel,.blogIndexHeader > .sectionLabel' : '.productIntro > .sectionLabel', value.label)
     if (value.introCta?.label) link('introCta', '.productIntro', [{ text: value.introCta.label, href: value.introCta.href }])
     const ordered = ['about', 'contact'].includes(page.kind) ? ['card', 'detail', 'text'].flatMap(placement => value.sections.filter(section => (section.placement ?? 'text') === placement)) : value.sections
     const actualSections = root ? [...root.querySelectorAll('section')].filter(section => section.querySelector(':scope > h2,:scope > div > h2') && !section.classList.contains('processingStory') && !section.closest('.processingStory') && !section.querySelector('#support-contact-heading')) : []
@@ -293,8 +293,8 @@ export function inspectPageHtml(page, html, { origin = 'https://filecompresser.c
   }
   if (page.post) {
     const post = page.post
-    text('description', '.postPage > .toolIntro', post.description)
-    const time = one('updated', '.postPage > .sectionLabel > time')
+    text('description', '.postPage > .toolIntro,.articleHeader > .toolIntro', post.description)
+    const time = one('updated', '.postPage > .sectionLabel > time,.articleHeader > .sectionLabel > time')
     check('updated.datetime', post.updated ?? post.date, time?.getAttribute('datetime') ?? null)
     check('updated.visible', `Updated ${new Date(`${post.updated ?? post.date}T00:00:00Z`).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`, time ? normalizeText(domText(time)) : null)
     const schema = typed('BlogPosting')[0]
@@ -305,7 +305,7 @@ export function inspectPageHtml(page, html, { origin = 'https://filecompresser.c
     check('featuredImage.src', page.image.src, hero?.getAttribute('src') ?? null, 'images')
     check('featuredImage.alt', page.image.alt, hero?.getAttribute('alt') ?? null, 'images')
     if (page.image.caption) text('featuredImage.caption', '.articleHero figcaption', page.image.caption)
-    const article = document.querySelector('.postPage')
+    const article = document.querySelector('.articleBody') ?? document.querySelector('.postPage')
     const elements = article ? [...article.children].filter(element => element.matches('h2[id^="section-"],h3[id^="section-"],p:not(.toolIntro):not(.postFooter),ul:not(.postTags),ol,aside.postCallout,figure.postFigure,.postTableWrap,div:not([class])')) : []
     check('body.blockCount', post.body.length, elements.length, 'structure')
     post.body.forEach((block, index) => {
@@ -341,10 +341,10 @@ export function inspectPageHtml(page, html, { origin = 'https://filecompresser.c
     if (post.references?.length) link('references', '.articleReferences', post.references.map(reference => ({ text: reference.title, href: reference.url })))
     if (page.relatedTools) link('relatedTools', '.articleToolCta', page.relatedTools.map(tool => ({ text: tool.title, href: `/${tool.slug}` })))
     if (post.tags?.length) check('tags', post.tags, [...document.querySelectorAll('.postTags li')].map(element => normalizeText(domText(element))))
-    const visibleDates = [...document.querySelectorAll('.postPage > .sectionLabel time')]
+    const visibleDates = [...document.querySelectorAll('.postPage > .sectionLabel time,.articleHeader > .sectionLabel time')]
     check('publicationDate.notDuplicated', 1, visibleDates.length, 'dates')
     if (page.relatedPosts) {
-      const cards = [...document.querySelectorAll('.postRelated > ul > li > a')]
+      const cards = [...document.querySelectorAll('.postRelated > ul > li > a,.postRelatedGrid > ul > li > a')]
       check('relatedPosts.order', page.relatedPosts.map(post => `/blog/${post.slug}`), cards.map(card => card.getAttribute('href')), 'discovery')
       page.relatedPosts.forEach((post, index) => {
         const date = post.updated ?? post.date
@@ -353,6 +353,7 @@ export function inspectPageHtml(page, html, { origin = 'https://filecompresser.c
         check(`relatedPosts.${post.slug}.updated.visible`, `Updated ${new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`, time ? normalizeText(domText(time)) : null, 'dates')
         const copy = cards[index]?.cloneNode(true)
         copy?.querySelector('small')?.remove()
+        copy?.querySelector('.articleCategory')?.remove()
         check(`relatedPosts.${post.slug}.title`, normalizeText(post.title), copy ? normalizeText(domText(copy)) : null)
       })
     }

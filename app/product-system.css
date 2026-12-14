@@ -14,7 +14,7 @@
 :where(.primaryAction,.secondaryAction,.tertiaryAction) .uiIcon { width: 18px; height: 18px; transition: transform .16s; }
 .primaryAction:hover { background: #254d3d; }
 .tertiaryAction:hover .uiIcon { transform: translateX(3px); }
-.editorialLink,.legal p a,.postPage > p a,.articleReferences a { color: #345a3c; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.editorialLink,.legal p a,.articleBody > p a,.articleReferences a { color: #345a3c; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .editorialLink:link,.editorialLink:visited { color: var(--ink-soft); text-decoration-color: currentColor; }
 .editorialLink:hover,.editorialLink:active,.editorialLink:focus-visible { color: var(--ink); text-decoration-color: currentColor; }
 /* Article links use the readable green accent on paper, white and callout surfaces.
@@ -755,7 +755,7 @@ details[open] > summary > svg { transform: rotate(180deg); }
 }
 
 /* Keep authored SVG labels readable; only the diagram scrolls. */
-.postPage > .postFigure:has(.editorialDiagram:not(.editorialDiagram--compact)) { max-inline-size: 840px; }
+.articleBody > .postFigure:has(.editorialDiagram:not(.editorialDiagram--compact)) { max-inline-size: 840px; }
 .editorialDiagram { container: editorial-figure / inline-size; min-inline-size: 0; max-inline-size: 100%; }
 .diagramViewport { max-inline-size: 100%; overflow: auto; overscroll-behavior: contain auto; border-radius: var(--radius); background: var(--paper); }
 .diagramViewport > .figureSvg { inline-size: 840px; min-inline-size: 100%; max-inline-size: none; }

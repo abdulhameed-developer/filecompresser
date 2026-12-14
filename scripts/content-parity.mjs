@@ -115,13 +115,20 @@ export async function buildContentManifest({ projectRoot = process.cwd(), origin
     const value = data[`pages/${slug}`]
     pages.push({ route: `/${slug}`, record: `content/pages/${slug}.json`, kind: ['privacy', 'terms', 'disclaimer'].includes(slug) ? 'legal' : slug, heading: value.title.replace(/\n/g, ' '), title: title(value.seoTitle), description: value.seoDescription, managed: value, ...(slug === 'blog' ? { cards: posts } : {}) })
   }
+  // Mirrors lib/blog.ts relatedPosts(): same topic first, then newest.
+  const topicOf = post => (post.category?.trim() || art[post.figure].category).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'general'
+  const relatedPostsFor = post => {
+    return posts.filter(other => other.slug !== post.slug)
+      .map((other, order) => ({ other, order, score: topicOf(other) === topicOf(post) ? 1 : 0 }))
+      .sort((a, b) => b.score - a.score || a.order - b.order).slice(0, 3).map(entry => entry.other)
+  }
   for (const post of posts) {
     const articleTools = articleToolResolver(post).map(slug => {
       const tool = tools.find(value => value.slug === slug)
       if (!tool) throw new Error(`Article ${post.slug} references an unknown canonical tool: ${slug}`)
       return { slug: tool.slug, title: tool.title }
     })
-    pages.push({ route: `/blog/${post.slug}`, record: `content/posts/${post.slug}.json`, kind: 'post', heading: post.title, title: title(post.seoTitle ?? post.title), description: post.seoDescription ?? post.description, post, image: post.image, relatedTools: articleTools, relatedPosts: posts.filter(other => other.slug !== post.slug).slice(0, 3) })
+    pages.push({ route: `/blog/${post.slug}`, record: `content/posts/${post.slug}.json`, kind: 'post', heading: post.title, title: title(post.seoTitle ?? post.title), description: post.seoDescription ?? post.description, post, image: post.image, relatedTools: articleTools, relatedPosts: relatedPostsFor(post) })
   }
   pages.push({ route: '/sitemap', record: 'app/sitemap/page.tsx', kind: 'sitemap', heading: 'Every tool. Every guide.', title: title('Sitemap'), description: 'Every tool on filecompresser, grouped by type.', sitemapLinks: [...tools.map(tool => ({ href: `/${tool.slug}`, label: tool.title })), ...posts.map(post => ({ href: `/blog/${post.slug}`, label: post.title }))] })
   for (const page of pages) {

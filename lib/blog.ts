@@ -83,3 +83,37 @@ export function postAuthor(post: BlogPost): PostAuthor {
 export function postRelatedTools(post: Pick<BlogPost, 'figure' | 'relatedTools'>): string[] {
   return resolvePostRelatedToolSlugs(post)
 }
+
+/** The visible topic label: the editor's category, else the illustration's default. */
+export function postCategory(post: Pick<BlogPost, 'category' | 'figure'>): string {
+  return post.category?.trim() || BLOG_ART[post.figure].category
+}
+
+export function categorySlug(name: string): string {
+  return name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'general'
+}
+
+/** Topics in first-seen order of the newest articles, with counts. */
+export function postCategories(posts: BlogPost[]): { name: string; slug: string; count: number }[] {
+  const map = new Map<string, { name: string; slug: string; count: number }>()
+  for (const post of posts) {
+    const name = postCategory(post)
+    const slug = categorySlug(name)
+    const entry = map.get(slug) ?? { name, slug, count: 0 }
+    entry.count++
+    map.set(slug, entry)
+  }
+  return [...map.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
+}
+
+/** Same-topic articles first, then the newest others. */
+export function relatedPosts(post: BlogPost, limit = 3): BlogPost[] {
+  const topic = categorySlug(postCategory(post))
+  const score = (other: BlogPost) => (categorySlug(postCategory(other)) === topic ? 1 : 0)
+  return postsByDate()
+    .filter(other => other.slug !== post.slug)
+    .map((other, order) => ({ other, order, score: score(other) }))
+    .sort((a, b) => b.score - a.score || a.order - b.order)
+    .slice(0, limit)
+    .map(entry => entry.other)
+}

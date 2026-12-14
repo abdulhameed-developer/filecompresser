@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Image from 'next/image'
-import { postImage, postsByDate } from '@/lib/blog'
+import { categorySlug, postCategories, postCategory, postImage, postsByDate } from '@/lib/blog'
 import { postDateLabel, postUpdatedDate } from '@/lib/blog-dates'
 import { absoluteUrl, breadcrumbJsonLd, jsonLdScript, webPageJsonLd, SITE_NAME } from '@/lib/seo'
-import BlogImage from '@/components/BlogImage'
 import { BLOG_ART } from '@/lib/blog-art'
 import ManagedPageSections from '@/components/ManagedPageSections'
+import PostCover from '@/components/PostCover'
+import BlogFilter from '@/components/BlogFilter'
 import { getManagedPage, managedPageMetadata } from '@/lib/managed-pages'
+import '../blog.css'
 
 export function generateMetadata(): Metadata {
   const metadata = managedPageMetadata('blog')
@@ -15,10 +16,10 @@ export function generateMetadata(): Metadata {
   return { ...metadata, openGraph: { ...metadata.openGraph, images: [image] }, twitter: { ...metadata.twitter, images: [image] } }
 }
 
-
 export default function BlogIndexPage() {
   const page = getManagedPage('blog')
   const posts = postsByDate()
+  const categories = postCategories(posts)
   const structuredData = [
     webPageJsonLd({ name: `${SITE_NAME} blog`, description: page.seoDescription, path: '/blog' }),
     breadcrumbJsonLd([
@@ -39,12 +40,13 @@ export default function BlogIndexPage() {
         datePublished: post.date,
         dateModified: post.updated ?? post.date,
         image: absoluteUrl(postImage(post).src),
+        articleSection: postCategory(post),
       })),
     },
   ]
 
   return (
-    <div className="blogPage">
+    <div className="blogPage blogIndex">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLdScript(structuredData) }}
@@ -56,33 +58,38 @@ export default function BlogIndexPage() {
         <span aria-current="page">Blog</span>
       </nav>
 
-      <div className="sectionLabel">{page.label}</div>
-      <h1>{page.title}</h1>
-      <p className="toolIntro">
-        {page.introduction}
-      </p>
+      <div className="blogIndexHeader">
+        <div className="sectionLabel">{page.label}</div>
+        <h1>{page.title}</h1>
+        <p className="toolIntro">{page.introduction}</p>
+      </div>
 
-      {posts.length === 0 && <p>No published guides yet. <Link prefetch={false} href="/#tools">Explore the file tools</Link>.</p>}
-      <ul className="postList">
-        {posts.map((post) => (
-          <li key={post.slug} className="postCard">
-            <Link prefetch={false} className="postCardLink" href={`/blog/${post.slug}`}>
-              <div className="postCardArt">
-                {post.featuredImage ? <Image src={post.featuredImage.src} alt={post.featuredImage.alt} width={1200} height={800} sizes="(max-width: 760px) 100vw, 540px" style={{ width: '100%', height: 'auto' }} /> : <BlogImage figure={post.figure} sizes="(max-width: 760px) 100vw, 540px" />}
-              </div>
-              <div className="postCardBody">
-                <span className="articleCategory">{post.category ?? BLOG_ART[post.figure].category}</span>
-                <h2>{post.title}</h2>
-                <p>{post.description}</p>
-                <div className="postMeta">
-                  <time className="postMetaUnit postMetaDate" dateTime={postUpdatedDate(post)}>Updated {postDateLabel(postUpdatedDate(post))}</time>
-                  <span className="postMetaUnit">{post.readingTime} read</span>
-                </div>
-              </div>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {posts.length === 0 ? (
+        <p className="blogEmpty">No published guides yet. <Link prefetch={false} href="/#tools">Explore the file tools</Link>.</p>
+      ) : (
+        <BlogFilter categories={categories} total={posts.length}>
+          <ul className="postList blogGrid">
+            {posts.map((post, index) => (
+              <li key={post.slug} className="postCard" data-topic={categorySlug(postCategory(post))}>
+                <Link prefetch={false} className="postCardLink" href={`/blog/${post.slug}`}>
+                  <div className="postCardArt">
+                    <PostCover post={post} priority={index === 0} sizes={index === 0 ? '(max-width: 760px) calc(100vw - 40px), 600px' : '(max-width: 640px) calc(100vw - 40px), (max-width: 1040px) 45vw, 360px'} />
+                  </div>
+                  <div className="postCardBody">
+                    <span className="articleCategory">{postCategory(post)}</span>
+                    <h2>{post.title}</h2>
+                    <p>{post.description}</p>
+                    <div className="postMeta">
+                      <time className="postMetaUnit postMetaDate" dateTime={postUpdatedDate(post)}>Updated {postDateLabel(postUpdatedDate(post))}</time>
+                      <span className="postMetaUnit">{post.readingTime} read</span>
+                    </div>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </BlogFilter>
+      )}
       <ManagedPageSections sections={page.sections} />
     </div>
   )
