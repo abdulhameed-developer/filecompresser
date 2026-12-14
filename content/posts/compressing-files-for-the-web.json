@@ -1,21 +1,27 @@
 {
-  "references": [
-    {
-      "title": "MDN: image file types and format selection",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
-    },
-    {
-      "title": "MDN: web video codecs",
-      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs"
-    }
-  ],
+  "published": true,
+  "archived": false,
   "title": "Choosing the right format for smaller web files",
-  "description": "A practical guide to image formats, audio bitrate, video codecs and the limits of PDF optimization.",
   "date": "2026-09-20",
-  "updated": "2026-11-28",
-  "readingTime": "5 min",
+  "updated": "2026-12-14",
+  "readingTime": "4 min",
   "figure": "formattree",
-  "seoDescription": "Choose JPG, PNG, WebP, MP3 or MP4 for your task. Understand transparency, lossy encoding, audio bitrate and PDF optimization limits.",
+  "category": "Image formats",
+  "tags": [
+    "File formats",
+    "Images",
+    "Audio",
+    "Video",
+    "PDF"
+  ],
+  "relatedTools": [
+    "image-compressor",
+    "video-compressor",
+    "wav-compressor"
+  ],
+  "seoTitle": "Choose the Right File Format for Smaller Web Files",
+  "seoDescription": "A practical guide to picking formats for images, audio, video and PDFs so files stay small and still do their job. Includes size math and real limits.",
+  "description": "A practical guide to image formats, audio bitrate, video codecs and the limits of PDF optimization.",
   "body": [
     {
       "_template": "p",
@@ -72,6 +78,111 @@
     },
     {
       "_template": "h2",
+      "text": "A quick format chooser"
+    },
+    {
+      "_template": "table",
+      "caption": "Choosing a format by job",
+      "columns": [
+        "What the file needs to do",
+        "Good format",
+        "Why"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Show a photo on a web page",
+            "WebP, with JPG as a fallback",
+            "Small lossy files with broad browser support"
+          ]
+        },
+        {
+          "cells": [
+            "Send a photo to anyone",
+            "JPG",
+            "Opens everywhere"
+          ]
+        },
+        {
+          "cells": [
+            "Show a screenshot or diagram",
+            "PNG",
+            "Lossless; keeps text sharp"
+          ]
+        },
+        {
+          "cells": [
+            "Keep a transparent logo",
+            "PNG or WebP",
+            "Both support alpha transparency"
+          ]
+        },
+        {
+          "cells": [
+            "Share a short animation on the web",
+            "MP4 video",
+            "Far smaller than GIF"
+          ]
+        },
+        {
+          "cells": [
+            "Play a video on any device",
+            "MP4 with H.264 and AAC",
+            "The most widely supported combination"
+          ]
+        },
+        {
+          "cells": [
+            "Share a voice recording",
+            "MP3 at 96–128 kbps",
+            "Speech needs little bitrate"
+          ]
+        },
+        {
+          "cells": [
+            "Share finished music",
+            "MP3 at 192 kbps or higher",
+            "Good quality at a modest size"
+          ]
+        },
+        {
+          "cells": [
+            "Send a document for reading",
+            "PDF exported with compressed images",
+            "Keeps layout; images decide size"
+          ]
+        },
+        {
+          "cells": [
+            "Bundle several files",
+            "ZIP",
+            "One attachment; little extra compression for media"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Size budgets for common destinations"
+    },
+    {
+      "_template": "p",
+      "text": "Many services publish their own limits, and they change over time, so check the current rule before you rely on it. As a starting point, personal Gmail allows up to 25 MB of attachments per message, and Outlook.com limits a message to 25 MB including text and attachments. Online forms often accept 1 to 5 MB per file. Web pages have no hard limit, but lighter pages load faster; keeping individual content images well under a few hundred kilobytes is a practical goal for most sites."
+    },
+    {
+      "_template": "p",
+      "text": "For deeper guides on individual formats, see [JPG vs PNG vs WebP](/blog/jpg-vs-png-vs-webp), the [MP3 bitrate guide](/blog/mp3-bitrate-guide), [WebM vs MP4](/blog/webm-vs-mp4) and [why scanned PDFs are so large](/blog/why-scanned-pdfs-are-so-large)."
+    },
+    {
+      "_template": "h2",
+      "text": "Order matters: content first, then format, then settings"
+    },
+    {
+      "_template": "p",
+      "text": "The biggest savings usually come from changing what is in the file rather than how it is encoded. Remove what is not needed first: crop empty margins, trim silent or unneeded sections of audio and video, delete blank pages from documents and resize images to the size they will be shown. Then choose the format that suits the content. Only after that does it make sense to fine-tune quality settings. Working in this order avoids spending effort squeezing bytes out of pixels, seconds or pages that nobody needed."
+    },
+    {
+      "_template": "h2",
       "text": "Keep the result that suits your task"
     },
     {
@@ -87,5 +198,22 @@
       "text": "Inspect a file at the scale where people will use it. For a transparent logo, compare edges on light and dark backgrounds using the [PNG compressor](/png-compressor). For a photograph, compare the [JPG](/jpg-compressor) or [WebP](/webp-compressor) output. Use a separate image editor when you need different pixel dimensions; the image tools here keep the original display dimensions."
     }
   ],
-  "published": true
+  "references": [
+    {
+      "title": "Google Gmail Help: attachment size limits",
+      "url": "https://support.google.com/mail/answer/6584?hl=en"
+    },
+    {
+      "title": "Microsoft Support: unable to attach files in Outlook.com",
+      "url": "https://support.microsoft.com/en-us/office/unable-to-attach-files-in-outlook-com-9e1f02c0-ac68-4e7b-b6fe-7a4075976e42"
+    },
+    {
+      "title": "MDN: image file types and format selection",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types"
+    },
+    {
+      "title": "MDN: web video codecs",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs"
+    }
+  ]
 }

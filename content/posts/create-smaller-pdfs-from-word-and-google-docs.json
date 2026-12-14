@@ -1,0 +1,177 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "How to Create Smaller PDFs from Word, Google Docs and Other Apps",
+  "date": "2026-12-14",
+  "readingTime": "4 min",
+  "figure": "pipeline",
+  "category": "PDF and documents",
+  "tags": [
+    "PDF export",
+    "Microsoft Word",
+    "Google Docs",
+    "Images in documents"
+  ],
+  "relatedTools": [
+    "pdf-compressor",
+    "image-compressor"
+  ],
+  "seoTitle": "Create Smaller PDFs from Word and Google Docs – Export Tips",
+  "seoDescription": "Make PDFs small at the source. Export settings in Word, Google Docs, LibreOffice and Pages, image tips, font embedding and what to check before sending.",
+  "description": "Most oversized PDFs are created that way. Learn the export settings and document habits in Word, Google Docs, LibreOffice and Pages that keep PDFs small from the start.",
+  "featuredImage": {
+    "src": "/uploads/create-smaller-pdfs-from-word-and-google-docs-cover.webp",
+    "alt": "A document page with text and a photo flows through an export arrow into a slim PDF card with a check mark.",
+    "caption": "The export step decides most of a PDF's size. Small images in, small PDF out."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "When a PDF is too large, people usually reach for a compressor afterwards. In many cases the problem was created in the export step, and fixing it there gives a smaller, sharper file than any compressor can. This guide covers what makes exported PDFs heavy and the settings to use in the most common applications."
+    },
+    {
+      "_template": "h2",
+      "text": "What makes an exported PDF large"
+    },
+    {
+      "_template": "p",
+      "text": "Text exported from a word processor is compact. A PDF of plain text and simple formatting is often well under 1 MB, even for dozens of pages. The usual causes of a large export are:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Full-resolution photos.** A 12-megapixel phone photo inserted into a document keeps all of its pixels, even when shown as a small thumbnail on the page.",
+        "**Images pasted as PNG or uncompressed bitmaps.** Screenshots and copied images are often stored losslessly.",
+        "**Cropped images that still contain the cropped area.** Many applications keep the whole image so you can undo the crop.",
+        "**Embedded fonts.** Embedding is good for faithful display, but embedding complete font files rather than the characters used adds weight, especially with several fonts or large character sets.",
+        "**Print-quality export options** that preserve images at high resolution."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Prepare images before inserting them"
+    },
+    {
+      "_template": "p",
+      "text": "The most effective habit is to resize and compress images before they go into the document:"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Decide how large the image will appear on the page. A half-page-wide image on A4 or Letter paper is about 3 to 4 inches wide.",
+        "At 150 to 200 pixels per inch for on-screen reading, that is roughly 450 to 800 pixels wide. For high-quality printing, 300 pixels per inch is more typical.",
+        "Resize the photo to that width in an image editor.",
+        "Compress it with the [Image Compressor](/image-compressor) or [JPG Compressor](/jpg-compressor) and insert the compressed file."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Use JPG for photos and PNG for screenshots and diagrams. Our [JPG vs PNG vs WebP guide](/blog/jpg-vs-png-vs-webp) explains why. Note that FileCompresser preserves image dimensions, so do the resizing step in your editor first."
+    },
+    {
+      "_template": "h2",
+      "text": "Microsoft Word"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Compress Pictures:** select an image, open the Picture Format tab and choose Compress Pictures. Choose a resolution suitable for the use, such as Web or Email, and tick \"Delete cropped areas of pictures\". Clear \"Apply only to this picture\" to apply it to all images.",
+        "**Default resolution:** under File, Options, Advanced, Image Size and Quality, you can set a default resolution for the document and choose whether to discard editing data.",
+        "**Export:** choose File, Save As or Export, pick PDF and select \"Minimum size (publishing online)\" instead of \"Standard\" when the PDF is for on-screen reading. Check the result, as this option can reduce image quality.",
+        "**Fonts:** Word's PDF export embeds the fonts it needs. Sticking to a few common fonts keeps this overhead low."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Google Docs"
+    },
+    {
+      "_template": "p",
+      "text": "Google Docs offers a simple export: File, Download, PDF Document. There are few export options, so image preparation matters more:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Insert images that are already resized and compressed, rather than full-size camera photos.",
+        "Remove images you have hidden or cropped heavily, and insert a cropped copy instead.",
+        "If the export is still large, try printing to PDF from the browser's print dialog and compare the sizes, keeping whichever looks right."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "LibreOffice Writer"
+    },
+    {
+      "_template": "p",
+      "text": "LibreOffice's File, Export as PDF dialog has detailed image settings:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Lossless compression** keeps images exact and produces larger files.",
+        "**JPEG compression** with a quality value (for example 80 to 90%) reduces photo size.",
+        "**Reduce image resolution** downsamples images to a chosen DPI, such as 150 or 300."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "For documents that will be read on screen, JPEG compression with resolution reduced to 150 or 200 DPI is often a good balance."
+    },
+    {
+      "_template": "h2",
+      "text": "Apple Pages and macOS"
+    },
+    {
+      "_template": "p",
+      "text": "Pages exports PDFs through File, Export To, PDF, where you can choose an image quality of Good, Better or Best. Good produces the smallest file. Any macOS app can also print to PDF from the print dialog. Preview's Quartz filter called \"Reduce File Size\" is known to be aggressive and can make images look poor, so check the output."
+    },
+    {
+      "_template": "h2",
+      "text": "Before you send: a quick check"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Open the PDF and scroll through every page at normal zoom.",
+        "Zoom into small text, charts and signatures to confirm they are sharp.",
+        "Check the file size against the recipient's limit.",
+        "Keep the editable source document so you can export again if needed."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "When to use a PDF compressor afterwards"
+    },
+    {
+      "_template": "p",
+      "text": "If you received a PDF from someone else and cannot re-export it, a compressor is the next step. The [PDF Compressor](/pdf-compressor) on FileCompresser rewrites the PDF structure and removes selected metadata in your browser. It validates that the page count is unchanged and returns your original if no smaller file results. It does not downsample images, so a PDF that is large because of embedded photos may change only a little. In that case the source fixes above, or [the methods in our PDF email guide](/blog/reduce-pdf-size-for-email), are the way forward."
+    },
+    {
+      "_template": "callout",
+      "title": "Avoid compressing twice",
+      "text": "If you export with \"minimum size\" and then run a second tool that also recompresses images, each pass costs quality. Do the heavy lifting once, at the export step, from the original images."
+    },
+    {
+      "_template": "h2",
+      "text": "Summary"
+    },
+    {
+      "_template": "p",
+      "text": "Small PDFs start with small images and sensible export settings. Resize and compress photos before inserting them, delete cropped areas, choose a screen-oriented export option for documents that will not be printed, and always look through the result before sending it."
+    }
+  ],
+  "references": [
+    {
+      "title": "Microsoft Support: reduce the file size of a picture in Microsoft Office",
+      "url": "https://support.microsoft.com/en-us/office/reduce-the-file-size-of-images-in-microsoft-office-8db7211c-d958-457c-babd-194109eb9535"
+    },
+    {
+      "title": "Google Docs Editors Help: download a file",
+      "url": "https://support.google.com/docs/answer/49114"
+    },
+    {
+      "title": "LibreOffice Help: PDF export options",
+      "url": "https://help.libreoffice.org/latest/en-US/text/shared/01/ref_pdf_export_options.html"
+    }
+  ]
+}

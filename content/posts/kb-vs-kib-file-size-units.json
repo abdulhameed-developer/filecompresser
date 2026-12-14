@@ -1,0 +1,241 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "KB vs KiB, MB vs MiB: Why File Sizes Look Different Everywhere",
+  "date": "2026-12-14",
+  "readingTime": "4 min",
+  "figure": "pipeline",
+  "category": "File basics",
+  "tags": [
+    "File size units",
+    "KB",
+    "KiB",
+    "MB",
+    "MiB"
+  ],
+  "relatedTools": [
+    "compress",
+    "image-compressor"
+  ],
+  "seoTitle": "KB vs KiB and MB vs MiB – File Size Units Explained",
+  "seoDescription": "Why does the same file show 97 KB on a Mac and 95 KB on Windows? Learn decimal and binary units, how operating systems differ, and how to read upload limits.",
+  "description": "The same file can show different sizes on Windows, macOS and websites. Learn the difference between decimal and binary units and how to read upload limits correctly.",
+  "featuredImage": {
+    "src": "/uploads/kb-vs-kib-file-size-units-cover.webp",
+    "alt": "Two rulers compare decimal and binary units, one marked in steps of 1000 and the other in steps of 1024, with a file card between them.",
+    "caption": "Decimal units count in thousands; binary units count in powers of two. Both describe the same bytes."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "You save a photo and your Mac says it is 2.1 MB. A colleague on Windows sees 2 MB. The upload form says it is over its 2 MB limit. Nobody is wrong: they are counting with different units. Knowing how the units work saves a lot of confusion when you are trying to fit a file under a limit."
+    },
+    {
+      "_template": "h2",
+      "text": "Bytes are the only exact measure"
+    },
+    {
+      "_template": "p",
+      "text": "Every file has an exact size in bytes, such as 2,097,152 bytes. Units like KB and MB are shortcuts for large numbers, and there are two systems in common use."
+    },
+    {
+      "_template": "h3",
+      "text": "Decimal units (SI)"
+    },
+    {
+      "_template": "p",
+      "text": "These use powers of 1,000, like kilometres and kilograms:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "1 kilobyte (kB or KB) = 1,000 bytes",
+        "1 megabyte (MB) = 1,000,000 bytes",
+        "1 gigabyte (GB) = 1,000,000,000 bytes"
+      ]
+    },
+    {
+      "_template": "h3",
+      "text": "Binary units (IEC)"
+    },
+    {
+      "_template": "p",
+      "text": "Computers address memory in powers of two, so it was historically convenient to treat 1,024 as \"a kilo\". To remove ambiguity, the International Electrotechnical Commission introduced distinct names in 1998:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "1 kibibyte (KiB) = 1,024 bytes",
+        "1 mebibyte (MiB) = 1,048,576 bytes",
+        "1 gibibyte (GiB) = 1,073,741,824 bytes"
+      ]
+    },
+    {
+      "_template": "table",
+      "caption": "Decimal and binary units side by side",
+      "columns": [
+        "Decimal unit",
+        "Bytes",
+        "Binary unit",
+        "Bytes",
+        "Difference"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "1 KB",
+            "1,000",
+            "1 KiB",
+            "1,024",
+            "2.4%"
+          ]
+        },
+        {
+          "cells": [
+            "1 MB",
+            "1,000,000",
+            "1 MiB",
+            "1,048,576",
+            "4.9%"
+          ]
+        },
+        {
+          "cells": [
+            "1 GB",
+            "1,000,000,000",
+            "1 GiB",
+            "1,073,741,824",
+            "7.4%"
+          ]
+        },
+        {
+          "cells": [
+            "1 TB",
+            "10^12",
+            "1 TiB",
+            "2^40",
+            "10.0%"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "The gap grows with each step, which is why a \"1 TB\" drive shows up as about 931 \"GB\" in Windows."
+    },
+    {
+      "_template": "h2",
+      "text": "How common systems display sizes"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**macOS and iOS** have used decimal units since 2009 (Mac OS X Snow Leopard) and iOS 10. A file of 2,100,000 bytes shows as 2.1 MB.",
+        "**Windows File Explorer** divides by 1,024 but labels the result KB, MB and GB. The same file shows as about 2 MB.",
+        "**Linux** varies by tool. Many command-line tools can show either, and desktop file managers often follow the IEC names.",
+        "**Websites and upload forms** can use either system and rarely say which."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "A worked example"
+    },
+    {
+      "_template": "p",
+      "text": "A file of exactly 97,000 bytes:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "macOS Finder: 97 KB (97,000 ÷ 1,000)",
+        "Windows Explorer: 95 KB (97,000 ÷ 1,024 = 94.7, rounded up for display)"
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Under a \"100 KB\" limit, it fits in either interpretation. Now take a file of 102,000 bytes. In decimal it is 102 KB and over a 100 KB limit. In binary it is 99.6 KiB and under a 100 KiB limit. Whether it is accepted depends entirely on how the website counts."
+    },
+    {
+      "_template": "h2",
+      "text": "Reading upload limits safely"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "**Assume the stricter interpretation.** If a form says 2 MB, aim for less than 2,000,000 bytes. That fits whichever unit the site uses.",
+        "**Leave a margin** of a few percent. Rounded displays can hide bytes near the limit.",
+        "**Check the exact byte count** in your file's properties when you are close. Windows shows \"Size\" with the byte count in brackets; macOS shows bytes in the Get Info window.",
+        "**Remember total limits.** Email limits usually apply to the whole message, and attachments are encoded in a way that makes them larger in transit. A 24 MB attachment can exceed a 25 MB message limit."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Why email attachments grow"
+    },
+    {
+      "_template": "p",
+      "text": "Email was designed for text. Attachments are converted with Base64 encoding, which represents every 3 bytes as 4 text characters, an increase of about 33% plus line breaks. Services differ in whether their stated limit refers to the original file or the encoded message, so leave extra room when emailing large files."
+    },
+    {
+      "_template": "h2",
+      "text": "How FileCompresser shows sizes"
+    },
+    {
+      "_template": "p",
+      "text": "FileCompresser uses decimal units for file sizes and targets: 1 KB is 1,000 bytes and 1 MB is 1,000,000 bytes. A Target size of 100 KB therefore means at most 100,000 bytes, which also satisfies a 100 KiB limit."
+    },
+    {
+      "_template": "p",
+      "text": "Tool and queue limits are stated in binary units because they protect memory: an image file can be up to 50 MiB, and a queue up to 300 MiB in total. When you are working against a precise form limit, the [Image Compressor](/image-compressor) Target size mode checks the actual output bytes, as described in [how to compress an image to a specific size](/blog/compress-image-to-specific-size)."
+    },
+    {
+      "_template": "callout",
+      "title": "Bits and bytes are different too",
+      "text": "Network speeds are usually given in bits per second (Mbps), while files are measured in bytes. Divide by 8: a 100 Mbps connection moves at most about 12.5 MB per second before overhead."
+    },
+    {
+      "_template": "h2",
+      "text": "Storage capacity versus file size"
+    },
+    {
+      "_template": "p",
+      "text": "The same ambiguity explains why a new drive or phone seems to \"lose\" space. Manufacturers advertise capacity in decimal units, so a 256 GB phone has about 256,000,000,000 bytes. If a system reports in binary units, that becomes about 238 GiB. On top of that, the operating system, preinstalled apps and file system structures take their share. None of this is missing space; it is the same number of bytes counted differently, minus what is already in use."
+    },
+    {
+      "_template": "h2",
+      "text": "Practical tips when a file is right at the limit"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Compress a little further than strictly necessary, so rounding and unit differences cannot push you over.",
+        "Avoid adding cover art or large metadata to audio and images just before uploading.",
+        "If a form rejects a file that looks small enough, try reducing it by another five percent before assuming the form is faulty."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Quick reference"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "KB, MB, GB: powers of 1,000 in the SI system.",
+        "KiB, MiB, GiB: powers of 1,024 in the IEC system.",
+        "Windows writes KB but means KiB.",
+        "macOS and iOS write KB and mean KB.",
+        "When a limit matters, compare bytes."
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "NIST: prefixes for binary multiples",
+      "url": "https://physics.nist.gov/cuu/Units/binary.html"
+    },
+    {
+      "title": "Apple Support: how storage capacity is measured on Apple devices",
+      "url": "https://support.apple.com/en-us/102119"
+    }
+  ]
+}

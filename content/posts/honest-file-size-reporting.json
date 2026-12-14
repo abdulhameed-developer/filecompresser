@@ -1,20 +1,32 @@
 {
   "published": true,
+  "archived": false,
   "title": "Why compressed files sometimes get bigger",
-  "description": "Compare original and processed byte sizes, understand when the original is retained, and see why changing format can increase file size.",
   "date": "2026-09-08",
-  "updated": "2026-12-03",
-  "readingTime": "5 min",
+  "updated": "2026-12-14",
+  "readingTime": "4 min",
   "figure": "sizebars",
-  "seoDescription": "Compare actual byte sizes, understand unchanged originals, and see why format conversions can produce larger files. Check quality before replacing your source.",
+  "category": "File basics",
+  "tags": [
+    "File size",
+    "Compression results",
+    "Format conversion"
+  ],
+  "relatedTools": [
+    "image-compressor",
+    "pdf-compressor"
+  ],
+  "seoTitle": "Why Compressed Files Sometimes Get Bigger",
+  "seoDescription": "Why compressing or converting a file can make it larger, how to read size results honestly, and what to do when a file will not shrink.",
+  "description": "Compare original and processed byte sizes, understand when the original is retained, and see why changing format can increase file size.",
   "body": [
     {
-      "text": "A file may already be efficiently encoded for the quality you need. Re-encoding it can produce little benefit or a larger candidate. A smaller file is useful only if its dimensions, format and visible quality still suit the job.",
-      "_template": "p"
+      "_template": "p",
+      "text": "A file may already be efficiently encoded for the quality you need. Re-encoding it can produce little benefit or a larger candidate. A smaller file is useful only if its dimensions, format and visible quality still suit the job."
     },
     {
-      "text": "A percentage alone can be confusing. Compare actual byte counts and the result label: smaller, original retained, larger transformation, or target not met.",
-      "_template": "p"
+      "_template": "p",
+      "text": "A percentage alone can be confusing. Compare actual byte counts and the result label: smaller, original retained, larger transformation, or target not met."
     },
     {
       "figure": "sizebars",
@@ -22,61 +34,113 @@
       "_template": "figure"
     },
     {
-      "text": "Three size outcomes",
-      "_template": "h2"
+      "_template": "h2",
+      "text": "Three size outcomes"
     },
     {
-      "text": "The following examples illustrate reporting rather than product performance. Savings are calculated from the actual input and output bytes, not a promised compression percentage.",
-      "_template": "p"
+      "_template": "p",
+      "text": "The following examples illustrate reporting rather than product performance. Savings are calculated from the actual input and output bytes, not a promised compression percentage."
     },
     {
+      "_template": "ul",
       "items": [
         "Smaller: an output below the original size provides a real, measurable reduction. Inspect quality as well as bytes before keeping it.",
         "Original retained: an ordinary compression candidate that is not smaller is discarded. The unchanged original has 0% reduction and retains its existing metadata.",
         "Larger transformation: a requested format conversion or new ZIP archive can increase bytes. Growth is labelled larger rather than as a saving."
-      ],
-      "_template": "ul"
+      ]
     },
     {
-      "text": "Compression and conversion have different goals",
-      "_template": "h2"
+      "_template": "h2",
+      "text": "Compression and conversion have different goals"
     },
     {
-      "text": "For still images, ordinary same-format compression tries to reduce file size while keeping the format and original display dimensions. FileCompresser keeps the original if the candidate is not smaller. Explicitly choosing another format is a conversion, and a different encoding can require more bytes.",
-      "_template": "p"
+      "_template": "p",
+      "text": "For still images, ordinary same-format compression tries to reduce file size while keeping the format and original display dimensions. FileCompresser keeps the original if the candidate is not smaller. Explicitly choosing another format is a conversion, and a different encoding can require more bytes."
     },
     {
-      "text": "Image dimensions are preserved by the image tools. Preparing a smaller image in another editor can reduce bytes by containing fewer pixels, but this is a separate operation and is not offered as a compression preset here.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Image dimensions are preserved by the image tools. Preparing a smaller image in another editor can reduce bytes by containing fewer pixels, but this is a separate operation and is not offered as a compression preset here."
     },
     {
-      "text": "A maximum-size target is a separate requirement",
-      "_template": "h2"
+      "_template": "h2",
+      "text": "A maximum-size target is a separate requirement"
     },
     {
-      "text": "Target size verifies the actual byte count against your maximum. If no supported encoding fits, the run reports Target not met instead of saving a new above-limit result. A previous successful download may remain available and is still labelled with its own settings. A target does not authorize silent resizing, and valid file bytes alone do not mean the limit was achieved.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Target size verifies the actual byte count against your maximum. If no supported encoding fits, the run reports Target not met instead of saving a new above-limit result. A previous successful download may remain available and is still labelled with its own settings. A target does not authorize silent resizing, and valid file bytes alone do not mean the limit was achieved."
     },
     {
+      "_template": "callout",
       "title": "The rule",
-      "text": "Never present growth as a saving. Keep the original when ordinary compression cannot reduce it, and clearly describe larger transformations or an unmet target.",
-      "_template": "callout"
+      "text": "Never present growth as a saving. Keep the original when ordinary compression cannot reduce it, and clearly describe larger transformations or an unmet target."
     },
     {
-      "text": "Check the actual download",
-      "_template": "h2"
+      "_template": "h2",
+      "text": "Why already-compressed files resist further compression"
     },
     {
-      "text": "Review the downloaded file, not just a thumbnail or a percentage. Check dimensions, format, transparency, text readability, playback and byte counts. A retained original is unchanged, including its metadata; an encoded result can remove metadata or normalize color. Keep your source until you have verified the result.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Formats such as JPEG, WebP, MP4, MP3 and most PDFs already use compression internally. Their encoders have removed most of the redundancy that a second pass would look for. Running them through another lossy encoder can only save space by discarding more detail, and a lossless pass often finds nothing left to remove."
     },
     {
-      "text": "Read bytes as well as rounded labels",
-      "_template": "h2"
+      "_template": "p",
+      "text": "That is why some files return with 0% reduction. It is not a failure of the tool; it is evidence that the original was already efficient for its content and settings. Forcing a smaller output in that situation would mean lowering quality, which should be a deliberate choice."
     },
     {
-      "text": "A rounded display can hide a few bytes near an upload limit. For example, a 100,001-byte file exceeds a decimal 100 KB maximum even if a compact label rounds it to 100 KB. The comparison must use the actual integer byte count. Try a maximum-byte target in the [image compressor](/image-compressor), then check the saved file before submitting it elsewhere.",
-      "_template": "p"
+      "_template": "h2",
+      "text": "Common situations where a result grows"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Converting a JPEG to PNG.** PNG stores the JPEG's pixels, including its compression artefacts, losslessly. The file is usually much larger.",
+        "**Converting a heavily compressed image to another lossy format** at a higher quality setting.",
+        "**Zipping already-compressed media.** The archive adds headers and a directory but finds little to compress. See [how ZIP compression works](/blog/how-zip-compression-works).",
+        "**Converting WebM to MP4 for compatibility.** H.264 can need more bits than VP9 or AV1 for similar quality.",
+        "**Converting a short, low-rate WAV to MP3.** MP3's frame structure has a minimum overhead."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "In each case, the size label should say \"larger\" and the reason should be visible."
+    },
+    {
+      "_template": "h2",
+      "text": "Check the actual download"
+    },
+    {
+      "_template": "p",
+      "text": "Review the downloaded file, not just a thumbnail or a percentage. Check dimensions, format, transparency, text readability, playback and byte counts. A retained original is unchanged, including its metadata; an encoded result can remove metadata or normalize color. Keep your source until you have verified the result."
+    },
+    {
+      "_template": "h2",
+      "text": "What to do when a file will not shrink"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "**Check whether the file is already compressed.** A JPEG from a phone or a modern PDF export may already be close to its practical minimum at the current quality.",
+        "**Reduce the content rather than the encoding.** Fewer pixels, fewer pages or a shorter clip reduce size predictably. Crop or resize images in an editor, and trim videos before compressing them.",
+        "**Change the format deliberately.** A photograph stored as PNG will usually shrink a lot as JPG or WebP. A screenshot stored as JPG may be better as PNG.",
+        "**Accept a lower quality only when the use allows it.** Use a fixed preset or a byte target so the trade-off is explicit.",
+        "**Start from the original.** Recompressing a compressed copy compounds losses."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "How to read a percentage correctly"
+    },
+    {
+      "_template": "p",
+      "text": "A reduction percentage compares the output with the specific file you started from. A 90% reduction on a badly encoded original can produce a larger file than a 20% reduction on an efficient original of the same picture. That makes percentages useful for comparing settings on one file, but misleading for comparing tools or files with each other. The final byte count, and whether the result looks right, are what matter."
+    },
+    {
+      "_template": "h2",
+      "text": "Read bytes as well as rounded labels"
+    },
+    {
+      "_template": "p",
+      "text": "A rounded display can hide a few bytes near an upload limit. For example, a 100,001-byte file exceeds a decimal 100 KB maximum even if a compact label rounds it to 100 KB. The comparison must use the actual integer byte count. Try a maximum-byte target in the [image compressor](/image-compressor), then check the saved file before submitting it elsewhere."
     }
   ]
 }

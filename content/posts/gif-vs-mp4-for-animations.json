@@ -1,0 +1,238 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "GIF vs MP4 for Animations: Which Should You Use?",
+  "date": "2026-12-14",
+  "readingTime": "5 min",
+  "figure": "pipeline",
+  "category": "Video and audio",
+  "tags": [
+    "GIF",
+    "MP4",
+    "Animation",
+    "Web performance"
+  ],
+  "relatedTools": [
+    "gif-compressor",
+    "video-compressor",
+    "webm-to-mp4"
+  ],
+  "seoTitle": "GIF vs MP4 – Smaller, Smoother Animations for Web and Chat",
+  "seoDescription": "Compare GIF and MP4 for short animations. See why video is usually much smaller, where GIF still works better, and how to make a video behave like a GIF.",
+  "description": "An MP4 clip is usually far smaller and smoother than the same animation as a GIF. Learn the trade-offs and where each format still makes sense.",
+  "featuredImage": {
+    "src": "/uploads/gif-vs-mp4-for-animations-cover.webp",
+    "alt": "A bulky GIF frame stack sits beside a slim video card with a play button, both showing the same looping animation.",
+    "caption": "The same loop can weigh far less as video. Compatibility decides where GIF still wins."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "Short looping animations are a staple of the web: a product demo, a reaction clip, a step in a tutorial. For years the default format was GIF, because it plays everywhere an image can appear. Video formats have since become far more practical for the same job. Choosing between them comes down to file size, quality and where the animation will be shown."
+    },
+    {
+      "_template": "h2",
+      "text": "Why video is usually much smaller"
+    },
+    {
+      "_template": "p",
+      "text": "A GIF stores each frame as an indexed-color image compressed with LZW. It has almost no understanding of motion. A video codec such as H.264 predicts each frame from previous ones and stores only what changed, using motion vectors and transform coding. For a typical clip, that difference is dramatic: the MP4 version of an animation is commonly a small fraction of the GIF's size."
+    },
+    {
+      "_template": "p",
+      "text": "Video is also not limited to 256 colors per frame, so gradients, shadows and photographic content look smoother instead of dithered and banded."
+    },
+    {
+      "_template": "h2",
+      "text": "Side-by-side comparison"
+    },
+    {
+      "_template": "table",
+      "caption": "GIF compared with MP4 (H.264) for short animations",
+      "columns": [
+        "Property",
+        "GIF",
+        "MP4 (H.264)"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Typical size for the same clip",
+            "Large",
+            "Usually much smaller"
+          ]
+        },
+        {
+          "cells": [
+            "Colors",
+            "Up to 256 per frame",
+            "Millions"
+          ]
+        },
+        {
+          "cells": [
+            "Motion compression",
+            "Minimal",
+            "Efficient inter-frame prediction"
+          ]
+        },
+        {
+          "cells": [
+            "Transparency",
+            "Binary (a pixel is fully transparent or opaque)",
+            "Not supported in H.264 MP4"
+          ]
+        },
+        {
+          "cells": [
+            "Sound",
+            "No",
+            "Optional"
+          ]
+        },
+        {
+          "cells": [
+            "Plays in an img tag",
+            "Yes",
+            "No; needs a video element"
+          ]
+        },
+        {
+          "cells": [
+            "Email clients",
+            "Widely displayed",
+            "Often not played"
+          ]
+        },
+        {
+          "cells": [
+            "Chat and social apps",
+            "Widely supported",
+            "Widely supported, sometimes converted"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Where GIF still wins"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Email.** Many email clients show animated GIFs but do not play embedded video.",
+        "**Places that accept images only**: some issue trackers, documentation platforms, forums and comment systems.",
+        "**Simple transparency.** GIF can mark pixels as fully transparent, which H.264 MP4 cannot do. Animated WebP or PNG are better choices when you need soft transparent edges, if the destination supports them.",
+        "**Zero-configuration embedding.** A GIF works in any place an image works, with no player settings."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Where MP4 wins"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Your own website or app.** You control the HTML and can use a video element.",
+        "**Longer or more detailed clips.** Anything beyond a few seconds, or with camera movement, becomes very heavy as a GIF.",
+        "**Photographic or gradient-heavy content.** Video avoids the 256-color limit.",
+        "**Mobile visitors.** Smaller downloads load faster and use less data."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Making a video behave like a GIF"
+    },
+    {
+      "_template": "p",
+      "text": "On a website, a video element with four attributes mimics a GIF: autoplay, loop, muted and playsinline. Browsers generally allow muted videos to autoplay, and playsinline stops iPhones from opening the clip full screen. Add a poster image so something shows before the first frame loads, and give the element width and height to prevent layout shift."
+    },
+    {
+      "_template": "p",
+      "text": "Two practical notes:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Include a text alternative.** A video element does not have an alt attribute. Describe the animation in nearby text or with an accessible label.",
+        "**Respect reduced-motion preferences.** Visitors who ask their system for reduced motion may not want looping animation. You can pause autoplay for them with a prefers-reduced-motion media query and a small script."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Converting between the two"
+    },
+    {
+      "_template": "p",
+      "text": "If you have a GIF and want a video, any FFmpeg-based tool can convert it. If you have a screen recording in WebM, the [WebM to MP4 Converter](/webm-to-mp4) creates a broadly compatible H.264 MP4 in your browser. If you have a long MP4 or MOV clip, the [Video Compressor](/video-compressor) can reduce its size, optionally capping the height at 1080, 720 or 480 pixels."
+    },
+    {
+      "_template": "p",
+      "text": "If you must keep the GIF, the [GIF Compressor](/gif-compressor) reduces its palette to 128 or 64 colors while preserving frame timing and looping. For more on what drives GIF size, see [how to reduce GIF file size](/blog/reduce-gif-file-size)."
+    },
+    {
+      "_template": "h2",
+      "text": "What about animated WebP and AVIF?"
+    },
+    {
+      "_template": "p",
+      "text": "Animated WebP sits between the two. It supports full alpha transparency and millions of colors, and it usually produces much smaller files than GIF for the same clip. It plays in an img element like a GIF, so it needs no player setup. All current major browsers support it. The catch is outside the browser: many chat apps, email clients and editing tools either do not animate it or convert it on upload."
+    },
+    {
+      "_template": "p",
+      "text": "Animated AVIF can be smaller still, but support in tools and apps is narrower again. For most people, the practical choices remain GIF for maximum compatibility and MP4 for the web."
+    },
+    {
+      "_template": "h2",
+      "text": "Sharing animations in chat apps and social platforms"
+    },
+    {
+      "_template": "p",
+      "text": "Most social networks and messaging apps convert whatever you upload. Many store \"GIFs\" internally as short MP4 videos and only show a GIF label in the interface. Uploading an MP4 directly is therefore often fine and sometimes produces a sharper result, because the platform does not have to work from a 256-color source."
+    },
+    {
+      "_template": "p",
+      "text": "When an app enforces an upload limit, an MP4 usually fits much more easily. If the app insists on GIF, trim and resize before converting so the GIF stays within its limit."
+    },
+    {
+      "_template": "h2",
+      "text": "Size in practice: an example to estimate from"
+    },
+    {
+      "_template": "p",
+      "text": "Consider a 6-second screen recording at 800 × 450 pixels and 15 frames per second. That is 90 frames of 360,000 pixels each. Even if each GIF frame compressed to a modest 40 KB, the file would reach about 3.6 MB. An H.264 MP4 of the same clip at a moderate bitrate of 500 kbps would be about 375 KB. Real results depend on content, but this arithmetic shows why the difference is often an order of magnitude."
+    },
+    {
+      "_template": "h2",
+      "text": "Quick decision guide"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Is the destination an email or a place that only accepts images? Use GIF, kept short and small.",
+        "Is it your own web page? Use a muted, looping MP4, with WebM as an optional extra source.",
+        "Does it need soft transparency? Consider animated WebP where supported.",
+        "Is it longer than a few seconds or photographic? Use video."
+      ]
+    },
+    {
+      "_template": "callout",
+      "title": "Check accessibility either way",
+      "text": "Animations that flash more than three times per second can trigger seizures in some people. Avoid rapid flashing in any format, and give viewers a way to pause long animations."
+    }
+  ],
+  "references": [
+    {
+      "title": "web.dev: replace animated GIFs with video for faster page loads",
+      "url": "https://web.dev/articles/replace-gifs-with-videos"
+    },
+    {
+      "title": "MDN: the video element",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video"
+    },
+    {
+      "title": "MDN: autoplay guide for media",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay"
+    }
+  ]
+}

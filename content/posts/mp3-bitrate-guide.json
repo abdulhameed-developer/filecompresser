@@ -1,0 +1,264 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "MP3 Bitrate Guide: 96, 128, 192, 256 or 320 kbps?",
+  "date": "2026-12-14",
+  "readingTime": "5 min",
+  "figure": "pipeline",
+  "category": "Video and audio",
+  "tags": [
+    "MP3",
+    "Bitrate",
+    "Audio quality",
+    "Podcasts"
+  ],
+  "relatedTools": [
+    "mp3-compressor",
+    "wav-compressor"
+  ],
+  "seoTitle": "MP3 Bitrate Guide – Which kbps to Choose for Music and Voice",
+  "seoDescription": "Choose the right MP3 bitrate for music, podcasts and voice notes. Compare 96, 128, 192, 256 and 320 kbps by quality and file size, with simple size math.",
+  "description": "Bitrate decides an MP3's size and how much detail survives. Compare common bitrates for music, speech and podcasts, and learn why re-encoding can backfire.",
+  "featuredImage": {
+    "src": "/uploads/mp3-bitrate-guide-cover.webp",
+    "alt": "An audio waveform passes through a dial marked 96 to 320 kbps, with headphones and a file size scale beside it.",
+    "caption": "Higher bitrates keep more detail and make larger files. Speech needs far less than music."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "MP3 has been the default compressed audio format for more than twenty-five years, and it still plays on almost anything. The setting that matters most when you create or compress an MP3 is its bitrate, measured in kilobits per second (kbps). Bitrate controls both the file size and how much of the original sound survives. This guide explains how to choose it."
+    },
+    {
+      "_template": "h2",
+      "text": "How MP3 compression works"
+    },
+    {
+      "_template": "p",
+      "text": "MP3 is a lossy format standardized as MPEG-1 Audio Layer III. The encoder splits sound into frequency bands and uses a psychoacoustic model to decide which parts listeners are unlikely to notice, such as quiet sounds masked by louder ones at nearby frequencies. Those parts are encoded coarsely or discarded. The lower the bitrate, the more the encoder must discard."
+    },
+    {
+      "_template": "h2",
+      "text": "File size math"
+    },
+    {
+      "_template": "p",
+      "text": "For a constant-bitrate MP3, the size is easy to estimate:"
+    },
+    {
+      "_template": "p",
+      "text": "**Size in bytes ≈ bitrate in bits per second × duration in seconds ÷ 8**"
+    },
+    {
+      "_template": "table",
+      "caption": "Approximate MP3 size by bitrate",
+      "columns": [
+        "Bitrate",
+        "Per minute",
+        "4-minute song",
+        "60-minute podcast"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "96 kbps",
+            "0.72 MB",
+            "2.9 MB",
+            "43 MB"
+          ]
+        },
+        {
+          "cells": [
+            "128 kbps",
+            "0.96 MB",
+            "3.8 MB",
+            "58 MB"
+          ]
+        },
+        {
+          "cells": [
+            "192 kbps",
+            "1.44 MB",
+            "5.8 MB",
+            "86 MB"
+          ]
+        },
+        {
+          "cells": [
+            "256 kbps",
+            "1.92 MB",
+            "7.7 MB",
+            "115 MB"
+          ]
+        },
+        {
+          "cells": [
+            "320 kbps",
+            "2.4 MB",
+            "9.6 MB",
+            "144 MB"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Sizes use decimal megabytes and exclude small extras such as ID3 tags and cover art. Embedded artwork can add hundreds of kilobytes."
+    },
+    {
+      "_template": "p",
+      "text": "For comparison, CD-quality WAV (44.1 kHz, 16-bit, stereo) runs at 1,411.2 kbps, about 10.6 MB per minute."
+    },
+    {
+      "_template": "h2",
+      "text": "What each bitrate is good for"
+    },
+    {
+      "_template": "h3",
+      "text": "96 kbps"
+    },
+    {
+      "_template": "p",
+      "text": "Acceptable for speech: voice notes, lectures and spoken-word recordings, especially in mono. Music at 96 kbps usually sounds dull, with swirly artefacts on cymbals and reverb."
+    },
+    {
+      "_template": "h3",
+      "text": "128 kbps"
+    },
+    {
+      "_template": "p",
+      "text": "The historic default for downloads. Fine for podcasts and casual listening, often acceptable for music on phone speakers and earbuds. Careful listeners can usually hear artefacts on complex music."
+    },
+    {
+      "_template": "h3",
+      "text": "192 kbps"
+    },
+    {
+      "_template": "p",
+      "text": "A sensible middle ground for music. Many people cannot reliably distinguish it from higher bitrates in normal listening, while files stay reasonably small. FileCompresser uses 192 kbps as its default for this reason."
+    },
+    {
+      "_template": "h3",
+      "text": "256 kbps"
+    },
+    {
+      "_template": "p",
+      "text": "Very good quality for music, with extra headroom for demanding material such as orchestral recordings or dense electronic music."
+    },
+    {
+      "_template": "h3",
+      "text": "320 kbps"
+    },
+    {
+      "_template": "p",
+      "text": "The highest bitrate MP3 supports. Use it when the MP3 is the final listening copy of important music and space is not a concern. It is still lossy, so it is not a replacement for a lossless master."
+    },
+    {
+      "_template": "h2",
+      "text": "Speech needs far fewer bits than music"
+    },
+    {
+      "_template": "p",
+      "text": "Speech covers a narrower range of frequencies and has simpler structure than music. A podcast or lecture at 96 or 128 kbps can sound clear, and converting stereo speech to mono halves the data needed for the same quality. Common guidance for spoken content ranges from about 64 kbps for mono speech to 128 kbps for stereo shows with music."
+    },
+    {
+      "_template": "h2",
+      "text": "Constant vs variable bitrate"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Constant bitrate (CBR)** uses the same bitrate throughout. File size is predictable, which is useful when you need to meet a limit.",
+        "**Variable bitrate (VBR)** uses more bits for complex passages and fewer for silence or simple sounds, usually giving better quality for the size."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "FileCompresser creates constant-bitrate MP3s and verifies the bitrate of the output, so the size calculation above applies closely."
+    },
+    {
+      "_template": "h2",
+      "text": "The re-encoding trap"
+    },
+    {
+      "_template": "p",
+      "text": "Re-encoding an existing MP3 decodes it to raw audio and encodes it again. That second encode discards more information, even at a high bitrate. Raising the bitrate cannot restore what an earlier encode removed: converting a 128 kbps MP3 to 320 kbps produces a file 2.5 times larger that sounds no better."
+    },
+    {
+      "_template": "p",
+      "text": "So:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Lowering the bitrate of an MP3 saves space but costs some quality.",
+        "Choosing a bitrate at or above the source's bitrate usually saves nothing.",
+        "The best quality always comes from encoding the original lossless recording once."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Compressing MP3 and WAV files with FileCompresser"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "The [MP3 Compressor](/mp3-compressor) re-encodes an MP3 at 320, 256, 192, 128 or 96 kbps. If the new file would not be smaller, your original is kept.",
+        "The [WAV to MP3 Converter](/wav-compressor) turns uncompressed WAV recordings into MP3 at the same set of bitrates, which usually reduces size dramatically."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Both tools accept files up to 100 MiB and process audio in your browser, so recordings are not uploaded to a FileCompresser server. For the WAV side of the story, read [WAV vs MP3](/blog/wav-vs-mp3)."
+    },
+    {
+      "_template": "h2",
+      "text": "Sample rate and channels"
+    },
+    {
+      "_template": "p",
+      "text": "Bitrate is not the only setting. Most music uses a 44.1 kHz sample rate, the CD standard; video soundtracks often use 48 kHz. Lower sample rates such as 22.05 kHz are sometimes used for speech to save space, because they cut off high frequencies speech hardly needs. At very low bitrates, encoders may reduce the sample rate automatically to avoid harsh artefacts."
+    },
+    {
+      "_template": "p",
+      "text": "Channels matter too. A mono MP3 spends its whole bitrate on one channel, so 96 kbps mono sounds noticeably cleaner than 96 kbps stereo for a single voice. If your recording is one person speaking into one microphone, mono is usually the better choice."
+    },
+    {
+      "_template": "h2",
+      "text": "Is MP3 still the right format?"
+    },
+    {
+      "_template": "p",
+      "text": "Newer lossy codecs such as AAC and Opus generally sound better than MP3 at the same bitrate, especially at low bitrates. Opus is particularly efficient for speech. However, MP3 remains the most universally playable format, from car stereos to old media players, which is why it is still a sensible default for files you share widely."
+    },
+    {
+      "_template": "h2",
+      "text": "Quick recommendations"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "**Voice memo or lecture:** 96 kbps.",
+        "**Podcast episode:** 128 kbps.",
+        "**Music for everyday listening:** 192 kbps.",
+        "**Music you care about:** 256 or 320 kbps from the original source.",
+        "**Editing or archiving:** keep WAV or FLAC, and export MP3 only for sharing."
+      ]
+    },
+    {
+      "_template": "callout",
+      "title": "Listen before deleting anything",
+      "text": "Compare the MP3 with the source on the headphones or speakers your audience will use, paying attention to cymbals, applause, reverb and sibilant speech. Those are where low bitrates show first."
+    }
+  ],
+  "references": [
+    {
+      "title": "MDN: web audio codec guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_codecs"
+    },
+    {
+      "title": "Fraunhofer IIS: the story of MP3",
+      "url": "https://www.iis.fraunhofer.de/en/ff/amm/consumer-electronics/mp3.html"
+    }
+  ]
+}

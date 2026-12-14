@@ -1,0 +1,251 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "H.264 vs H.265 vs AV1: Video Codecs Compared",
+  "date": "2026-12-14",
+  "readingTime": "4 min",
+  "figure": "pipeline",
+  "category": "Video and audio",
+  "tags": [
+    "H.264",
+    "HEVC",
+    "AV1",
+    "VP9",
+    "Video codecs"
+  ],
+  "relatedTools": [
+    "video-compressor",
+    "webm-to-mp4"
+  ],
+  "seoTitle": "H.264 vs H.265 (HEVC) vs AV1 – Video Codec Comparison",
+  "seoDescription": "Compare H.264, H.265 (HEVC), VP9 and AV1 for compression efficiency, compatibility, licensing and encoding speed, and see which codec to use for sharing.",
+  "description": "Newer codecs make smaller videos, but compatibility and encoding time still matter. Compare H.264, H.265, VP9 and AV1, and learn which to choose for sharing and the web.",
+  "featuredImage": {
+    "src": "/uploads/h264-vs-h265-vs-av1-video-codecs-cover.webp",
+    "alt": "Three video reels labelled H.264, H.265 and AV1 sit on a shelf, each progressively slimmer, beside a compatibility checklist.",
+    "caption": "Newer codecs save bytes. Older ones still play in more places."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "A video codec is the method used to compress the picture. It decides how small a video can be at a given quality, how long it takes to encode, and which devices can play it. Most people never choose a codec directly, yet it explains why a phone video will not play on an old laptop, why a converter makes a file bigger, and why streaming services keep switching formats."
+    },
+    {
+      "_template": "h2",
+      "text": "What a codec does"
+    },
+    {
+      "_template": "p",
+      "text": "Raw video is enormous. One minute of 1080p at 30 frames per second, stored as 8-bit color, is roughly 11 GB before any compression. Codecs reduce this by:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Predicting each block of a frame from nearby blocks in the same frame.",
+        "Predicting it from earlier or later frames using motion vectors.",
+        "Transforming the remaining difference into frequency components and rounding away detail that is hard to see.",
+        "Packing the result with entropy coding."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Newer codecs offer more prediction options, larger and more flexible block sizes, and better filtering. Each step improves compression but makes encoding more demanding."
+    },
+    {
+      "_template": "h2",
+      "text": "The main contenders"
+    },
+    {
+      "_template": "h3",
+      "text": "H.264 (AVC)"
+    },
+    {
+      "_template": "p",
+      "text": "Standardized in 2003 by ITU-T and ISO/IEC, H.264 is still the most widely supported video codec in the world. Practically every phone, browser, television, editing program and social platform can decode it, often with hardware acceleration. It is patent-licensed, but its decoders are built into almost every device."
+    },
+    {
+      "_template": "h3",
+      "text": "H.265 (HEVC)"
+    },
+    {
+      "_template": "p",
+      "text": "The 2013 successor to H.264. It typically needs noticeably less bitrate for similar quality, especially at high resolutions such as 4K. iPhones and many Android phones record in HEVC by default. Its licensing is complicated, involving several patent pools, which has slowed adoption on the web. Browser playback depends on the browser and on hardware decoder support, and it remains less dependable than H.264."
+    },
+    {
+      "_template": "h3",
+      "text": "VP9"
+    },
+    {
+      "_template": "p",
+      "text": "Google's royalty-free codec, finalized in 2013. Its efficiency is broadly comparable to HEVC. YouTube uses it extensively, and it is supported by Chrome, Edge, Firefox and recent Safari versions, usually in a WebM container."
+    },
+    {
+      "_template": "h3",
+      "text": "AV1"
+    },
+    {
+      "_template": "p",
+      "text": "Released in 2018 by the Alliance for Open Media, AV1 is royalty-free and generally more efficient than both HEVC and VP9. Major streaming services use it, all current major browsers can play it, and newer GPUs and phones include hardware decoders. Its main drawback is encoding cost: software AV1 encoding is much slower than H.264 unless hardware encoders are available."
+    },
+    {
+      "_template": "h2",
+      "text": "Comparison table"
+    },
+    {
+      "_template": "table",
+      "caption": "Video codecs at a glance",
+      "columns": [
+        "Codec",
+        "Released",
+        "Relative efficiency",
+        "Licensing",
+        "Compatibility",
+        "Encoding speed"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "H.264 (AVC)",
+            "2003",
+            "Baseline",
+            "Patent-licensed",
+            "Near universal",
+            "Fast"
+          ]
+        },
+        {
+          "cells": [
+            "H.265 (HEVC)",
+            "2013",
+            "Better than H.264",
+            "Complex patent pools",
+            "Good on devices, uneven in browsers",
+            "Slower"
+          ]
+        },
+        {
+          "cells": [
+            "VP9",
+            "2013",
+            "Similar to HEVC",
+            "Royalty-free",
+            "Good in browsers, mixed elsewhere",
+            "Slower"
+          ]
+        },
+        {
+          "cells": [
+            "AV1",
+            "2018",
+            "Usually best of these",
+            "Royalty-free",
+            "Current browsers; hardware decoding on newer devices",
+            "Slowest in software"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Efficiency comparisons vary with content, resolution, encoder implementation and settings, so treat the ordering as a general guide rather than a fixed percentage."
+    },
+    {
+      "_template": "h2",
+      "text": "Which codec should you use?"
+    },
+    {
+      "_template": "h3",
+      "text": "For sharing with other people"
+    },
+    {
+      "_template": "p",
+      "text": "Use **H.264 in an MP4 container**. It is the most likely to play on any device, app or platform. The file may be a little larger than with a newer codec, but it will open."
+    },
+    {
+      "_template": "h3",
+      "text": "For your own website"
+    },
+    {
+      "_template": "p",
+      "text": "Use **H.264** as a safe default, and consider offering **AV1 or VP9** as an additional source in the video element for browsers that support it. Video platforms and CDNs often handle this for you."
+    },
+    {
+      "_template": "h3",
+      "text": "For archiving"
+    },
+    {
+      "_template": "p",
+      "text": "Keep the camera original. If you must re-encode for storage, a high-quality HEVC or AV1 file saves space, but check that your future editing software will read it."
+    },
+    {
+      "_template": "h3",
+      "text": "For editing"
+    },
+    {
+      "_template": "p",
+      "text": "Editors often prefer intermediate codecs such as ProRes or DNxHR, which are large but fast to decode. Converting to them is a production step, not compression."
+    },
+    {
+      "_template": "h2",
+      "text": "Why your iPhone video will not play elsewhere"
+    },
+    {
+      "_template": "p",
+      "text": "iPhones record HEVC by default under the camera format setting \"High Efficiency\". Older Windows PCs, some Android devices and some web services cannot decode it. You can switch the camera to \"Most Compatible\" to record H.264, or convert existing clips to H.264 MP4."
+    },
+    {
+      "_template": "h2",
+      "text": "How FileCompresser handles codecs"
+    },
+    {
+      "_template": "p",
+      "text": "FileCompresser encodes video as **H.264 in MP4**, with AAC audio when the source has sound, because compatibility is usually what people sending a video care about most:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "The [Video Compressor](/video-compressor) re-encodes supported MP4, MOV and M4V files to H.264 and can cap the height at 1080, 720 or 480 pixels.",
+        "The [WebM to MP4 Converter](/webm-to-mp4) turns VP8, VP9 or AV1 WebM recordings into H.264 MP4."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Everything runs in your browser with FFmpeg compiled to WebAssembly. Decoding depends on what that build supports. If a source uses a codec it cannot decode, you get a clear error rather than a renamed file that will not play."
+    },
+    {
+      "_template": "callout",
+      "title": "A higher-efficiency codec is not always smaller in practice",
+      "text": "Converting an HEVC phone video to H.264 at similar quality can make it larger. If you mainly need a smaller file, combine the conversion with a lower resolution, or keep the HEVC version for devices that support it."
+    },
+    {
+      "_template": "h2",
+      "text": "Summary"
+    },
+    {
+      "_template": "p",
+      "text": "H.264 is the compatibility choice, HEVC and VP9 are the middle generation, and AV1 is the efficient royalty-free option whose support is still spreading to older hardware. For files you send to other people, compatibility usually matters more than the last few percent of compression. For bitrate basics, see [video bitrate, resolution and file size](/blog/video-bitrate-resolution-file-size)."
+    }
+  ],
+  "references": [
+    {
+      "title": "MDN: web video codec guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs"
+    },
+    {
+      "title": "Alliance for Open Media: AV1",
+      "url": "https://aomedia.org/specifications/av1/"
+    },
+    {
+      "title": "ITU-T H.264: advanced video coding",
+      "url": "https://www.itu.int/rec/T-REC-H.264"
+    },
+    {
+      "title": "ITU-T H.265: high efficiency video coding",
+      "url": "https://www.itu.int/rec/T-REC-H.265"
+    },
+    {
+      "title": "Can I use: HEVC/H.265 video format",
+      "url": "https://caniuse.com/hevc"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "How to Open ZIP Files Safely: Zip Bombs, Path Tricks and Malware",
+  "date": "2026-12-14",
+  "readingTime": "4 min",
+  "figure": "pipeline",
+  "category": "ZIP and archives",
+  "tags": [
+    "ZIP",
+    "Security",
+    "Zip bomb",
+    "Path traversal"
+  ],
+  "relatedTools": [
+    "archive-compressor",
+    "zip-compressor"
+  ],
+  "seoTitle": "How to Open ZIP Files Safely – Zip Bombs and Path Traversal",
+  "seoDescription": "ZIP archives can hide zip bombs, path traversal tricks and malware. Learn the warning signs, safe extraction habits, and what a browser extractor checks.",
+  "description": "Most ZIP files are harmless, but archives can carry zip bombs, path tricks and disguised programs. Learn the warning signs and the habits that keep extraction safe.",
+  "featuredImage": {
+    "src": "/uploads/open-zip-files-safely-cover.webp",
+    "alt": "A ZIP folder opens behind a shield, with safe files passing through and a warning sign stopping an oversized file and a file with an arrow pointing outside the folder.",
+    "caption": "Safe extraction checks names, sizes and ratios before writing anything."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "ZIP archives are everywhere: invoices from suppliers, photo collections, software downloads and project files from colleagues. Opening one is usually harmless, but archives have a few well-known ways to cause trouble. Knowing the warning signs takes a minute and prevents most problems."
+    },
+    {
+      "_template": "h2",
+      "text": "Three kinds of risk"
+    },
+    {
+      "_template": "h3",
+      "text": "1. Malicious files inside the archive"
+    },
+    {
+      "_template": "p",
+      "text": "The most common risk is not the ZIP format itself but what it contains. Attackers use ZIPs to deliver programs, scripts or macro-enabled documents, sometimes because an archive can slip past simple email filters. Warning signs include:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "An unexpected archive from someone you do not know, or an unexpected one from someone you do know.",
+        "A file name with a double extension, such as \"invoice.pdf.exe\" or \"photo.jpg.js\".",
+        "Executable or script types: .exe, .scr, .bat, .cmd, .js, .vbs, .ps1, .msi, .lnk, .jar.",
+        "Office documents that ask you to \"enable content\" or \"enable macros\".",
+        "A password-protected archive with the password in the same email. Encryption stops email scanners from inspecting the contents."
+      ]
+    },
+    {
+      "_template": "h3",
+      "text": "2. Zip bombs"
+    },
+    {
+      "_template": "p",
+      "text": "A zip bomb is a small archive that expands to an enormous amount of data. Because DEFLATE compresses long runs of identical bytes extremely well, a file of a few kilobytes or megabytes can decompress to gigabytes or more, filling a disk or exhausting memory. Some bombs nest archives inside archives; others overlap entries so the same compressed data is counted many times."
+    },
+    {
+      "_template": "p",
+      "text": "The giveaway is the compression ratio. Ordinary documents might compress by a factor of 2 to 10. A ratio in the hundreds or thousands for a large entry is a strong sign of trouble."
+    },
+    {
+      "_template": "h3",
+      "text": "3. Path traversal (\"Zip Slip\")"
+    },
+    {
+      "_template": "p",
+      "text": "Each entry in a ZIP has a stored path. A malicious archive can include names such as \"../../startup/evil.bat\" or an absolute path like \"C:\\Windows\\file.dll\". Extraction software that writes entries to disk without checking these names can place files outside the folder you chose, potentially overwriting important files. Security researchers at Snyk documented this pattern across many libraries in 2018 under the name Zip Slip. Modern operating system extractors handle it, but older or custom tools may not."
+    },
+    {
+      "_template": "h2",
+      "text": "Safe habits for opening archives"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "**Verify the sender** and whether you expected the file. If in doubt, ask through a different channel.",
+        "**Look before you extract.** Most systems let you open a ZIP and list its contents without extracting. Check names, extensions and sizes.",
+        "**Turn on file extensions** in your file manager so double extensions are visible.",
+        "**Extract into a new, empty folder**, not your desktop or downloads folder full of other files.",
+        "**Do not run programs or scripts** from an archive unless you trust the source completely.",
+        "**Keep your security software and operating system updated.** They scan extracted files and patch extraction bugs.",
+        "**Be careful with nested archives.** A ZIP inside a ZIP inside a ZIP is unusual in normal use."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "What a careful extractor checks"
+    },
+    {
+      "_template": "p",
+      "text": "Good extraction tools apply limits before and during extraction. The FileCompresser [ZIP Extractor](/archive-compressor) runs in your browser and refuses archives that break any of these rules rather than trying to repair them:"
+    },
+    {
+      "_template": "table",
+      "caption": "Safety checks in the FileCompresser ZIP Extractor",
+      "columns": [
+        "Check",
+        "Limit or rule"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Archive size",
+            "Up to 150 MiB per archive"
+          ]
+        },
+        {
+          "cells": [
+            "Number of entries",
+            "Up to 500"
+          ]
+        },
+        {
+          "cells": [
+            "Single entry size",
+            "Up to 200 MiB uncompressed"
+          ]
+        },
+        {
+          "cells": [
+            "Total extracted size",
+            "Up to 500 MiB"
+          ]
+        },
+        {
+          "cells": [
+            "Compression ratio",
+            "Rejected above 100×"
+          ]
+        },
+        {
+          "cells": [
+            "Unsafe names",
+            "Paths with \"..\", absolute paths, drive letters, control characters and reserved Windows names are refused"
+          ]
+        },
+        {
+          "cells": [
+            "Integrity",
+            "CRC-32 checked for each extracted entry"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Because extraction happens in the browser, files are presented to you as downloads rather than written into folders on your system by the tool, which removes the path-traversal risk at its root. The checks above add a second layer."
+    },
+    {
+      "_template": "callout",
+      "title": "What these checks do not do",
+      "text": "An extractor's safety limits protect against malformed and malicious archive structure. They do not scan the extracted files for viruses. A harmless-looking archive can still contain a harmful document or program, so treat the contents with the same care as any download."
+    },
+    {
+      "_template": "h2",
+      "text": "Encrypted and unusual archives"
+    },
+    {
+      "_template": "p",
+      "text": "Password-protected ZIPs cannot be checked by most scanners until they are opened. Only open them when you trust the sender and expected the password. Archives using unusual compression methods or split across several parts may not be supported by every tool, including browser-based ones."
+    },
+    {
+      "_template": "h2",
+      "text": "Creating safe archives for others"
+    },
+    {
+      "_template": "p",
+      "text": "When you send a ZIP, make it easy for the recipient to trust:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Tell them in advance that you are sending an archive and what it contains.",
+        "Use clear file names without misleading extensions.",
+        "Avoid including programs or scripts unless they asked for them.",
+        "Share any password through a different channel from the archive."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "The [ZIP Creator](/zip-compressor) builds archives on your device. For how the compression inside works, see [how ZIP compression works](/blog/how-zip-compression-works)."
+    },
+    {
+      "_template": "h2",
+      "text": "If you already opened something suspicious"
+    },
+    {
+      "_template": "p",
+      "text": "Disconnect from the network if you suspect a program ran, run a full scan with your security software, and change passwords for important accounts from a different, trusted device. In a workplace, report it to your IT or security team immediately; fast reporting matters more than embarrassment."
+    },
+    {
+      "_template": "h2",
+      "text": "Summary"
+    },
+    {
+      "_template": "p",
+      "text": "Most ZIP files are safe, but archives can deliver malware, expand into zip bombs or try to write files outside their folder. Check the sender, preview the contents, extract into an empty folder and use tools that enforce size, ratio and path limits. Never run unexpected programs from an archive."
+    }
+  ],
+  "references": [
+    {
+      "title": "Snyk: Zip Slip vulnerability research",
+      "url": "https://security.snyk.io/research/zip-slip-vulnerability"
+    },
+    {
+      "title": "OWASP: path traversal",
+      "url": "https://owasp.org/www-community/attacks/Path_Traversal"
+    },
+    {
+      "title": "CISA: using caution with email attachments",
+      "url": "https://www.cisa.gov/news-events/news/using-caution-email-attachments"
+    },
+    {
+      "title": "PKWARE: ZIP file format specification (APPNOTE)",
+      "url": "https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT"
+    }
+  ]
+}

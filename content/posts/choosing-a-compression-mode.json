@@ -1,17 +1,31 @@
 {
   "published": true,
+  "archived": false,
   "title": "Choosing image compression modes and target sizes",
-  "description": "Compare JPEG/WebP quality and PNG Lossless, Smart, Maximum or Target size. Understand preserved dimensions and when an original stays unchanged.",
   "date": "2026-09-12",
-  "updated": "2026-12-03",
-  "readingTime": "6 min",
+  "updated": "2026-12-14",
+  "readingTime": "4 min",
   "figure": "qualitycurve",
+  "category": "Image compression",
+  "tags": [
+    "Compression modes",
+    "Target size",
+    "JPG",
+    "PNG",
+    "WebP"
+  ],
+  "relatedTools": [
+    "image-compressor",
+    "jpg-compressor",
+    "png-compressor"
+  ],
   "seoTitle": "Image Compression Modes and Target Sizes",
-  "seoDescription": "Start with recommended image compression, or choose Lossless and Target size. Compare output quality, preserved dimensions and verified byte limits.",
+  "seoDescription": "Compare Recommended, Balanced, High quality, Maximum and Target size for JPG, WebP and PNG. Learn which mode suits photos, screenshots and upload limits.",
+  "description": "Compare JPEG/WebP quality and PNG Lossless, Smart, Maximum or Target size. Understand preserved dimensions and when an original stays unchanged.",
   "body": [
     {
-      "text": "Choose settings for the job you need the image to do. A quality setting changes how a lossy encoder represents detail; a size target sets a maximum number of bytes. The image tools preserve original display dimensions.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Choose settings for the job you need the image to do. A quality setting changes how a lossy encoder represents detail; a size target sets a maximum number of bytes. The image tools preserve original display dimensions."
     },
     {
       "figure": "qualitycurve",
@@ -19,93 +33,162 @@
       "_template": "figure"
     },
     {
-      "text": "Recommended: automatic quality without setup",
-      "_template": "h2"
+      "_template": "h2",
+      "text": "Recommended: automatic quality without setup"
     },
     {
-      "text": "Recommended is the default for JPEG and WebP. Upload an image and choose Compress; the engine selects an encoder setting using measured pixel structure and available source-encoding information. No fixed quality setting fits every image. Balanced, High quality and Maximum remain optional fixed presets. Re-encoding is lossy, so inspect faces, text, gradients and fine textures at the same scale. PNG uses its separate Recommended default.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Recommended is the default for JPEG and WebP. Upload an image and choose Compress; the engine selects an encoder setting using measured pixel structure and available source-encoding information. No fixed quality setting fits every image. Balanced, High quality and Maximum remain optional fixed presets. Re-encoding is lossy, so inspect faces, text, gradients and fine textures at the same scale. PNG uses its separate Recommended default."
     },
     {
-      "text": "High quality: keep more detail",
-      "_template": "h2"
+      "_template": "h2",
+      "text": "High quality: keep more detail"
     },
     {
-      "text": "High quality uses a higher encoding-quality setting. It can preserve more fine detail while providing a smaller size reduction, or none at all. A high setting cannot recover information already lost from the source. The displayed quality value is an encoder control, not a percentage score for visual fidelity.",
-      "_template": "p"
+      "_template": "p",
+      "text": "High quality uses a higher encoding-quality setting. It can preserve more fine detail while providing a smaller size reduction, or none at all. A high setting cannot recover information already lost from the source. The displayed quality value is an encoder control, not a percentage score for visual fidelity."
     },
     {
-      "text": "Maximum: prioritize smaller output",
-      "_template": "h2"
+      "_template": "h2",
+      "text": "Balanced: a predictable middle ground"
     },
     {
-      "text": "Maximum uses a lower encoding-quality setting for JPEG and WebP. Artifacts can be more visible around lettering, edges and textures. It does not silently resize the image. Keep the result only when the quality is suitable for its intended use.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Balanced applies a fixed mid-range quality setting to every image instead of choosing one per file. It is useful when you want consistent behaviour across a batch, for example product images that should all be treated the same way, or when you want to compare results between runs. Recommended will often produce a similar or smaller file for each individual image, because it adapts to the content."
     },
     {
-      "text": "Target size: a verified maximum in bytes",
-      "_template": "h2"
+      "_template": "h2",
+      "text": "Maximum: prioritize smaller output"
     },
     {
-      "text": "Target size is a separate mode rather than an option hidden inside Maximum. Choose a preset or enter a custom maximum. Here, 1 KB means 1,000 bytes: a 50 KB limit is 50,000 bytes. The tool measures actual encoded outputs and verifies the final byte count before marking a target as met.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Maximum uses a lower encoding-quality setting for JPEG and WebP. Artifacts can be more visible around lettering, edges and textures. It does not silently resize the image. Keep the result only when the quality is suitable for its intended use."
     },
     {
-      "text": "For JPEG and WebP, a bounded quality search keeps the highest-quality candidate it finds within the limit. This is not a mathematical guarantee of the best possible encoding. If the original already fits and no transformation was requested, keeping it avoids an unnecessary lossy generation.",
-      "_template": "p"
+      "_template": "h2",
+      "text": "Target size: a verified maximum in bytes"
     },
     {
-      "text": "Some limits cannot be reached within the supported settings, dimensions and format. An unmet target is an error rather than a successful above-limit result. The tool does not pad or truncate a file, quietly resize it, or call a near miss a success. Choose a larger maximum or review a different supported format.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Target size is a separate mode rather than an option hidden inside Maximum. Choose a preset or enter a custom maximum. Here, 1 KB means 1,000 bytes: a 50 KB limit is 50,000 bytes. The tool measures actual encoded outputs and verifies the final byte count before marking a target as met."
     },
     {
-      "text": "PNG: Recommended by default, exact Lossless when needed",
-      "_template": "h2"
+      "_template": "p",
+      "text": "For JPEG and WebP, a bounded quality search keeps the highest-quality candidate it finds within the limit. This is not a mathematical guarantee of the best possible encoding. If the original already fits and no transformation was requested, keeping it avoids an unnecessary lossy generation."
     },
     {
-      "text": "Recommended is the default PNG mode. It compares guarded color reduction with lossless optimization and keeps the smaller accepted candidate. Every checked transparency value and the original dimensions are preserved, but RGB colors can change. Choose Lossless in Settings when identical decoded pixels are required. Maximum and Target size allow stronger color trade-offs. Color-error checks are safeguards, not a guarantee that every change is invisible. PNG uses these named modes rather than the JPEG/WebP quality slider.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Some limits cannot be reached within the supported settings, dimensions and format. An unmet target is an error rather than a successful above-limit result. The tool does not pad or truncate a file, quietly resize it, or call a near miss a success. Choose a larger maximum or review a different supported format."
     },
     {
-      "text": "Smart uses more conservative color-error checks than Maximum. These checks are numerical heuristics, not a guarantee of invisible changes. Target size separately permits stronger color reduction and measures actual PNG candidates against the maximum. Transparency and dimensions stay protected; the final output must fit or the target is reported as not met.",
-      "_template": "p"
+      "_template": "h2",
+      "text": "PNG: Recommended by default, exact Lossless when needed"
     },
     {
-      "text": "Original display dimensions are preserved",
-      "_template": "h2"
+      "_template": "p",
+      "text": "Recommended is the default PNG mode. It compares guarded color reduction with lossless optimization and keeps the smaller accepted candidate. Every checked transparency value and the original dimensions are preserved, but RGB colors can change. Choose Lossless in Settings when identical decoded pixels are required. Maximum and Target size allow stronger color trade-offs. Color-error checks are safeguards, not a guarantee that every change is invisible. PNG uses these named modes rather than the JPEG/WebP quality slider."
     },
     {
-      "text": "Image compression and conversion preserve original display dimensions. There is no image resize option. EXIF orientation can be normalized: an upright image may have different stored width and height from the camera file, without changing its displayed orientation.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Smart uses more conservative color-error checks than Maximum. These checks are numerical heuristics, not a guarantee of invisible changes. Target size separately permits stronger color reduction and measures actual PNG candidates against the maximum. Transparency and dimensions stay protected; the final output must fit or the target is reported as not met."
     },
     {
+      "_template": "h2",
+      "text": "Which mode for which job?"
+    },
+    {
+      "_template": "table",
+      "caption": "Starting points for common image tasks",
+      "columns": [
+        "Task",
+        "Suggested mode",
+        "Notes"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Everyday photos for sharing",
+            "Recommended",
+            "Quality chosen per image"
+          ]
+        },
+        {
+          "cells": [
+            "Product or portfolio images",
+            "High quality",
+            "Viewers zoom into detail"
+          ]
+        },
+        {
+          "cells": [
+            "A consistent batch",
+            "Balanced",
+            "Same setting for every file"
+          ]
+        },
+        {
+          "cells": [
+            "Thumbnails and previews",
+            "Maximum",
+            "Inspect edges and text"
+          ]
+        },
+        {
+          "cells": [
+            "A form with a byte limit",
+            "Target size",
+            "Checks the actual output bytes"
+          ]
+        },
+        {
+          "cells": [
+            "Screenshots that must stay exact",
+            "PNG Lossless",
+            "Every decoded pixel preserved"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "For a step-by-step guide to strict upload limits, see [how to compress an image to a specific size](/blog/compress-image-to-specific-size)."
+    },
+    {
+      "_template": "h2",
+      "text": "Original display dimensions are preserved"
+    },
+    {
+      "_template": "p",
+      "text": "Image compression and conversion preserve original display dimensions. There is no image resize option. EXIF orientation can be normalized: an upright image may have different stored width and height from the camera file, without changing its displayed orientation."
+    },
+    {
+      "_template": "callout",
       "title": "When the original is already efficient",
-      "text": "In ordinary same-format compression, a candidate that is not smaller is discarded. The original is returned unchanged with 0% reduction. A requested conversion is reported as a separate transformation and may increase bytes; growth is never presented as a saving.",
-      "_template": "callout"
+      "text": "In ordinary same-format compression, a candidate that is not smaller is discarded. The original is returned unchanged with 0% reduction. A requested conversion is reported as a separate transformation and may increase bytes; growth is never presented as a saving."
     },
     {
-      "text": "Apply changed settings to your original",
-      "_template": "h2"
+      "_template": "h2",
+      "text": "Apply changed settings to your original"
     },
     {
-      "text": "Changing settings does not change an existing download. Choose Recompress to apply the new setup to the retained original, rather than repeatedly encoding a previous result. The previous download stays available until a new run succeeds. Afterward, review the applied setup, output dimensions, quality and actual size before keeping the new result.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Changing settings does not change an existing download. Choose Recompress to apply the new setup to the retained original, rather than repeatedly encoding a previous result. The previous download stays available until a new run succeeds. Afterward, review the applied setup, output dimensions, quality and actual size before keeping the new result."
     },
     {
-      "text": "Check color, metadata and the actual download",
-      "_template": "h2"
+      "_template": "h2",
+      "text": "Check color, metadata and the actual download"
     },
     {
-      "text": "Re-encoding may normalize color to sRGB and remove embedded metadata. That is different from a guarantee of perfect ICC-profile preservation or metadata sanitization. A retained original keeps its bytes and metadata. Compare dimensions, transparency, byte counts and visible detail, and keep your source for future editing.",
-      "_template": "p"
+      "_template": "p",
+      "text": "Re-encoding may normalize color to sRGB and remove embedded metadata. That is different from a guarantee of perfect ICC-profile preservation or metadata sanitization. A retained original keeps its bytes and metadata. Compare dimensions, transparency, byte counts and visible detail, and keep your source for future editing."
     },
     {
-      "text": "Check the limit in the receiving service",
-      "_template": "h2"
+      "_template": "h2",
+      "text": "Check the limit in the receiving service"
     },
     {
-      "text": "An upload form may use decimal KB or binary KiB. FileCompresser displays file sizes and targets in decimal units: 100 KB is 100,000 bytes and 1 MB is 1,000,000 bytes. Input, queue and extraction limits use MiB: 1 MiB is 1,048,576 bytes. Check the form’s written rule and inspect the downloaded file’s actual byte count. A target is a maximum, so a valid 92,000-byte output meets a 100,000-byte limit without being padded to match it.",
-      "_template": "p"
+      "_template": "p",
+      "text": "An upload form may use decimal KB or binary KiB. FileCompresser displays file sizes and targets in decimal units: 100 KB is 100,000 bytes and 1 MB is 1,000,000 bytes. Input, queue and extraction limits use MiB: 1 MiB is 1,048,576 bytes. Check the form’s written rule and inspect the downloaded file’s actual byte count. A target is a maximum, so a valid 92,000-byte output meets a 100,000-byte limit without being padded to match it."
     },
     {
       "text": "Set an image mode or target",

@@ -1,0 +1,279 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "WAV vs MP3: Quality, File Size and When to Convert",
+  "date": "2026-12-14",
+  "readingTime": "4 min",
+  "figure": "pipeline",
+  "category": "Video and audio",
+  "tags": [
+    "WAV",
+    "MP3",
+    "Audio formats",
+    "Recording"
+  ],
+  "relatedTools": [
+    "wav-compressor",
+    "mp3-compressor"
+  ],
+  "seoTitle": "WAV vs MP3 – Differences in Quality, Size and Use",
+  "seoDescription": "WAV is uncompressed and large; MP3 is lossy and small. Learn when to keep WAV, when to convert to MP3, which bitrate to pick and how much space you save.",
+  "description": "WAV keeps every sample; MP3 trades detail for much smaller files. Learn the differences, how much space conversion saves, and which recordings should stay as WAV.",
+  "featuredImage": {
+    "src": "/uploads/wav-vs-mp3-cover.webp",
+    "alt": "A tall stack of sound wave cards labelled WAV beside a single compact card labelled MP3, with a pair of headphones between them.",
+    "caption": "WAV preserves every sample for editing. MP3 is built for listening and sharing."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "Audio recorders, digital audio workstations and many voice apps save WAV files. They sound excellent and are easy for editing software to handle, but they are large: a one-hour recording can take more than half a gigabyte. MP3 files of the same recording can be a small fraction of that. The right choice depends on what you are going to do with the audio next."
+    },
+    {
+      "_template": "h2",
+      "text": "What a WAV file is"
+    },
+    {
+      "_template": "p",
+      "text": "WAV (Waveform Audio File Format) is a container developed by Microsoft and IBM. In almost all cases it holds **uncompressed PCM audio**: a list of raw sample values, one per channel, taken thousands of times per second. Nothing is discarded or approximated."
+    },
+    {
+      "_template": "p",
+      "text": "The size of uncompressed audio is fixed by three settings:"
+    },
+    {
+      "_template": "p",
+      "text": "**Bytes per second = sample rate × (bit depth ÷ 8) × channels**"
+    },
+    {
+      "_template": "p",
+      "text": "For CD quality (44,100 samples per second, 16-bit, stereo), that is 176,400 bytes per second, about 10.6 MB per minute. A 48 kHz, 24-bit stereo studio recording needs 288,000 bytes per second, about 17.3 MB per minute."
+    },
+    {
+      "_template": "h2",
+      "text": "What an MP3 file is"
+    },
+    {
+      "_template": "p",
+      "text": "MP3 is a lossy compressed format. It uses a model of human hearing to discard sound components that are unlikely to be noticed. At 192 kbps, an MP3 uses about 1.44 MB per minute, roughly one seventh of CD-quality WAV. At 128 kbps, the ratio is about one eleventh."
+    },
+    {
+      "_template": "h2",
+      "text": "Side-by-side comparison"
+    },
+    {
+      "_template": "table",
+      "caption": "WAV compared with MP3",
+      "columns": [
+        "Property",
+        "WAV (PCM)",
+        "MP3"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Compression",
+            "None",
+            "Lossy"
+          ]
+        },
+        {
+          "cells": [
+            "Size per minute (stereo)",
+            "About 10.6 MB at CD quality",
+            "0.7–2.4 MB at 96–320 kbps"
+          ]
+        },
+        {
+          "cells": [
+            "Quality",
+            "Exact copy of the recorded samples",
+            "Close to the source at good bitrates, never identical"
+          ]
+        },
+        {
+          "cells": [
+            "Editing",
+            "Ideal; no generation loss",
+            "Each re-encode loses more detail"
+          ]
+        },
+        {
+          "cells": [
+            "Compatibility",
+            "Very wide, especially in editing tools",
+            "Near universal for playback"
+          ]
+        },
+        {
+          "cells": [
+            "Metadata",
+            "Limited and inconsistent",
+            "Good support through ID3 tags"
+          ]
+        },
+        {
+          "cells": [
+            "Streaming and sharing",
+            "Impractical for long files",
+            "Designed for it"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Keep WAV when you are still working on the audio"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Recording and editing.** Every edit and export from a lossy file adds another generation of loss. Work in WAV, or another lossless format, until the final mix.",
+        "**Archiving masters.** Keep an exact copy of important recordings. If storage is a concern, FLAC is lossless and usually much smaller than WAV, and it can be converted back to identical PCM audio.",
+        "**Sending files to a mixing engineer, a studio or a broadcaster** who asks for WAV.",
+        "**Sound effects and samples** that will be processed further."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Convert to MP3 when the audio is finished"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Sharing a recording by email or messaging app.",
+        "Publishing a podcast episode or lecture.",
+        "Putting music on a phone or portable player.",
+        "Uploading to a form or website with a file size limit."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Choosing a bitrate for the conversion"
+    },
+    {
+      "_template": "table",
+      "caption": "Suggested MP3 bitrates when converting from WAV",
+      "columns": [
+        "Content",
+        "Suggested bitrate",
+        "Approximate size per minute"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Voice notes, lectures, interviews",
+            "96–128 kbps",
+            "0.7–1 MB"
+          ]
+        },
+        {
+          "cells": [
+            "Podcasts with music beds",
+            "128–192 kbps",
+            "1–1.4 MB"
+          ]
+        },
+        {
+          "cells": [
+            "Music for everyday listening",
+            "192 kbps",
+            "1.4 MB"
+          ]
+        },
+        {
+          "cells": [
+            "Music where detail matters",
+            "256–320 kbps",
+            "1.9–2.4 MB"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "For more detail on what each bitrate sounds like, see the [MP3 bitrate guide](/blog/mp3-bitrate-guide)."
+    },
+    {
+      "_template": "h2",
+      "text": "How to convert WAV to MP3 in your browser"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Open the [WAV to MP3 Converter](/wav-compressor).",
+        "Add your WAV file. Files up to 100 MiB are accepted, which is roughly nine to ten minutes of CD-quality stereo.",
+        "Open Settings and choose a bitrate. The default is 192 kbps.",
+        "Start the conversion and wait for the encoder to finish. The first run downloads the media engine from the site.",
+        "Listen to the MP3 before deleting anything."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "The tool encodes a constant-bitrate MP3 and checks that the output really has the selected bitrate. If the encoder cannot meet the bitrate for a particular source, it reports an error rather than quietly producing something different. Processing happens on your device; your recording is not sent to a FileCompresser server."
+    },
+    {
+      "_template": "callout",
+      "title": "Is the WAV being compressed?",
+      "text": "Not losslessly. The converter changes the format to MP3, which is lossy. Keep the original WAV if you might edit the recording again or need an exact copy."
+    },
+    {
+      "_template": "h2",
+      "text": "Special cases"
+    },
+    {
+      "_template": "h3",
+      "text": "Very short or low-rate WAV files"
+    },
+    {
+      "_template": "p",
+      "text": "A very short clip, or a WAV that is already low-rate mono, can produce an MP3 that is not much smaller, and in rare cases larger, because MP3 has a minimum frame structure. The size shown after conversion reflects the actual result."
+    },
+    {
+      "_template": "h3",
+      "text": "WAV files that are not PCM"
+    },
+    {
+      "_template": "p",
+      "text": "WAV is a container. A few WAV files contain compressed audio such as ADPCM. They may already be relatively small, and some may not be supported."
+    },
+    {
+      "_template": "h3",
+      "text": "32-bit float recordings"
+    },
+    {
+      "_template": "p",
+      "text": "Field recorders and some apps save 32-bit floating point WAV to protect against clipping. These are larger still. Normalize and export the final mix before converting to MP3."
+    },
+    {
+      "_template": "h2",
+      "text": "What about FLAC and AAC?"
+    },
+    {
+      "_template": "p",
+      "text": "FLAC is a lossless compressed format. It usually reduces WAV size by roughly a third to a half, depending on the material, and decodes back to exactly the same samples. It is a good archive format when WAV files are taking too much space. AAC is a lossy format like MP3, generally more efficient at the same bitrate, and the standard audio inside MP4 video files. For sharing, MP3 remains the most universally playable of the three."
+    },
+    {
+      "_template": "h2",
+      "text": "Summary"
+    },
+    {
+      "_template": "p",
+      "text": "WAV is the working format: exact, simple and large. MP3 is the delivery format: compact, universal and lossy. Record and edit in WAV, keep a lossless master of anything important, and convert a copy to MP3 at a bitrate suited to the content when you are ready to share it."
+    }
+  ],
+  "references": [
+    {
+      "title": "MDN: web audio codec guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_codecs"
+    },
+    {
+      "title": "Library of Congress: WAVE audio file format",
+      "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000001.shtml"
+    },
+    {
+      "title": "Library of Congress: MP3 file format",
+      "url": "https://www.loc.gov/preservation/digital/formats/fdd/fdd000012.shtml"
+    }
+  ]
+}

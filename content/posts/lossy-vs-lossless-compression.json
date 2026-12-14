@@ -1,0 +1,232 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "Lossy vs Lossless Compression: What Actually Gets Lost?",
+  "date": "2026-12-14",
+  "readingTime": "4 min",
+  "figure": "pipeline",
+  "category": "File basics",
+  "tags": [
+    "Lossy compression",
+    "Lossless compression",
+    "Image quality",
+    "Audio quality"
+  ],
+  "relatedTools": [
+    "compress",
+    "png-compressor",
+    "jpg-compressor"
+  ],
+  "seoTitle": "Lossy vs Lossless Compression Explained With Examples",
+  "seoDescription": "Learn the difference between lossy and lossless compression, which file formats use each, and how to choose without damaging photos, audio or documents.",
+  "description": "Lossless compression rebuilds the original exactly; lossy compression throws information away on purpose. Learn how each works, which formats use them and how to choose.",
+  "featuredImage": {
+    "src": "/uploads/lossy-vs-lossless-compression-cover.webp",
+    "alt": "Two paths from one image card: a lossless path returns identical pixels, while a lossy path drops small squares of detail to make a smaller card.",
+    "caption": "Lossless keeps every bit of the original. Lossy keeps what matters most and discards the rest."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "Every compression tool makes one basic promise: a smaller file. What differs is what you give up to get it. Lossless compression gives up nothing except processing time. Lossy compression gives up some information permanently. Knowing which one you are using, and when that matters, prevents the most common file-quality accidents."
+    },
+    {
+      "_template": "h2",
+      "text": "The core difference"
+    },
+    {
+      "_template": "p",
+      "text": "**Lossless compression** removes redundancy. If a file contains the same pattern a thousand times, a lossless compressor can store the pattern once plus instructions to repeat it. When you decompress, you get back every original bit. Text files, program code, spreadsheets and ZIP archives depend on this, because a single changed character can break them."
+    },
+    {
+      "_template": "p",
+      "text": "**Lossy compression** removes information people are unlikely to notice. It relies on models of human vision and hearing: we are less sensitive to fine color detail than to brightness, and some quiet sounds are masked by louder ones at nearby frequencies. A lossy encoder discards those parts. The result can look or sound nearly the same, but the discarded data is gone for good."
+    },
+    {
+      "_template": "callout",
+      "title": "A quick test",
+      "text": "If decompressing the file returns byte-for-byte or pixel-for-pixel the same content as before, the compression was lossless. If not, it was lossy."
+    },
+    {
+      "_template": "h2",
+      "text": "How lossless compression works"
+    },
+    {
+      "_template": "p",
+      "text": "Most lossless methods combine two ideas:"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "**Find repetition.** Algorithms in the LZ77 family, used inside DEFLATE, look back through recent data for a matching sequence and replace it with a short reference such as \"copy 40 bytes from 300 bytes ago\".",
+        "**Use short codes for common symbols.** Huffman coding gives frequent values short bit patterns and rare ones longer patterns, like a sensible abbreviation system."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "PNG adds a step before this: it predicts each pixel from its neighbours and stores only the difference. In a flat blue sky the difference is mostly zero, which compresses extremely well. In a noisy photograph the differences are random, so PNG gains little."
+    },
+    {
+      "_template": "p",
+      "text": "There is a hard limit to lossless compression. Data that is already compressed, or genuinely random, has no redundancy left to remove. That is why zipping a JPEG or an MP4 barely changes its size."
+    },
+    {
+      "_template": "h2",
+      "text": "How lossy compression works"
+    },
+    {
+      "_template": "p",
+      "text": "Lossy image and audio codecs usually follow a similar pattern:"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "**Transform the data** into a form where important and unimportant parts are separated. JPEG converts 8×8 pixel blocks into frequency components; MP3 splits sound into frequency bands.",
+        "**Quantize**, which means rounding values to fewer possible levels. Fine detail and faint sounds are rounded more aggressively. This is the step where information is lost.",
+        "**Encode the rounded values losslessly**, often with Huffman or arithmetic coding."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "The quality setting mostly controls how coarse the quantization is. Lower quality means more rounding, smaller files and more visible or audible artefacts."
+    },
+    {
+      "_template": "h2",
+      "text": "Which formats are which?"
+    },
+    {
+      "_template": "table",
+      "caption": "Common formats by compression type",
+      "columns": [
+        "Type of content",
+        "Lossless formats",
+        "Lossy formats"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Images",
+            "PNG, GIF (within 256 colors), lossless WebP",
+            "JPEG, lossy WebP, AVIF (usually lossy)"
+          ]
+        },
+        {
+          "cells": [
+            "Audio",
+            "WAV (uncompressed PCM), FLAC, ALAC",
+            "MP3, AAC, Opus, Vorbis"
+          ]
+        },
+        {
+          "cells": [
+            "Video",
+            "Rarely used outside production",
+            "H.264, H.265, VP9, AV1"
+          ]
+        },
+        {
+          "cells": [
+            "Documents and archives",
+            "ZIP, gzip, PDF streams compressed with Flate",
+            "Images embedded in a PDF may be JPEG"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Two entries deserve a closer look. GIF is lossless only within its limit of 256 colors per frame, so converting a photo to GIF loses color information before any compression happens. A PDF is a container: its text and vector drawings are typically stored with lossless Flate compression, while embedded photos are often JPEG, so one PDF can contain both kinds."
+    },
+    {
+      "_template": "h2",
+      "text": "Generation loss: why repeated saves hurt"
+    },
+    {
+      "_template": "p",
+      "text": "Every time a lossy file is decoded, edited and encoded again, the encoder makes new rounding decisions on top of the old ones. Errors accumulate. This is called generation loss, and it explains why an image forwarded through several messaging apps ends up blotchy."
+    },
+    {
+      "_template": "p",
+      "text": "Practical rules follow from this:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Keep an original or a lossless master. Edit that, and export a lossy copy at the end.",
+        "Compress once with suitable settings rather than several times with mild ones.",
+        "Increasing quality on an already-compressed file does not restore anything. It only produces a larger file containing the same artefacts."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Choosing between lossy and lossless"
+    },
+    {
+      "_template": "p",
+      "text": "Use lossless when:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "The content must be exact: documents, code, spreadsheets, archives, medical or legal scans you might need to examine closely.",
+        "You will edit the file again later.",
+        "The image has sharp edges and text, such as screenshots and diagrams."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Use lossy when:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "The content is a photograph, a video or music meant for listening.",
+        "The file needs to be small for sharing, streaming or a web page.",
+        "You keep the original elsewhere."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Where FileCompresser uses each"
+    },
+    {
+      "_template": "p",
+      "text": "The tools describe which kind of processing they perform:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "The [PNG Compressor](/png-compressor) offers a **Lossless** mode that preserves every decoded pixel. Its Recommended, Smart and Maximum modes can reduce colors, which is lossy, after numerical quality checks. For a measured example, see [PNG Lossless, Smart or Maximum](/blog/png-lossless-smart-maximum-measured).",
+        "The [JPG Compressor](/jpg-compressor) and WebP output re-encode images lossily. Choose High quality to keep more detail.",
+        "The [ZIP Creator](/zip-compressor) uses lossless DEFLATE. Extracting returns the exact original files.",
+        "Video, MP3 and WAV-to-MP3 tools produce lossy outputs. The [WAV to MP3 Converter](/wav-compressor) is a format conversion, not a lossless compression of the WAV."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "In every case, an ordinary compression run that cannot produce a smaller file keeps your original unchanged instead of returning a bigger copy."
+    },
+    {
+      "_template": "h2",
+      "text": "Summary"
+    },
+    {
+      "_template": "p",
+      "text": "Lossless compression is about packing the same information more efficiently. Lossy compression is about deciding what information you can live without. Neither is better in general. The right choice depends on whether the file must be exact and whether you will work on it again. When in doubt, keep a lossless original and make lossy copies for sharing."
+    }
+  ],
+  "references": [
+    {
+      "title": "MDN: guide to media types and formats on the web",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats"
+    },
+    {
+      "title": "IETF RFC 1951: DEFLATE compressed data format",
+      "url": "https://www.rfc-editor.org/rfc/rfc1951"
+    },
+    {
+      "title": "ITU-T T.81: JPEG standard",
+      "url": "https://www.w3.org/Graphics/JPEG/itu-t81.pdf"
+    }
+  ]
+}

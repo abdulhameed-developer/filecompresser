@@ -1,0 +1,202 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "How to Batch Compress Images and Download Them as One ZIP",
+  "date": "2026-12-14",
+  "readingTime": "4 min",
+  "figure": "pipeline",
+  "category": "Image compression",
+  "tags": [
+    "Batch processing",
+    "Image compression",
+    "ZIP download",
+    "Workflow"
+  ],
+  "relatedTools": [
+    "image-compressor",
+    "compress",
+    "zip-compressor"
+  ],
+  "seoTitle": "Batch Compress Images Online and Download as a ZIP",
+  "seoDescription": "Compress many photos at once in your browser, check results, and save them together as one ZIP. Includes queue limits, naming tips and a review workflow.",
+  "description": "Compress a folder of photos in one pass, review the results and save everything as a single ZIP, with practical tips for naming, limits and quality checks.",
+  "featuredImage": {
+    "src": "/uploads/batch-compress-images-cover.webp",
+    "alt": "A stack of photo cards moves along a conveyor into a single ZIP folder marked with a download arrow.",
+    "caption": "Batch processing applies one set of choices to many files. Review a sample before saving them all."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "Compressing one image is easy. Compressing two hundred photos from a holiday, an event or a product shoot one at a time is tedious and error-prone. Batch processing lets you choose settings once and apply them to the whole set. This guide shows how to do it in the browser, how to check the results efficiently and how to save them as a single ZIP file."
+    },
+    {
+      "_template": "h2",
+      "text": "Before you start: sort and copy"
+    },
+    {
+      "_template": "p",
+      "text": "Batch processing amplifies mistakes as well as savings. Ten minutes of preparation pays off:"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "**Work on copies.** Put the files you want to compress in a separate folder and keep the originals untouched.",
+        "**Group similar images.** Photos, screenshots and transparent graphics benefit from different settings. Process each group as its own batch.",
+        "**Remove what you do not need.** Deleting blurry duplicates before compression saves time and storage.",
+        "**Know the destination.** A website, an email, a print shop and an online form each need different sizes and formats."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "Step by step in FileCompresser"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Open the [Image Compressor](/image-compressor). It accepts JPG, PNG and WebP.",
+        "Drag the whole selection onto the drop area, or use the file picker and select several files. A queue can hold up to 500 files and 300 MiB in total. Each image can be up to 50 MiB and 32 megapixels.",
+        "Leave **Recommended** selected for a mixed set of photos, or open Settings to choose a fixed preset or a byte target. The same choice is applied to every queued image.",
+        "If every file must stay in its original format, choose **Keep original format**. Otherwise Recommended may pick WebP or JPG for a smaller suitable result, never using JPG for images that need transparency.",
+        "Start compression. Each file shows its own progress, its original and new size, and a clear label if the original was kept because no smaller result was found.",
+        "Review a sample with the comparison view, as described below.",
+        "Choose the batch download. The tool prepares one ZIP containing every result and shows a **Save ZIP** link. You can use that link again if your browser blocks or cancels the first download."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "All processing happens on your device. The images are not uploaded to a FileCompresser server, which also means the speed depends on your computer or phone."
+    },
+    {
+      "_template": "h2",
+      "text": "Review smartly, not exhaustively"
+    },
+    {
+      "_template": "p",
+      "text": "You do not need to inspect every photo at full size. Check the ones most likely to show problems:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**The largest savings.** A very large reduction can mean detail was lost.",
+        "**Photos with fine texture**, such as foliage, fabric and hair.",
+        "**Images with text or sharp edges**, such as screenshots or product labels.",
+        "**Faces and skin tones**, where blotchiness is easy to notice.",
+        "**Anything with transparency**, viewed against both light and dark backgrounds."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "If one result looks wrong, change the settings and recompress from the retained original. Each run starts from the source file, not from the previous compressed result."
+    },
+    {
+      "_template": "h2",
+      "text": "Choosing settings for different batches"
+    },
+    {
+      "_template": "table",
+      "caption": "Suggested starting points for common batches",
+      "columns": [
+        "Batch",
+        "Suggested setting",
+        "Why"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Holiday or event photos for sharing",
+            "Recommended",
+            "Picks quality per image automatically"
+          ]
+        },
+        {
+          "cells": [
+            "Product photos for an online shop",
+            "High quality",
+            "Customers zoom in on details"
+          ]
+        },
+        {
+          "cells": [
+            "Screenshots for documentation",
+            "PNG, Recommended or Lossless",
+            "Keeps text sharp"
+          ]
+        },
+        {
+          "cells": [
+            "Photos for a form with a size limit",
+            "Target size",
+            "Verifies each file against the byte limit"
+          ]
+        },
+        {
+          "cells": [
+            "Logos and icons with transparency",
+            "PNG, Keep original format",
+            "Protects edges and alpha"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "File names and organization"
+    },
+    {
+      "_template": "p",
+      "text": "Each result keeps its original name with a short suffix: \"-compressed\" for a smaller file in the same format, or \"-converted\" when the format changed. A file returned unchanged keeps its original name. Before uploading the files somewhere permanent, consider renaming them meaningfully. Descriptive file names such as \"blue-linen-shirt-front.webp\" are easier to manage than \"IMG_4821.webp\" and give search engines a small extra hint about the image."
+    },
+    {
+      "_template": "p",
+      "text": "Keep the ZIP and the original folder separate. When you are confident the results are right, you can archive the originals rather than deleting them."
+    },
+    {
+      "_template": "h2",
+      "text": "Mixed file types in one batch"
+    },
+    {
+      "_template": "p",
+      "text": "If your folder contains more than images, the [Compress Any File](/compress) tool routes each file to a suitable engine: images, GIFs, PDFs, MP4 and MOV video, MP3 and WAV audio. In a mixed queue, images use the default Recommended settings and media files use their own defaults, so for precise control it is better to process each type with its dedicated tool."
+    },
+    {
+      "_template": "h2",
+      "text": "Performance tips for large batches"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Close other heavy tabs** so the browser has memory available.",
+        "**On phones, process in smaller groups.** Mobile browsers limit how much memory one page can use.",
+        "**Keep the tab open and visible** until the batch finishes. Some browsers slow down background tabs.",
+        "**Do not clear the queue until the ZIP is saved.** Results exist only in the page's memory, so clearing the queue or closing the tab discards anything you have not downloaded."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "What a ZIP does and does not do"
+    },
+    {
+      "_template": "p",
+      "text": "The ZIP is a convenient container for many files. It does not compress JPG, PNG or WebP images much further, because those formats are already compressed. The real savings come from the image compression step. If you want to understand why, read [how ZIP compression works and why it cannot shrink every file](/blog/how-zip-compression-works)."
+    },
+    {
+      "_template": "h2",
+      "text": "Summary"
+    },
+    {
+      "_template": "p",
+      "text": "Prepare copies, group similar images, choose one setting per group, review the risky files and save the batch as one ZIP. With that routine, compressing hundreds of images becomes a short, predictable task instead of an afternoon of repetitive clicking."
+    }
+  ],
+  "references": [
+    {
+      "title": "MDN: using files from web applications",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/File_API/Using_files_from_web_applications"
+    },
+    {
+      "title": "MDN: the download attribute",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a#download"
+    }
+  ]
+}

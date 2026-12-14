@@ -1,0 +1,225 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "Video Bitrate, Resolution and File Size: How They Fit Together",
+  "date": "2026-12-14",
+  "readingTime": "4 min",
+  "figure": "pipeline",
+  "category": "Video and audio",
+  "tags": [
+    "Video bitrate",
+    "Resolution",
+    "Frame rate",
+    "CRF",
+    "H.264"
+  ],
+  "relatedTools": [
+    "video-compressor",
+    "webm-to-mp4"
+  ],
+  "seoTitle": "Video Bitrate vs Resolution vs File Size – Explained Simply",
+  "seoDescription": "Calculate video file size from bitrate and duration, understand how resolution, frame rate and CRF affect it, and choose settings that keep quality.",
+  "description": "Video file size comes down to bitrate multiplied by duration. Learn how resolution, frame rate, motion and quality settings change the bitrate you need.",
+  "featuredImage": {
+    "src": "/uploads/video-bitrate-resolution-file-size-cover.webp",
+    "alt": "A film strip runs into a gauge labelled bitrate, with resolution boxes for 1080p, 720p and 480p stacked beside it.",
+    "caption": "Bitrate times duration gives the size. Resolution and motion decide how much bitrate looks good."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "Two videos of the same length can differ in size by a factor of ten. The reason is almost always bitrate: how many bits the encoder spends on each second of video. Once you understand bitrate and the settings that influence it, you can predict file sizes and choose compression settings deliberately instead of by trial and error."
+    },
+    {
+      "_template": "h2",
+      "text": "The basic formula"
+    },
+    {
+      "_template": "p",
+      "text": "For a video with a known average bitrate:"
+    },
+    {
+      "_template": "p",
+      "text": "**File size in bytes ≈ bitrate in bits per second × duration in seconds ÷ 8**"
+    },
+    {
+      "_template": "p",
+      "text": "Divide by 8 because there are 8 bits in a byte. Audio adds its own bitrate on top, and the container adds a little overhead."
+    },
+    {
+      "_template": "table",
+      "caption": "Approximate sizes for a 60-second clip at different total bitrates",
+      "columns": [
+        "Total bitrate",
+        "Size per minute",
+        "Size for 5 minutes"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "1 Mbps",
+            "about 7.5 MB",
+            "about 37.5 MB"
+          ]
+        },
+        {
+          "cells": [
+            "2.5 Mbps",
+            "about 18.8 MB",
+            "about 94 MB"
+          ]
+        },
+        {
+          "cells": [
+            "5 Mbps",
+            "about 37.5 MB",
+            "about 188 MB"
+          ]
+        },
+        {
+          "cells": [
+            "10 Mbps",
+            "about 75 MB",
+            "about 375 MB"
+          ]
+        },
+        {
+          "cells": [
+            "16 Mbps",
+            "about 120 MB",
+            "about 600 MB"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "These are calculations, not benchmarks. Phones often record 1080p at well over 10 Mbps and 4K at several times that, which is why a few minutes of phone video can fill hundreds of megabytes."
+    },
+    {
+      "_template": "h2",
+      "text": "What bitrate does a video need?"
+    },
+    {
+      "_template": "p",
+      "text": "The bitrate needed for good-looking video depends on how much information there is to describe."
+    },
+    {
+      "_template": "h3",
+      "text": "Resolution"
+    },
+    {
+      "_template": "p",
+      "text": "Resolution is the number of pixels per frame. 1080p (1920 × 1080) has about 2.07 million pixels, 720p (1280 × 720) about 0.92 million, and 4K (3840 × 2160) about 8.3 million. More pixels need more bits for the same apparent quality, although the relationship is not strictly proportional because encoders find more redundancy in larger frames."
+    },
+    {
+      "_template": "h3",
+      "text": "Frame rate"
+    },
+    {
+      "_template": "p",
+      "text": "60 frames per second has twice as many frames as 30. Because consecutive frames at high frame rates are very similar, the extra cost is usually less than double, but it is still significant."
+    },
+    {
+      "_template": "h3",
+      "text": "Motion and detail"
+    },
+    {
+      "_template": "p",
+      "text": "A person talking against a plain wall is easy to compress: most of the frame barely changes. Handheld footage of a crowd, water, foliage, confetti or sports changes constantly and needs far more bits. Camera noise in low light also consumes bitrate because the encoder tries to preserve random grain."
+    },
+    {
+      "_template": "h3",
+      "text": "Codec"
+    },
+    {
+      "_template": "p",
+      "text": "Newer codecs need fewer bits for similar quality. H.265 (HEVC) and AV1 are generally more efficient than H.264, at the cost of slower encoding and narrower compatibility. Our [video codec guide](/blog/h264-vs-h265-vs-av1-video-codecs) compares them."
+    },
+    {
+      "_template": "h2",
+      "text": "Constant bitrate, variable bitrate and CRF"
+    },
+    {
+      "_template": "p",
+      "text": "Encoders can decide bitrate in different ways:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Constant bitrate (CBR)** spends roughly the same bits every second. It is predictable for live streaming but wasteful for simple scenes and starved in complex ones.",
+        "**Variable bitrate (VBR)** aims for an average while spending more on difficult scenes.",
+        "**Constant rate factor (CRF)** targets a consistent visual quality and lets the bitrate vary as much as needed. In the x264 encoder, lower CRF numbers mean higher quality and larger files. The default is 23, and each increase of about 6 roughly halves the bitrate."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "CRF is the usual choice when the goal is a good-looking file rather than an exact size, because simple scenes automatically become cheaper."
+    },
+    {
+      "_template": "h2",
+      "text": "Practical ways to make a video smaller"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "**Lower the resolution** to match where the video will be watched. A clip viewed on phones rarely needs more than 720p or 1080p.",
+        "**Trim unneeded sections.** Size scales with duration.",
+        "**Use a quality-based setting** such as CRF instead of a fixed high bitrate.",
+        "**Reduce frame rate** only when motion does not need to be smooth, for example in slide recordings.",
+        "**Stabilize and light well when recording.** Steady, well-lit footage compresses better than shaky, noisy footage."
+      ]
+    },
+    {
+      "_template": "h2",
+      "text": "How FileCompresser's Video Compressor applies this"
+    },
+    {
+      "_template": "p",
+      "text": "The [Video Compressor](/video-compressor) accepts MP4, MOV and M4V files up to 200 MiB and encodes H.264 video with AAC audio when the source has sound. It works in your browser using an FFmpeg build:"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "**Recommended** uses an H.264 CRF of 28. **Maximum** uses CRF 32 for a smaller file with more visible compression.",
+        "**Max resolution** can cap the height at 1080, 720 or 480 pixels. It never enlarges a smaller video and keeps the aspect ratio, including for portrait clips. Keep original preserves the dimensions.",
+        "The source timing is preserved rather than forced to a new frame rate.",
+        "If the result is not smaller, the original is kept rather than replaced by a larger copy."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Encoding video on your own device is CPU-intensive. A long clip on a phone can take a while, and very large files may exceed the memory a mobile browser allows for one page. The tool reports a clear error in that case. For a step-by-step walkthrough, read [how to make a video smaller without ruining it](/blog/how-to-make-a-video-smaller)."
+    },
+    {
+      "_template": "h2",
+      "text": "Quick estimates for planning"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "A two-minute clip that must fit under 25 MB needs an average total bitrate of about 1.6 Mbps (25,000,000 × 8 ÷ 120 seconds), including audio.",
+        "At 128 kbps, AAC audio adds about 1 MB per minute.",
+        "720p talking-head footage often looks good at 1.5 to 3 Mbps in H.264; fast action at 1080p may need 6 Mbps or more."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "These figures are rough starting points. Always watch the result, especially fast-moving scenes and dark areas, before sharing it."
+    }
+  ],
+  "references": [
+    {
+      "title": "MDN: web video codec guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs"
+    },
+    {
+      "title": "FFmpeg wiki: H.264 encoding guide (CRF)",
+      "url": "https://trac.ffmpeg.org/wiki/Encode/H.264"
+    },
+    {
+      "title": "YouTube Help: recommended upload encoding settings",
+      "url": "https://support.google.com/youtube/answer/1722171"
+    }
+  ]
+}
