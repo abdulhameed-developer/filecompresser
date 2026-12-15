@@ -36,7 +36,7 @@
     {
       "heading": "Analytics and cookies",
       "body": [
-        "Automatic Cloudflare analytics/RUM is disabled for this site. No custom tool-event collector, advertising tracker or third-party analytics script is configured for the public tools. The application does not use analytics or advertising cookies.",
+        "Automatic Cloudflare analytics and real user monitoring are disabled. Browser and hosting security features may use cookies or other browser storage.\n\nFileCompresser uses Google AdSense to display ads. Google and its advertising partners may place or read cookies in your browser and use web beacons, IP addresses, and other identifiers to collect information. This information may be used and shared to show ads, measure ad performance, and prevent fraud. Ads may be personalized depending on your location and privacy choices.\n\nFileCompresser processes the files you select in your browser. We do not share those files, their names, or the processed results with Google AdSense or its advertising partners.\n\nLearn more about how Google uses data from websites that use its services. You can manage personalized Google ads through My Ad Center.",
         "Browser and hosting security features can have their own storage or cookie behavior. Local file processing is separate from those features and from the administrator editor described below."
       ]
     },
