@@ -20,8 +20,8 @@
   "seoDescription": "Learn how ZIP and DEFLATE compression work, why text shrinks well while JPG, MP4 and PDF files barely change, and when a ZIP archive is still useful.",
   "description": "ZIP files bundle and losslessly compress files with DEFLATE. Learn how it works, which files shrink, which do not, and when an archive is still worth making.",
   "featuredImage": {
-    "src": "/uploads/how-zip-compression-works-photo.webp",
-    "alt": "Close-up of a pair of blue jeans showing the waistband and zipper area."
+    "src": "/uploads/how-zip-compression-works-cover-photo.webp",
+    "alt": "Three colorful ring binders standing side by side on a shelf."
   },
   "body": [
     {

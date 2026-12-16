@@ -21,8 +21,8 @@
   "seoDescription": "Meet a strict upload limit such as 100 KB or 50 KB. Learn how target-size compression works, why some limits fail, and how to check the saved file.",
   "description": "Meet a strict upload limit such as 100 KB or 50 KB without guessing. Learn how a byte target works, which images reach it easily and what to do when one does not.",
   "featuredImage": {
-    "src": "/uploads/compress-image-to-specific-size-photo.webp",
-    "alt": "Hands holding a smartphone while taking a photo of a lit corridor."
+    "src": "/uploads/compress-image-to-specific-size-cover-photo.webp",
+    "alt": "A hand holding a smartphone while photographing pink flowers."
   },
   "body": [
     {

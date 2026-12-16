@@ -21,8 +21,8 @@
   "seoDescription": "Compare H.264, H.265 (HEVC), VP9 and AV1 for compression efficiency, compatibility, licensing and encoding speed, and see which codec to use for sharing.",
   "description": "Newer codecs make smaller videos, but compatibility and encoding time still matter. Compare H.264, H.265, VP9 and AV1, and learn which to choose for sharing and the web.",
   "featuredImage": {
-    "src": "/uploads/h264-vs-h265-vs-av1-video-codecs-photo.webp",
-    "alt": "A professional cinema camera rig against a purple wall."
+    "src": "/uploads/h264-vs-h265-vs-av1-video-codecs-cover-photo.webp",
+    "alt": "A videographer filming with a professional camcorder on a tripod."
   },
   "body": [
     {

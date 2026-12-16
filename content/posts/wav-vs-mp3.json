@@ -20,8 +20,8 @@
   "seoDescription": "WAV is uncompressed and large; MP3 is lossy and small. Learn when to keep WAV, when to convert to MP3, which bitrate to pick and how much space you save.",
   "description": "WAV keeps every sample; MP3 trades detail for much smaller files. Learn the differences, how much space conversion saves, and which recordings should stay as WAV.",
   "featuredImage": {
-    "src": "/uploads/wav-vs-mp3-photo.webp",
-    "alt": "An audio mixing console with faders and knobs in a studio."
+    "src": "/uploads/wav-vs-mp3-cover-photo.webp",
+    "alt": "A woman wearing headphones recording at a studio microphone."
   },
   "body": [
     {
