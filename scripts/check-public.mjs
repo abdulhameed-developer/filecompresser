@@ -17,6 +17,7 @@ const allowed = new Set([
   'apple-touch-icon.png',
   'site.webmanifest',
   'THIRD-PARTY-NOTICES.txt',
+  'ads.txt',
   'blog',
   '_headers',
   '_redirects',
@@ -35,6 +36,12 @@ if (unexpected.length) {
     'Unexpected public assets; review before release:',
     unexpected.join(', '),
   )
+  process.exit(1)
+}
+// ads.txt (IAB) authorizes only the site's own AdSense publisher account.
+const adsTxt = await readFile(new URL('../public/ads.txt', import.meta.url), 'utf8')
+if (!/^(?:google\.com, pub-\d{16}, DIRECT, f08c47fec0942fa0\n)+$/.test(adsTxt)) {
+  console.error('public/ads.txt must contain only Google AdSense DIRECT seller lines.')
   process.exit(1)
 }
 await checkUploads(root)
