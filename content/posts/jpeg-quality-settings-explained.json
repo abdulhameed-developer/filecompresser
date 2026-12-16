@@ -21,8 +21,8 @@
   "seoDescription": "What a JPEG quality number actually controls, why 100 is rarely worth it, how chroma subsampling and progressive encoding work, and how to pick a setting.",
   "description": "A JPEG quality number is not a percentage of quality. Learn what it controls, how much it affects file size, and how to choose a setting for photos, products and text.",
   "featuredImage": {
-    "src": "/uploads/jpeg-quality-settings-explained-photo.webp",
-    "alt": "Close-up of a camera lens on a vintage camera body."
+    "src": "/uploads/jpeg-quality-settings-explained-cover-photo.webp",
+    "alt": "A photographer pointing a camera lens straight at the viewer."
   },
   "body": [
     {

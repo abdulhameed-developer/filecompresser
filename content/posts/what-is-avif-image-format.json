@@ -20,8 +20,8 @@
   "seoDescription": "AVIF is an image format based on the AV1 video codec. Learn how it compares with JPG and WebP, where it is supported and when it makes sense to use it.",
   "description": "AVIF is built on the AV1 video codec and can store photos in fewer bytes than older formats. Here is how it works, where it is supported and when to use it.",
   "featuredImage": {
-    "src": "/uploads/what-is-avif-image-format-photo.webp",
-    "alt": "A wooden pier over calm water at sunrise."
+    "src": "/uploads/what-is-avif-image-format-cover-photo.webp",
+    "alt": "A man photographing a sunset from a rocky hilltop."
   },
   "body": [
     {

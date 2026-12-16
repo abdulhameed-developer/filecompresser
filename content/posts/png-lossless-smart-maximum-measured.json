@@ -20,8 +20,8 @@
   "seoDescription": "Compare actual PNG byte sizes for a screenshot, transparent graphic and gradient. Learn when to keep exact pixels or explicitly allow color reduction.",
   "description": "Three generated PNGs show how file size, exact pixels and visible color changes differ between Lossless, Smart and Maximum compression.",
   "featuredImage": {
-    "src": "/uploads/png-lossless-smart-maximum-measured-photo.webp",
-    "alt": "Close-up of a colorful abstract painting with thick brush strokes."
+    "src": "/uploads/png-lossless-smart-maximum-measured-cover-photo.webp",
+    "alt": "A row of colored pencils arranged by color on a pink background."
   },
   "body": [
     {
