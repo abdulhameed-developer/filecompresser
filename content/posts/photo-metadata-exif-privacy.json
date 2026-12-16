@@ -1,7 +1,7 @@
 {
   "published": true,
   "archived": false,
-  "title": "Photo Metadata and EXIF: What Your Images Reveal and How to Check",
+  "title": "How to Remove EXIF Data and Location From Photos",
   "date": "2026-12-14",
   "readingTime": "5 min",
   "figure": "pipeline",
@@ -16,7 +16,7 @@
     "image-compressor",
     "jpg-compressor"
   ],
-  "seoTitle": "EXIF Photo Metadata – What It Reveals and How to Remove It",
+  "seoTitle": "Remove EXIF Data and GPS Location From Photos",
   "seoDescription": "Photos can carry GPS location, camera details and timestamps. Learn what EXIF metadata contains, which apps remove it, and how to check a file before sharing.",
   "description": "Photos can carry location, device details and timestamps you never see. Learn what EXIF contains, when it is removed automatically, and how to check before sharing.",
   "featuredImage": {

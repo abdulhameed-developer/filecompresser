@@ -1,9 +1,9 @@
 {
   "title": "Privacy Policy",
-  "introduction": "This page describes file processing, ordinary website requests and the separate services used for support and editing. Local processing does not mean that visiting a website creates no network data.",
+  "introduction": "This page describes file processing, ordinary website requests, advertising and the separate services used for support and editing. Local processing does not mean that visiting a website creates no network data.",
   "seoTitle": "Privacy Policy",
-  "seoDescription": "How FileCompresser handles selected files, browser memory, Cloudflare requests, support email and TinaCMS editor sessions. Automatic analytics is disabled.",
-  "updated": "2026-11-28",
+  "seoDescription": "How FileCompresser handles selected files, browser memory, Cloudflare requests, Google AdSense advertising cookies, support email and editor sessions.",
+  "updated": "2026-12-16",
   "sections": [
     {
       "heading": "Selected files stay in the browser workflow",
@@ -36,8 +36,10 @@
     {
       "heading": "Analytics and cookies",
       "body": [
-        "Automatic Cloudflare analytics and real user monitoring are disabled. Browser and hosting security features may use cookies or other browser storage.\n\nFileCompresser uses Google AdSense to display ads. Google and its advertising partners may place or read cookies in your browser and use web beacons, IP addresses, and other identifiers to collect information. This information may be used and shared to show ads, measure ad performance, and prevent fraud. Ads may be personalized depending on your location and privacy choices.\n\nFileCompresser processes the files you select in your browser. We do not share those files, their names, or the processed results with Google AdSense or its advertising partners.\n\nLearn more about how Google uses data from websites that use its services. You can manage personalized Google ads through My Ad Center.",
-        "Browser and hosting security features can have their own storage or cookie behavior. Local file processing is separate from those features and from the administrator editor described below."
+        "Automatic Cloudflare analytics and real user monitoring are disabled. Browser and hosting security features can have their own cookie or storage behavior.",
+        "FileCompresser uses Google AdSense to display ads. Google and its advertising partners may place or read cookies in your browser and use web beacons, IP addresses and other identifiers to collect information. This information may be used and shared to show ads, measure ad performance and prevent fraud. Ads may be personalized depending on your location and privacy choices.",
+        "FileCompresser processes the files you select in your browser. We do not share those files, their names or the processed results with Google AdSense or its advertising partners. Local file processing is also separate from the administrator editor described below.",
+        "Learn more about [how Google uses data from sites that use its services](https://policies.google.com/technologies/partner-sites). You can manage personalized Google ads in [My Ad Center](https://myadcenter.google.com/), and opt out of personalized ads from many other providers at [aboutads.info](https://optout.aboutads.info/)."
       ]
     },
     {
@@ -58,6 +60,7 @@
       "heading": "Your choices",
       "body": [
         "Remove results or clear the queue when you have finished. Close the tab when you no longer need unsaved work. Manage downloaded copies using your device’s file controls. Browser settings can restrict storage or network requests, although blocking required website resources may stop a tool from working.",
+        "To limit ad personalization, use [My Ad Center](https://myadcenter.google.com/) or your browser’s cookie settings. Blocking cookies may still show ads, but they will be less relevant.",
         "For privacy questions, use the contact page. Do not include confidential file contents in an email or screenshot."
       ]
     },
@@ -70,7 +73,7 @@
     {
       "heading": "Changes to this page",
       "body": [
-        "The date above records the last factual review. A change to file handling, hosting features or support practices should be reflected here and in the affected interface before it is described as current."
+        "The date above records the last factual review. A change to file handling, advertising, hosting features or support practices should be reflected here and in the affected interface before it is described as current."
       ]
     },
     {

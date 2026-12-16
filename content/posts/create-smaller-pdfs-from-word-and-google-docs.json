@@ -1,7 +1,7 @@
 {
   "published": true,
   "archived": false,
-  "title": "How to Create Smaller PDFs from Word, Google Docs and Other Apps",
+  "title": "How to Save Word or Google Docs as a Smaller PDF",
   "date": "2026-12-14",
   "readingTime": "5 min",
   "figure": "pipeline",
@@ -16,7 +16,7 @@
     "pdf-compressor",
     "image-compressor"
   ],
-  "seoTitle": "Create Smaller PDFs from Word and Google Docs – Export Tips",
+  "seoTitle": "Save Word or Google Docs as a Smaller PDF – Export Settings",
   "seoDescription": "Make PDFs small at the source. Export settings in Word, Google Docs, LibreOffice and Pages, image tips, font embedding and what to check before sending.",
   "description": "Most oversized PDFs are created that way. Learn the export settings and document habits in Word, Google Docs, LibreOffice and Pages that keep PDFs small from the start.",
   "featuredImage": {

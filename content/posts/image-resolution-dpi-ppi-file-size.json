@@ -1,7 +1,7 @@
 {
   "published": true,
   "archived": false,
-  "title": "Image Resolution, DPI and File Size: What Really Matters",
+  "title": "Does DPI Affect File Size? Resolution, DPI and PPI Explained",
   "date": "2026-12-14",
   "readingTime": "5 min",
   "figure": "pipeline",
@@ -17,7 +17,7 @@
     "image-compressor",
     "jpg-compressor"
   ],
-  "seoTitle": "Image Resolution vs DPI vs File Size – A Clear Explanation",
+  "seoTitle": "Does DPI Affect File Size? Resolution vs DPI vs PPI",
   "seoDescription": "Pixels, megapixels, DPI and PPI explained in plain language. Learn which one affects file size, which one affects print size, and what upload forms really mean.",
   "description": "Pixel dimensions, megapixels, DPI and file size are often confused. Learn which number controls sharpness on screen, which matters for printing and which affects file size.",
   "featuredImage": {

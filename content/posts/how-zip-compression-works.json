@@ -1,7 +1,7 @@
 {
   "published": true,
   "archived": false,
-  "title": "How ZIP Compression Works, and Why It Cannot Shrink Every File",
+  "title": "Why Doesn't Zipping Make Some Files Smaller? How ZIP Works",
   "date": "2026-12-14",
   "readingTime": "5 min",
   "figure": "pipeline",
@@ -16,7 +16,7 @@
     "zip-compressor",
     "archive-compressor"
   ],
-  "seoTitle": "How ZIP Compression Works – DEFLATE Explained Simply",
+  "seoTitle": "Why Zipping Doesn't Shrink Some Files – How ZIP Works",
   "seoDescription": "Learn how ZIP and DEFLATE compression work, why text shrinks well while JPG, MP4 and PDF files barely change, and when a ZIP archive is still useful.",
   "description": "ZIP files bundle and losslessly compress files with DEFLATE. Learn how it works, which files shrink, which do not, and when an archive is still worth making.",
   "featuredImage": {

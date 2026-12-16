@@ -1,7 +1,7 @@
 {
   "published": true,
   "archived": false,
-  "title": "What Is AVIF? A Clear Guide to the Newer Image Format",
+  "title": "What Is AVIF? AVIF vs WebP vs JPEG Explained",
   "date": "2026-12-14",
   "readingTime": "5 min",
   "figure": "pipeline",
@@ -16,7 +16,7 @@
     "image-compressor",
     "webp-compressor"
   ],
-  "seoTitle": "What Is AVIF? Benefits, Browser Support and When to Use It",
+  "seoTitle": "What Is AVIF? AVIF vs WebP vs JPEG Explained",
   "seoDescription": "AVIF is an image format based on the AV1 video codec. Learn how it compares with JPG and WebP, where it is supported and when it makes sense to use it.",
   "description": "AVIF is built on the AV1 video codec and can store photos in fewer bytes than older formats. Here is how it works, where it is supported and when to use it.",
   "featuredImage": {

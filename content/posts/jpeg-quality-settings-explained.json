@@ -1,7 +1,7 @@
 {
   "published": true,
   "archived": false,
-  "title": "JPEG Quality Settings Explained: What 60, 80 and 95 Really Mean",
+  "title": "What JPEG Quality Should I Use? 60 vs 80 vs 95 Compared",
   "date": "2026-12-14",
   "readingTime": "5 min",
   "figure": "pipeline",
@@ -17,7 +17,7 @@
     "jpeg-compressor",
     "image-compressor"
   ],
-  "seoTitle": "JPEG Quality Settings Explained – Choosing 60, 80 or 95",
+  "seoTitle": "What JPEG Quality to Use – 60 vs 80 vs 95 Compared",
   "seoDescription": "What a JPEG quality number actually controls, why 100 is rarely worth it, how chroma subsampling and progressive encoding work, and how to pick a setting.",
   "description": "A JPEG quality number is not a percentage of quality. Learn what it controls, how much it affects file size, and how to choose a setting for photos, products and text.",
   "featuredImage": {
