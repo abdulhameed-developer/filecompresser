@@ -1,9 +1,18 @@
-/** File and result sizes use decimal units, matching the exact KB target controls. */
+/**
+ * File and result sizes are shown the way Windows File Explorer and most image
+ * tools show them: 1 KB = 1,024 bytes and 1 MB = 1,048,576 bytes. Exact byte
+ * counts are always shown next to the rounded value. Target-size inputs keep
+ * their own documented decimal rule (see CompressionSettings).
+ */
+export const KB = 1024
+export const MB = 1024 * 1024
+export const SIZE_UNITS_NOTE = '1 KB = 1,024 bytes and 1 MB = 1,048,576 bytes, as Windows File Explorer shows sizes.'
+
 export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes < 0) return '—'
-  if (bytes < 1000) return `${bytes} B`
-  if (bytes < 1_000_000) return `${(bytes / 1000).toFixed(1)} KB`
-  return `${(bytes / 1_000_000).toFixed(2)} MB`
+  if (bytes < KB) return `${bytes} B`
+  if (bytes < MB) return `${(bytes / KB).toFixed(1)} KB`
+  return `${(bytes / MB).toFixed(2)} MB`
 }
 
 export function savingsPercent(original: number, output: number): number | null {

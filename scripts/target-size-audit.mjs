@@ -26,7 +26,7 @@ if (!fixtures.length || requested?.some(id => !fixtures.find(f => f.id === id)))
 for (const f of fixtures) readVerifiedImageFixture(fixtureRoot, f)
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
 const python = process.env.QUALITY_PYTHON || (existsSync('.qa-results/phase2/quality-venv/bin/python') ? '.qa-results/phase2/quality-venv/bin/python' : 'python3')
-const workerFiles = ['image-pipeline.mjs', 'image-png.mjs', 'image-canvas.mjs', 'image-metadata.mjs', 'image-engine.mjs']
+const workerFiles = ['image-pipeline.mjs', 'image-png.mjs', 'image-canvas.mjs', 'image-metadata.mjs', 'image-engine.mjs', 'image-quantize.mjs']
 const expectedWorkerPins = Object.fromEntries(workerFiles.map(name => [name, sha(readFileSync(`workers/${name}`))]))
 async function identity() {
   const resources = []

@@ -12,7 +12,7 @@ export const reviewedImageCodecFiles = Object.freeze([
   ...['UPNG.js', 'LICENSE'].map(file => Object.freeze({ file: `codecs/upng/${file}`, package: '@pdf-lib/upng@1.0.1' })),
   Object.freeze({ file: 'codecs/upng/pako.LICENSE', package: 'pako@1.0.11' }),
   Object.freeze({ file: 'codecs/upng/pako.ZLIB.LICENSE', package: 'pako@1.0.11' }),
-  ...['image-canvas.mjs', 'image-engine.mjs', 'image-metadata.mjs', 'image-pipeline.mjs', 'image-png.mjs'].map(file => Object.freeze({ file })),
+  ...['image-canvas.mjs', 'image-engine.mjs', 'image-metadata.mjs', 'image-pipeline.mjs', 'image-png.mjs', 'image-quantize.mjs'].map(file => Object.freeze({ file })),
 ])
 const reviewed = new Map(reviewedImageCodecFiles.map(entry => [entry.file, entry]))
 const manifestFile = 'codec-manifest.json'

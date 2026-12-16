@@ -1,5 +1,6 @@
 import { cleanJpegMetadata, ImagePipelineError } from './image-metadata.mjs'
 import { IMAGE_MIME } from './image-pipeline.mjs'
+import { quantizeDithered, smoothedRgbPsnr } from './image-quantize.mjs'
 import { createPngComparison, encodeExactPngPalette, hasExactPngPalette, PNG_HDR_NOTE, PNG_HIGH_PRECISION_NOTE, pngDecodedSamplesEqual, pngOriginalSamplesEqual, quantizePngPixels } from './image-png.mjs'
 
 let jpegCodec, pngCodec, quantizerCodec
@@ -320,12 +321,15 @@ export function createImageCanvasAdapter({ mainThread = false, cancelled = () =>
             original = encoded = null
           }
         },
-        async quantizePng(colorLimit, effort) {
+        async quantizePng(colorLimit, effort, { dithered = false, strength = 0.85 } = {}) {
           // No new synchronous color-reduction work is introduced on the UI
           // thread. The normal worker is terminated immediately on cancel.
           if (mainThread) return null
           const codec = await upng()
-          const reduced = quantizePngPixels(pixels.data, colorLimit, codec, cancelled)
+          const reduced = dithered
+            ? quantizeDithered(pixels.data, geometry.width, geometry.height, colorLimit, { strength, cancelled })
+            : quantizePngPixels(pixels.data, colorLimit, codec, cancelled)
+          const scores = dithered ? { perceptualPsnr: smoothedRgbPsnr(pixels.data, reduced, geometry.width, geometry.height), expectedPsnr: (() => { const comparison = createPngComparison(cancelled); comparison.add(pixels.data, reduced, 0, 0, geometry.width * geometry.height); return comparison.result().compositePsnr })() } : {}
           let encoded = new Uint8Array(codec.encode([reduced.buffer], geometry.width, geometry.height, 0, undefined, { sRGB: 0 }))
           if (cancelled()) throw new ImagePipelineError('Processing was cancelled.', 'cancelled')
           try {
@@ -339,7 +343,8 @@ export function createImageCanvasAdapter({ mainThread = false, cancelled = () =>
           }
           return {
             blob: new Blob([encoded], { type: IMAGE_MIME.png }),
-            encoder: `UPNG color quantization (@pdf-lib/upng 1.0.1, up to ${colorLimit} colors) + PNG encoding`,
+            ...scores,
+            encoder: dithered ? `Wu palette + k-means refinement with adaptive Floyd–Steinberg dithering (up to ${colorLimit} colors) + PNG encoding` : `UPNG color quantization (@pdf-lib/upng 1.0.1, up to ${colorLimit} colors) + PNG encoding`,
             metadataNote: `${normalizedNote} Color values may change; every decoded source alpha byte is retained. PNG output is not necessarily indexed.`,
           }
         },

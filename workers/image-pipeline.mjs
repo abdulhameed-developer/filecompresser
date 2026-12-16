@@ -1,5 +1,5 @@
 import { ImagePipelineError, inspectImageHeader } from './image-metadata.mjs'
-import { choosePngCandidate, PNG_HDR_NOTE, PNG_HIGH_PRECISION_NOTE, pngModeFor, pngQualityAccepted } from './image-png.mjs'
+import { choosePngCandidate, PNG_HDR_NOTE, PNG_HIGH_PRECISION_NOTE, pngModeFor, pngDitherAccepted, pngQualityAccepted } from './image-png.mjs'
 
 export const IMAGE_MODES = ['recommended', 'balanced', 'high-quality', 'maximum', 'target']
 export const TARGET_QUALITY_FLOOR = 0
@@ -407,6 +407,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
         // Cheap trial optimization happens before selection. The expensive
         // refinement below is performed only once for the chosen lossy file.
         quantize: header.bitDepth !== 16 && !header.hasHdrMetadata && !decoded.pngQuantizationUnavailableNote && typeof decoded.quantizePng === 'function' ? colorLimit => decoded.quantizePng(colorLimit, 1) : undefined,
+        quantizeDithered: header.bitDepth !== 16 && !header.hasHdrMetadata && !decoded.hasAlpha && !decoded.pngQuantizationUnavailableNote && typeof decoded.quantizePng === 'function' ? (colorLimit, strength) => decoded.quantizePng(colorLimit, 1, { dithered: true, strength }) : undefined,
         unavailableNote: decoded.pngQuantizationUnavailableNote ?? (header.bitDepth === 16 ? PNG_HIGH_PRECISION_NOTE : header.hasHdrMetadata ? PNG_HDR_NOTE : undefined),
         verify: verifyPng,
         cancelled,
@@ -418,7 +419,7 @@ export async function runImagePipeline(file, options, adapter, hooks = {}) {
         assertActive()
         if (refined?.size > 0 && refined.size < candidate.blob.size) {
           const verified = await verifyPng({ blob: refined, compressionKind: 'lossy' })
-          if (pngQualityAccepted(verified, pngMode)) candidate = { ...candidate, blob: refined, verified }
+          if (candidate.dithered ? pngDitherAccepted(candidate, verified, pngMode) : pngQualityAccepted(verified, pngMode)) candidate = { ...candidate, blob: refined, verified }
         }
       }
       if (candidate.note) candidate.metadataNote = `${candidate.metadataNote ?? ''} ${candidate.note}`.trim()

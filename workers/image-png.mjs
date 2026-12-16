@@ -15,6 +15,30 @@ export const PNG_QUALITY_GUARDS = {
   target: { minimumPsnr: 34, maximumError: 64 },
 }
 
+/**
+ * Opaque photographic PNGs (AI renders, photos saved as PNG) almost never pass
+ * the plain-error guards above with an undithered palette: smooth gradients
+ * band. Error-diffused palettes trade per-pixel error for fine noise that the
+ * eye averages out, so they are judged on 3×3-averaged RGB (perceptual PSNR)
+ * with a lower plain-PSNR floor that still rejects broken output.
+ */
+export const PNG_DITHER_GUARDS = {
+  // Trials run in order until one passes. Strength scales the diffused error:
+  // lower is smaller, higher keeps busy or saturated content closer.
+  recommended: { minimumPerceptualPsnr: 38, minimumPsnr: 28, trials: [[256, 0.55], [256, 0.85]] },
+  smart: { minimumPerceptualPsnr: 42, minimumPsnr: 32, trials: [[256, 0.85]] },
+  maximum: { minimumPerceptualPsnr: 35, minimumPsnr: 26, trials: [[128, 0.6], [256, 0.6], [256, 0.85]] },
+}
+
+export function pngDitherAccepted(trial, metrics, mode) {
+  const guard = PNG_DITHER_GUARDS[mode]
+  return Boolean(guard && metrics.alphaEqual === true && metrics.hasAlpha !== true &&
+    typeof trial.perceptualPsnr === 'number' && trial.perceptualPsnr >= guard.minimumPerceptualPsnr &&
+    typeof metrics.compositePsnr === 'number' && metrics.compositePsnr >= guard.minimumPsnr &&
+    // The encoded file must decode to exactly the dithered pixels that were scored.
+    typeof trial.expectedPsnr === 'number' && Math.abs(metrics.compositePsnr - trial.expectedPsnr) < 0.05)
+}
+
 export function pngModeFor(options = {}) {
   if (PNG_MODES.includes(options.pngMode)) return options.pngMode
   return options.mode === 'target' ? 'target' : options.mode === 'maximum' ? 'maximum' : options.mode === 'recommended' || !options.mode ? 'recommended' : 'lossless'
@@ -172,7 +196,9 @@ export function pngQualityAccepted(metrics, mode) {
  * Bounded real-palette search; byte sizes and fidelity need not be monotonic.
  * @param {{ mode: string, targetBytes?: number, allowLosslessColorTrial?: boolean, structure?: string, hasAlpha?: boolean }} options
  */
-export async function choosePngCandidate(lossless, options, { quantize, verify, unavailableNote = 'Color-reduction trials were unavailable; a verified lossless PNG was used.', cancelled = () => false, progress = () => {} }) {
+export async function choosePngCandidate(lossless, options, hooks) {
+  const { quantize, verify, unavailableNote = 'Color-reduction trials were unavailable; a verified lossless PNG was used.', cancelled = () => false, progress = () => {} } = hooks
+  const quantizeDithered = hooks.quantizeDithered
   const { mode, targetBytes } = options
   const assertActive = () => { if (cancelled()) throw new ImagePipelineError('Processing was cancelled.', 'cancelled') }
   let best = { ...lossless, compressionKind: 'lossless' }
@@ -260,7 +286,32 @@ export async function choosePngCandidate(lossless, options, { quantize, verify, 
     // Keep the smallest actually verified result, including the lossless one.
     if (mode === 'recommended') break
   }
-  return { ...best, pngTrials: tested, note: best.compressionKind === 'lossy'
+  // Dithered fallback for opaque photographic content when the plain palette
+  // was rejected or did not beat the lossless file.
+  if (best.compressionKind === 'lossless' && quantizeDithered && options.hasAlpha === false && PNG_DITHER_GUARDS[mode]) {
+    for (const [colorLimit, strength] of PNG_DITHER_GUARDS[mode].trials) {
+      assertActive()
+      progress(`Testing dithered PNG color reduction with up to ${colorLimit} colors…`)
+      let trial
+      try { trial = await quantizeDithered(colorLimit, strength) }
+      catch (error) {
+        assertActive()
+        if (error instanceof ImagePipelineError && error.code !== 'png-quantizer-unavailable') throw error
+        break
+      }
+      assertActive()
+      if (!trial?.blob?.size) break
+      tested++
+      trial = { ...trial, colorLimit, compressionKind: 'lossy', dithered: true }
+      trial.verified = await verify(trial)
+      assertActive()
+      if (!pngDitherAccepted(trial, trial.verified, mode)) continue
+      if (trial.blob.size < best.blob.size) { best = trial; break }
+    }
+  }
+  return { ...best, pngTrials: tested, note: best.dithered
+    ? `Color-reduced PNG with error-diffusion dithering passed a ${PNG_DITHER_GUARDS[mode].minimumPerceptualPsnr} dB perceptual-error guard. This numerical check is a heuristic, not a guarantee of invisible changes.`
+    : best.compressionKind === 'lossy'
     ? mode === 'target' ? 'Target mode allowed strong color reduction; transparency and dimensions were preserved.' : `Color-reduced PNG passed the ${PNG_QUALITY_GUARDS[mode].minimumPsnr} dB composite-error guard. This numerical check is a heuristic, not a guarantee of invisible changes.`
     : `${tested} color-reduction trials ${accepted ? 'did not improve the lossless file size' : 'did not pass the color-error guard'}. The lossless candidate was kept.` }
 }

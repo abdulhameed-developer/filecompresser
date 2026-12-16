@@ -6,7 +6,7 @@ import ImageComparison from './ImageComparison'
 import FilePreview from './FilePreview'
 import WorkflowSummary from './WorkflowSummary'
 import type { ImageOutcome, QueueItem, ToolDefinition } from '@/lib/types'
-import { formatBytes, savingsLabel } from '@/lib/format'
+import { formatBytes, savingsLabel, SIZE_UNITS_NOTE } from '@/lib/format'
 import { downloadBlob } from '@/lib/downloads'
 import { ARCHIVE_REPLACE_GUIDANCE, canProcessQueueItem, hasTerminalArchiveFailure } from '@/lib/queue-eligibility'
 
@@ -74,7 +74,7 @@ export default function FileItem({ item, tool, onRemove, onRetry, onCancel, onRe
   }
 
   const detailContent = <>
-      <p className="fileNote">Source: {item.originalSize.toLocaleString('en-US')} bytes. Sizes use decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.</p>
+      <p className="fileNote">Source: {item.originalSize.toLocaleString('en-US')} bytes. {SIZE_UNITS_NOTE}</p>
       {active && item.runConfig && <WorkflowSummary config={item.runConfig} sourceFormat={item.inputFormat} label="Processing setup" />}
       {previous && <p className="previousResultNotice"><strong>Previous result</strong>{active ? 'Processing again. This previous download is unchanged.' : draftChanged ? changeNotice : 'Still available from the last successful run.'}</p>}
 
@@ -104,12 +104,12 @@ export default function FileItem({ item, tool, onRemove, onRetry, onCancel, onRe
     <div className="fileLeading">{showSelection && onSelect ? <label className="fileSelect"><input type="checkbox" checked={selected} disabled={busy} onChange={event => onSelect(item.id, event.target.checked)} /><span className="srInline">Select {item.name}</span></label> : <span className="fileIcon" aria-hidden="true"><Icon name="file" /></span>}</div>
     <div className="fileMeta">
       <div className="fileTitle"><strong title={item.name}>{item.name}</strong>{canDownload && badge && <span className={`resultBadge tone-${badge.tone}`}>{badge.label}</span>}</div>
-      <p className="filePendingFacts" title={`${item.originalSize.toLocaleString('en-US')} bytes. Decimal units: 1 KB = 1,000 bytes; 1 MB = 1,000,000 bytes.`}>Source · {formatBytes(item.originalSize)}{item.inputFormat ? ` · ${formatName(item.inputFormat)}` : ''}{sourceInfo ? ` · ${sourceInfo.width.toLocaleString('en-US')} × ${sourceInfo.height.toLocaleString('en-US')} px` : ''}</p>
+      <p className="filePendingFacts" title={`${item.originalSize.toLocaleString('en-US')} bytes. ${SIZE_UNITS_NOTE}`}>Source · {formatBytes(item.originalSize)}{item.inputFormat ? ` · ${formatName(item.inputFormat)}` : ''}{sourceInfo ? ` · ${sourceInfo.width.toLocaleString('en-US')} × ${sourceInfo.height.toLocaleString('en-US')} px` : ''}</p>
       {item.status !== 'completed' && <div className="fileStatus"><Icon className={active ? 'activityIcon' : ''} name={item.status === 'failed' ? 'error' : item.status === 'cancelled' ? 'close' : 'clock'} /><span>{item.status === 'processing' ? item.stage || 'Processing…' : item.status === 'validating' ? 'Checking file…' : item.status === 'queued' ? active ? 'Waiting for this run' : 'Ready' : item.status === 'cancelled' ? 'Latest attempt cancelled' : 'Latest attempt failed'}</span></div>}
       {item.status === 'processing' && <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={item.progress > 0 ? Math.round(item.progress) : undefined} aria-valuetext={item.stage ?? 'Processing'} aria-label={`Processing ${item.name}`}><div className={`progressBar${item.progress > 0 ? '' : ' indeterminate'}`} style={item.progress > 0 ? { width: `${item.progress}%` } : undefined} /></div>}
       {item.status === 'failed' && item.error && <p className="fileError" role="alert">{item.error}{terminalArchiveFailure && <> {ARCHIVE_REPLACE_GUIDANCE}</>}</p>}
       {compact && previous && <p className="cardPreviousNotice">Previous result · {active ? 'New run in progress' : draftChanged ? 'Changes not applied' : 'Last successful run'}</p>}
-      {compact && canDownload && <div className="fileCardResult" title={`${comparisonOriginalSize.toLocaleString('en-US')} source bytes → ${(outputSize ?? 0).toLocaleString('en-US')} output bytes. Sizes use decimal KB / MB.`}><span>{formatBytes(comparisonOriginalSize)} <Icon name="arrow" /> <strong>{formatBytes(outputSize ?? 0)}</strong></span><span>{extraction ? `${outputs.length} extracted` : outputSize !== undefined && comparisonOriginalSize > 0 ? savingsLabel(comparisonOriginalSize, outputSize) : ''}</span></div>}
+      {compact && canDownload && <div className="fileCardResult" title={`${comparisonOriginalSize.toLocaleString('en-US')} source bytes → ${(outputSize ?? 0).toLocaleString('en-US')} output bytes. ${SIZE_UNITS_NOTE}`}><span>{formatBytes(comparisonOriginalSize)} <Icon name="arrow" /> <strong>{formatBytes(outputSize ?? 0)}</strong></span><span>{extraction ? `${outputs.length} extracted` : outputSize !== undefined && comparisonOriginalSize > 0 ? savingsLabel(comparisonOriginalSize, outputSize) : ''}</span></div>}
       {compact && inspection && <p className="fileOutputFacts">{previous ? 'Previous output' : retained ? 'Original retained' : 'Output'} · {inspection.inputFormat !== inspection.outputFormat && <>{formatName(inspection.inputFormat)} → </>}{formatName(inspection.outputFormat)} · {outputKind}</p>}
       {compact && inspection?.recommendationNote && <p className="fileNote">{inspection.recommendationNote}</p>}
       {compact ? <details className="fileCardDetails" open={expanded} onToggle={event => { if (event.currentTarget.open !== expanded) onExpanded?.(event.currentTarget.open) }}>
