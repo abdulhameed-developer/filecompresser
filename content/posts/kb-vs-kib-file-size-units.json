@@ -1,7 +1,7 @@
 {
   "published": true,
   "archived": false,
-  "title": "KB vs KiB, MB vs MiB: Why File Sizes Look Different Everywhere",
+  "title": "Why Does Windows Show a Different File Size? KB vs KiB Explained",
   "date": "2026-12-14",
   "readingTime": "5 min",
   "figure": "pipeline",
@@ -17,7 +17,7 @@
     "compress",
     "image-compressor"
   ],
-  "seoTitle": "KB vs KiB and MB vs MiB – File Size Units Explained",
+  "seoTitle": "Why Windows Shows a Different File Size – KB vs KiB",
   "seoDescription": "Why does the same file show 97 KB on a Mac and 95 KB on Windows? Learn decimal and binary units, how operating systems differ, and how to read upload limits.",
   "description": "The same file can show different sizes on Windows, macOS and websites. Learn the difference between decimal and binary units and how to read upload limits correctly.",
   "featuredImage": {

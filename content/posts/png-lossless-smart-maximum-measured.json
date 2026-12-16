@@ -1,7 +1,7 @@
 {
   "published": true,
   "archived": false,
-  "title": "PNG Lossless, Smart or Maximum: what changes in a real test?",
+  "title": "How Much Can You Compress a PNG? Lossless vs Color Reduction Tested",
   "date": "2026-11-27",
   "updated": "2026-12-14",
   "readingTime": "5 min",
@@ -16,7 +16,7 @@
   "relatedTools": [
     "png-compressor"
   ],
-  "seoTitle": "PNG Lossless vs Smart vs Maximum: Measured Results",
+  "seoTitle": "How Much Can You Compress a PNG? Tested Results",
   "seoDescription": "Compare actual PNG byte sizes for a screenshot, transparent graphic and gradient. Learn when to keep exact pixels or explicitly allow color reduction.",
   "description": "Three generated PNGs show how file size, exact pixels and visible color changes differ between Lossless, Smart and Maximum compression.",
   "featuredImage": {

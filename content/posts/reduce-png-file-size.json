@@ -1,7 +1,7 @@
 {
   "published": true,
   "archived": false,
-  "title": "Why Is My PNG So Large? 7 Ways to Reduce PNG File Size",
+  "title": "How to Reduce PNG File Size Without Losing Quality",
   "date": "2026-12-14",
   "readingTime": "5 min",
   "figure": "pipeline",
@@ -17,7 +17,7 @@
     "image-compressor",
     "webp-compressor"
   ],
-  "seoTitle": "Why Is My PNG So Large? How to Reduce PNG File Size",
+  "seoTitle": "Reduce PNG File Size Without Losing Quality",
   "seoDescription": "PNG files can be huge for photos, screenshots and exports. Learn why, and how palette reduction, lossless optimization and format choice shrink them safely.",
   "description": "PNG files balloon for predictable reasons. Here are seven practical ways to make screenshots, logos and graphics smaller while keeping transparency and sharp text.",
   "featuredImage": {

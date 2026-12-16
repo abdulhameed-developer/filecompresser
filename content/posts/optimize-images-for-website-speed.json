@@ -1,7 +1,7 @@
 {
   "published": true,
   "archived": false,
-  "title": "How to Optimize Images for a Faster Website",
+  "title": "How to Optimize Images for the Web Without Losing Quality",
   "date": "2026-12-14",
   "readingTime": "5 min",
   "figure": "pipeline",
@@ -17,7 +17,7 @@
     "webp-compressor",
     "png-compressor"
   ],
-  "seoTitle": "Optimize Images for Website Speed and Core Web Vitals",
+  "seoTitle": "Optimize Images for Web Without Losing Quality",
   "seoDescription": "Practical image optimization for faster pages: format choice, compression, responsive srcset, lazy loading, LCP priority and preventing layout shift.",
   "description": "Images are often the heaviest part of a web page. This checklist covers format, compression, responsive sizes, loading priority and layout stability, in the order that saves the most.",
   "featuredImage": {
