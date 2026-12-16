@@ -43,6 +43,9 @@ export const SEARCH_VERIFICATION: Metadata['verification'] = {
   ...(bingVerification ? { other: { 'msvalidate.01': bingVerification } } : {}),
 }
 
+/** Google AdSense publisher account, verified through a <meta> tag in every page head. */
+export const ADSENSE_ACCOUNT = 'ca-pub-8663196059228420'
+
 export function absoluteUrl(path = '/'): string {
   if (path.startsWith('http')) return path
   return `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`
