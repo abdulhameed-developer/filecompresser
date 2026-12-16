@@ -21,8 +21,8 @@
   "seoDescription": "Learn the difference between lossy and lossless compression, which file formats use each, and how to choose without damaging photos, audio or documents.",
   "description": "Lossless compression rebuilds the original exactly; lossy compression throws information away on purpose. Learn how each works, which formats use them and how to choose.",
   "featuredImage": {
-    "src": "/uploads/lossy-vs-lossless-compression-photo.webp",
-    "alt": "A blue and white patterned ceramic tile."
+    "src": "/uploads/lossy-vs-lossless-compression-cover-photo.webp",
+    "alt": "A vinyl record spinning on a turntable."
   },
   "body": [
     {

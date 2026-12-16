@@ -21,8 +21,8 @@
   "seoDescription": "Practical image optimization for faster pages: format choice, compression, responsive srcset, lazy loading, LCP priority and preventing layout shift.",
   "description": "Images are often the heaviest part of a web page. This checklist covers format, compression, responsive sizes, loading priority and layout stability, in the order that saves the most.",
   "featuredImage": {
-    "src": "/uploads/optimize-images-for-website-speed-photo.webp",
-    "alt": "The speedometer and gauges of a car dashboard."
+    "src": "/uploads/optimize-images-for-website-speed-cover-photo.webp",
+    "alt": "A desk seen from above with a laptop, glasses and a cup of coffee."
   },
   "body": [
     {

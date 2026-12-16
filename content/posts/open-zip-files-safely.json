@@ -20,8 +20,8 @@
   "seoDescription": "ZIP archives can hide zip bombs, path traversal tricks and malware. Learn the warning signs, safe extraction habits, and what a browser extractor checks.",
   "description": "Most ZIP files are harmless, but archives can carry zip bombs, path tricks and disguised programs. Learn the warning signs and the habits that keep extraction safe.",
   "featuredImage": {
-    "src": "/uploads/open-zip-files-safely-photo.webp",
-    "alt": "A weathered padlock on a green painted door."
+    "src": "/uploads/open-zip-files-safely-cover-photo.webp",
+    "alt": "A chain and padlock securing a green wooden door."
   },
   "body": [
     {

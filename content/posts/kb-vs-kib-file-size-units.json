@@ -21,8 +21,8 @@
   "seoDescription": "Why does the same file show 97 KB on a Mac and 95 KB on Windows? Learn decimal and binary units, how operating systems differ, and how to read upload limits.",
   "description": "The same file can show different sizes on Windows, macOS and websites. Learn the difference between decimal and binary units and how to read upload limits correctly.",
   "featuredImage": {
-    "src": "/uploads/kb-vs-kib-file-size-units-photo.webp",
-    "alt": "A USB flash drive, a card reader and memory cards on a dark surface."
+    "src": "/uploads/kb-vs-kib-file-size-units-cover-photo.webp",
+    "alt": "USB flash drives with SD and microSD memory cards on a dark surface."
   },
   "body": [
     {

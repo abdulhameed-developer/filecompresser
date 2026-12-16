@@ -21,8 +21,8 @@
   "seoDescription": "How files are checked, processed and downloaded inside your browser with Web Workers and WebAssembly, and the practical limits of on-device compression.",
   "description": "See how files are checked, processed and downloaded in your browser, with clear limits and steps for checking the result.",
   "featuredImage": {
-    "src": "/uploads/how-browser-compression-works-photo.webp",
-    "alt": "Lines of colorful source code on a dark computer screen."
+    "src": "/uploads/how-browser-compression-works-cover-photo.webp",
+    "alt": "A woman sipping from a mug while working on a laptop by a bright window."
   },
   "body": [
     {
