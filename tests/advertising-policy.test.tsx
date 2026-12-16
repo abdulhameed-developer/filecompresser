@@ -80,7 +80,9 @@ describe('disabled editorial advertising boundary', () => {
       }
       expect(fetchSpy).not.toHaveBeenCalled()
     } finally { fetchSpy.mockRestore() }
-    expect(existsSync(path.resolve('public/ads.txt'))).toBe(false)
+    // The owner's AdSense ownership file may exist; it authorizes a seller and loads nothing.
+    if (existsSync(path.resolve('public/ads.txt')))
+      expect(readFileSync(path.resolve('public/ads.txt'), 'utf8')).toBe('google.com, pub-8663196059228420, DIRECT, f08c47fec0942fa0\n')
     expect(ADVERTISING_ACTIVATION_REQUIREMENTS).toContain('reviewed-regional-consent-and-certified-cmp')
     expect(ADVERTISING_ACTIVATION_REQUIREMENTS).toContain('owner-approved-privacy-disclosures')
   })

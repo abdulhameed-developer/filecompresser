@@ -19,6 +19,7 @@ import {
   DEFAULT_SOCIAL_DIMENSIONS,
   ORGANIZATION_NAME,
   SEARCH_VERIFICATION,
+  ADSENSE_ACCOUNT,
   absoluteUrl,
 } from '@/lib/seo'
 
@@ -34,6 +35,8 @@ export const metadata: Metadata = {
   creator: SITE_WORDMARK,
   publisher: ORGANIZATION_NAME,
   verification: SEARCH_VERIFICATION,
+  // AdSense site ownership (publisher IDs are public). Rendered in <head> on every page.
+  other: { 'google-adsense-account': ADSENSE_ACCOUNT },
   formatDetection: { telephone: false, address: false, email: false },
   alternates: { canonical: SITE_URL },
   openGraph: {
