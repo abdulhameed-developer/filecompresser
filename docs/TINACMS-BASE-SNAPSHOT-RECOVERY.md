@@ -9,3 +9,11 @@ The correction accepts only the exact retained captured base or independently ob
 Regressions exercise the observed stale-base response, an unrelated base snapshot, rewritten ancestry and repeated readback without a second update. Existing race, altered-content, unrelated-code, lost-parent, failure and watermark assertions remain intact. No branch protection, publishing watermark, snapshot, source ref, security setting or validation policy is manually rewritten.
 
 This document records the reproduced defect and correction. It does not preclaim this correction or the article is deployed. Exact subsequent PR, CI, Cloudflare, live article, indexing and successful-watermark results belong to the final publication receipt.
+
+## Safe HTML export-check follow-up
+
+Hosted run 50491491486 exercised the corrected normal update on PR 37. Its new head `a832d151bc3ad63ce43fdf1ead17e73682fe8a48` preserves the old candidate and new main as parents. An independent tree comparison confirms that only the captured article and cover differ from main, and both remain byte-identical to the original frozen candidate. The publisher's one added final JSON newline preserves every authored value.
+
+Fresh candidate CI 50491639413 then reached the final export check and exposed a different defect. `BlogContent` renders supported Safe HTML inside `div.postHtml`, but the checker recognized only unlabelled HTML divs. It skipped all 26 Safe HTML wrappers and consequently compared later headings/table against the wrong positions. The renderer-based regression fails against that original selector.
+
+The checker now recognizes that exact existing wrapper class. Block count, type, full text, paragraphs, list types/items/order, links, tables, dates and image assertions remain unchanged. Tests render the actual `BlogContent` component, accept its valid output, and reject missing paragraphs, wrong destinations, changed list types, reordered blocks, duplicate wrappers and unrelated wrapper classes. This corrects observation of the supported output; it does not suppress mismatches or change the captured article. The final candidate must pass a new full export check and actual production verification.
