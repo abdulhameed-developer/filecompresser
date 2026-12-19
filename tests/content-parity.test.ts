@@ -3,6 +3,10 @@ import { describe, expect, it, vi } from 'vitest'
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import BlogContent from '@/components/BlogContent'
+import type { Block } from '@/lib/blog'
 import { effectiveHomeFields, expectedBody, expectedInline, inspectPageHtml, robotsRules } from '@/scripts/content-parity-core.mjs'
 import { auditContentParity, inspectSitemap, inspectSitemapResponse, readExportDocument, readRemoteDocument } from '@/scripts/content-parity.mjs'
 
@@ -301,6 +305,35 @@ describe('article image and publication-date parity', () => {
     return `<html>${head(article.title, article.description, article.route).replace('</head>', '<meta property="article:published_time" content="2026-09-04"><meta property="article:modified_time" content="2026-11-28"></head>')}<body><main><article class="postPage"><div class="sectionLabel"><time datetime="2026-11-28">Updated November 28, 2026</time></div><h1>Checked guide</h1><p class="toolIntro">A useful guide.</p><figure class="articleHero"><img src="/uploads/cover.png" alt="Cover description"></figure><p>Actual article text.</p><figure class="postFigure postUploadedImage"><img src="/uploads/chart.png" alt="Measured chart"><figcaption>Actual output bytes.</figcaption></figure><script type="application/ld+json">${JSON.stringify({ '@type': 'BlogPosting', headline: post.title, description: post.description, datePublished: post.date, dateModified: post.updated, mainEntityOfPage: origin + article.route, image: origin + article.image.src })}</script></article></main></body></html>`
   }
   it('accepts one visible update while retaining the earlier publication metadata', () => { expect(inspectPageHtml(article, markup()).passed).toBe(true) })
+  function renderedHtmlBlocks() {
+    const blocks: Block[] = [
+      { type: 'html', html: '<p>Read <a href="/privacy">privacy</a>.</p><p>Keep the original.</p><ol><li>Select a file</li><li>Check the result</li></ol>' },
+      { type: 'h2', text: 'Next section' },
+      { type: 'p', text: 'Actual article text.' },
+    ]
+    const body = renderToStaticMarkup(createElement(BlogContent, { blocks }))
+    const withoutImage = change(markup(), '.postUploadedImage', element => element.remove())
+    const rendered = change(withoutImage, '.postPage > p:not(.toolIntro)', element => { element.outerHTML = `<div class="articleBody">${body}</div>` })
+    return { expected: { ...article, post: { ...post, body: blocks } }, rendered }
+  }
+  it('recognizes the actual BlogContent Safe HTML wrapper and checks every structured block', () => {
+    const { expected, rendered } = renderedHtmlBlocks()
+    expect(rendered).toContain('class="postHtml"')
+    expect(inspectPageHtml(expected, rendered).passed).toBe(true)
+  })
+  it.each(['paragraph', 'link', 'list', 'order', 'duplicate', 'unrelated wrapper'])('still rejects a changed %s in rendered Safe HTML content', kind => {
+    const { expected, rendered } = renderedHtmlBlocks()
+    const cases: Record<string, [string, (element: Element) => void, string]> = {
+      paragraph: ['.postHtml p:last-of-type', element => element.remove(), 'body[0].html.paragraphs'],
+      link: ['.postHtml a', element => element.setAttribute('href', '/outdated'), 'body[0].html.links'],
+      list: ['.postHtml ol', element => { element.outerHTML = element.outerHTML.replace(/ol/g, 'ul') }, 'body[0].html.lists'],
+      order: ['.articleBody h2', element => element.parentElement!.prepend(element), 'body[0].type'],
+      duplicate: ['.postHtml', element => element.after(element.cloneNode(true)), 'body.blockCount'],
+      'unrelated wrapper': ['.postHtml', element => element.className = 'unrelated', 'body.blockCount'],
+    }
+    const [selector, modify, field] = cases[kind]
+    expect(inspectPageHtml(expected, change(rendered, selector, modify)).mismatches).toContainEqual(expect.objectContaining({ field }))
+  })
   it('checks resolved article tool labels, destinations, order and absence in the actual CTA', () => {
     const expected = { ...article, relatedTools: [{ slug: 'png-compressor', title: 'PNG Compressor' }, { slug: 'webp-compressor', title: 'WebP Compressor' }] }
     const html = markup().replace('</article>', '<aside class="articleToolCta"><h2>Try these tools</h2><div><a href="/png-compressor">PNG Compressor</a><a href="/webp-compressor">WebP Compressor</a></div></aside></article>')

@@ -319,7 +319,7 @@ export function inspectPageHtml(page, html, { origin = 'https://filecompresser.c
     check('featuredImage.alt', page.image.alt, hero?.getAttribute('alt') ?? null, 'images')
     if (page.image.caption) text('featuredImage.caption', '.articleHero figcaption', page.image.caption)
     const article = document.querySelector('.articleBody') ?? document.querySelector('.postPage')
-    const elements = article ? [...article.children].filter(element => element.matches('h2[id^="section-"],h3[id^="section-"],p:not(.toolIntro):not(.postFooter),ul:not(.postTags),ol,aside.postCallout,figure.postFigure,.postTableWrap,div:not([class])')) : []
+    const elements = article ? [...article.children].filter(element => element.matches('h2[id^="section-"],h3[id^="section-"],p:not(.toolIntro):not(.postFooter),ul:not(.postTags),ol,aside.postCallout,figure.postFigure,.postTableWrap,div.postHtml,div:not([class])')) : []
     check('body.blockCount', post.body.length, elements.length, 'structure')
     post.body.forEach((block, index) => {
       const type = block._template ?? block.type
