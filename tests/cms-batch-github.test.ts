@@ -198,6 +198,39 @@ describe('repository-scoped protected CMS publishing REST adapter', () => {
     expect(f.calls.filter(call => call.method === 'PUT' && call.path.endsWith('/update-branch'))).toHaveLength(1)
     expect(f.calls.some(call => call.method === 'PATCH')).toBe(false)
   })
+  it('updates a behind PR whose base SHA still identifies its exact captured base', async () => {
+    const f = fixture(), pending = await f.ready(); f.behind()
+    f.pr.base.sha = pending.baseMain
+    const before = f.calls.length, planned = await f.adapter.planCandidateUpdate(pending)
+    expect(f.calls.slice(before).every(call => call.method === 'GET')).toBe(true)
+    expect(planned.updateIntent).toMatchObject({ oldBase: pending.baseMain, newBase: sha('7'), oldHead: pending.candidateRevision })
+    const updated = await f.adapter.updateCandidateBase(planned, { submit: true })
+    expect(updated).toMatchObject({ baseMain: sha('7'), candidateRevision: sha('f'), sourceRevision: pending.sourceRevision, publicDigest: pending.publicDigest, expectedPaths: pending.expectedPaths, updateIntent: null })
+    expect(f.calls.filter(call => call.method === 'PUT' && call.path.endsWith('/update-branch'))).toHaveLength(1)
+    await f.adapter.updateCandidateBase(planned)
+    expect(f.calls.filter(call => call.method === 'PUT' && call.path.endsWith('/update-branch'))).toHaveLength(1)
+  })
+  it('rejects an unrelated PR base snapshot before planning or sending an update', async () => {
+    const f = fixture(), pending = await f.ready(); f.behind()
+    f.pr.base.sha = sha('4')
+    await expect(f.adapter.planCandidateUpdate(pending)).rejects.toThrow(/verified descendant/)
+    expect(f.calls.some(call => call.method === 'PUT')).toBe(false)
+    f.pr.base.sha = pending.baseMain
+    const planned = await f.adapter.planCandidateUpdate(pending)
+    f.pr.base.sha = sha('4')
+    await expect(f.adapter.updateCandidateBase(planned, { submit: true })).rejects.toMatchObject({ code: 'BASE_UPDATE_NOT_SENT' })
+    expect(f.calls.some(call => call.method === 'PUT')).toBe(false)
+  })
+  it('still rejects a rewritten main when the PR retains its captured base snapshot', async () => {
+    const f = fixture(), pending = await f.ready(); f.behind()
+    f.pr.base.sha = pending.baseMain
+    const adapter = createPublishingGitHub({ request: async (method: string, path: string, body?: Record<string, unknown>) => {
+      if (method === 'GET' && path.includes('/compare/')) return { status: 'diverged', base_commit: { sha: pending.baseMain }, merge_base_commit: { sha: sha('4') } }
+      return f.request(method, path, body)
+    } })
+    await expect(adapter.planCandidateUpdate(pending)).rejects.toThrow(/verified descendant/)
+    expect(f.calls.some(call => call.method === 'PUT')).toBe(false)
+  })
   it('recovers an unknown successful update and a crash before checkpointing without a second update send', async () => {
     const f = fixture(), pending = await f.ready(); f.behind(); f.state.unknownUpdate = true
     const planned = await f.adapter.planCandidateUpdate(pending)

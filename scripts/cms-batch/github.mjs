@@ -205,7 +205,10 @@ export function createPublishingGitHub({ request, repository = CMS_REPOSITORY })
     const pr = assertPr(await request('GET', `${PREFIX}/pulls/${pending.prNumber}`), pending)
     if (pr.state !== 'open' || pr.merged === true || pr.mergeable_state !== 'behind') throw new Error('Only an open strictly-behind captured PR may plan a normal base update.')
     const currentMain = await reference('main')
-    if (!currentMain || currentMain !== pr.base.sha || currentMain === pending.baseMain || !await descendant(pending.baseMain, currentMain)) throw new Error('Current main is not a verified descendant of the captured base.')
+    // GitHub can retain the PR's captured base SHA until its head is updated.
+    // Accept only that exact retained base or the independently read live ref;
+    // the live ref still must be a verified descendant before planning a write.
+    if (!currentMain || ![pending.baseMain, currentMain].includes(pr.base.sha) || currentMain === pending.baseMain || !await descendant(pending.baseMain, currentMain)) throw new Error('Current main is not a verified descendant of the captured base.')
     const base = await getCommit(currentMain)
     return { ...pending, preparedMain: pending.preparedMain ?? pending.baseMain, updateIntent: { oldHead: pending.candidateRevision, oldTree: pending.candidateTree, oldBase: pending.baseMain, newBase: currentMain, newBaseTree: base.tree.sha } }
   }
@@ -223,7 +226,7 @@ export function createPublishingGitHub({ request, repository = CMS_REPOSITORY })
     assertPr(pr, { ...pending, candidateRevision: sha(pr.head?.sha) })
     if (pr.state !== 'open' || pr.merged === true) throw new Error('Cannot update a closed or already merged batch.')
     if (pr.head.sha === intent.oldHead && submit) {
-      if (await reference('main') !== intent.newBase || pr.base.sha !== intent.newBase) throw Object.assign(new Error('Main moved before the normal update request; retain the unsent intent for safe replanning.'), { code: 'BASE_UPDATE_NOT_SENT' })
+      if (await reference('main') !== intent.newBase || ![intent.oldBase, intent.newBase].includes(pr.base.sha)) throw Object.assign(new Error('Main moved before the normal update request; retain the unsent intent for safe replanning.'), { code: 'BASE_UPDATE_NOT_SENT' })
       try {
         await request('PUT', `${PREFIX}/pulls/${pending.prNumber}/update-branch`, { expected_head_sha: intent.oldHead })
       } catch (error) {
