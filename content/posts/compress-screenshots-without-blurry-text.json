@@ -1,0 +1,218 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "How to Compress Screenshots Without Making Text Blurry",
+  "description": "Make screenshots smaller while keeping labels, error messages and fine lines readable. Compare PNG modes, check real downloads and meet upload requirements.",
+  "date": "2026-12-21",
+  "updated": "2026-12-21",
+  "readingTime": "5 min",
+  "figure": "qualitycurve",
+  "category": "Image compression",
+  "tags": [
+    "Screenshots",
+    "PNG",
+    "Image compression",
+    "File size"
+  ],
+  "relatedTools": [
+    "png-compressor",
+    "image-compressor"
+  ],
+  "seoTitle": "Compress Screenshots Without Making Text Blurry",
+  "seoDescription": "Reduce screenshot file size while keeping text readable. Compare PNG and WebP, use Lossless when needed, and check downloads against upload limits.",
+  "featuredImage": {
+    "src": "/uploads/compress-screenshots-without-blurry-text.webp",
+    "alt": "Laptop and monitor displaying document windows on a sunlit desk beside a notebook and green plants.",
+    "caption": "AI-generated editorial illustration of a screenshot-review workspace; not a recording of the measured test."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "A screenshot can fit an upload limit and still be useless if the reader cannot make out an error message. When you compress screenshots, judge the smallest letters first and the file-size saving second."
+    },
+    {
+      "_template": "p",
+      "text": "Start with Recommended compression and inspect the downloaded result at 100% zoom. If you need identical decoded pixels, use PNG Lossless. If a smaller lossy result remains readable, keep it only after checking the text, lines and required file format. Keep the original either way."
+    },
+    {
+      "_template": "h2",
+      "text": "Why screenshot text gets blurry"
+    },
+    {
+      "_template": "p",
+      "text": "Screenshots mix hard edges, tiny lettering and large areas of flat color. A method that looks good on a photograph can soften those edges or create faint marks around characters. A small difference between “0” and “O” can matter in a support ticket."
+    },
+    {
+      "_template": "p",
+      "text": "Resizing is a separate cause of blur. Shrinking an image that already contains small text leaves fewer pixels to describe each letter. Compression cannot recover detail missing from the source. If the original is hard to read, capture it again with the content displayed clearly before trying another setting."
+    },
+    {
+      "_template": "h2",
+      "text": "Capture less, and remove private information first"
+    },
+    {
+      "_template": "p",
+      "text": "Capture the relevant window or region instead of an entire desktop. On Windows, press Windows + Shift + S and select a rectangular area. On a Mac, Shift + Command + 4 lets you select a region. Leave enough context for the recipient to understand the problem."
+    },
+    {
+      "_template": "p",
+      "text": "The official [Microsoft Snipping Tool guide](https://support.microsoft.com/en-us/windows/apps/use-snipping-tool-to-capture-screenshots.) explains capture, cropping and text-redaction controls. [Apple’s screenshot instructions](https://support.apple.com/en-us/102646) cover region and window captures."
+    },
+    {
+      "_template": "p",
+      "text": "Check browser tabs, account names, notifications and access codes before sharing. Remove or properly redact sensitive information in an image editor, then reopen the exported copy and inspect it. Compression is not a way to hide private information. FileCompresser does not provide cropping, resizing or redaction controls."
+    },
+    {
+      "_template": "h2",
+      "text": "Choose a format for the destination"
+    },
+    {
+      "_template": "p",
+      "text": "PNG is a sensible starting point for interface captures, code, diagrams and small text. Lossless PNG optimization can change the file’s storage without changing its decoded pixels. However, reducing a PNG’s color palette can change antialiased lettering even though the extension remains .png."
+    },
+    {
+      "_template": "p",
+      "text": "WebP supports both lossy and lossless encoding, as [Google’s WebP documentation](https://developers.google.com/speed/webp/docs/compression) explains. Check which mode you are using and whether the destination accepts WebP. A support form that requires PNG cannot use a WebP result, however small it is."
+    },
+    {
+      "_template": "p",
+      "text": "JPEG can be useful when much of the capture is photographic and the text is large. Inspect lettering carefully, and avoid it when you need transparency. Renaming screenshot.png to screenshot.jpg does not convert its contents. For broader format choices, see [JPG vs PNG vs WebP](/blog/jpg-vs-png-vs-webp)."
+    },
+    {
+      "_template": "h2",
+      "text": "Compress a screenshot in FileCompresser"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Keep the source file and open the [PNG Compressor](/png-compressor) for a PNG screenshot, or the [Image Compressor](/image-compressor) for supported JPG, PNG and WebP files.",
+        "Select the file and choose Compress to try Recommended. Check the output-format label: Recommended can select a different suitable format or reduce colors.",
+        "If your destination requires PNG, open Settings and choose Keep original format. Choose PNG Lossless when identical decoded pixels matter. A fixed format alone does not mean lossless processing.",
+        "If you change settings after processing, choose Recompress. The previous download still belongs to the earlier run until a new result is ready.",
+        "Use Compare, then download and open the actual result. Check its format, dimensions and exact byte count before submitting it."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Processing happens in your browser, and FileCompresser keeps the original available in the workspace. Keep a separate source copy on your device as well; an open browser tab is not a permanent backup."
+    },
+    {
+      "_template": "h2",
+      "text": "A small, reproducible screenshot check"
+    },
+    {
+      "_template": "p",
+      "text": "On December 21, 2026, we tested a generated interface graphic with small text and flat-color panels through the live PNG tool. The 1,200 × 760 input was saved as a standard compressed PNG."
+    },
+    {
+      "_template": "table",
+      "caption": "One generated 1,200 × 760 screenshot fixture, tested on the live PNG tool on December 21, 2026. Savings are not a forecast.",
+      "columns": [
+        "Version",
+        "Actual bytes",
+        "Verified result"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Original PNG",
+            "52,938",
+            "1,200 × 760 pixels"
+          ]
+        },
+        {
+          "cells": [
+            "Recommended",
+            "19,481",
+            "PNG, color-reduced; decoded pixels changed"
+          ]
+        },
+        {
+          "cells": [
+            "Lossless",
+            "41,136",
+            "PNG; decoded pixels matched the original"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Recommended reduced this fixture by 63.2%; Lossless reduced it by 22.3%. We independently decoded both downloads, checked their dimensions and compared the pixels. The lossless result matched exactly. The Recommended result remained readable in the inspected text crop, but it was not mathematically lossless."
+    },
+    {
+      "_template": "p",
+      "text": "This is one synthetic example, not an expected saving for your screenshot. Different fonts, gradients, photographs and existing encoding can produce very different results. An already efficient file may barely shrink."
+    },
+    {
+      "_template": "h2",
+      "text": "Inspect the details that matter"
+    },
+    {
+      "_template": "p",
+      "text": "Review the exported image at 100% zoom, then at the size the recipient will actually see it. A fit-to-window preview can hide damaged lettering."
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Read the smallest labels, error codes, decimal points and punctuation.",
+        "Check thin lines and colored text against their backgrounds.",
+        "Look for halos around dark letters and bands in gradients.",
+        "Inspect transparent areas on light and dark backgrounds when applicable.",
+        "Confirm the download opens in the app or form that must accept it."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "If a result fails, return to the source and use a gentler option or Lossless. Repeatedly recompressing an already lossy export adds another opportunity for damage."
+    },
+    {
+      "_template": "h2",
+      "text": "When a screenshot still exceeds the limit"
+    },
+    {
+      "_template": "p",
+      "text": "First check the form’s required format and exact limit. KB and KiB can represent different byte counts; our [file-size units guide](/blog/kb-vs-kib-file-size-units) explains the distinction."
+    },
+    {
+      "_template": "p",
+      "text": "Target Size is separate from ordinary compression. It attempts a specified maximum and verifies the encoded output, but it cannot make every screenshot readable at every limit. If the target cannot be met, remove irrelevant space in an image editor, split the explanation into permitted attachments, or ask for another accepted format. Avoid sacrificing the error message just to achieve a number."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Does a smaller PNG always keep the same text quality?"
+    },
+    {
+      "_template": "p",
+      "text": "No. Lossless optimization preserves decoded pixels; color reduction can change them. Check the selected mode and the actual image, not only the .png extension."
+    },
+    {
+      "_template": "h3",
+      "text": "Will compression change my screenshot’s dimensions?"
+    },
+    {
+      "_template": "p",
+      "text": "FileCompresser’s image tools preserve the display dimensions by default. If different dimensions are required, prepare a copy in an image editor before compression."
+    },
+    {
+      "_template": "h3",
+      "text": "Why did the file barely get smaller?"
+    },
+    {
+      "_template": "p",
+      "text": "It may already be efficiently encoded. Keep the original if no acceptable smaller result exists. There is no fixed reduction percentage that applies to every screenshot."
+    },
+    {
+      "_template": "h3",
+      "text": "What should I send for a support request?"
+    },
+    {
+      "_template": "p",
+      "text": "Send the smallest accepted file that keeps the relevant text and context clear, with private information removed. Readability and the receiving system’s requirements matter more than maximizing the saving."
+    }
+  ]
+}
