@@ -58,22 +58,22 @@ export function inlineFragment(document, value) {
 }
 
 export function expectedInline(value) {
-  const dom = new JSDOM('<div></div>')
-  const root = dom.window.document.querySelector('div')
-  root.append(inlineFragment(dom.window.document, value))
+  // These detached expectation nodes need HTML parsing, not a browser Window.
+  // Creating a Window for every field retains large selector/style contexts
+  // until deferred cleanup and exhausted the export check after jsdom 29.
+  const root = JSDOM.fragment('<div></div>').firstChild
+  root.append(inlineFragment(root.ownerDocument, value))
   const result = { text: normalizeText(domText(root)), links: linksIn(root) }
-  dom.window.close()
   return result
 }
 
 /** Model supported body semantics with a separate browser HTML parser. */
 export function expectedBody(value, { html = false, literal = false } = {}) {
-  const dom = new JSDOM('<div></div>')
-  const document = dom.window.document
-  const root = document.querySelector('div')
+  const root = JSDOM.fragment('<div></div>').firstChild
+  const document = root.ownerDocument
   if (html) {
     root.innerHTML = value
-    const walker = document.createTreeWalker(root, dom.window.NodeFilter.SHOW_TEXT)
+    const walker = document.createTreeWalker(root, 4 /* NodeFilter.SHOW_TEXT */)
     const nodes = []
     while (walker.nextNode()) nodes.push(walker.currentNode)
     for (const node of nodes) if (!node.parentElement.closest('a,code')) node.replaceWith(inlineFragment(document, node.nodeValue ?? ''))
@@ -108,7 +108,6 @@ export function expectedBody(value, { html = false, literal = false } = {}) {
     }
   }
   const result = signature(root)
-  dom.window.close()
   return result
 }
 

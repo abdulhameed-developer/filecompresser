@@ -1,5 +1,12 @@
 # FileCompresser product overhaul — engineering progress
 
+## HTML publication parser security — 22 December 2026
+
+- The owner approved a separate scoped maintenance change after PR 42's current dependency audit rejected `parse5` 7.3.0 through jsdom 26.1.0. The existing protected gate stopped that content release; production and the successful content watermark were preserved.
+- Implemented jsdom 29.1.1, locked parse5 8.1.1 and aligned the declared build Node range to `^22.13.0 || >=24.0.0`. Browser-processing dependencies, publishing architecture, branch protection, hosting settings and existing CMS backport safeguards are unchanged.
+- Fresh local audit and the compiled production/CMS build pass. The first export check exposed excessive memory from one full jsdom Window per expected field; detached HTML fragments now preserve the same assertions, and 55 served-view parity checks pass. A bounded-heap regression covers 1,000 expectations. Final local lint/types, all 2,185 tests / 111 files, export/route checks and package verification pass. Exact-head CI and production acceptance remain separate gates. See [the source correction and release boundary](docs/HTML-PARSER-SECURITY-20261222.md).
+- The 1,116-word transparent-PNG article and original cover remain saved at authoring `0cafad8`. Its existing captured content must be reconciled through the normal publisher after the application maintenance release; no duplicate article or manual watermark change is authorized.
+
 ## CMS article publication and application recovery — 9 December 2026
 
 - The PDF post was an unfinished saved draft. Its required publication fields were completed, and the supplied video guide was imported with headings, table, lists, links and reviewed accuracy corrections. One native scheduled run [48239372741](https://github.com/abdulhameed-developer/filecompresser/actions/runs/48239372741) created [PR 25](https://github.com/abdulhameed-developer/filecompresser/pull/25) for two articles and three assets. Provider delivery was delayed **35m49s**; this remains a documented limitation.
