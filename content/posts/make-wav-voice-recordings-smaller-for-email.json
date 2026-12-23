@@ -1,0 +1,192 @@
+{
+  "published": true,
+  "archived": false,
+  "title": "How to Make WAV Voice Recordings Smaller for Email",
+  "description": "Prepare a smaller MP3 copy of a WAV voice recording, estimate sharing sizes, choose a speech bitrate and check the actual download before sending.",
+  "date": "2026-12-23",
+  "updated": "2026-12-23",
+  "readingTime": "6 min",
+  "figure": "qualitycurve",
+  "category": "Video and audio",
+  "tags": [
+    "WAV",
+    "MP3",
+    "Voice recordings",
+    "File size"
+  ],
+  "relatedTools": [
+    "wav-compressor",
+    "mp3-compressor"
+  ],
+  "seoTitle": "Make WAV Voice Recordings Smaller for Email",
+  "seoDescription": "Make a smaller MP3 copy of a WAV voice recording. Compare bitrate estimates, protect the original and check the actual download before sending it by email.",
+  "body": [
+    {
+      "_template": "p",
+      "text": "A voice recording can be easy to understand yet too large to attach to an email. Before reducing its quality, check whether you are sharing a finished listening copy or the original recording needed for editing. Those jobs need different files."
+    },
+    {
+      "_template": "p",
+      "text": "For a supported WAV recording, keep the original and create an MP3 sharing copy. Check the destination’s limit, choose a sensible bitrate, then listen to the downloaded file from start to finish. If a smaller attachment would damage the recording, share an access-controlled link instead."
+    },
+    {
+      "_template": "h2",
+      "text": "Check the file and the destination first"
+    },
+    {
+      "_template": "p",
+      "text": "Look at the actual extension and file details. A recorder may produce WAV, while a phone or meeting app may export M4A, MP3 or another format. Renaming a file does not convert its contents. FileCompresser’s WAV tool accepts supported WAV inputs; it is not a general phone-voice-memo converter."
+    },
+    {
+      "_template": "p",
+      "text": "Check the receiving system’s instructions before choosing settings. A transcription service might require a particular format or sample rate. A colleague preparing a broadcast or editing an interview may need the WAV master, not a smaller MP3. Ask when the requirement is unclear."
+    },
+    {
+      "_template": "p",
+      "text": "Email limits also vary. [Google’s Gmail attachment guidance](https://support.google.com/mail/answer/6584?hl=en) currently specifies a 25 MB limit for personal accounts; work and school limits are set by their administrator. Larger attachments can become Drive links. Leave room for other attachments rather than treating one provider’s limit as a universal allowance."
+    },
+    {
+      "_template": "h2",
+      "text": "Why a speech recording can be so large"
+    },
+    {
+      "_template": "p",
+      "text": "A common PCM WAV stores samples rather than using MP3-style lossy compression. Its size depends on duration, sample rate, bit depth and channel count. Stereo uses two channels; mono uses one. A quiet passage still occupies space in an ordinary uncompressed PCM recording."
+    },
+    {
+      "_template": "p",
+      "text": "For example, ten minutes of 48 kHz, 16-bit mono PCM contains 57,600,000 bytes of audio before container overhead: 48,000 samples per second × 16 bits × 600 seconds ÷ eight. That is 57.6 MB in decimal units. The same PCM settings in stereo double that audio payload. This is arithmetic, not a measured FileCompresser result. [Audacity’s digital-audio explanation](https://manual.audacityteam.org/man/digital_audio.html) describes these storage factors."
+    },
+    {
+      "_template": "h2",
+      "text": "Choose a sharing bitrate without guessing blindly"
+    },
+    {
+      "_template": "p",
+      "text": "MP3 is lossy: creating it removes audio information. It does not repair clipped speech, recover missing words or remove room noise. For ordinary speech, 128 kbps is a useful starting point, followed by listening checks. Audacity’s [current export guidance](https://www.audacityteam.org/manual/getting-started/export-your-audio/) also uses 128 kbps as a speech starting point; that is guidance, not a guarantee for every voice or recording."
+    },
+    {
+      "_template": "p",
+      "text": "The table estimates ten-minute constant-bitrate MP3 audio payloads. Actual downloads include headers and may differ slightly. MB here means 1,000,000 bytes. Use these figures to plan a trial, then check the real output."
+    },
+    {
+      "_template": "table",
+      "caption": "Calculated ten-minute MP3 payload estimates, excluding headers; not measured conversion results.",
+      "columns": [
+        "Bitrate",
+        "Estimated payload",
+        "How to use the estimate"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "96 kbps",
+            "7.2 MB",
+            "Try when space is tight; inspect speech carefully."
+          ]
+        },
+        {
+          "cells": [
+            "128 kbps",
+            "9.6 MB",
+            "A practical first speech trial."
+          ]
+        },
+        {
+          "cells": [
+            "192 kbps",
+            "14.4 MB",
+            "Allow more data when the lower setting sounds poor."
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "A selected MP3 bitrate describes the encoded stream’s total data rate. Switching stereo to mono does not automatically halve a constant-bitrate MP3 at the same bitrate. Mono can still be useful for a single voice, but check what your editor exports. FileCompresser does not provide a channel-mixing control."
+    },
+    {
+      "_template": "h2",
+      "text": "Create the MP3 copy in FileCompresser"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Keep a separate copy of your original WAV recording. Open the [WAV to MP3 Converter](/wav-compressor) and select the supported file.",
+        "Open Settings to inspect the requested MP3 bitrate. The available range is 96–320 kbps; choose 128 kbps for a speech trial if appropriate.",
+        "Start conversion and keep the tab open. Browser media processing loads its engine when needed; startup and encoding time depend on the device and recording.",
+        "Download the completed MP3. Check the actual file size, format and duration before attaching it.",
+        "Listen to the exported copy, including the beginning and end. If it fails the listening check, return to the original and try a higher bitrate."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "The converter processes the recording locally in your browser. Its current input ceiling is 100 MiB per WAV file, and media jobs have a five-minute processing limit. These are tool limits, not promises about the length of audio that every device can handle. FileCompresser does not trim recordings or offer noise repair."
+    },
+    {
+      "_template": "h2",
+      "text": "Listen for the details that matter"
+    },
+    {
+      "_template": "p",
+      "text": "Use headphones and compare the original with the exported copy at a comfortable, similar volume. Focus on quiet words, names, numbers, consonants and any overlapping speakers. Speech that is technically audible may still be tiring or ambiguous. Check that the file ends where expected and plays in the recipient’s likely software."
+    },
+    {
+      "_template": "p",
+      "text": "For an interview, review more than the loudest speaker. Background music and room noise can expose problems that a clean single voice does not. If someone needs exact original samples, send the WAV or another agreed lossless format. Our [WAV versus MP3 guide](/blog/wav-vs-mp3) explains that choice; the [MP3 bitrate guide](/blog/mp3-bitrate-guide) covers the wider quality trade-off."
+    },
+    {
+      "_template": "h2",
+      "text": "When the attachment still does not fit"
+    },
+    {
+      "_template": "p",
+      "text": "Remove unnecessary duration in a suitable audio editor before exporting again, keeping the untouched master. Split a long recording into clearly named parts only if the recipient accepts that arrangement. Neither editing nor splitting should cut off a word or separate an answer from context."
+    },
+    {
+      "_template": "p",
+      "text": "If quality or length must remain intact, use a sharing service already approved by the recipient. Set appropriate access, verify the link with the intended audience and avoid public links for private recordings. Compression changes size; it is not access control. A ZIP may offer little extra reduction for an already compressed MP3."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Can I make a WAV smaller without losing audio information?"
+    },
+    {
+      "_template": "p",
+      "text": "Lossless formats such as FLAC can reduce storage when supported by the recipient. FileCompresser’s WAV-to-MP3 path is lossy, so keep the WAV master."
+    },
+    {
+      "_template": "h3",
+      "text": "Will converting an MP3 back to WAV restore its quality?"
+    },
+    {
+      "_template": "p",
+      "text": "No. A larger WAV container cannot recreate information removed by MP3 encoding. Make new sharing copies from the original recording when possible."
+    },
+    {
+      "_template": "h3",
+      "text": "Why is the downloaded MP3 not exactly the estimated size?"
+    },
+    {
+      "_template": "p",
+      "text": "The calculation covers the audio data rate and duration. Headers and encoding details affect the actual file. Check the downloaded bytes rather than relying on a rounded estimate."
+    },
+    {
+      "_template": "h3",
+      "text": "Should I delete the original after emailing the MP3?"
+    },
+    {
+      "_template": "p",
+      "text": "Keep it if you may edit, archive or resend the recording. Verify the recipient can use the sharing copy before removing any working files."
+    }
+  ],
+  "featuredImage": {
+    "src": "/uploads/make-wav-voice-recordings-smaller-for-email.webp",
+    "alt": "Audio recorder and headphones beside a laptop displaying an abstract waveform on a sunlit wooden desk.",
+    "caption": "AI-generated editorial illustration of an audio workspace; not a screenshot of a conversion test."
+  }
+}
