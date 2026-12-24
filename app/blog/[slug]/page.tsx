@@ -132,7 +132,7 @@ export default async function BlogPostPage({
       <div className="articleLayout">
         <article className="articleMain" aria-labelledby="article-title">
           <div className="articleHeader">
-            <Link prefetch={false} className="articleCategory" href={`/blog?topic=${categorySlug(category)}`}>{category}</Link>
+            <Link prefetch={false} className="articleCategory" href={`/blog#topic=${categorySlug(category)}`}>{category}</Link>
             <h1 id="article-title">{post.title}</h1>
             <p className="toolIntro articleDek">{post.description}</p>
             <div className="sectionLabel postHeaderMeta">
@@ -184,7 +184,7 @@ export default async function BlogPostPage({
           {others.map((other) => (
             <li key={other.slug}>
               <Link prefetch={false} href={`/blog/${other.slug}`}>
-                <div className="postCardArt"><PostCover post={other} decorative sizes="(max-width: 640px) calc(100vw - 40px), 360px" /></div>
+                <div className="postCardArt"><PostCover post={other} sizes="(max-width: 640px) calc(100vw - 40px), 360px" /></div>
                 <span className="articleCategory">{postCategory(other)}</span>
                 <strong>{other.title}</strong>
                 <small><time dateTime={postUpdatedDate(other)}>Updated {postDateLabel(postUpdatedDate(other))}</time> · {other.readingTime} read</small>

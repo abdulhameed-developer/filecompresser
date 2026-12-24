@@ -16,7 +16,7 @@
     "image-compressor",
     "pdf-compressor"
   ],
-  "seoTitle": "Why Is My Compressed File Bigger Than the Original?",
+  "seoTitle": "Why Did My Compressed File Get Bigger?",
   "seoDescription": "Why compressing or converting a file can make it larger, how to read size results honestly, and what to do when a file will not shrink.",
   "description": "Compare original and processed byte sizes, understand when the original is retained, and see why changing format can increase file size.",
   "body": [

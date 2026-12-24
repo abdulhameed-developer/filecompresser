@@ -5,7 +5,7 @@ import { absoluteUrl, breadcrumbJsonLd, jsonLdScript, webPageJsonLd } from '@/li
 import { TOOL_GROUPS, toolsInGroup } from '@/lib/nav'
 import Icon from '@/components/Icon'
 
-const DESCRIPTION = 'Every tool on filecompresser, grouped by type.'
+const DESCRIPTION = 'Browse every browser-based image, video, audio, PDF and ZIP tool plus all compression guides and policy pages on filecompresser.'
 
 export const metadata: Metadata = {
   title: 'Sitemap',

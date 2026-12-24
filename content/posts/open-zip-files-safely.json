@@ -16,7 +16,7 @@
     "archive-compressor",
     "zip-compressor"
   ],
-  "seoTitle": "Is It Safe to Open ZIP Files? Checks Before You Extract",
+  "seoTitle": "Is It Safe to Open ZIP Files? Safety Checklist",
   "seoDescription": "ZIP archives can hide zip bombs, path traversal tricks and malware. Learn the warning signs, safe extraction habits, and what a browser extractor checks.",
   "description": "Most ZIP files are harmless, but archives can carry zip bombs, path tricks and disguised programs. Learn the warning signs and the habits that keep extraction safe.",
   "featuredImage": {

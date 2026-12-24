@@ -130,7 +130,7 @@ export async function buildContentManifest({ projectRoot = process.cwd(), origin
     })
     pages.push({ route: `/blog/${post.slug}`, record: `content/posts/${post.slug}.json`, kind: 'post', heading: post.title, title: title(post.seoTitle ?? post.title), description: post.seoDescription ?? post.description, post, image: post.image, relatedTools: articleTools, relatedPosts: relatedPostsFor(post) })
   }
-  pages.push({ route: '/sitemap', record: 'app/sitemap/page.tsx', kind: 'sitemap', heading: 'Every tool. Every guide.', title: title('Sitemap'), description: 'Every tool on filecompresser, grouped by type.', sitemapLinks: [...tools.map(tool => ({ href: `/${tool.slug}`, label: tool.title })), ...posts.map(post => ({ href: `/blog/${post.slug}`, label: post.title }))] })
+  pages.push({ route: '/sitemap', record: 'app/sitemap/page.tsx', kind: 'sitemap', heading: 'Every tool. Every guide.', title: title('Sitemap'), description: 'Browse every browser-based image, video, audio, PDF and ZIP tool plus all compression guides and policy pages on filecompresser.', sitemapLinks: [...tools.map(tool => ({ href: `/${tool.slug}`, label: tool.title })), ...posts.map(post => ({ href: `/blog/${post.slug}`, label: post.title }))] })
   for (const page of pages) {
     Object.assign(page, { settings, drafts, footerTools: tools.map(tool => ({ slug: tool.slug, title: tool.title })) })
     if (page.kind !== 'sitemap') {
