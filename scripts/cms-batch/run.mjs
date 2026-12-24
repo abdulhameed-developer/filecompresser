@@ -8,7 +8,7 @@ import { createGitStateStore } from './store.mjs'
 import { prepareSourceBatch } from './source.mjs'
 import { publishingCheck } from './publisher.mjs'
 import { createPublishingGitHub } from './github.mjs'
-import { collectBatchPublication } from './publication.mjs'
+import { collectBatchPublication, selectPublicationArtifact, assertPublicationAttemptProof } from './publication.mjs'
 import { assertPublishedProof } from '../indexnow/core.mjs'
 import { trustedPublicationRun } from '../indexnow/workflow-state.mjs'
 import { captureManifest } from './core.mjs'
@@ -117,11 +117,11 @@ export async function runPublishing(environment = process.env) {
     const run = await api(`actions/runs/${event.inputs.publication_run_id}`)
     if (!trustedPublicationRun(run, mainRevision)) throw new Error('Initial baseline requires actual current successful main publication.')
     const artifacts = await api(`actions/runs/${run.id}/artifacts?per_page=100`)
-    const matches = artifacts.artifacts.filter(a => !a.expired && a.name === `publication-verification-${run.id}`)
-    if (matches.length !== 1) throw new Error('One authenticated publication receipt is required.')
-    const artifact = matches[0]
+    if (!Array.isArray(artifacts.artifacts) || artifacts.total_count > artifacts.artifacts.length) throw new Error('Initial publication artifact inventory is incomplete.')
+    const artifact = selectPublicationArtifact(artifacts.artifacts, run)
     if (artifact.workflow_run?.id !== run.id || artifact.workflow_run.head_branch !== 'main' || artifact.workflow_run.head_sha !== mainRevision || artifact.workflow_run.repository_id !== run.repository.id || artifact.workflow_run.head_repository_id !== run.head_repository.id || !Number.isSafeInteger(artifact.size_in_bytes) || artifact.size_in_bytes < 1 || artifact.size_in_bytes > 10000000) throw new Error('Initial publication artifact differs from its authenticated main CI source.')
-    const proof = decodePublicationArtifact(await downloadArtifact(`/repos/${REPOSITORY}/actions/artifacts/${matches[0].id}/zip`))
+    const proof = decodePublicationArtifact(await downloadArtifact(`/repos/${REPOSITORY}/actions/artifacts/${artifact.id}/zip`))
+    assertPublicationAttemptProof(proof, artifact, run)
     assertPublishedProof(proof, mainRevision)
     const baselinePrepared = await prepare({ watermarkRevision: baseline, sourceRevision: baseline, mainRevision })
     const capture = { sourceRevision: baseline, publicDigest: captureManifest({ ...proof.content.manifest, sourceRef: mainRevision }, mainRevision).publicDigest }

@@ -1,7 +1,7 @@
 import { zipSync } from 'fflate'
 import { describe, expect, it } from 'vitest'
 import { captureManifest } from '../scripts/cms-batch/core.mjs'
-import { collectBatchPublication, decodePublicationArtifact } from '../scripts/cms-batch/publication.mjs'
+import { collectBatchPublication, decodePublicationArtifact, selectPublicationArtifact, assertPublicationAttemptProof } from '../scripts/cms-batch/publication.mjs'
 
 const repository = 'abdulhameed-developer/filecompresser', prefix = `/repos/${repository}`
 const A = 'a'.repeat(40), B = 'b'.repeat(40), M = 'c'.repeat(40), S = 'd'.repeat(40), T = 'e'.repeat(40), F = 'f'.repeat(40), P = '1'.repeat(40), U = '2'.repeat(40)
@@ -54,6 +54,28 @@ function successorFixture() {
 }
 
 describe('read-only authenticated CMS batch publication collector', () => {
+  it('recovers a successful retry without deleting or selecting its older failed receipt', async () => {
+    const value = fixture()
+    Object.assign(value.run, { run_attempt: 2, run_started_at: '2026-12-03T07:00:00Z', updated_at: '2026-12-03T07:10:01Z' })
+    Object.assign(value.artifact, { created_at: '2026-12-03T07:10:00Z' })
+    Object.assign(value.proof, { startedAt: '2026-12-03T07:09:00Z', finishedAt: '2026-12-03T07:10:00.500Z' })
+    const old = { ...value.artifact, id: 233, created_at: '2026-12-03T06:10:00Z' }
+    value.responses[`${prefix}/actions/runs/123/artifacts?per_page=100&page=1`] = { total_count: 2, artifacts: [old, value.artifact] }
+    const downloadArtifact = async (path: string) => { value.downloads.push(path); return zipSync({ 'publication-verification.json': bytes(value.proof) }) }
+    expect(await collectBatchPublication({ ...value, downloadArtifact })).toMatchObject({ outcome: 'success', artifactId: 234 })
+    expect(value.downloads).toEqual([`${prefix}/actions/artifacts/234/zip`])
+  })
+
+  it('never accepts a stale or failed proof uploaded during a successful retry', async () => {
+    for (const change of [{ startedAt: '2026-12-03T06:09:00Z' }, { finishedAt: '2026-12-03T07:11:00Z' }, { passed: false }]) {
+      const value = fixture()
+      Object.assign(value.run, { run_attempt: 2, run_started_at: '2026-12-03T07:00:00Z', updated_at: '2026-12-03T07:10:01Z' })
+      Object.assign(value.artifact, { created_at: '2026-12-03T07:10:00Z' })
+      Object.assign(value.proof, { startedAt: '2026-12-03T07:09:00Z', finishedAt: '2026-12-03T07:10:00Z' }, change)
+      const downloadArtifact = async () => zipSync({ 'publication-verification.json': bytes(value.proof) })
+      expect((await collectBatchPublication({ ...value, downloadArtifact })).outcome).toBe('failed')
+    }
+  })
   it('authenticates the exact normal merge, required main CI, downloaded content proof and production provider identity', async () => {
     const value = fixture(), result = await collectBatchPublication(value)
     expect(result).toMatchObject({ outcome: 'success', ciRunId: 123, cloudflareDeploymentId: deploymentId, artifactId: 234, evidence: { sourceRevision: S, publicDigest: value.pending.publicDigest, publishedRevision: M, protectedPrMerged: true, ciPassed: true, productionPassed: true } })
@@ -189,5 +211,37 @@ describe('read-only authenticated CMS batch publication collector', () => {
     }
     expect(await collectBatchPublication({ ...value, request })).toMatchObject({ outcome: 'pending', mergeRevision: M, publishedRevision: P })
     expect(mainReads).toBe(2)
+  })
+})
+
+describe('shared baseline and reconciliation publication-attempt selection', () => {
+  function retry() {
+    const value = fixture()
+    const run = { ...value.run, run_attempt: 2, run_started_at: '2026-12-03T07:00:00Z', updated_at: '2026-12-03T07:10:01Z' }
+    const artifact = { ...value.artifact, created_at: '2026-12-03T07:10:00Z' }
+    return { run, artifact }
+  }
+  it('preserves the original single-run path', () => {
+    const value = fixture()
+    expect(selectPublicationArtifact([value.artifact], value.run)).toBe(value.artifact)
+  })
+  it('rejects duplicate current-attempt receipts instead of choosing first or latest', () => {
+    const { run, artifact } = retry()
+    expect(() => selectPublicationArtifact([artifact, { ...artifact, id: 235 }], run)).toThrow(/unambiguous/)
+  })
+  it('rejects missing, forged and stale chronology, expired evidence and a failed latest run', () => {
+    const { run, artifact } = retry()
+    for (const changed of [{ run_started_at: undefined }, { run_started_at: 'invalid' }, { run_started_at: '2026-12-02T01:00:00Z' }, { updated_at: '2026-12-03T06:00:00Z' }, { conclusion: 'failure' }]) {
+      expect(() => selectPublicationArtifact([artifact], { ...run, ...changed })).toThrow()
+    }
+    for (const changed of [{ created_at: undefined }, { created_at: 'invalid' }, { created_at: '2026-12-03T06:10:00Z' }, { created_at: '2026-12-03T08:00:00Z' }, { expired: true }, { size_in_bytes: 10_000_001 }]) {
+      expect(() => selectPublicationArtifact([{ ...artifact, ...changed }], run)).toThrow()
+    }
+  })
+  it('requires proof start and finish within the selected retry upload chronology', () => {
+    const { run, artifact } = retry()
+    for (const proof of [{}, { startedAt: '2026-12-03T07:09:00Z', finishedAt: '2026-12-03T07:08:00Z' }, { startedAt: '2026-12-03T06:59:59Z', finishedAt: '2026-12-03T07:10:00Z' }]) {
+      expect(() => assertPublicationAttemptProof(proof, artifact, run)).toThrow()
+    }
   })
 })
