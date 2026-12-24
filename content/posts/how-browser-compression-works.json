@@ -17,7 +17,7 @@
     "compress",
     "image-compressor"
   ],
-  "seoTitle": "Is It Safe to Compress Files Online? In-Browser Compression",
+  "seoTitle": "Is Online File Compression Safe? How It Works",
   "seoDescription": "How files are checked, processed and downloaded inside your browser with Web Workers and WebAssembly, and the practical limits of on-device compression.",
   "description": "See how files are checked, processed and downloaded in your browser, with clear limits and steps for checking the result.",
   "featuredImage": {

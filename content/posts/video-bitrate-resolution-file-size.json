@@ -17,7 +17,7 @@
     "video-compressor",
     "webm-to-mp4"
   ],
-  "seoTitle": "Video Bitrate Guide – Bitrate for 1080p and File Size",
+  "seoTitle": "Video Bitrate Guide: 1080p Settings & File Size",
   "seoDescription": "Calculate video file size from bitrate and duration, understand how resolution, frame rate and CRF affect it, and choose settings that keep quality.",
   "description": "Video file size comes down to bitrate multiplied by duration. Learn how resolution, frame rate, motion and quality settings change the bitrate you need.",
   "featuredImage": {

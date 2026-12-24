@@ -135,9 +135,17 @@ for (const route of PAGES) {
 
   const title = pick(html, /<title>([^<]*)<\/title>/)
   if (!title) fail(route, 'no <title>')
+  const decodedTitle = title ? title.replace(/&amp;/g, '&').replace(/&#x27;/g, "'").replace(/&quot;/g, '"') : ''
+  if (decodedTitle.length > 70) fail(route, `title too long (${decodedTitle.length} > 70): ${decodedTitle}`)
   if (!isAlias && title && titles.has(title))
     fail(route, `duplicate title, also on ${titles.get(title)}`)
   else if (title && !titles.has(title)) titles.set(title, route)
+
+  for (const img of html.matchAll(/<img\b[^>]*>/gi)) {
+    const tag = img[0]
+    if (!/\balt="[^"]+"/i.test(tag)) fail(route, `image missing non-empty alt attribute: ${tag.slice(0, 120)}`)
+  }
+  if (/href="\/blog\?topic=/.test(html)) fail(route, 'links to query-string duplicate /blog?topic= instead of #topic=')
 
   const description = pick(html, /<meta name="description" content="([^"]*)"/)
   if (!description) fail(route, 'no meta description')

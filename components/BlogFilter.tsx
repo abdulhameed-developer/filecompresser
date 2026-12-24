@@ -4,17 +4,27 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 /**
  * Category chips for the article grid. Every card is in the server HTML, so
  * crawlers and visitors without JavaScript see the full library; filtering only
- * hides cards that do not match. The choice is mirrored in ?topic= for sharing.
+ * hides cards that do not match. The choice is mirrored in #topic= for sharing
+ * (with legacy ?topic= links still accepted) so crawlers never discover duplicate
+ * query-string URLs.
  */
+function readTopicFromLocation(categories: { slug: string }[]): string {
+  const hashMatch = window.location.hash.match(/^#topic=([a-z0-9-]+)$/i)
+  const requested = hashMatch?.[1] ?? new URLSearchParams(window.location.search).get('topic')
+  return requested && categories.some(category => category.slug === requested) ? requested : 'all'
+}
+
 export default function BlogFilter({ categories, total, children }: { categories: { name: string; slug: string; count: number }[]; total: number; children: ReactNode }) {
   const [topic, setTopic] = useState('all')
   const [ready, setReady] = useState(false)
   const grid = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get('topic')
-    if (requested && categories.some(category => category.slug === requested)) setTopic(requested)
+    setTopic(readTopicFromLocation(categories))
     setReady(true)
+    const onHashChange = () => setTopic(readTopicFromLocation(categories))
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
   }, [categories])
 
   useEffect(() => {
@@ -22,8 +32,8 @@ export default function BlogFilter({ categories, total, children }: { categories
     cards.forEach(card => { card.hidden = topic !== 'all' && card.dataset.topic !== topic })
     if (!ready) return
     const url = new URL(window.location.href)
-    if (topic === 'all') url.searchParams.delete('topic')
-    else url.searchParams.set('topic', topic)
+    url.searchParams.delete('topic')
+    url.hash = topic === 'all' ? '' : `topic=${topic}`
     window.history.replaceState(window.history.state, '', url)
   }, [topic, ready])
 
