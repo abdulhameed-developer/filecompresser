@@ -1,0 +1,168 @@
+{
+  "category": "Video and audio",
+  "relatedTools": [
+    "video-compressor",
+    "webm-to-mp4"
+  ],
+  "tags": [
+    "Screen recordings",
+    "Video compression",
+    "Readable text"
+  ],
+  "seoTitle": "Compress Screen Recordings: Keep Text Readable",
+  "seoDescription": "Make screen recordings smaller while checking small text, scrolling and narration. Compare actual downloads and choose resolution changes deliberately.",
+  "description": "Reduce a tutorial recording while protecting the text, cursor movements and speech the audience needs to follow your steps.",
+  "published": true,
+  "archived": false,
+  "title": "How to Compress Screen Recordings and Keep Text Readable",
+  "date": "2026-12-28",
+  "updated": "2026-12-28",
+  "readingTime": "6 min",
+  "figure": "pipeline",
+  "featuredImage": {
+    "src": "/uploads/compress-screen-recording-keep-text-readable.webp",
+    "alt": "A monitor showing an abstract software tutorial beside a desk microphone and notebook.",
+    "caption": "AI-generated editorial illustration; not a screenshot of an application or a measured result."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "To make a screen recording smaller, keep the original, start with moderate compression at the original resolution, then inspect the smallest text and fastest scrolling in the downloaded copy. Lower the resolution only after checking whether the audience can still read the interface. A recording that meets an upload limit but hides the instructions has missed its purpose."
+    },
+    {
+      "_template": "p",
+      "text": "Screen recordings combine sharp labels, thin lines, moving cursors and sometimes narration. A useful review checks all of them. Do not judge an entire tutorial from its opening title screen or assume that a setting suitable for camera footage will preserve every small spreadsheet value."
+    },
+    {
+      "_template": "h2",
+      "text": "Define what the viewer must be able to read"
+    },
+    {
+      "_template": "p",
+      "text": "Write down the task the clip demonstrates. Identify the menu labels, code, numbers or button names the viewer must recognize without guessing. If a short sequence contains the hardest material, note its time so you can compare the same moment in every trial."
+    },
+    {
+      "_template": "p",
+      "text": "Watch the source at the size your audience is likely to use. If the original is already unreadable at that size, compression cannot restore the missing information. You may need a closer recording, larger application text or a simpler layout before producing another delivery copy."
+    },
+    {
+      "_template": "p",
+      "text": "Use three checkpoints: a still frame with small text, a section of scrolling and a moment when the cursor opens a menu. The first reveals lost detail, the second exposes motion damage, and the third checks whether the audience can follow the action. Add a speech segment if the tutorial depends on narration."
+    },
+    {
+      "_template": "h2",
+      "text": "Reduce unnecessary recording before reducing quality"
+    },
+    {
+      "_template": "p",
+      "text": "For a new recording, capture only the window or area needed for the lesson. Close unrelated panels, enlarge important text and rehearse the steps. A tighter demonstration can communicate the same action with fewer distractions. Keep private messages and account details out of the capture rather than relying on later compression to hide them."
+    },
+    {
+      "_template": "p",
+      "text": "If the recording already exists, use an editor to remove idle time only when doing so does not break the explanation. FileCompresser’s video tool does not provide a timeline, crop or redaction editor. Complete those edits in suitable software and retain a master with the information you may need later."
+    },
+    {
+      "_template": "p",
+      "text": "Audio also needs deliberate setup. Browser screen capture does not always include every audio source. [MDN’s screen-capture documentation](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getDisplayMedia) explains that available audio capture differs across browsers and sources. Check a short recording before making a long lesson; compression cannot recover a microphone track that was never recorded."
+    },
+    {
+      "_template": "h2",
+      "text": "Start with the least disruptive compression trial"
+    },
+    {
+      "_template": "p",
+      "text": "Open the [Video Compressor](/video-compressor), select the supported recording and wait for file validation. Start with Recommended compression and the original resolution. In Settings, review Max resolution before processing. Do not select a smaller frame merely because it is offered as an option."
+    },
+    {
+      "_template": "p",
+      "text": "The current video workflow creates an H.264 MP4 with AAC audio when an audio stream is present. It processes locally in your browser. Keep the tab open and retain the original file; processing time depends on the recording and the device. A completed download is the file you must inspect, not an estimated output size shown beforehand."
+    },
+    {
+      "_template": "p",
+      "text": "Our [video-size guide](/blog/how-to-make-a-video-smaller) covers the general workflow. For a screen tutorial, make text readability your acceptance check. If the source format already compresses efficiently, a conversion or a stronger setting may provide little useful saving, and the result may not be the copy you should keep."
+    },
+    {
+      "_template": "h2",
+      "text": "Change one setting and compare the same section"
+    },
+    {
+      "_template": "p",
+      "text": "Use this sequence for each trial:"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Save the output with a name that identifies the trial, leaving the source unchanged.",
+        "Open it in a player and check the expected duration and frame dimensions.",
+        "Pause at the small-text checkpoint and read the labels at normal viewing size.",
+        "Play scrolling and cursor movements rather than inspecting only still frames.",
+        "Listen to narration near the beginning, middle and end, checking timing as well as audibility.",
+        "Compare the actual file size with the destination’s allowance before choosing another setting."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "If the first copy is too large, try a stronger compression level from the retained source. If essential text becomes soft, return to the less aggressive result. Do not feed each output into the next trial: that adds generations of compression and makes the comparison harder to interpret."
+    },
+    {
+      "_template": "p",
+      "text": "Lower resolution is a separate tradeoff. A large desktop capture reduced to a small frame can lose the letter shapes needed to read code or menu entries. Test a lower Max resolution only when the important region remains legible. The [bitrate and resolution guide](/blog/video-bitrate-resolution-file-size) explains why these controls affect different parts of the result."
+    },
+    {
+      "_template": "h2",
+      "text": "Keep format compatibility separate from file size"
+    },
+    {
+      "_template": "p",
+      "text": "A filename such as MP4 describes a container, not every encoding choice inside it. [MDN’s media-container guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers) explains that distinction. Test the downloaded clip on the actual destination or representative device instead of assuming that a familiar extension settles compatibility."
+    },
+    {
+      "_template": "p",
+      "text": "For a WebM recording that needs MP4 delivery, use the [WebM to MP4 converter](/webm-to-mp4) when that is the actual task. Conversion is not a guarantee of a smaller file. Compare it with the original and confirm sound before deleting either copy. Choose a single suitable conversion workflow rather than repeatedly changing extensions and re-exporting."
+    },
+    {
+      "_template": "p",
+      "text": "On a Mac, QuickTime Player offers export resolutions appropriate to the source. [Apple’s export guide](https://support.apple.com/en-lk/guide/quicktime-player/qtp20e395859/mac) states that its video export is a QuickTime movie, not MP4. Check the recipient’s accepted format before treating an offline export as an interchangeable replacement."
+    },
+    {
+      "_template": "h2",
+      "text": "Decide when a different delivery is better"
+    },
+    {
+      "_template": "p",
+      "text": "If every smaller copy makes the instructions difficult to follow, reconsider the delivery rather than forcing another quality reduction. A shorter task-specific recording or an approved sharing link may preserve the lesson better. Confirm that the recipient can access the link and that the recording is appropriate for that service."
+    },
+    {
+      "_template": "p",
+      "text": "Watch the version a recipient actually receives when possible. A messaging or learning platform can process an uploaded video, so a clear local copy is not the only evidence that matters. If the delivered player blurs the labels, provide a clearer recording or supporting written steps instead of insisting the local file looked fine."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Should I lower resolution before changing compression strength?"
+    },
+    {
+      "_template": "p",
+      "text": "Start by checking the original-resolution result. Lower resolution removes pixel detail, which may damage small text even when the new file is much smaller."
+    },
+    {
+      "_template": "h3",
+      "text": "Can compression fix text that was blurry in the recording?"
+    },
+    {
+      "_template": "p",
+      "text": "No. Return to a clearer source or record the important region again with larger text. Do not expect an export setting to reconstruct missing letters."
+    },
+    {
+      "_template": "h3",
+      "text": "Why does the smaller copy have no narration?"
+    },
+    {
+      "_template": "p",
+      "text": "First check whether the source has audible narration and whether the player is muted. If the source contains no recorded audio, changing the video size cannot add it back."
+    }
+  ]
+}

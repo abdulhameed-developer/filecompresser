@@ -1,0 +1,167 @@
+{
+  "category": "PDF and documents",
+  "relatedTools": [
+    "image-compressor",
+    "video-compressor"
+  ],
+  "tags": [
+    "PowerPoint",
+    "Email attachments",
+    "Presentation images"
+  ],
+  "seoTitle": "Reduce PowerPoint File Size Before Emailing",
+  "seoDescription": "Reduce PowerPoint size by reviewing pictures, embedded video and fonts. Preserve an editable master and test the saved presentation before emailing.",
+  "description": "Make a smaller PowerPoint delivery copy while checking picture compression, media changes and PDF export. Review the saved deck before sending.",
+  "published": true,
+  "archived": false,
+  "title": "How to Reduce PowerPoint File Size Before Emailing",
+  "date": "2026-12-28",
+  "updated": "2026-12-28",
+  "readingTime": "6 min",
+  "figure": "pipeline",
+  "featuredImage": {
+    "src": "/uploads/reduce-powerpoint-file-size-for-email.webp",
+    "alt": "A meeting-room table with a laptop, photo prints and a display showing a simple presentation slide.",
+    "caption": "AI-generated editorial illustration; not a screenshot of an application or a measured result."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "To make a PowerPoint file smaller, work on a copy, identify whether pictures or embedded media dominate its size, then optimize those assets and save the presentation again. Check slides, playback and fonts before sending. Do not turn an editable presentation into a PDF unless the recipient agrees that a fixed document is sufficient."
+    },
+    {
+      "_template": "p",
+      "text": "A useful delivery preserves what the audience needs to read and use. A deck that fits an email limit but loses speaker notes, legible charts or the right soundtrack is not a successful result. Decide whether the recipient needs to present, edit or simply read the material before choosing a smaller format."
+    },
+    {
+      "_template": "h2",
+      "text": "Save an untouched master first"
+    },
+    {
+      "_template": "p",
+      "text": "Use Save As or an equivalent copy command to create a delivery version with a clear filename. Record the original file size. Keep the master in a separate location so that later changes to picture data, embedded media or font settings do not remove options you might need for revision."
+    },
+    {
+      "_template": "p",
+      "text": "Open the delivery copy and note the slides most likely to reveal damage: a detailed chart, a screenshot, a full-slide photograph and any video. These become a short review list. You can change one setting at a time and compare the same slides instead of judging success from the final byte count alone."
+    },
+    {
+      "_template": "p",
+      "text": "Avoid making several lossy exports in succession. If one trial is too blurry, return to the master and choose a less aggressive setting. Enlarging a damaged picture afterward cannot recreate detail that was removed during an earlier export."
+    },
+    {
+      "_template": "h2",
+      "text": "Find the assets that deserve attention"
+    },
+    {
+      "_template": "p",
+      "text": "A deck with many camera photographs has a different problem from one containing a long embedded demonstration video. Start by reviewing the slides rather than applying every size-reduction option at once. Remove an unused asset from the delivery copy only when you are certain that it is not needed during the presentation."
+    },
+    {
+      "_template": "p",
+      "text": "For new pictures, prepare an appropriate image before inserting it. The [Image Compressor](/image-compressor) can create a smaller browser-processed copy, but FileCompresser does not directly rewrite a PPTX presentation. Replace the picture in PowerPoint, retain the source, and check its visible crop and placement afterward."
+    },
+    {
+      "_template": "p",
+      "text": "Keep logos and text-heavy screenshots separate from photographs in your review. A setting that looks acceptable on a photo can make a thin chart line difficult to read. Our [screenshot compression guide](/blog/compress-screenshots-without-blurry-text) describes which details to inspect when the image contains interface labels or small text."
+    },
+    {
+      "_template": "h2",
+      "text": "Use PowerPoint’s picture controls carefully"
+    },
+    {
+      "_template": "p",
+      "text": "In supported desktop versions, select a picture and look for Picture Format, then Compress Pictures. [Microsoft’s presentation-size guide](https://support.microsoft.com/en-gb/powerpoint/reduce-the-file-size-of-your-powerpoint-presentations) explains the available picture options. Review whether your choice applies to one image or to every image; do not assume a single selected photograph limits the operation automatically."
+    },
+    {
+      "_template": "p",
+      "text": "Deleting cropped picture areas or discarding editing data can reduce what is stored, but it also removes the ability to restore those areas from that copy. Use those options only after preserving the master. Keep enough resolution for the actual display or printed handout rather than automatically choosing the smallest setting."
+    },
+    {
+      "_template": "p",
+      "text": "The controls differ between desktop platforms and PowerPoint for the web. [Microsoft’s Office picture-compression documentation](https://support.microsoft.com/en-us/office/graphics-visuals/reduce-the-file-size-of-a-picture-in-microsoft-office) explains supported versions. If an option is absent, do not assume the browser version has silently performed the same optimization."
+    },
+    {
+      "_template": "h2",
+      "text": "Handle embedded video as a separate decision"
+    },
+    {
+      "_template": "p",
+      "text": "PowerPoint for Windows provides a Compress Media command under File and Info in supported versions. [Microsoft’s media-compression instructions](https://support.microsoft.com/en-us/powerpoint/compress-your-media-files) state that this feature is not available in PowerPoint for Mac or the web. They also warn that the operation loses embedded subtitles and alternate audio tracks."
+    },
+    {
+      "_template": "p",
+      "text": "That warning matters for training, accessibility and multilingual presentations. If those tracks are required, keep the original media and choose a delivery route that preserves them. Do not trade necessary content for a smaller attachment just because the reduced copy appears to play its first few seconds."
+    },
+    {
+      "_template": "p",
+      "text": "When you own the source video, you can prepare a delivery copy separately, then insert it into the deck. FileCompresser’s [Video Compressor](/video-compressor) is an option for supported files, not a replacement for PowerPoint’s slide editor. Compare the resulting video at the size it will occupy on the slide and listen through important narration."
+    },
+    {
+      "_template": "h2",
+      "text": "Check fonts and the need for editing"
+    },
+    {
+      "_template": "p",
+      "text": "Embedded fonts can contribute to a presentation’s size. Before changing any font setting, ask whether the recipient will edit the slides or only present them. A file that looks right on your computer can wrap text differently elsewhere if the necessary typeface is missing."
+    },
+    {
+      "_template": "p",
+      "text": "Microsoft’s presentation-size guide distinguishes embedding only the characters already used from retaining the full set needed for later editing. Preserve the master and use the appropriate option for the agreed handover. Do not simply remove fonts and assume that a smaller file will display identically on another system."
+    },
+    {
+      "_template": "p",
+      "text": "If the recipient only needs to read the slides, discuss a PDF copy. It is a different deliverable with different behavior, not a smaller interchangeable PPTX. Our [Word and Google Docs PDF export guide](/blog/create-smaller-pdfs-from-word-and-google-docs) explains why preparing source assets before document export can be more useful than repeatedly compressing the final PDF."
+    },
+    {
+      "_template": "h2",
+      "text": "Review the actual saved file"
+    },
+    {
+      "_template": "p",
+      "text": "Use this review sequence after saving the delivery copy:"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Close and reopen the exact file you plan to attach, checking its filename and byte size.",
+        "Run Slide Show and inspect small chart labels, screenshots and full-slide photographs.",
+        "Play each embedded video and listen to its audio; verify any captions the audience needs.",
+        "Check speaker notes, links, transitions and text wrapping that matter to the presentation.",
+        "Where possible, open a copy on the recipient’s type of device before removing the master."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Do not use ZIP as a guaranteed second compression stage. A PPTX can already contain compressed assets, so the extra packaging may save little. If the verified delivery is still too large, an approved sharing link can preserve editability without forcing another reduction in picture quality. Confirm access permissions before sending that link."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Can FileCompresser compress a PPTX directly?"
+    },
+    {
+      "_template": "p",
+      "text": "It does not edit PowerPoint files. Use it for supported source images or videos, then update and review those assets in PowerPoint itself."
+    },
+    {
+      "_template": "h3",
+      "text": "Is converting the deck to PDF always better?"
+    },
+    {
+      "_template": "p",
+      "text": "No. It can be suitable for reading, but it does not provide the same editable slides or presentation behavior. Agree on the required deliverable first."
+    },
+    {
+      "_template": "h3",
+      "text": "Why is the presentation still large after reducing pictures?"
+    },
+    {
+      "_template": "p",
+      "text": "Other assets, such as embedded video or fonts, may dominate the file. Review the contents and compare saved copies rather than assuming pictures are the only cause."
+    }
+  ]
+}

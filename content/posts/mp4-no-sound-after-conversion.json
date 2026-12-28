@@ -1,0 +1,167 @@
+{
+  "category": "Video and audio",
+  "relatedTools": [
+    "video-compressor",
+    "webm-to-mp4"
+  ],
+  "tags": [
+    "MP4",
+    "Audio troubleshooting",
+    "Video conversion"
+  ],
+  "seoTitle": "MP4 Has No Sound After Conversion? What to Check",
+  "seoDescription": "Diagnose silent MP4 exports by checking the original, playback settings and audio streams. Re-export from the source and verify sound before sharing.",
+  "description": "Check why a converted video is silent, separate missing audio from playback problems and verify a new export before sending it.",
+  "published": true,
+  "archived": false,
+  "title": "Why Your MP4 Has No Sound After Conversion",
+  "date": "2026-12-28",
+  "updated": "2026-12-28",
+  "readingTime": "6 min",
+  "figure": "pipeline",
+  "featuredImage": {
+    "src": "/uploads/mp4-no-sound-after-conversion.webp",
+    "alt": "Headphones beside a laptop displaying a generic paused mountain video and audio symbol.",
+    "caption": "AI-generated editorial illustration; not a screenshot of an application or a measured result."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "If an MP4 has no sound after conversion, first play the original and check the player’s mute, volume and output device. Then compare the source and downloaded copy in another trusted player. The problem may be missing recorded audio, a disabled or unsupported audio stream, or playback settings. Repeatedly converting the silent output is not a reliable repair."
+    },
+    {
+      "_template": "p",
+      "text": "Keep the original until the new file has passed a listening check. An MP4 extension and a working picture do not prove that the file contains the intended audio or that the current player can decode it. Separate those questions before changing conversion settings."
+    },
+    {
+      "_template": "h2",
+      "text": "Establish whether the source really contains sound"
+    },
+    {
+      "_template": "p",
+      "text": "Open the original file and play a section that should contain speech or another known sound. Check more than the first few seconds; an introduction may be intentionally silent. If the original is silent everywhere, compare it with the recording session or another retained source before blaming the converter."
+    },
+    {
+      "_template": "p",
+      "text": "For screen recordings, system sound and microphone sound are separate capture choices. [MDN’s display-capture documentation](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getDisplayMedia) notes that audio-source support varies. A recording can contain a picture of a meeting without containing the meeting’s audio. A converter cannot recover sound that was not captured."
+    },
+    {
+      "_template": "p",
+      "text": "If the source is silent because recording failed, preserve what you have and recapture the missing narration when appropriate. Do not install an unfamiliar codec pack or grant a website access to private files merely because it promises to restore absent sound. Diagnose what is actually in the file first."
+    },
+    {
+      "_template": "h2",
+      "text": "Rule out a playback problem"
+    },
+    {
+      "_template": "p",
+      "text": "Check the video player’s speaker control, the application volume and the selected output device. Sound may be routed to a monitor, Bluetooth headset or disconnected audio interface. Play a separate known-good local file to establish whether the issue affects the whole device or only this clip."
+    },
+    {
+      "_template": "p",
+      "text": "On Windows, [Microsoft’s audio troubleshooting guide](https://support.microsoft.com/en-us/windows/hardware/audio/fix-sound-or-audio-problems-in-windows) starts with output and volume checks among its suggested steps. Use the operating system’s existing controls before changing the media file. If other files are also silent, a new video encode may leave the real problem untouched."
+    },
+    {
+      "_template": "p",
+      "text": "On Apple devices, [Apple’s media-playback guidance](https://support.apple.com/en-us/102644) distinguishes a damaged file from an unsupported format and recommends checking software support. Try an up-to-date trusted player where appropriate. A successful result in one player is useful evidence, but it does not prove the file will work on every recipient’s device."
+    },
+    {
+      "_template": "h2",
+      "text": "Understand the container and audio stream"
+    },
+    {
+      "_template": "p",
+      "text": "MP4 is a container that can hold video and audio streams. [MDN’s container guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Containers) explains why the extension alone does not specify every codec inside it. A video picture may play even when the selected audio encoding is not supported by that player."
+    },
+    {
+      "_template": "p",
+      "text": "If your player exposes media information, compare the source and output. Look for an audio stream, its codec, channel count and duration. A file with no audio stream differs from one with a stream that is silent or cannot be decoded. Do not treat a low displayed bitrate as proof that a track is missing."
+    },
+    {
+      "_template": "p",
+      "text": "Compatibility also depends on the application and operating system, not just the filename. [MDN’s audio-codec guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_codecs) describes codec capabilities and support considerations. Avoid a universal claim that every MP4 audio track must play everywhere; check the target device and the export’s actual encoding."
+    },
+    {
+      "_template": "h2",
+      "text": "Re-export from the original with audio included"
+    },
+    {
+      "_template": "p",
+      "text": "Return to the original source when testing a new export. In an editor or converter that provides audio controls, check that audio is enabled and that the intended source track is selected. A deliberately muted timeline, an audio-only selection error or the wrong language track can survive a perfectly successful export operation."
+    },
+    {
+      "_template": "p",
+      "text": "Use a clearly named output file so you do not keep reopening an older silent download. Change one relevant setting at a time and note the result. This makes it easier to identify whether including a track, selecting another supported audio codec or correcting the player solved the problem."
+    },
+    {
+      "_template": "p",
+      "text": "Do not assume a converter supports every alternate track, subtitle or specialist audio format in the source. If you need a particular language track or multichannel arrangement, choose a tool that explicitly supports selecting and preserving it. Keep the original container as the master rather than discarding it after the first playable copy appears."
+    },
+    {
+      "_template": "h2",
+      "text": "What FileCompresser’s video tools do"
+    },
+    {
+      "_template": "p",
+      "text": "For supported inputs, the [Video Compressor](/video-compressor) produces compatible H.264 MP4 video and includes AAC audio when an audio stream is available and processing succeeds. The [WebM to MP4 converter](/webm-to-mp4) is intended for WebM sources that need MP4 delivery. Neither tool is an audio restoration editor or a soundtrack-selection workstation."
+    },
+    {
+      "_template": "p",
+      "text": "The browser workflow keeps processing local, and the source file remains available. Keep the tab open during encoding, wait for the result and download the completed output. If conversion fails, read the actual error and keep the original. An error notification is not a reason to rename an incomplete file and send it anyway."
+    },
+    {
+      "_template": "p",
+      "text": "Do not lower bitrate repeatedly to fix silence. Bitrate is a size and quality decision, not a switch that creates a missing soundtrack. Our [WebM and MP4 guide](/blog/webm-vs-mp4) covers format differences; the [video compression guide](/blog/how-to-make-a-video-smaller) covers the separate task of reducing bytes."
+    },
+    {
+      "_template": "h2",
+      "text": "Verify before sharing"
+    },
+    {
+      "_template": "p",
+      "text": "Use a repeatable listening check:"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Confirm the new filename, expected duration and completed download.",
+        "Listen to a known audible section from the original and the new copy.",
+        "Check the beginning, middle and end for silence, distortion or timing drift.",
+        "Test the new file in the intended player or recipient’s type of device.",
+        "If the destination processes uploads, check the delivered version as well as the local export."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Stop when you have a copy that meets the agreed requirements. Keep a short note identifying the source and export that worked, especially when several similar filenames are involved. A verified understandable soundtrack matters more than a successful conversion badge or a small file-size label."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Will renaming a video to MP4 restore its audio?"
+    },
+    {
+      "_template": "p",
+      "text": "No. Renaming does not add or re-encode a track. Use the original to identify whether the sound is missing, muted or unsupported."
+    },
+    {
+      "_template": "h3",
+      "text": "Why does the file have sound in one player but not another?"
+    },
+    {
+      "_template": "p",
+      "text": "The players may support different encodings or use different output settings. Check both the audio format and the playback controls before changing the file."
+    },
+    {
+      "_template": "h3",
+      "text": "Can I recover audio from a screen recording that never captured it?"
+    },
+    {
+      "_template": "p",
+      "text": "Not through video conversion. Look for another legitimate source or record the narration again. Preserve the original while deciding how to repair the presentation."
+    }
+  ]
+}
