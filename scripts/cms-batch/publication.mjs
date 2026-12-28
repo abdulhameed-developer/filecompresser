@@ -34,6 +34,39 @@ async function pages(request, endpoint, key) {
   throw new Error('Publication provider inventory exceeds its pagination bound.')
 }
 
+/** Select by authenticated attempt chronology, never by a proof's outcome or
+ * API ordering. Earlier failed receipts remain retained as recovery evidence. */
+export function selectPublicationArtifact(artifacts, run) {
+  if (!Array.isArray(artifacts) || artifacts.length > 1000 || run?.status !== 'completed' || run.conclusion !== 'success') throw new Error('A bounded inventory and successful publication run are required.')
+  positiveId(run.id)
+  const attempt = run.run_attempt ?? 1
+  if (!Number.isSafeInteger(attempt) || attempt < 1) throw new Error('Invalid publication attempt identity.')
+  const named = artifacts.filter(artifact => artifact.name === `publication-verification-${run.id}`)
+  for (const artifact of named) {
+    positiveId(artifact.id)
+    if (artifact.workflow_run?.id !== run.id || artifact.workflow_run.head_branch !== 'main' || artifact.workflow_run.head_sha !== run.head_sha || artifact.workflow_run.repository_id !== REPOSITORY_ID || artifact.workflow_run.head_repository_id !== REPOSITORY_ID) throw new Error('Publication artifact differs from its authenticated main CI source.')
+  }
+  let candidates = named
+  if (attempt > 1) {
+    const start = Date.parse(run.run_started_at), created = Date.parse(run.created_at), end = Date.parse(run.updated_at)
+    if (![start, created, end].every(Number.isFinite) || created > start || start > end) throw new Error('Publication retry chronology is unavailable or inconsistent.')
+    if (named.some(artifact => !Number.isFinite(Date.parse(artifact.created_at)))) throw new Error('Publication artifact chronology is unavailable.')
+    candidates = named.filter(artifact => Date.parse(artifact.created_at) >= start && Date.parse(artifact.created_at) <= end + 1000)
+  }
+  if (candidates.length !== 1) throw new Error('An unambiguous retained publication verification artifact is required for the current attempt.')
+  const artifact = candidates[0]
+  if (artifact.expired !== false || !Number.isSafeInteger(artifact.size_in_bytes) || artifact.size_in_bytes < 1 || artifact.size_in_bytes > LIMIT) throw new Error('Publication artifact is expired or exceeds its safety bound.')
+  return artifact
+}
+
+export function assertPublicationAttemptProof(proof, artifact, run) {
+  if ((run.run_attempt ?? 1) === 1) return
+  const start = Date.parse(proof?.startedAt), end = Date.parse(proof?.finishedAt)
+  // Provider artifact timestamps have second precision; proof timestamps have
+  // millisecond precision. Only the upper upload boundary gets that tolerance.
+  if (![start, end].every(Number.isFinite) || start < Date.parse(run.run_started_at) || end < start || end > Date.parse(artifact.created_at) + 1000 || end > Date.parse(run.updated_at) + 1000) throw new Error('Publication proof does not belong to the current CI attempt.')
+}
+
 function latestRun(runs, expectedRevision) {
   const matching = runs.filter(run => run.event === 'push' && run.head_branch === 'main' && run.head_sha === expectedRevision &&
     run.path === '.github/workflows/ci.yml' && run.repository?.id === REPOSITORY_ID && run.head_repository?.id === REPOSITORY_ID &&
@@ -96,15 +129,14 @@ export async function collectBatchPublication({ request, downloadArtifact, pendi
     const cloudflareCheck = productionChecks[0]
     cloudflareDeploymentId = assertCloudflareProductionCheck({ check: cloudflareCheck, expectedRevision: publishedRevision }).deploymentId
     const artifacts = await pages(request, `/actions/runs/${ciRunId}/artifacts`, 'artifacts')
-    const named = artifacts.filter(artifact => artifact.name === `publication-verification-${ciRunId}`)
-    if (named.length !== 1) throw new Error('An unambiguous retained publication verification artifact is required.')
-    const artifact = named[0]
+    const artifact = selectPublicationArtifact(artifacts, publicationRun)
     positiveId(artifact.id)
     if (artifact.expired !== false || !Number.isSafeInteger(artifact.size_in_bytes) || artifact.size_in_bytes < 1 || artifact.size_in_bytes > LIMIT ||
       artifact.workflow_run?.id !== ciRunId || artifact.workflow_run.head_branch !== 'main' || artifact.workflow_run.head_sha !== publishedRevision ||
       artifact.workflow_run.repository_id !== REPOSITORY_ID || artifact.workflow_run.head_repository_id !== REPOSITORY_ID) throw new Error('Publication artifact differs from the authenticated successful original main CI run.')
     const archive = await downloadArtifact(`${PREFIX}/actions/artifacts/${artifact.id}/zip`, { maxBytes: LIMIT })
     const publicationProof = decodePublicationArtifact(archive)
+    assertPublicationAttemptProof(publicationProof, artifact, publicationRun)
     const tree = await request('GET', `${PREFIX}/git/trees/${revision(publishedCommit.tree?.sha)}?recursive=1`)
     if (tree.sha !== publishedCommit.tree.sha || tree.truncated !== false || !Array.isArray(tree.tree)) throw new Error('Cannot inspect the complete immutable published Git tree.')
     const publishedPaths = expectedPaths.map(item => {
