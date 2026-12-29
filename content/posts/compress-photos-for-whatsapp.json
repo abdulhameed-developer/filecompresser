@@ -1,0 +1,207 @@
+{
+  "category": "Image compression",
+  "relatedTools": [
+    "image-compressor",
+    "jpg-compressor"
+  ],
+  "tags": [
+    "WhatsApp photos",
+    "Photo sharing",
+    "Image quality"
+  ],
+  "seoTitle": "Compress Photos for WhatsApp: Size and Quality",
+  "seoDescription": "Prepare smaller WhatsApp photos without repeatedly re-encoding them. Choose a sharing route, inspect the downloaded file and keep the original safe.",
+  "description": "Make a smaller photo delivery copy, choose between photo and file attachments, and verify the result without replacing your original.",
+  "published": true,
+  "archived": false,
+  "title": "How to Make Photos Smaller for WhatsApp",
+  "date": "2026-12-29",
+  "updated": "2026-12-29",
+  "readingTime": "6 min",
+  "figure": "pipeline",
+  "featuredImage": {
+    "src": "/uploads/compress-photos-for-whatsapp.webp",
+    "alt": "A smartphone showing a generic green chat beside a camera, photo prints and a notebook on a wooden desk.",
+    "caption": "AI-generated editorial illustration; not a screenshot of an application or a measured result."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "To make photos smaller for WhatsApp, first decide whether you want a convenient picture inside the chat or a controlled image file that the recipient can download. Ordinary photo sharing can apply another round of processing. If you prepare a smaller copy yourself, review that copy and choose the sending route deliberately rather than assuming an HD label guarantees identical bytes."
+    },
+    {
+      "_template": "p",
+      "text": "Keep the camera original separately. A successful message, a sharp thumbnail and a smaller attachment answer different questions. Your aim is a delivery that fits the situation, opens correctly and retains the detail the other person needs."
+    },
+    {
+      "_template": "h2",
+      "text": "Decide what the recipient actually needs"
+    },
+    {
+      "_template": "p",
+      "text": "A quick family update rarely has the same requirements as a product photograph for a catalogue. Ask whether the recipient will view the picture on a phone, edit it, print it or place it in another document. That answer determines whether a smaller preview is enough or whether you should transfer a carefully prepared file."
+    },
+    {
+      "_template": "p",
+      "text": "Use this distinction before changing any quality setting:"
+    },
+    {
+      "_template": "table",
+      "caption": "Choose a delivery method for the recipient’s task",
+      "columns": [
+        "Delivery goal",
+        "Practical starting point",
+        "What to check"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Easy viewing inside a conversation",
+            "Normal photo attachment, with the available quality choice",
+            "Open the delivered picture beyond its thumbnail"
+          ]
+        },
+        {
+          "cells": [
+            "A smaller file you prepared yourself",
+            "Reviewed image attached through Document or File",
+            "Downloaded format, dimensions and bytes"
+          ]
+        },
+        {
+          "cells": [
+            "An editing or print master",
+            "Original file or an approved sharing link",
+            "Recipient access and the original file's integrity"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Do not compress a master simply because the chat offers a sending button. Keep the high-detail source and make a separate copy for the immediate delivery."
+    },
+    {
+      "_template": "h2",
+      "text": "Start from the best available source"
+    },
+    {
+      "_template": "p",
+      "text": "Select the camera image or your intended edited export. Avoid starting with a screenshot of the photo or a copy downloaded from an earlier conversation when the original is available. Those alternatives may already contain fewer pixels or visible artifacts, leaving less room for another lossy save."
+    },
+    {
+      "_template": "p",
+      "text": "Give the delivery copy a recognizable filename. For example, keep product-original.jpg and product-chat.jpg in different places so that later changes do not replace the master accidentally. The names are an organizational aid, not a way to alter the file's real format."
+    },
+    {
+      "_template": "p",
+      "text": "Check sharp edges, faces, labels and small text in the source before processing. Compression cannot recreate detail that was missing at capture. Our explanation of [lossy and lossless compression](/blog/lossy-vs-lossless-compression) helps distinguish a smaller delivery copy from an exact archive."
+    },
+    {
+      "_template": "h2",
+      "text": "Prepare a smaller copy in FileCompresser"
+    },
+    {
+      "_template": "p",
+      "text": "Open the [Image Compressor](/image-compressor) and select a supported JPG, PNG or WebP image. Start with Recommended if the recipient accepts those formats. The current default may select a smaller checked WebP or JPG; read the actual output label instead of assuming the download keeps the source extension."
+    },
+    {
+      "_template": "p",
+      "text": "If the receiving workflow requires JPG, choose JPG only for an image that can safely use it. For a transparent logo, keep PNG or another compatible transparent format rather than flattening its background without checking. Choose Keep each original format when preserving the source format is part of the delivery requirement."
+    },
+    {
+      "_template": "p",
+      "text": "Follow one complete trial before making stronger changes:"
+    },
+    {
+      "_template": "ol",
+      "items": [
+        "Select the original and check its reported format and size.",
+        "Compress once with a suitable output choice.",
+        "Open Compare and inspect the details that matter at a useful viewing scale.",
+        "Download the result and confirm its filename, format and dimensions.",
+        "Keep the source and the reviewed delivery copy until the recipient checks it."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "FileCompresser processes these images in your browser and preserves their display dimensions. It is not a cropping or resizing editor. Recommended compression can change detail or colors, so the smaller number alone is not approval. If the source is retained unchanged, do not interpret that as a failed download or keep re-encoding progressively weaker copies."
+    },
+    {
+      "_template": "h2",
+      "text": "Choose the WhatsApp attachment route deliberately"
+    },
+    {
+      "_template": "p",
+      "text": "For an ordinary photo message, select your picture and review the available quality control before sending. [WhatsApp's HD guidance](https://faq.whatsapp.com/759301289012856/?cms_platform=android) documents the Standard and HD choices and the default preference under Settings, Storage and data, Media upload quality. Menus can vary with the device and app version."
+    },
+    {
+      "_template": "p",
+      "text": "HD is a sharing choice, not proof that the recipient receives your prepared file unchanged. [WhatsApp's media help](https://faq.whatsapp.com/453914586839706/?cms_platform=iphone&locale=en_US) explains that shared media may be compressed. It also documents Document as a route for selecting files, including photos. Use that route when transferring the particular copy matters, then verify the downloaded result."
+    },
+    {
+      "_template": "p",
+      "text": "This is especially relevant after you have already chosen a quality trade-off yourself. Sending that copy through another photo-processing path may produce a different result. Do not rename a JPG to an unrelated extension to force a route; select the appropriate attachment option and keep the real format clear."
+    },
+    {
+      "_template": "h2",
+      "text": "Verify the downloaded result, not just the chat preview"
+    },
+    {
+      "_template": "p",
+      "text": "Ask the recipient to download and open the attachment. Check whether fine text, faces and product edges remain suitable for the intended use. A chat thumbnail is a small preview, so judging only that view can hide damage or make a usable image appear worse than the downloaded copy."
+    },
+    {
+      "_template": "p",
+      "text": "For an important file transfer, compare the received file's byte count and pixel dimensions with the copy you selected. Matching dimensions do not prove identical image data. Different byte counts also do not identify the cause by themselves: the files may differ in encoding or metadata. A cryptographic file hash can establish byte identity when both parties have a trusted way to calculate it."
+    },
+    {
+      "_template": "p",
+      "text": "If the result disappoints, return to the original and change one setting. Avoid compressing the latest compressed download again. A larger image is not automatically a better delivery, but repeated lossy encoding can spend detail without solving the recipient's problem."
+    },
+    {
+      "_template": "h2",
+      "text": "Review batches and private information"
+    },
+    {
+      "_template": "p",
+      "text": "For several photos, use a small, clearly named selection. FileCompresser can prepare a [batch of images](/blog/batch-compress-images), but its ZIP download is a package of files, not a promise that the messaging app will display every photo inside it. Tell the recipient what the attachment contains and check that they can extract it."
+    },
+    {
+      "_template": "p",
+      "text": "Before sharing originals, review location and other embedded information. Do not rely on every messaging or document route to remove it. The [photo metadata checklist](/blog/photo-metadata-exif-privacy) explains what to inspect. For confidential images, follow your organization's approved sharing process rather than treating compression as access control."
+    },
+    {
+      "_template": "p",
+      "text": "Keep the final choice simple: a convenient preview for casual viewing, a checked delivery file when its properties matter, and a preserved original for future work. Verify one complete send-and-download journey before repeating it across a large batch."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Should I always compress a photo before sending it?"
+    },
+    {
+      "_template": "p",
+      "text": "No. Do it when a smaller reviewed copy serves your purpose. Extra processing is unnecessary when the recipient needs the original or the file already suits the delivery."
+    },
+    {
+      "_template": "h3",
+      "text": "Does the HD label prove that my original file was preserved?"
+    },
+    {
+      "_template": "p",
+      "text": "No. It identifies a media-quality choice. Use an appropriate file-transfer route and compare the downloaded file when exact properties matter."
+    },
+    {
+      "_template": "h3",
+      "text": "Can I make a blurry source sharp by choosing higher quality?"
+    },
+    {
+      "_template": "p",
+      "text": "Compression settings cannot restore missing captured detail. Start from a better source where possible and inspect the downloaded result before sharing more copies."
+    }
+  ]
+}
