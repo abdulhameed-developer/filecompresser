@@ -1,0 +1,181 @@
+{
+  "category": "Video compression",
+  "relatedTools": [
+    "video-compressor",
+    "webm-to-mp4"
+  ],
+  "tags": [
+    "Gmail attachments",
+    "Video sharing",
+    "Email file size"
+  ],
+  "seoTitle": "Send a Video in Gmail: Compress or Use a Drive Link?",
+  "seoDescription": "Choose a smaller video attachment or a Drive link for Gmail. Check account limits, downloaded quality, total attachment size and recipient access.",
+  "description": "Prepare a reviewed video delivery copy for Gmail, distinguish attachments from Drive links and verify playback and recipient access.",
+  "published": true,
+  "archived": false,
+  "title": "How to Send a Video in Gmail: Attachment or Drive Link?",
+  "date": "2026-12-30",
+  "updated": "2026-12-30",
+  "readingTime": "6 min",
+  "figure": "pipeline",
+  "featuredImage": {
+    "src": "/uploads/send-video-gmail-attachment-or-drive.webp",
+    "alt": "An unbranded laptop with a generic email window and video thumbnail beside a memory card and notebook on a wooden desk.",
+    "caption": "AI-generated editorial illustration; not a Gmail screenshot or a measured compression result."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "To send a video through Gmail, decide whether the recipient needs a small attachment or access to a larger file. Compress a delivery copy when it can stay readable and fit the message. Use an approved sharing link when reducing the video enough would remove important detail. Keep the original separately whichever route you choose."
+    },
+    {
+      "_template": "p",
+      "text": "This guide separates three checks that are often confused: the size of the downloaded video, whether Gmail includes it as an attachment, and whether the recipient can actually open it. Passing one check does not prove the other two."
+    },
+    {
+      "_template": "h2",
+      "text": "Check the account limit before changing the video"
+    },
+    {
+      "_template": "p",
+      "text": "Google currently documents a 25 MB attachment limit for personal Gmail accounts. That applies to the combined attachments in a message. Work and school limits are set by the Workspace administrator, so an office address should not automatically be treated like a personal inbox. See [Google’s attachment guidance](https://support.google.com/mail/answer/6584?hl=en) for the current account distinction."
+    },
+    {
+      "_template": "p",
+      "text": "The receiving organization can also have its own restrictions. If a client supplies a delivery rule, use that rule as your starting point. A file accepted by your compose window can still be unsuitable for their mailbox or workflow. Ask whether a direct attachment is required or a shared download is acceptable."
+    },
+    {
+      "_template": "h2",
+      "text": "Choose an attachment or a sharing link"
+    },
+    {
+      "_template": "p",
+      "text": "An attachment is useful for a short clip the recipient should save with the message. A sharing link is often better for a long recording, editing master or video containing small text that must remain clear. Neither method is automatically more private: the destination, permissions and people receiving it matter."
+    },
+    {
+      "_template": "table",
+      "caption": "Choose a delivery route before encoding",
+      "columns": [
+        "Recipient’s task",
+        "Starting route",
+        "Final check"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Watch a short update",
+            "Reviewed smaller attachment",
+            "Picture and sound in the downloaded copy"
+          ]
+        },
+        {
+          "cells": [
+            "Read a detailed tutorial",
+            "Sharing link if compression blurs text",
+            "Access using the intended recipient account"
+          ]
+        },
+        {
+          "cells": [
+            "Edit or archive a master",
+            "Original through an approved transfer route",
+            "File properties and download permission"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Avoid treating a storage link as an error that must always be eliminated. It can be the sensible delivery method. Conversely, a recipient who needs an attachment may not be able to use an external cloud service. Resolve that practical requirement before spending time encoding several versions."
+    },
+    {
+      "_template": "h2",
+      "text": "Prepare one delivery copy from the original"
+    },
+    {
+      "_template": "p",
+      "text": "Start with the best available source, not a copy previously forwarded through several apps. Repeated lossy encoding can remove detail that another compression pass cannot restore. Save the original somewhere separate and give the delivery copy a clear filename so you can identify it in the attachment picker."
+    },
+    {
+      "_template": "p",
+      "text": "For supported inputs, the [video compressor](/video-compressor) prepares H.264 MP4 output with AAC audio when audio is present. Keep source dimensions initially, or deliberately choose a supported height cap if smaller dimensions suit the viewing task. Do not promise that a particular preset will reach a particular number of megabytes."
+    },
+    {
+      "_template": "p",
+      "text": "A lower resolution may suit an everyday phone video but can make software menus or spreadsheet labels hard to read. For tutorials, use the [screen-recording readability checklist](/blog/compress-screen-recording-keep-text-readable). For general background, the [video bitrate and file-size guide](/blog/video-bitrate-resolution-file-size) explains why duration matters alongside resolution."
+    },
+    {
+      "_template": "h2",
+      "text": "Budget for the whole message"
+    },
+    {
+      "_template": "p",
+      "text": "Count every attachment you plan to include, not just the video. For example, a reviewed 19 MB clip plus a 3 MB PDF totals 22 MB before considering any other files. That is arithmetic, not a promise that every mailbox will accept the message. Leave practical headroom and let your actual email account confirm the delivery method."
+    },
+    {
+      "_template": "p",
+      "text": "Use the downloaded file’s real size. A progress estimate, a rounded label and an original selected in another folder are different things. MB and MiB are different units, too. If two applications show different numbers, check their units and exact bytes before assuming that the video grew during selection."
+    },
+    {
+      "_template": "p",
+      "text": "Compressing an MP4 inside a ZIP usually offers limited extra reduction because the video is already encoded. A ZIP can organize several items, but it does not replace video encoding or remove the recipient’s restrictions. Do not rename the extension to disguise the file or work around a security rule."
+    },
+    {
+      "_template": "h2",
+      "text": "Inspect the actual downloaded output"
+    },
+    {
+      "_template": "p",
+      "text": "After processing, download the result and open that exact file in a player. Review the beginning, middle and end. Listen for speech, check audio timing and inspect any small text at a normal viewing size. A thumbnail can look fine while motion, captions or quiet speech have become unusable."
+    },
+    {
+      "_template": "p",
+      "text": "Compare the output dimensions and duration with what you intended. If the new copy is not smaller, or the quality is insufficient, keep the original and reconsider the delivery route. Conversion can change the container and codecs without producing useful savings. A completion message alone is not a quality assessment."
+    },
+    {
+      "_template": "h2",
+      "text": "Check what Gmail will actually send"
+    },
+    {
+      "_template": "p",
+      "text": "Attach the reviewed download rather than selecting the original again. Wait until Gmail finishes preparing the message, then inspect the attachment area. Google explains that over-limit attachments are replaced with a Drive link. Confirm which form is present before sending, particularly when the recipient specifically requested a file attachment."
+    },
+    {
+      "_template": "p",
+      "text": "If you use Drive, share only with the intended audience and give the access they need. Google’s [Drive sharing documentation](https://support.google.com/drive/answer/7166529?hl=en) distinguishes restricted access from access for anyone holding the link. Organization policies may limit external sharing. Do not broaden access merely to make a test convenient."
+    },
+    {
+      "_template": "p",
+      "text": "Test access with the intended recipient account or ask the recipient to confirm it. Opening the file while signed in as its owner proves little about somebody else’s access. If they need an offline copy, check that downloading is permitted. Keep the shared file available for the agreed period instead of deleting it immediately after sending."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Can every video fit as a Gmail attachment?"
+    },
+    {
+      "_template": "p",
+      "text": "No. Duration and visible detail can make the required reduction impractical. A sharing link or a shorter delivery edited in a suitable video editor may be better. FileCompresser is not a video trimming tool."
+    },
+    {
+      "_template": "h3",
+      "text": "Does local compression mean the email never uploads the file?"
+    },
+    {
+      "_template": "p",
+      "text": "No. Compression in FileCompresser happens on your device, but attaching or sharing the result sends it to your chosen email or storage provider. Review that separate transfer before sharing confidential material."
+    },
+    {
+      "_template": "h3",
+      "text": "What should I keep after sending?"
+    },
+    {
+      "_template": "p",
+      "text": "Keep the original and the checked delivery copy until the recipient confirms receipt and playback. The useful outcome is a video they can access and understand, with the source still available if another export is needed."
+    }
+  ]
+}
