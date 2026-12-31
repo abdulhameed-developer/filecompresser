@@ -63,10 +63,6 @@
       "body": "Online stores and business websites often use many product photographs. Optimizing these files can help reduce storage requirements and the amount of data visitors download."
     },
     {
-      "heading": "A Quick Quality Check for Product Photographs",
-      "body": "For a product listing, read the smallest label on the product, inspect fabric or surface texture, and compare colors in the areas that matter to the buyer. Check both the normal listing size and any larger view customers can open. A photograph that looks fine as a thumbnail may reveal lost detail in a close-up. Keep the original master for later editing or print work."
-    },
-    {
       "heading": "Does JPEG Compression Affect Image Quality?",
       "body": "JPEG compression is lossy, so re-encoding can change the original pixels. The amount of visible change depends on the selected quality setting. Strong compression may affect fine textures, color transitions, faces, small lettering and detailed edges.\n\nA higher quality setting generally retains more detail, but it may create a larger output. For important photographs, compare both versions at the same scale. Keep the original file for future editing, printing or archiving. Repeatedly compressing an already compressed JPEG is not recommended. It can introduce additional artifacts without providing a useful reduction in file size."
     },

@@ -47,10 +47,6 @@
       "body": "PNG is commonly used for website graphics that need transparency or sharp edges. However, using large PNG files unnecessarily can increase the amount of data visitors need to download.\n\nWebsite owners can review their PNG images and determine whether the format is still the best option. \n\nFor example, a transparent logo may be suitable for PNG, while a photograph may work better in JPG or WebP. The right format depends on the image content and intended display.\n\nIf a PNG cannot reach the required file size, a supported WebP conversion may be another option. However, format conversion is a separate operation and may change image quality."
     },
     {
-      "heading": "Preparing a PNG for a Design Handoff",
-      "body": "A website preview and the source image supplied to a designer may have different requirements. If someone needs to place a logo over a photograph or continue editing its exact colors, provide a PNG copy that retains the required transparency and choose Lossless when identical decoded pixels matter.\n\nFor a separate copy intended only for a published website, compare the available optimization modes and check the final output format. Keep the original design asset separate so that you can produce a new copy later if the site’s background, layout or image requirements change."
-    },
-    {
       "heading": "Are PNG dimensions preserved?",
       "body": "The PNG compressor preserves the original display dimensions. It does not provide image resizing. If you need a different width or height, prepare a separate copy in an image editor before using this tool. Keep the full-size source for later work."
     },
