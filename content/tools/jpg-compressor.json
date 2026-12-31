@@ -39,6 +39,10 @@
       "body": "Target Size lets you set a maximum of 50 KB, meaning 50,000 bytes. A detailed photograph may not fit at its original dimensions within the available encoding settings. If the target cannot be reached, choose a larger limit or consider a supported format conversion. Preparing smaller dimensions in a separate image editor is another option; this site does not resize images. Always check whether faces, text and other required details remain readable."
     },
     {
+      "heading": "Why a JPG Can Be Rejected Even When Its Size Is Correct",
+      "body": "Some online application forms check file size, pixel dimensions and image format separately. A photograph under 50 KB can still be rejected if the form requires a particular width or height. Check the dimensions and file extension in the form’s instructions before submitting.\n\nChoose Keep original format when a JPG file is required, and inspect the downloaded copy. If the form also asks for different pixel dimensions, resize or crop a separate copy in an image editor before compressing it. For more help, read [how to compress an image to a specific size](/blog/compress-image-to-specific-size)."
+    },
+    {
       "heading": "Why Compress JPG Images?",
       "body": "There are several practical reasons to reduce JPG file size."
     },
