@@ -1,0 +1,214 @@
+{
+  "category": "ZIP and archives",
+  "relatedTools": [
+    "archive-compressor",
+    "zip-compressor"
+  ],
+  "tags": [
+    "Open ZIP files",
+    "iPhone files",
+    "Android files",
+    "Extract archives"
+  ],
+  "seoTitle": "Open ZIP Files on iPhone and Android: Step-by-Step",
+  "seoDescription": "Open a ZIP on iPhone or Android, find the extracted files, handle storage and format errors, and check the contents before deleting the original archive.",
+  "description": "Find and extract a ZIP on your phone, locate the saved documents and choose a supported browser alternative when needed.",
+  "published": true,
+  "archived": false,
+  "title": "How to Open ZIP Files on iPhone and Android",
+  "date": "2026-12-31",
+  "updated": "2026-12-31",
+  "readingTime": "6 min",
+  "figure": "pipeline",
+  "featuredImage": {
+    "src": "/uploads/open-zip-files-iphone-android.webp",
+    "alt": "An unbranded smartphone showing an illustrated ZIP folder and document cards beside a notebook and USB drive on a wooden desk.",
+    "caption": "AI-generated editorial illustration; not an iPhone or Android screenshot or a measured extraction result."
+  },
+  "body": [
+    {
+      "_template": "p",
+      "text": "To open a ZIP on an iPhone, find it in the Files app and tap the archive to create an extracted folder. On Android, Files by Google provides an Extract action. If you prefer a browser workflow, use a supported ZIP extractor, then download and check the resulting files. Keep the original archive until you have verified the copies."
+    },
+    {
+      "_template": "p",
+      "text": "Opening an email preview is not always the same as saving every document. This guide separates finding the archive, extracting its contents and locating the usable files afterward. The steps are for ordinary ZIP archives; a password-protected or damaged archive may need another tool or a fresh copy from the sender."
+    },
+    {
+      "_template": "h2",
+      "text": "Choose the route that fits your phone"
+    },
+    {
+      "_template": "table",
+      "caption": "Start with the file manager you already use",
+      "columns": [
+        "Where you are",
+        "Starting route",
+        "What to check afterward"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "iPhone or iPad",
+            "Apple Files app",
+            "The new extracted folder"
+          ]
+        },
+        {
+          "cells": [
+            "Android",
+            "Files by Google",
+            "The files beside the ZIP"
+          ]
+        },
+        {
+          "cells": [
+            "Supported mobile browser",
+            "FileCompresser ZIP Extractor",
+            "The downloads you actually saved"
+          ]
+        }
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "First, save the archive somewhere you can find again. Note its name and storage location before switching applications. A folder inside a cloud account and a folder stored only on your phone can look similar, so check which location you are viewing instead of assuming the download disappeared."
+    },
+    {
+      "_template": "h2",
+      "text": "Open a ZIP on iPhone or iPad"
+    },
+    {
+      "_template": "p",
+      "text": "Apple’s [current ZIP instructions](https://support.apple.com/en-la/102532) describe extraction through Files. You do not need to install a separate archive app for this ordinary workflow."
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Open Files and find the ZIP you saved. Check the location used when saving the attachment or download.",
+        "Tap the archive. Files creates a folder containing its extracted items.",
+        "Open that folder and choose a document you recognize. If useful, rename the folder so you can distinguish it from another delivery."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "If the file still appears only inside an email or messaging preview, use that app’s save or share controls to place a copy in Files first. The exact controls depend on the sending app. Return to the chosen folder rather than repeatedly downloading the same attachment under slightly different names."
+    },
+    {
+      "_template": "h2",
+      "text": "Extract a ZIP on Android"
+    },
+    {
+      "_template": "p",
+      "text": "Follow [Google’s Files extraction instructions](https://support.google.com/files/answer/9048509?hl=en) when using Files by Google. Other manufacturers’ file managers can use different names and layouts, so these steps should not be treated as instructions for every Android app."
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Open Files by Google and locate the saved ZIP.",
+        "Select the archive and review the items shown in its preview.",
+        "Choose Extract, then inspect the resulting file preview.",
+        "Leave the option to delete the ZIP unchecked until you have verified the extracted documents.",
+        "Choose Done and look in the same folder as the original ZIP for the extracted files."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "Google documents ZIP support for this feature and notes that insufficient storage can stop extraction. Make room or choose an appropriate storage location before retrying. Do not remove the only copy of the archive just to free space for its own extraction."
+    },
+    {
+      "_template": "h2",
+      "text": "Use a browser when that is more convenient"
+    },
+    {
+      "_template": "p",
+      "text": "The [FileCompresser ZIP Extractor](/archive-compressor) processes supported archives inside the browser. It is an alternative workflow, not a way to unlock encrypted files or repair corruption. No account is required for the public tool."
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Open the extractor and select the ZIP from the phone’s file picker.",
+        "Choose Extract ZIP and wait for the archive checks to finish.",
+        "Review the available results, then save the files you need. For several results, prepare and save the combined ZIP if you want another archive.",
+        "Find the actual downloads in your browser or file manager and open a known document before closing the processing tab."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "The current input limit is 150 MiB. Encrypted, split and ZIP64 archives are unsupported, and expansion checks can reject an archive below the input limit. Device memory can impose further limits. Keep the tab open until your downloads are saved; a result shown in the page is not proof that a copy has reached your phone’s storage."
+    },
+    {
+      "_template": "h2",
+      "text": "Find the documents after extraction"
+    },
+    {
+      "_template": "p",
+      "text": "Start in the location reported by the app rather than a photo gallery. A ZIP can contain PDFs, spreadsheets and folders as well as pictures. Extracting an image does not mean every phone will automatically add it to its photo library. Open the extracted folder and use the appropriate document or image app."
+    },
+    {
+      "_template": "p",
+      "text": "Some archives contain a top-level folder with another folder inside it. Open the expected folder hierarchy before concluding that files are missing. Compare names and counts with the sender’s description. If you expected a signed form and received only an instruction sheet, ask for the missing document rather than treating extraction success as delivery success."
+    },
+    {
+      "_template": "h2",
+      "text": "When the ZIP will not open"
+    },
+    {
+      "_template": "ul",
+      "items": [
+        "Incomplete download: compare the archive size with the sender’s copy, then obtain a fresh download through the trusted original source.",
+        "Different archive format: a RAR or 7z file needs software that supports that format. Renaming it with a .zip ending does not convert it.",
+        "Password or unsupported archive type: use an approved compatible application, or ask the sender for an ordinary ZIP or individual document.",
+        "Document opens incorrectly after extraction: check that an app supports the extracted file type. Extracting a spreadsheet does not turn it into a PDF."
+      ]
+    },
+    {
+      "_template": "p",
+      "text": "For unexpected attachments, pause before opening their contents. Extraction is not a virus scan. Our [ZIP safety checklist](/blog/open-zip-files-safely) covers unfamiliar senders, suspicious filenames and archive expansion; this guide focuses on the phone workflow."
+    },
+    {
+      "_template": "h2",
+      "text": "A small extraction check, with clear limits"
+    },
+    {
+      "_template": "p",
+      "text": "On 31 December 2026, we tested the browser extractor in a desktop Chromium-based browser using an owned 320-byte ZIP containing two ordinary text files. The downloaded combined ZIP was independently extracted and checked. Its files were 68 and 41 bytes, and both matched the originals by SHA-256. That verifies this small test’s contents, not every archive or phone. The native phone instructions above come from Apple and Google; this was not an iPhone or Android hardware test."
+    },
+    {
+      "_template": "h2",
+      "text": "Keep the right copy before you finish"
+    },
+    {
+      "_template": "p",
+      "text": "Open the important documents, confirm the expected files are present and keep the original until you are satisfied. Extraction restores contents; it is not a promise of smaller documents. If you need to send a folder onward, use the separate [guide to emailing a folder as a ZIP](/blog/email-a-folder-as-a-zip-file) and check the recipient’s attachment requirements."
+    },
+    {
+      "_template": "h2",
+      "text": "Frequently asked questions"
+    },
+    {
+      "_template": "h3",
+      "text": "Why can I see a ZIP but not its documents?"
+    },
+    {
+      "_template": "p",
+      "text": "You may still be viewing the archive or an attachment preview. Extract it, then open the resulting folder or saved files in your file manager."
+    },
+    {
+      "_template": "h3",
+      "text": "Can I delete the ZIP after extracting it?"
+    },
+    {
+      "_template": "p",
+      "text": "Keep it until the extracted files open correctly and contain everything expected. Delete it only when you have another verified copy of the material you need."
+    },
+    {
+      "_template": "h3",
+      "text": "Does extracting a ZIP reduce photo quality?"
+    },
+    {
+      "_template": "p",
+      "text": "Ordinary ZIP extraction restores stored file contents rather than re-encoding photographs. Check file integrity; separate image compression or conversion is a different operation."
+    }
+  ]
+}
