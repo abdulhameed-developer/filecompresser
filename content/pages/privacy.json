@@ -3,7 +3,7 @@
   "introduction": "This page describes file processing, ordinary website requests, advertising and the separate services used for support and editing. Local processing does not mean that visiting a website creates no network data.",
   "seoTitle": "Privacy Policy",
   "seoDescription": "How FileCompresser handles selected files, browser memory, Cloudflare requests, Google AdSense advertising cookies, support email and editor sessions.",
-  "updated": "2026-12-16",
+  "updated": "2026-12-31",
   "sections": [
     {
       "heading": "Selected files stay in the browser workflow",
@@ -37,7 +37,7 @@
       "heading": "Analytics and cookies",
       "body": [
         "Automatic Cloudflare analytics and real user monitoring are disabled. Browser and hosting security features can have their own cookie or storage behavior.",
-        "FileCompresser uses Google AdSense to display ads. Google and its advertising partners may place or read cookies in your browser and use web beacons, IP addresses and other identifiers to collect information. This information may be used and shared to show ads, measure ad performance and prevent fraud. Ads may be personalized depending on your location and privacy choices.",
+        "When Google AdSense ads are displayed, Google and its advertising partners may place or read cookies in your browser and use web beacons, IP addresses and other identifiers to collect information. This information may be used and shared to show ads, measure ad performance and prevent fraud. Ads may be personalized depending on your location and privacy choices.",
         "FileCompresser processes the files you select in your browser. We do not share those files, their names or the processed results with Google AdSense or its advertising partners. Local file processing is also separate from the administrator editor described below.",
         "Learn more about [how Google uses data from sites that use its services](https://policies.google.com/technologies/partner-sites). You can manage personalized Google ads in [My Ad Center](https://myadcenter.google.com/), and opt out of personalized ads from many other providers at [aboutads.info](https://optout.aboutads.info/)."
       ]
