@@ -63,6 +63,10 @@
       "body": "Video re-encoding can affect image and audio quality.\n\nThe final appearance depends on the original recording, selected resolution and encoding process. Lowering resolution can remove image detail, while stronger compression can affect textures, movement and small text.\n\nAudio may also change during conversion.\n\nFor this reason, always play the complete output before sharing it. Check important scenes, movement, spoken words and sound quality. Keep the original recording if you may need to edit it again or create another export."
     },
     {
+      "heading": "Check the Smallest Text in a Compressed Screen Recording",
+      "body": "For tutorials, demonstrations and presentations, pause the recording where the smallest menu label or spreadsheet value appears. Check the same moment in the original and processed versions at the intended playback size. Then watch a section with fast scrolling and listen to the narration near the end.\n\nIf reducing the resolution makes the instructions difficult to read, start again with the original and retain a higher resolution. The [screen recording compression guide](/blog/compress-screen-recording-keep-text-readable) explains more checks for recordings that contain text."
+    },
+    {
       "heading": "Why Does the First Video Take Longer?",
       "body": "The first video, audio or GIF processing job loads the required WebAssembly version of FFmpeg. This processing engine is approximately 21 MB and may be cached by your browser for later use.\n\nVideo encoding also requires processing power and memory. Long recordings and high-resolution videos can take considerable time, even when the input is within the stated file limit.\n\nFileCompresser accepts video files up to 200 MiB per file. Media jobs have a five-minute processing limit. If a job fails, try a shorter clip or select a lower resolution."
     },
@@ -116,6 +120,6 @@
       "a": "No. Video processing takes place in your browser."
     }
   ],
-  "seoTitle": "Video Compressor Online Free – Compress MP4 & MOV",
+  "seoTitle": "Free Video Compressor Online – Shrink MP4 & MOV",
   "seoDescription": "Compress MP4 and MOV videos online for free. Convert to H.264 MP4, choose a resolution and reduce file size privately in your browser."
 }

@@ -24,7 +24,7 @@
     },
     {
       "heading": "Recommended: automatic compression",
-      "body": "Upload your image and choose Compress. Recommended chooses the encoder setting for each image without requiring a quality adjustment. The original format and display dimensions stay unchanged. Re-encoding JPEG and WebP is lossy, so compare detail, text and color before replacing your source. A low-quality or already efficient original may be retained when another encoding would not provide a useful result."
+      "body": "Upload your image and choose Compress. Recommended chooses a bounded optimization strategy from measured image detail and verifies actual output bytes. It may select WebP when the result passes quality checks. The result shows its actual format and preserves original display dimensions and checked transparency. Choose Keep original format in Settings when you need the source format. Re-encoding can change colors or fine detail, so compare before replacing your original. Already efficient files may be retained."
     },
     {
       "heading": "Balanced",
@@ -61,6 +61,10 @@
     {
       "heading": "Product and Business Photography",
       "body": "Online stores and business websites often use many product photographs. Optimizing these files can help reduce storage requirements and the amount of data visitors download."
+    },
+    {
+      "heading": "A Quick Quality Check for Product Photographs",
+      "body": "For a product listing, read the smallest label on the product, inspect fabric or surface texture, and compare colors in the areas that matter to the buyer. Check both the normal listing size and any larger view customers can open. A photograph that looks fine as a thumbnail may reveal lost detail in a close-up. Keep the original master for later editing or print work."
     },
     {
       "heading": "Does JPEG Compression Affect Image Quality?",

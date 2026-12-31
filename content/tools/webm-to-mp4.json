@@ -15,6 +15,14 @@
       "body": "The converter preserves source display dimensions. It has no image-size target or resolution selector. A compatible MP4 may be larger than its WebM source; that is reported as a conversion, not a compression saving. Use the video compressor for supported MP4/MOV compression settings."
     },
     {
+      "heading": "Check Why the Receiving Website Rejects Your Recording",
+      "body": "A WebM recording may play normally on your device while an application requests MP4 instead. Even when a file has the right extension, the receiving application may have requirements for the video codec, audio codec, duration or file size. Read those requirements before converting the recording.\n\nFileCompresser produces MP4 using H.264 video and AAC audio when supported audio is present. Check that the recipient accepts those formats. If the resulting MP4 is too large for the upload limit, try the [Video Compressor](/video-compressor) to prepare a separate delivery copy."
+    },
+    {
+      "heading": "What to Check if the MP4 Has No Sound",
+      "body": "Play the original WebM first and check that microphone or system audio was recorded. Then open the converted MP4 in a suitable player. Listen near the beginning and end, and watch for sound that no longer matches the picture. Conversion cannot recover audio that was never captured.\n\nIf the original has sound but the result does not, keep both files and note the browser and recording format when reporting the issue. See [why an MP4 may have no sound after conversion](/blog/mp4-no-sound-after-conversion) for more troubleshooting help."
+    },
+    {
       "heading": "Time and input limits",
       "body": "Inputs can be up to 200 MiB each, within the 500-file and 300 MiB queue limits. The first media job downloads the browser engine. Duration, resolution, codec and device speed affect processing, and each media job has a five-minute processing limit. Long or complex recordings can fail within the file-size limit."
     }

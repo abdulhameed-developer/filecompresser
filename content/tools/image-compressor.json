@@ -32,7 +32,7 @@
     },
     {
       "heading": "Recommended: automatic compression",
-      "body": "Upload your image and choose Compress. Recommended chooses the encoder setting for each image without requiring a quality adjustment. The original format and display dimensions stay unchanged. Re-encoding JPEG and WebP is lossy, so compare detail, text and color before replacing your source. A low-quality or already efficient original may be retained when another encoding would not provide a useful result."
+      "body": "Upload your image and choose Compress. Recommended chooses a bounded optimization strategy from measured image detail and verifies actual output bytes. It may select WebP, or JPG for an opaque PNG, when the result passes quality checks. The result shows its actual format and preserves original display dimensions and checked transparency. Choose Keep original format in Settings when you need the source format. Re-encoding can change colors or fine detail, so compare before replacing your original. Already efficient files may be retained."
     },
     {
       "heading": "Balanced",
@@ -53,6 +53,10 @@
     {
       "heading": "Why Should You Compress Images for Websites?",
       "body": "Large images are one of the common reasons web pages contain heavy resources. When a website uses unnecessarily large photographs, visitors may need to download more data than required for the displayed image. Optimizing images can help reduce page weight and make website resources easier to load.\n\nFor website owners, image compression is useful for:\n\n- Product photographs on online stores.\n- Featured images in blog articles.\n- Homepage banners and promotional graphics.\n- Team photographs and business profiles.\n- Screenshots and tutorial images.\n- Portfolio and project galleries.\n\nImage compression is only one part of website optimization. Dimensions, responsive image delivery, caching and other page resources also affect loading performance."
+    },
+    {
+      "heading": "Check Images at Their Actual Display Size",
+      "body": "A compressed photograph should be reviewed where it will appear. For a product listing, inspect the image at the normal size and at the larger size used for close-up views. For a screenshot in a tutorial, read the smallest label at the size readers will see.\n\nWhen preparing several images for one page, record the total size before and after processing. This helps identify which image contributes the most data. If one asset is much larger than its intended display dimensions, consider resizing a separate copy with an image editor before compression. Keep the original files for future design changes."
     },
     {
       "heading": "Are Image Dimensions Preserved?",

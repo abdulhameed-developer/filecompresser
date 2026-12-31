@@ -2,7 +2,7 @@
   "hero": {
     "lead": "Smaller files.",
     "emphasis": "On your device.",
-    "description": "Compress and convert images, video, audio, GIFs, PDFs and ZIP archives with browser tools running on your device. No uploads, no accounts, no watermarks."
+    "description": "Compress and convert images, video, audio, GIFs, PDFs and ZIP archives with browser tools running on your device. No uploads, no accounts, no watermarks. Input limits vary by format; check the dedicated tool before processing."
   },
   "steps": [
     {
@@ -64,6 +64,14 @@
     {
       "heading": "Does Compression Always Make Files Smaller?",
       "body": "No. The result depends on the original file, its format and the selected settings. Some images are already optimized, while certain PDFs contain data that cannot be reduced through structural optimization alone.\n\nFile Compresser reports the actual result instead of promising a fixed percentage reduction. When ordinary same-format compression does not produce a smaller file, the original can be retained unchanged. Explicit conversions and ZIP creation may also increase the final file size.\n\nFor this reason, compare the actual output size and check the file quality before replacing your original.\n"
+    },
+    {
+      "heading": "How to Check Your File Size Saving",
+      "body": "A smaller file is useful when it still meets the requirements of the website, application or person receiving it. Check the final size and file type before sharing the result. To calculate the percentage saved, subtract the new file size from the original size, divide by the original size, and multiply by 100. Use exact bytes rather than rounded display values.\n\nFor example, if a file changes from 4 MB to 3 MB, the saving is 1 MB, or 25%. This is an example calculation. FileCompresser shows the actual result for each file you process. A file conversion can also produce a larger result, so check the change before replacing the original."
+    },
+    {
+      "heading": "A Measured JPEG Compression Example",
+      "body": "On 31 December 2026, we processed a 600 × 400 coffee photograph with the homepage tool in the desktop Chromium-based browser, using Recommended settings without opening Settings. The original JPEG was 225,573 bytes. The downloaded JPEG was 45,362 bytes: a 79.9% reduction, calculated from the actual bytes. Both files decoded at 600 × 400 pixels.\n\nWe opened the before-and-after view at the same scale. The cup, saucer and table remained recognizable, but this was lossy encoding, not identical-pixel preservation. This single photograph is an example, not a promised saving or a quality guarantee for other images. The photograph is Rachel Michetti’s coffee image, available under CC0 through the [scikit-image sample collection](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.coffee)."
     },
     {
       "heading": "Start Compressing Your Files Online",
