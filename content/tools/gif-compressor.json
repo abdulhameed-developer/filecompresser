@@ -1,6 +1,43 @@
 {
+  "faq": [
+    {
+      "q": "Is the GIF Compressor free?",
+      "a": "Yes. You can use the available tool without creating an account or purchasing a subscription."
+    },
+    {
+      "q": "Can I compress animated GIFs without changing their speed?",
+      "a": "The tool checks and preserves frame delays when it offers a suitable optimized result."
+    },
+    {
+      "q": "Will GIF compression remove frames?",
+      "a": "The optimization process checks the frame count and does not use a simple frame-rate reduction as its compression method."
+    },
+    {
+      "q": "Why did my GIF remain the same size?",
+      "a": "The original may already be optimized, or a smaller candidate may not safely preserve the checked animation properties."
+    },
+    {
+      "q": "Which GIF mode should I choose?",
+      "a": "Recommended is a good starting point. Maximum uses fewer colors and may provide stronger size reduction, with a greater chance of visible color changes."
+    },
+    {
+      "q": "Are GIF files uploaded to FileCompresser?",
+      "a": "No. The selected GIF is processed directly in your browser."
+    }
+  ],
+  "faqMode": "custom",
   "heading": "GIF Compressor Online to Reduce Animated GIF File Size",
   "introduction": "Reduce GIF color palettes while checking dimensions, frame timing, transparency and looping. Choose Recommended or Maximum, process locally, and review the entire downloaded animation.",
+  "links": [
+    {
+      "label": "How the browser processing pipeline works",
+      "href": "/blog/how-browser-compression-works"
+    },
+    {
+      "label": "Understand actual size reporting",
+      "href": "/blog/honest-file-size-reporting"
+    }
+  ],
   "sections": [
     {
       "heading": "What Is a GIF Compressor?",
@@ -32,7 +69,7 @@
     },
     {
       "heading": "Are Animation Speed and Looping Preserved?",
-      "body": "The GIF Compressor is designed to preserve frame delays and loop count.\n\nIt does not apply a fixed frame-rate reduction as its main compression method. This helps maintain the original animation timing rather than making the GIF play faster or slower simply to reduce its size.\n\nAfter downloading, play the complete GIF to confirm that its speed, appearance and looping are suitable."
+      "body": "The GIF Compressor is designed to preserve frame delays and loop count.\n\nIt does not apply a fixed frame-rate reduction as its main compression method. This helps maintain the original animation timing rather than making the GIF play faster or slower simply to reduce its size.\n\nAfter downloading, play the complete GIF to confirm that its speed, appearance and looping are suitable.\n\nWatch the transition from the last frame back to the first as well. An abrupt change at that boundary can be missed when checking only a still preview."
     },
     {
       "heading": "When Should You Compress a GIF?",
@@ -63,43 +100,6 @@
       "body": "Animated GIFs can be useful for websites, tutorials and everyday sharing, but large files may create unnecessary storage and loading problems.\n\nFileCompresser provides a straightforward way to test GIF palette optimization while checking important animation properties. With this online gif compressor, you can test different optimization settings and review the final animation before downloading it.\n\nSelect your animation, choose a suitable mode and review the complete result before downloading. This helps you balance file size, color appearance and animation quality."
     }
   ],
-  "links": [
-    {
-      "label": "How the browser processing pipeline works",
-      "href": "/blog/how-browser-compression-works"
-    },
-    {
-      "label": "Understand actual size reporting",
-      "href": "/blog/honest-file-size-reporting"
-    }
-  ],
-  "faqMode": "custom",
-  "faq": [
-    {
-      "q": "Is the GIF Compressor free?",
-      "a": "Yes. You can use the available tool without creating an account or purchasing a subscription."
-    },
-    {
-      "q": "Can I compress animated GIFs without changing their speed?",
-      "a": "The tool checks and preserves frame delays when it offers a suitable optimized result."
-    },
-    {
-      "q": "Will GIF compression remove frames?",
-      "a": "The optimization process checks the frame count and does not use a simple frame-rate reduction as its compression method."
-    },
-    {
-      "q": "Why did my GIF remain the same size?",
-      "a": "The original may already be optimized, or a smaller candidate may not safely preserve the checked animation properties."
-    },
-    {
-      "q": "Which GIF mode should I choose?",
-      "a": "Recommended is a good starting point. Maximum uses fewer colors and may provide stronger size reduction, with a greater chance of visible color changes."
-    },
-    {
-      "q": "Are GIF files uploaded to FileCompresser?",
-      "a": "No. The selected GIF is processed directly in your browser."
-    }
-  ],
-  "seoTitle": "Free GIF Compressor Online – Shrink GIF Size",
-  "seoDescription": "Compress animated GIFs online for free. Reduce color palettes while preserving animation timing, dimensions and looping in your browser."
+  "seoDescription": "Compress animated GIFs online for free. Reduce color palettes while preserving animation timing, dimensions and looping in your browser.",
+  "seoTitle": "Free GIF Compressor Online – Shrink GIF Size"
 }

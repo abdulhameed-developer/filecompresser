@@ -1,6 +1,43 @@
 {
+  "faq": [
+    {
+      "q": "Can I compress MP4 videos online?",
+      "a": "Yes. FileCompresser supports compatible MP4 input files and creates H.264 MP4 output."
+    },
+    {
+      "q": "Can I compress MOV videos?",
+      "a": "Yes. Supported MOV videos can be converted into MP4."
+    },
+    {
+      "q": "Does the tool support 1080p and 720p?",
+      "a": "Yes. You can choose a maximum-height setting of 1080p, 720p or 480p, or keep the original dimensions where supported."
+    },
+    {
+      "q": "Will video compression reduce quality?",
+      "a": "It can. Re-encoding and lower resolution settings may affect visual and audio quality."
+    },
+    {
+      "q": "Why is my video not processing?",
+      "a": "The source codec may be unsupported, or the video may require more memory or processing time than your browser can provide."
+    },
+    {
+      "q": "Are videos uploaded to a server?",
+      "a": "No. Video processing takes place in your browser."
+    }
+  ],
+  "faqMode": "custom",
   "heading": "Video Compressor Online for Smaller MP4 and MOV Files",
   "introduction": "Process supported MP4 and MOV clips into H.264 MP4 with AAC audio when present. Keep original dimensions or explicitly choose a height cap, then check playback and the actual file size.",
+  "links": [
+    {
+      "label": "How the media engine runs on your device",
+      "href": "/blog/how-browser-compression-works"
+    },
+    {
+      "label": "Understand size savings and unchanged results",
+      "href": "/blog/honest-file-size-reporting"
+    }
+  ],
   "sections": [
     {
       "heading": "What Is a Video Compressor?",
@@ -63,6 +100,10 @@
       "body": "Video re-encoding can affect image and audio quality.\n\nThe final appearance depends on the original recording, selected resolution and encoding process. Lowering resolution can remove image detail, while stronger compression can affect textures, movement and small text.\n\nAudio may also change during conversion.\n\nFor this reason, always play the complete output before sharing it. Check important scenes, movement, spoken words and sound quality. Keep the original recording if you may need to edit it again or create another export."
     },
     {
+      "heading": "Check the Smallest Text in a Compressed Screen Recording",
+      "body": "For tutorials, demonstrations and presentations, pause the recording where the smallest menu label or spreadsheet value appears. Check the same moment in the original and processed versions at the intended playback size. Then watch a section with fast scrolling and listen to the narration near the end.\n\nIf reducing the resolution makes the instructions difficult to read, start again with the original and retain a higher resolution. The [screen recording compression guide](/blog/compress-screen-recording-keep-text-readable) explains more checks for recordings that contain text."
+    },
+    {
       "heading": "Why Does the First Video Take Longer?",
       "body": "The first video, audio or GIF processing job loads the required WebAssembly version of FFmpeg. This processing engine is approximately 21 MB and may be cached by your browser for later use.\n\nVideo encoding also requires processing power and memory. Long recordings and high-resolution videos can take considerable time, even when the input is within the stated file limit.\n\nFileCompresser accepts video files up to 200 MiB per file. Media jobs have a five-minute processing limit. If a job fails, try a shorter clip or select a lower resolution."
     },
@@ -79,43 +120,6 @@
       "body": "Large video files can create problems when uploading, storing or sharing recordings. A suitable compression setting can help make these files more manageable.\n\nFileCompresser provides an online video compressor to convert supported MP4 and MOV videos into H.264 MP4 files. Choose the resolution that matches your requirements, process your video and check the complete output before downloading. You can also use this free online video compressor without installing separate desktop software."
     }
   ],
-  "links": [
-    {
-      "label": "How the media engine runs on your device",
-      "href": "/blog/how-browser-compression-works"
-    },
-    {
-      "label": "Understand size savings and unchanged results",
-      "href": "/blog/honest-file-size-reporting"
-    }
-  ],
-  "faqMode": "custom",
-  "faq": [
-    {
-      "q": "Can I compress MP4 videos online?",
-      "a": "Yes. FileCompresser supports compatible MP4 input files and creates H.264 MP4 output."
-    },
-    {
-      "q": "Can I compress MOV videos?",
-      "a": "Yes. Supported MOV videos can be converted into MP4."
-    },
-    {
-      "q": "Does the tool support 1080p and 720p?",
-      "a": "Yes. You can choose a maximum-height setting of 1080p, 720p or 480p, or keep the original dimensions where supported."
-    },
-    {
-      "q": "Will video compression reduce quality?",
-      "a": "It can. Re-encoding and lower resolution settings may affect visual and audio quality."
-    },
-    {
-      "q": "Why is my video not processing?",
-      "a": "The source codec may be unsupported, or the video may require more memory or processing time than your browser can provide."
-    },
-    {
-      "q": "Are videos uploaded to a server?",
-      "a": "No. Video processing takes place in your browser."
-    }
-  ],
-  "seoTitle": "Free Video Compressor Online – Shrink MP4 & MOV",
-  "seoDescription": "Compress MP4 and MOV videos online for free. Convert to H.264 MP4, choose a resolution and reduce file size privately in your browser."
+  "seoDescription": "Compress MP4 and MOV videos online for free. Convert to H.264 MP4, choose a resolution and reduce file size privately in your browser.",
+  "seoTitle": "Free Video Compressor Online – Shrink MP4 & MOV"
 }
