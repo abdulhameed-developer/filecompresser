@@ -81,7 +81,7 @@ const decodedDuration = info => {
   return duration
 }
 const pcmBytes = (file, index) => nativeRun(['-i', file, '-map', `0:a:${index}`, '-f', 's16le', '-c:a', 'pcm_s16le', '-'])
-const audioPackets = (file, index) => JSON.parse(execFileSync(probe, ['-v', 'error', '-select_streams', `a:${index}`, '-show_packets', '-show_entries', 'packet=pts_time,dts_time,data_hash', '-show_data_hash', 'sha256', '-of', 'json', file], { timeout: 180000, maxBuffer: 4_000_000 })).packets
+const audioPackets = (file, index) => JSON.parse(execFileSync(probe, ['-v', 'error', '-select_streams', `a:${index}`, '-show_packets', '-show_entries', 'packet=pts_time,dts_time,data_hash', '-show_data_hash', 'sha256', '-of', 'json', file], { timeout: 180000, maxBuffer: 4_000_000 })).packets.map(packet => ({ pts: packet.pts_time, dts: packet.dts_time, sha256: packet.data_hash, initialSkipSamples: (packet.side_data_list ?? []).reduce((sum, side) => sum + (side.skip_samples ?? 0), 0) }))
 function qualityMetrics(test, filename, width, height) {
   if (hash(fs.readFileSync(test.file)) === hash(fs.readFileSync(filename))) return { method: 'Identical verified original bytes', ssim: 1, minimumFrameSsim: 1, psnrDb: 'infinite' }
   const ssimStats = `quality-${test.name}.ssim.log`, psnrStats = `quality-${test.name}.psnr.log`
