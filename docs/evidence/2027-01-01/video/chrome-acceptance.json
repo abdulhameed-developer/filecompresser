@@ -1,0 +1,223 @@
+{
+  "browser": "Desktop Chrome; responsive viewport tests, not physical phones",
+  "applicationCommit": "dc2244b79ae5ff782d1d4bf59d5d66e1cc8b64db",
+  "default": {
+    "runtimeMs": 7960,
+    "outputBytes": 314521
+  },
+  "target": {
+    "maximumBytes": 500000,
+    "outputBytes": 483667,
+    "runtimeMs": 11700
+  },
+  "cancelRetry": "Real two-pass analysis cancelled; previous 314521-byte result retained; retry reloaded engine and produced target result",
+  "settings": {
+    "escapeRestoredFocus": "Settings",
+    "desktopDialogHeight": 723,
+    "desktopViewportHeight": 747,
+    "mobileViewport": [
+      390,
+      844
+    ],
+    "mobileDialogRect": {
+      "x": 19,
+      "y": 42,
+      "width": 352,
+      "height": 760
+    },
+    "horizontalOverflow": false,
+    "customKilobytes": "500.001",
+    "exactBytes": 500001,
+    "restoreApplied": {
+      "targetBytes": 500000,
+      "audio": "preserve"
+    }
+  },
+  "preservedOwnerOutputsPlayback": {
+    "recommended": {
+      "ended": true,
+      "currentTime": 22.121,
+      "duration": 22.121,
+      "error": null
+    },
+    "target500k": {
+      "ended": true,
+      "currentTime": 22.121,
+      "duration": 22.121,
+      "error": null
+    },
+    "muted": true,
+    "heardAudio": false,
+    "note": "Independent local player, not an exact-source re-encode through the candidate UI"
+  },
+  "remaining": [
+    "protected hosted preview and normal authorized production release",
+    "repeat exact-input candidate UI encode / fresh original quality measurement if original is restored",
+    "Safari/Firefox/physical-device certification not tested"
+  ],
+  "batch": {
+    "zipBytes": 619040,
+    "entries": [
+      "motion-audio-compressed.mp4",
+      "short.mp4"
+    ],
+    "crcAndNativeDecodePassed": true
+  },
+  "corruption": {
+    "message": "The original video could not be decoded completely. No target result was saved; keep the source and obtain a valid copy.",
+    "noFalseResult": true,
+    "validResultsRetained": true,
+    "removalRecoveredWithoutReset": true
+  },
+  "oversized": {
+    "fileBytes": 209715201,
+    "message": "This file is larger than 200 MiB, which this tool allows.",
+    "refusedBeforeEncoding": true,
+    "removalRecoveredWithoutReset": true
+  },
+  "alreadyOptimized": {
+    "bytes": 21751,
+    "retainedOriginalSha256": "e672635e4c13e699eaad6f791df5e57910dc2efb0b3d085015a5a6505390609b",
+    "uiBadge": "Original retained",
+    "uiSavings": "0% reduction"
+  },
+  "webm": {
+    "vp9OutputBytes": 95517,
+    "compatibleRemuxBytes": 142654,
+    "uiBadge": "Format converted",
+    "largerOutputsShownHonestly": true,
+    "nativeDecodedDownloadsPassed": true
+  },
+  "landscape": {
+    "viewport": [
+      844,
+      390
+    ],
+    "dialog": [
+      560,
+      366
+    ],
+    "bodyScrolls": true,
+    "horizontalOverflow": false
+  },
+  "viewportReset": true,
+  "consoleErrorsAndWarnings": [],
+  "downloadIntegrity": {
+    "default.mp4": {
+      "bytes": 314521,
+      "sha256": "770de420500cb79134ffa055491320642ceaa5a6e8def9b7d4d3fcb2dd67f1b9",
+      "format": "mov,mp4,m4a,3gp,3g2,mj2",
+      "codec": "h264",
+      "dimensions": [
+        640,
+        360
+      ],
+      "frames": 144,
+      "fps": "24/1",
+      "duration": "6.000000",
+      "audioTracks": 1,
+      "nativeFullDecodePassed": true
+    },
+    "target500k.mp4": {
+      "bytes": 483667,
+      "sha256": "46759028d1d8170ce5839473b38b76941fdf7d76fecab16095a500679c5268cf",
+      "format": "mov,mp4,m4a,3gp,3g2,mj2",
+      "codec": "h264",
+      "dimensions": [
+        640,
+        360
+      ],
+      "frames": 144,
+      "fps": "24/1",
+      "duration": "6.000000",
+      "audioTracks": 1,
+      "nativeFullDecodePassed": true
+    },
+    "already-optimized.mp4": {
+      "bytes": 21751,
+      "sha256": "e672635e4c13e699eaad6f791df5e57910dc2efb0b3d085015a5a6505390609b",
+      "format": "mov,mp4,m4a,3gp,3g2,mj2",
+      "codec": "h264",
+      "dimensions": [
+        320,
+        240
+      ],
+      "frames": 32,
+      "fps": "8/1",
+      "duration": "4.000000",
+      "audioTracks": 0,
+      "nativeFullDecodePassed": true
+    },
+    "vp9.mp4": {
+      "bytes": 95517,
+      "sha256": "d37ae4edd443f861be3bca3e66c20d424e53d143d278c6fd4ac3f2afd5e40402",
+      "format": "mov,mp4,m4a,3gp,3g2,mj2",
+      "codec": "h264",
+      "dimensions": [
+        320,
+        240
+      ],
+      "frames": 18,
+      "fps": "12/1",
+      "duration": "1.500000",
+      "audioTracks": 0,
+      "nativeFullDecodePassed": true
+    },
+    "compatible.mp4": {
+      "bytes": 142654,
+      "sha256": "8bb9c75566131e5bd96ee5c7b2bdfbdc156ec548708f0b41cea8358d97d1d029",
+      "format": "mov,mp4,m4a,3gp,3g2,mj2",
+      "codec": "h264",
+      "dimensions": [
+        320,
+        240
+      ],
+      "frames": 24,
+      "fps": "12/1",
+      "duration": "2.000000",
+      "audioTracks": 0,
+      "nativeFullDecodePassed": true
+    }
+  },
+  "zipIntegrity": {
+    "bytes": 619040,
+    "sha256": "34a3de524ed40ed77056cdc6d282ace0be329c16e4ab5d88cf3cb40c21c01dec",
+    "crcPassed": true,
+    "entries": [
+      {
+        "name": "motion-audio-compressed.mp4",
+        "bytes": 483667,
+        "sha256": "46759028d1d8170ce5839473b38b76941fdf7d76fecab16095a500679c5268cf",
+        "format": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "h264",
+        "dimensions": [
+          640,
+          360
+        ],
+        "frames": 144,
+        "fps": "24/1",
+        "duration": "6.000000",
+        "audioTracks": 1,
+        "nativeFullDecodePassed": true
+      },
+      {
+        "name": "short.mp4",
+        "bytes": 142526,
+        "sha256": "00ba92b097b3cb1da37fa66c6d6ca50f61e230423d6309bc8a01eaed5d3127ed",
+        "format": "mov,mp4,m4a,3gp,3g2,mj2",
+        "codec": "h264",
+        "dimensions": [
+          320,
+          240
+        ],
+        "frames": 24,
+        "fps": "12/1",
+        "duration": "2.000000",
+        "audioTracks": 0,
+        "nativeFullDecodePassed": true
+      }
+    ]
+  },
+  "timingMethod": "One UI trial per mode, rounded displayed durations; no median/p95 claim",
+  "toolHistory": "In-app file-selection requests expired. Desktop Chrome completed the real upload/process/download workflows. Tool-selector and unsupported read-only inspection errors were not website errors."
+}

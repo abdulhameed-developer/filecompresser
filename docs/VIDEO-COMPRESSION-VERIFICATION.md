@@ -1,6 +1,6 @@
 # Video compression correction — 1 January 2027
 
-Status: [draft PR #54](https://github.com/abdulhameed-developer/filecompresser/pull/54), application commit `dc2244b79ae5ff782d1d4bf59d5d66e1cc8b64db`. Source/codec gates pass; actual candidate UI upload acceptance is blocked by the browser connection. Not a production release.
+Status: [PR #54](https://github.com/abdulhameed-developer/filecompresser/pull/54), application commit `dc2244b79ae5ff782d1d4bf59d5d66e1cc8b64db`. Local Chrome workflow, actual downloads, source/codec/build gates pass. Protected hosted preview and production release await the authorized release process. Not a production release.
 
 ## Baseline and scope
 
@@ -64,23 +64,41 @@ All dimensions, frame counts, aspect and audio alignment are independently check
 
 The target intentionally uses its available size budget to retain more detail; it need not be smaller than Recommended, but must fit the exact requested limit. Compatible WebM/Matroska remux can be slightly larger because of container overhead; this is an accurately labeled conversion. No universal timing claim or competitor-quality equivalence follows from these synthetic measurements.
 
+## Actual browser and download verification
+
+The local production build was tested through `/video-compressor` in desktop Chrome with seven generated inputs: five valid inputs, one truncated MP4 and one sparse oversized file. This supplements, rather than replaces, the 21-case direct-codec corpus.
+
+- Without opening Settings, the motion/audio fixture produces an actual 314,521-byte download (7.96 s displayed). Its downloaded hash exactly matches the independently measured Recommended corpus output.
+- Target Size at 500,000 bytes produces an actual 483,667-byte download (11.7 s displayed), with unchanged 640 × 360 dimensions, 144 frames at 24 fps and one AAC track. Native full decoding passes.
+- Cancellation during real first-pass analysis retains the prior 314,521-byte result. Retry visibly reloads the terminated engine and completes the exact target.
+- A second source already below the target is fully decoded and retained as its original 142,526 bytes. The downloaded 619,040-byte ZIP passes CRC, contains only the two valid MP4 entries, and both entries independently decode and match their expected hashes. The target is per video, not per ZIP.
+- A truncated MP4 is refused with an explicit full-decode error and no fake downloadable result. Removing it leaves the valid results intact. A 209,715,201-byte sparse MP4 is rejected immediately against the 200 MiB input limit; removing it recovers the workspace.
+- An already-compressed 21,751-byte input is retained by Recommended. The actual original download matches its source hash, the badge says Original retained, and the displayed reduction is 0%.
+- The related `/webm-to-mp4` interface processes both VP9 and compatible H.264/Matroska inputs. Actual 95,517- and 142,654-byte MP4 downloads decode correctly and match the direct-codec outputs. Their larger sizes are accurately labeled Format converted / larger, not compression success.
+- The 390 × 844 modal measures 352 × 760 pixels without horizontal overflow. At 844 × 390 it measures 560 × 366 with a scrollable body. Custom `500.001 KB` displays exactly `500,001 bytes`; audio choices and Restore applied work. Escape restores focus to Settings. Viewport overrides were reset. Relevant video/converter console error/warning reads are empty.
+- The two preserved exact-owner-clip candidate outputs both play to 22.121 seconds with `ended=true`, correct 720 × 1280 decoded dimensions and no reported media error in a separate local Chrome player. Playback was muted, so this is not a claim of human-listened audio sync or a repeat exact-source UI encode. Native packet/PCM and alignment evidence is separate.
+
+All five individual browser downloads and both extracted ZIP entries were independently opened with the native decoder. Their SHA-256 values, byte sizes, frames, dimensions, duration and audio counts are retained in the linked receipt. No user video or frame is in the public evidence.
+
 ## Acceptance and release ledger
 
 | Area | Current state |
 |---|---|
 | Exact live baseline and download | Passed |
-| Exact candidate shipped-WASM encode | Passed; browser UI still pending |
+| Exact owner-clip candidate shipped-WASM encode | Passed; preserved outputs also play fully in Chrome. Repeating that exact source through the candidate UI remains unavailable after original-file loss |
 | Independent candidate decode/audio packets | Passed on both preserved outputs; 660 frames, identical copied AAC packets/shared PCM, disclosed 22.25 ms extra end padding |
 | Final synthetic corpus | Passed 21/21 cases, including expected invalid-input refusals; 11 unique successfully processed source hashes. [Full generated-only results](evidence/2027-01-01/video/codec-corpus.json) |
 | Full source tests/lint/types | Passed: 2,222 tests / 112 files; final affected 195 tests / 5 files and strict media scope 60 tests pass. Earlier interrupted/restricted runs retained |
 | CMS/production build | Local app production/static build passed. Local CMS build stopped under memory pressure after an earlier loopback failure. Exact application CI completes CMS build, public/export and package checks |
-| Actual desktop/mobile UI, download, batch ZIP, cancel/retry | Blocked: candidate page renders, but browser file selection expires with `unknown or expired node_repl continuation`; repeated attempts do not add a queue item. DOM-based settings/queue tests are separate passing evidence |
+| Actual desktop/mobile UI, download, batch ZIP, cancel/retry | Passed through desktop Chrome on the local production build, including 390 × 844 and 844 × 390 viewport layouts. The initial in-app upload failure was resolved by using Chrome. [Actual browser/download receipt](evidence/2027-01-01/video/chrome-acceptance.json). Physical-phone speed is not certified |
 | Safari, Firefox and physical phone performance | Not tested |
 | Equivalent competitor output and quality | Not tested; no competitor upload authorized |
-| Protected PR and exact-head CI/preview | Draft PR #54. Application CI [53108990289](https://github.com/abdulhameed-developer/filecompresser/actions/runs/53108990289) passes on `dc2244b`. [Retained receipt](evidence/2027-01-01/video/application-ci.json). No Cloudflare preview check is attached; current hosting configuration cannot be reinspected while its dashboard is signed out. Hosting/security settings were not changed |
+| Protected PR and exact-head CI/preview | Application CI [53108990289](https://github.com/abdulhameed-developer/filecompresser/actions/runs/53108990289) passes on `dc2244b`; evidence head `7c8426a` also passes exact CI [53114839670](https://github.com/abdulhameed-developer/filecompresser/actions/runs/53114839670). [Application receipt](evidence/2027-01-01/video/application-ci.json). Connected Cloudflare readback confirms preview skipped with `branch_config`: this branch is absent from the ten existing includes. Adding one protected preview branch requires the owner decision; hosting/security settings are unchanged |
 | Production release and actual production downloads | Not released |
 
 Recovery: a complete local source bundle was independently restored and checked with `git fsck --full`. Baseline bundle SHA-256: `4f6a95474dafe5af4ff442f55c282db2afddd9362542e8e6bde04bf493f73f0a`. Its restored feature/base reference resolves to `b42676562021798097aa1a1f41d3aed8cea97fa3`. Final source and private benchmark checkpoints are outside this checkout. Existing recovery archives and unrelated working trees remain intact.
+
+Connected hosting readback identifies unchanged production deployment `8796999d-0e12-4ae8-a085-5674bd9b036a` at source `b42676562021798097aa1a1f41d3aed8cea97fa3`. Existing Access application `7455a3d7-68f4-452a-9e78-0daf6b3b7958` covers `*.filecompresser.pages.dev`. The current skipped preview is not a hosted acceptance or release. [Hosting readback](evidence/2027-01-01/video/hosting-readback.json).
 
 The final PR head must pass its own required CI after this evidence/documentation follow-up. The application receipt above is not presented as a check for a different Git commit. No merge, deployment, branch-protection change or production verification of the new behavior has occurred.
 
