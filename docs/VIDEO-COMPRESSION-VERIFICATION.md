@@ -1,6 +1,6 @@
 # Video compression correction — 1 January 2027
 
-Status: implementation and local acceptance in progress. Not a production release.
+Status: [draft PR #54](https://github.com/abdulhameed-developer/filecompresser/pull/54), application commit `dc2244b79ae5ff782d1d4bf59d5d66e1cc8b64db`. Source/codec gates pass; actual candidate UI upload acceptance is blocked by the browser connection. Not a production release.
 
 ## Baseline and scope
 
@@ -48,23 +48,41 @@ The corpus includes short, long, motion-heavy, silent, audio-bearing, already-co
 
 Unit/integration tests additionally cover two-pass arguments, audio budgeting, bounded correction, failure/cancel cleanup, full decode of retained originals, the settings dialog, frozen applied options and queue-level byte enforcement. Existing image Target Size assertions are unchanged.
 
+## Generated-corpus measurements
+
+All dimensions, frame counts, aspect and audio alignment are independently checked. Kept AAC in these generated cases decodes to identical PCM. All owned virtual input/output/probe/pass buffers and callbacks are empty after every case, including expected refusals. These variants are not 21 independent natural-video scenes.
+
+| Generated input / mode | Source bytes | Output bytes | Mean SSIM | Codec time |
+|---|---:|---:|---:|---:|
+| 6 s motion + audio / Recommended | 1,755,915 | 314,521 | 0.98301 | 9.104 s |
+| Same input / Strong | 1,755,915 | 252,987 | 0.97457 | 8.547 s |
+| Same input / 500,000-byte target | 1,755,915 | 483,667 | 0.99161 | 11.352 s |
+| 90 s silent / Recommended | 2,526,189 | 623,299 | 0.97545 | 8.587 s |
+| Same input / 500,000-byte target | 2,526,189 | 483,534 | 0.96215 | 12.705 s |
+| Already optimized / Recommended | 21,751 | 21,751 | Identical original | 0.904 s |
+| Two AAC tracks / 100,000-byte target | 177,057 | 91,290 | 0.99653 | 0.879 s |
+
+The target intentionally uses its available size budget to retain more detail; it need not be smaller than Recommended, but must fit the exact requested limit. Compatible WebM/Matroska remux can be slightly larger because of container overhead; this is an accurately labeled conversion. No universal timing claim or competitor-quality equivalence follows from these synthetic measurements.
+
 ## Acceptance and release ledger
 
 | Area | Current state |
 |---|---|
 | Exact live baseline and download | Passed |
 | Exact candidate shipped-WASM encode | Passed; browser UI still pending |
-| Independent candidate decode/audio hash | In progress |
-| Final synthetic corpus | In progress; prior pass required a QA correction for missing streaming-container duration |
-| Full source tests/lint/types | In progress; first full run interrupted by app restart |
-| CMS/production build | In progress; initial loopback permission failure retained |
-| Actual desktop/mobile UI, download, batch ZIP, cancel/retry | Pending |
+| Independent candidate decode/audio packets | Passed on both preserved outputs; 660 frames, identical copied AAC packets/shared PCM, disclosed 22.25 ms extra end padding |
+| Final synthetic corpus | Passed 21/21 cases, including expected invalid-input refusals; 11 unique successfully processed source hashes. [Full generated-only results](evidence/2027-01-01/video/codec-corpus.json) |
+| Full source tests/lint/types | Passed: 2,222 tests / 112 files; final affected 195 tests / 5 files and strict media scope 60 tests pass. Earlier interrupted/restricted runs retained |
+| CMS/production build | Local app production/static build passed. Local CMS build stopped under memory pressure after an earlier loopback failure. Exact application CI completes CMS build, public/export and package checks |
+| Actual desktop/mobile UI, download, batch ZIP, cancel/retry | Blocked: candidate page renders, but browser file selection expires with `unknown or expired node_repl continuation`; repeated attempts do not add a queue item. DOM-based settings/queue tests are separate passing evidence |
 | Safari, Firefox and physical phone performance | Not tested |
 | Equivalent competitor output and quality | Not tested; no competitor upload authorized |
-| Protected PR and exact-head CI/preview | Pending |
+| Protected PR and exact-head CI/preview | Draft PR #54. Application CI [53108990289](https://github.com/abdulhameed-developer/filecompresser/actions/runs/53108990289) passes on `dc2244b`. [Retained receipt](evidence/2027-01-01/video/application-ci.json). No Cloudflare preview check is attached; current hosting configuration cannot be reinspected while its dashboard is signed out. Hosting/security settings were not changed |
 | Production release and actual production downloads | Not released |
 
-Recovery: a complete local source bundle was created and verified before publication work. Independent restore verification and the final candidate checkpoint are recorded outside this checkout. Existing recovery archives and unrelated working trees remain intact.
+Recovery: a complete local source bundle was independently restored and checked with `git fsck --full`. Baseline bundle SHA-256: `4f6a95474dafe5af4ff442f55c282db2afddd9362542e8e6bde04bf493f73f0a`. Its restored feature/base reference resolves to `b42676562021798097aa1a1f41d3aed8cea97fa3`. Final source and private benchmark checkpoints are outside this checkout. Existing recovery archives and unrelated working trees remain intact.
+
+The final PR head must pass its own required CI after this evidence/documentation follow-up. The application receipt above is not presented as a check for a different Git commit. No merge, deployment, branch-protection change or production verification of the new behavior has occurred.
 
 ## References
 

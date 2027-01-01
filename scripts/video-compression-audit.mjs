@@ -20,6 +20,7 @@ fs.mkdirSync(fixtures, { recursive: true })
 const native = process.env.FFMPEG_PATH || 'ffmpeg'
 const probe = process.env.FFPROBE_PATH || 'ffprobe'
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
+const nativeVersion = execFileSync(native, ['-version'], { encoding: 'utf8', maxBuffer: 2_000_000 }).split('\n')[0]
 const nativeRun = args => execFileSync(native, ['-hide_banner', '-nostats', '-v', 'error', '-y', ...args], { timeout: 180000, maxBuffer: 32_000_000 })
 const generate = (name, args) => { const file = path.join(fixtures, name); nativeRun([...args, file]); return file }
 const videoInput = (size, fps, seconds) => ['-f', 'lavfi', '-i', `testsrc2=size=${size}:rate=${fps}`, '-t', String(seconds)]
@@ -128,6 +129,10 @@ if (process.env.VIDEO_QA_SAMPLE) {
 const selected = process.env.VIDEO_QA_FILTER ? cases.filter(test => test.name.includes(process.env.VIDEO_QA_FILTER)) : cases
 assert(selected.length > 0)
 const results = []
+function assertEngineClean() {
+  assert.equal(progressHandlers.size + logHandlers.size, 0, 'No callback may leak into the next job')
+  assert.deepEqual(core.FS.readdir('/').filter(name => /^(in|out|analysis|pass|probe)_/.test(name)), [], 'Owned input, output, probe and pass buffers must be released')
+}
 for (const test of selected) {
   logs = []
   const progress = []
@@ -135,7 +140,7 @@ for (const test of selected) {
     const inputBytes = fs.readFileSync(test.file)
     const file = new File([inputBytes], test.name + (test.options?.allowWebm ? '.webm' : '.mp4'), { type: test.options?.allowWebm ? 'video/webm' : 'video/mp4' })
     const operation = compressVideo(file, test.options, (percent, stage) => progress.push({ percent, stage }))
-    if (test.error) { await assert.rejects(operation, test.error); results.push({ name: test.name, passed: true, expectedRejection: String(test.error) }); console.log('PASS', test.name, '(expected rejection)'); continue }
+    if (test.error) { await assert.rejects(operation, test.error); assertEngineClean(); results.push({ name: test.name, passed: true, expectedRejection: String(test.error) }); console.log('PASS', test.name, '(expected rejection)'); continue }
     const result = await operation
     const bytes = Buffer.from(await result.blob.arrayBuffer())
     const filename = path.join(output, test.name + '.mp4')
@@ -176,7 +181,7 @@ for (const test of selected) {
     if (test.expectOriginal) assert.equal(hash(bytes), hash(inputBytes), 'Retained original bytes must be identical')
     if (test.options?.targetSize) assert(bytes.length <= test.options.targetSize, 'Never accept above-limit bytes')
     assert(progress.at(-1)?.percent === 100 && progress.filter(value => value.percent === 100).length === 1)
-    assert.equal(progressHandlers.size + logHandlers.size, 0, 'No callback may leak into the next job')
+    assertEngineClean()
     const expectedRotation = Math.abs(Number(beforeVideo.side_data_list?.find(item => item.rotation !== undefined)?.rotation ?? 0) % 180) === 90
     if (!test.options?.resolution) assert.deepEqual([afterVideo.width, afterVideo.height], expectedRotation ? [beforeVideo.height, beforeVideo.width] : [beforeVideo.width, beforeVideo.height])
     if (test.expectedDimensions) assert.deepEqual([afterVideo.width, afterVideo.height], test.expectedDimensions)
@@ -191,5 +196,5 @@ for (const test of selected) {
     results.push({ name: test.name, passed: true, options: test.options ?? {}, sourceBytes: inputBytes.length, sourceSha256: hash(inputBytes), outputBytes: bytes.length, outputSha256: hash(bytes), reductionPercent: (inputBytes.length - bytes.length) / inputBytes.length * 100, durationMs: result.durationMs, output: { width: afterVideo.width, height: afterVideo.height, fps: afterVideo.avg_frame_rate, frames: afterVideo.nb_read_frames, duration: after.format.duration, aspect: afterVideo.display_aspect_ratio }, audio, quality, note: result.note, targetBytes: result.targetBytes, outcome: result.outcome })
     console.log('PASS', test.name, inputBytes.length, '→', bytes.length, 'bytes')
   } catch (error) { results.push({ name: test.name, passed: false, error: error.stack, logs }); console.error('FAIL', test.name, error.message); process.exitCode = 1 }
-  finally { fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify({ recordedAt: new Date().toISOString(), method: 'Production engine + exact shipped WASM, direct Node transport; independent native decoding. Not browser/UI or hardware certification.', wasmSha256: manifest.sha256, engineBundleSha256: hash(fs.readFileSync(bundle)), initializationMs, oversizedFixture: { path: oversized, bytes: fs.statSync(oversized).size }, results }, null, 2) + '\n') }
+  finally { fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify({ recordedAt: new Date().toISOString(), method: 'Production engine + exact shipped WASM, direct Node transport; independent native decoding. Not browser/UI or hardware certification.', nativeVersion, nodeVersion: process.version, wasmSha256: manifest.sha256, engineBundleSha256: hash(fs.readFileSync(bundle)), initializationMs, oversizedFixture: { path: oversized, bytes: fs.statSync(oversized).size }, results }, null, 2) + '\n') }
 }

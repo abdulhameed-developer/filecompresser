@@ -1,0 +1,646 @@
+{
+  "recordedAt": "2027-01-01T07:52:32.243Z",
+  "method": "Production engine + exact shipped WASM, direct Node transport; independent native decoding. Not browser/UI or hardware certification.",
+  "nativeVersion": "ffmpeg version N-129650-g2b5f17425f-20261208 Copyright (c) 2000-2026 the FFmpeg developers",
+  "nodeVersion": "v22.24.0",
+  "wasmSha256": "584febef0d37a76379d5c2c53539250e78c250e2c5f2710493301ea55198d5ab",
+  "engineBundleSha256": "21ca1e686cce30e100913bc37dff18fc0d128b4507835331229b32c78c29cd7f",
+  "initializationMs": 208.2375360000001,
+  "results": [
+    {
+      "name": "short-default",
+      "passed": true,
+      "options": {},
+      "sourceBytes": 142526,
+      "sourceSha256": "00ba92b097b3cb1da37fa66c6d6ca50f61e230423d6309bc8a01eaed5d3127ed",
+      "outputBytes": 28304,
+      "outputSha256": "136a0920b93e24d5b7f0d1350b29d57925b991ddd8db582b2d8d78927ba20dfe",
+      "reductionPercent": 80.141167225629,
+      "durationMs": 1987,
+      "output": {
+        "width": 320,
+        "height": 240,
+        "fps": "12/1",
+        "frames": "24",
+        "duration": "2.000000",
+        "aspect": "4:3"
+      },
+      "audio": [],
+      "quality": {
+        "method": "Independent native SSIM/PSNR at unchanged dimensions",
+        "ssim": 0.9821814583333333,
+        "minimumFrameSsim": 0.978475,
+        "psnrDb": 37.99909461985659,
+        "framesMeasured": 24
+      },
+      "note": "Encoded as H.264/AAC MP4 while preserving display dimensions. Original video frame timing is preserved.",
+      "outcome": "reduced"
+    },
+    {
+      "name": "motion-audio-default",
+      "passed": true,
+      "options": {},
+      "sourceBytes": 1755915,
+      "sourceSha256": "cfea04534c53a68c1f8997887435a3d35f94c80224eb346b95f4468ba73c8701",
+      "outputBytes": 314521,
+      "outputSha256": "770de420500cb79134ffa055491320642ceaa5a6e8def9b7d4d3fcb2dd67f1b9",
+      "reductionPercent": 82.08791427831073,
+      "durationMs": 9104,
+      "output": {
+        "width": 640,
+        "height": 360,
+        "fps": "24/1",
+        "frames": "144",
+        "duration": "6.000000",
+        "aspect": "16:9"
+      },
+      "audio": [
+        {
+          "channels": 1,
+          "outputBitrate": "95420",
+          "identicalDecodedPcm": true
+        }
+      ],
+      "quality": {
+        "method": "Independent native SSIM/PSNR at unchanged dimensions",
+        "ssim": 0.9830120416666668,
+        "minimumFrameSsim": 0.979693,
+        "psnrDb": 38.28818781014236,
+        "framesMeasured": 144
+      },
+      "note": "Encoded as H.264/AAC MP4 while preserving display dimensions. Original AAC audio was kept without re-encoding. Original video frame timing is preserved.",
+      "outcome": "reduced"
+    },
+    {
+      "name": "motion-audio-strong",
+      "passed": true,
+      "options": {
+        "videoMode": "maximum"
+      },
+      "sourceBytes": 1755915,
+      "sourceSha256": "cfea04534c53a68c1f8997887435a3d35f94c80224eb346b95f4468ba73c8701",
+      "outputBytes": 252987,
+      "outputSha256": "cc9704b3ee1ff173add17ad7653e9b8f1c92a1051e9479dca5302d47842a6187",
+      "reductionPercent": 85.59229803264965,
+      "durationMs": 8547,
+      "output": {
+        "width": 640,
+        "height": 360,
+        "fps": "24/1",
+        "frames": "144",
+        "duration": "6.000000",
+        "aspect": "16:9"
+      },
+      "audio": [
+        {
+          "channels": 1,
+          "outputBitrate": "95420",
+          "identicalDecodedPcm": true
+        }
+      ],
+      "quality": {
+        "method": "Independent native SSIM/PSNR at unchanged dimensions",
+        "ssim": 0.9745655138888891,
+        "minimumFrameSsim": 0.968958,
+        "psnrDb": 35.93212160317996,
+        "framesMeasured": 144
+      },
+      "note": "Encoded as H.264/AAC MP4 while preserving display dimensions. Original AAC audio was kept without re-encoding. Original video frame timing is preserved.",
+      "outcome": "reduced"
+    },
+    {
+      "name": "motion-audio-target",
+      "passed": true,
+      "options": {
+        "videoMode": "target",
+        "targetSize": 500000
+      },
+      "sourceBytes": 1755915,
+      "sourceSha256": "cfea04534c53a68c1f8997887435a3d35f94c80224eb346b95f4468ba73c8701",
+      "outputBytes": 483667,
+      "outputSha256": "46759028d1d8170ce5839473b38b76941fdf7d76fecab16095a500679c5268cf",
+      "reductionPercent": 72.45498785533468,
+      "durationMs": 11352,
+      "output": {
+        "width": 640,
+        "height": 360,
+        "fps": "24/1",
+        "frames": "144",
+        "duration": "6.000000",
+        "aspect": "16:9"
+      },
+      "audio": [
+        {
+          "channels": 1,
+          "outputBitrate": "95420",
+          "identicalDecodedPcm": true
+        }
+      ],
+      "quality": {
+        "method": "Independent native SSIM/PSNR at unchanged dimensions",
+        "ssim": 0.9916104652777781,
+        "minimumFrameSsim": 0.988489,
+        "psnrDb": 41.791142107884056,
+        "framesMeasured": 144
+      },
+      "note": "Encoded as H.264/AAC MP4 while preserving display dimensions. Original AAC audio was kept without re-encoding. Original video frame timing is preserved.",
+      "targetBytes": 500000,
+      "outcome": "target-met"
+    },
+    {
+      "name": "long-silent-default",
+      "passed": true,
+      "options": {},
+      "sourceBytes": 2526189,
+      "sourceSha256": "835ee927090dc07f305b97bc43f9b281c70b4b0f7b58fdc070db6d47dc3bd6a2",
+      "outputBytes": 623299,
+      "outputSha256": "4a52baaf2ab3b3dee6c236223754a3dd2e8d6e1d30fec96440598ffad3c57c11",
+      "reductionPercent": 75.326509615868,
+      "durationMs": 8587,
+      "output": {
+        "width": 160,
+        "height": 120,
+        "fps": "10/1",
+        "frames": "900",
+        "duration": "90.000000",
+        "aspect": "4:3"
+      },
+      "audio": [],
+      "quality": {
+        "method": "Independent native SSIM/PSNR at unchanged dimensions",
+        "ssim": 0.9754543311111118,
+        "minimumFrameSsim": 0.967377,
+        "psnrDb": 35.49055008655073,
+        "framesMeasured": 900
+      },
+      "note": "Encoded as H.264/AAC MP4 while preserving display dimensions. Original video frame timing is preserved.",
+      "outcome": "reduced"
+    },
+    {
+      "name": "long-silent-target",
+      "passed": true,
+      "options": {
+        "videoMode": "target",
+        "targetSize": 500000
+      },
+      "sourceBytes": 2526189,
+      "sourceSha256": "835ee927090dc07f305b97bc43f9b281c70b4b0f7b58fdc070db6d47dc3bd6a2",
+      "outputBytes": 483534,
+      "outputSha256": "ed2440b6163935ae5af97172904d2cc9a92dedcad790add634e8bf0ad9dd71d8",
+      "reductionPercent": 80.8591518686844,
+      "durationMs": 12705,
+      "output": {
+        "width": 160,
+        "height": 120,
+        "fps": "10/1",
+        "frames": "900",
+        "duration": "90.000000",
+        "aspect": "4:3"
+      },
+      "audio": [],
+      "quality": {
+        "method": "Independent native SSIM/PSNR at unchanged dimensions",
+        "ssim": 0.9621463800000006,
+        "minimumFrameSsim": 0.943283,
+        "psnrDb": 33.10517905341429,
+        "framesMeasured": 900
+      },
+      "note": "Encoded as H.264/AAC MP4 while preserving display dimensions. Original video frame timing is preserved.",
+      "targetBytes": 500000,
+      "outcome": "target-met"
+    },
+    {
+      "name": "already-optimized-default",
+      "passed": true,
+      "options": {},
+      "sourceBytes": 21751,
+      "sourceSha256": "e672635e4c13e699eaad6f791df5e57910dc2efb0b3d085015a5a6505390609b",
+      "outputBytes": 21751,
+      "outputSha256": "e672635e4c13e699eaad6f791df5e57910dc2efb0b3d085015a5a6505390609b",
+      "reductionPercent": 0,
+      "durationMs": 904,
+      "output": {
+        "width": 320,
+        "height": 240,
+        "fps": "8/1",
+        "frames": "32",
+        "duration": "4.000000",
+        "aspect": "4:3"
+      },
+      "audio": [],
+      "quality": {
+        "method": "Identical verified original bytes",
+        "ssim": 1,
+        "minimumFrameSsim": 1,
+        "psnrDb": "infinite"
+      },
+      "note": "No smaller safe result was found. Your original file is unchanged (0% reduction).",
+      "outcome": "unchanged"
+    },
+    {
+      "name": "already-fits-target",
+      "passed": true,
+      "options": {
+        "videoMode": "target",
+        "targetSize": 500000
+      },
+      "sourceBytes": 21751,
+      "sourceSha256": "e672635e4c13e699eaad6f791df5e57910dc2efb0b3d085015a5a6505390609b",
+      "outputBytes": 21751,
+      "outputSha256": "e672635e4c13e699eaad6f791df5e57910dc2efb0b3d085015a5a6505390609b",
+      "reductionPercent": 0,
+      "durationMs": 46,
+      "output": {
+        "width": 320,
+        "height": 240,
+        "fps": "8/1",
+        "frames": "32",
+        "duration": "4.000000",
+        "aspect": "4:3"
+      },
+      "audio": [],
+      "quality": {
+        "method": "Identical verified original bytes",
+        "ssim": 1,
+        "minimumFrameSsim": 1,
+        "psnrDb": "infinite"
+      },
+      "note": "The verified original already fits your exact maximum. Original video, audio and metadata are retained unchanged.",
+      "targetBytes": 500000,
+      "outcome": "target-met"
+    },
+    {
+      "name": "rotated-default",
+      "passed": true,
+      "options": {},
+      "sourceBytes": 142526,
+      "sourceSha256": "12eaf702513d29a7108084d521b18bb3ce2942c21a0d3e89e425b80a0975a224",
+      "outputBytes": 28304,
+      "outputSha256": "136a0920b93e24d5b7f0d1350b29d57925b991ddd8db582b2d8d78927ba20dfe",
+      "reductionPercent": 80.141167225629,
+      "durationMs": 631,
+      "output": {
+        "width": 320,
+        "height": 240,
+        "fps": "12/1",
+        "frames": "24",
+        "duration": "2.000000",
+        "aspect": "4:3"
+      },
+      "audio": [],
+      "quality": {
+        "method": "Independent native SSIM/PSNR at unchanged dimensions",
+        "ssim": 0.9821814583333333,
+        "minimumFrameSsim": 0.978475,
+        "psnrDb": 37.99909461985659,
+        "framesMeasured": 24
+      },
+      "note": "Encoded as H.264/AAC MP4 while preserving display dimensions. Original video frame timing is preserved.",
+      "outcome": "reduced"
+    },
+    {
+      "name": "anamorphic-default",
+      "passed": true,
+      "options": {},
+      "sourceBytes": 142526,
+      "sourceSha256": "1d8930032b44e166e928505963eca7057b936ee72ca62c342375d0395a724ba5",
+      "outputBytes": 28304,
+      "outputSha256": "1b418e4ff9e65c2d237acebaa4ba0c7251ce47b305f202e7f88a1c8f65d7dd46",
+      "reductionPercent": 80.141167225629,
+      "durationMs": 644,
+      "output": {
+        "width": 320,
+        "height": 240,
+        "fps": "12/1",
+        "frames": "24",
+        "duration": "2.000000",
+        "aspect": "16:9"
+      },
+      "audio": [],
+      "quality": {
+        "method": "Independent native SSIM/PSNR at unchanged dimensions",
+        "ssim": 0.9821814583333333,
+        "minimumFrameSsim": 0.978475,
+        "psnrDb": 37.99909461985659,
+        "framesMeasured": 24
+      },
+      "note": "Encoded as H.264/AAC MP4 while preserving display dimensions. Original video frame timing is preserved.",
+      "outcome": "reduced"
+    },
+    {
+      "name": "audio-offset-default",
+      "passed": true,
+      "options": {},
+      "sourceBytes": 1755927,
+      "sourceSha256": "6660238b8b2d34ed554b85f18b03608e949d60fd092944ee23db02541b3487ab",
+      "outputBytes": 314473,
+      "outputSha256": "b852d5c6c376b3651869c920c0668fc0dee37e8b156d1cd9a56a82a1133cfd68",
+      "reductionPercent": 82.09077028828648,
+      "durationMs": 8701,
+      "output": {
+        "width": 640,
+        "height": 360,
+        "fps": "24/1",
+        "frames": "144",
+        "duration": "6.215333",
+        "aspect": "16:9"
+      },
+      "audio": [
+        {
+          "channels": 1,
+          "outputBitrate": "95167",
+          "identicalDecodedPcm": true
+        }
+      ],
+      "quality": {
+        "method": "Independent native SSIM/PSNR at unchanged dimensions",
+        "ssim": 0.9830120416666668,
+        "minimumFrameSsim": 0.979693,
+        "psnrDb": 38.28818781014236,
+        "framesMeasured": 144
+      },
+      "note": "Encoded as H.264/AAC MP4 while preserving display dimensions. Original AAC audio was kept without re-encoding. Original video frame timing is preserved.",
+      "outcome": "reduced"
+    },
+    {
+      "name": "odd-original-refused",
+      "passed": true,
+      "expectedRejection": "/even dimensions/"
+    },
+    {
+      "name": "odd-explicit-cap",
+      "passed": true,
+      "options": {
+        "resolution": "480"
+      },
+      "sourceBytes": 29228,
+      "sourceSha256": "d681aeb214a2b3b796bbc2313e4218b8e366f9c2dc9c463863f7d28921889b24",
+      "outputBytes": 6591,
+      "outputSha256": "5341915a508890fe1b453bc58fad2ced43d379a173d3b952a23de0d5f85cd0cc",
+      "reductionPercent": 77.44970576159847,
+      "durationMs": 418,
+      "output": {
+        "width": 320,
+        "height": 480,
+        "fps": "8/1",
+        "frames": "8",
+        "duration": "1.000000",
+        "aspect": "321:481"
+      },
+      "audio": [],
+      "quality": {
+        "method": "Independent native SSIM/PSNR; reference resized to the explicitly selected output geometry",
+        "ssim": 0.9765785000000001,
+        "minimumFrameSsim": 0.975347,
+        "psnrDb": 36.09096116447785,
+        "framesMeasured": 8
+      },
+      "note": "Resized to your selected resolution and encoded as H.264/AAC MP4. Dimensions are rounded down to even pixels for compatible playback. Original video frame timing is preserved.",
+      "outcome": "resized"
+    },
+    {
+      "name": "two-audio-default",
+      "passed": true,
+      "options": {},
+      "sourceBytes": 177057,
+      "sourceSha256": "c4e59d30edbe733e93c77f71e2bd09286553bc16496f1d1c770571cee327a9dc",
+      "outputBytes": 62859,
+      "outputSha256": "c26df0c37bec8479168cd3e5687f48dcf5eddcd133ed30ac85077bd369b89558",
+      "reductionPercent": 64.49787356613972,
+      "durationMs": 541,
+      "output": {
+        "width": 320,
+        "height": 240,
+        "fps": "12/1",
+        "frames": "24",
+        "duration": "2.000000",
+        "aspect": "4:3"
+      },
+      "audio": [
+        {
+          "channels": 1,
+          "outputBitrate": "63217",
+          "identicalDecodedPcm": true
+        },
+        {
+          "channels": 1,
+          "outputBitrate": "62659",
+          "identicalDecodedPcm": true
+        }
+      ],
+      "quality": {
+        "method": "Independent native SSIM/PSNR at unchanged dimensions",
+        "ssim": 0.9821814583333333,
+        "minimumFrameSsim": 0.978475,
+        "psnrDb": 37.99909461985659,
+        "framesMeasured": 24
+      },
+      "note": "Encoded as H.264/AAC MP4 while preserving display dimensions. Original AAC audio was kept without re-encoding. Original video frame timing is preserved.",
+      "outcome": "reduced"
+    },
+    {
+      "name": "two-audio-target",
+      "passed": true,
+      "options": {
+        "videoMode": "target",
+        "targetSize": 100000
+      },
+      "sourceBytes": 177057,
+      "sourceSha256": "c4e59d30edbe733e93c77f71e2bd09286553bc16496f1d1c770571cee327a9dc",
+      "outputBytes": 91290,
+      "outputSha256": "81552310dd16d1c7ddf7d7a01155c57e3e802c90a687a8f5cdc12070b8b1aa30",
+      "reductionPercent": 48.44033277419136,
+      "durationMs": 879,
+      "output": {
+        "width": 320,
+        "height": 240,
+        "fps": "12/1",
+        "frames": "24",
+        "duration": "2.000000",
+        "aspect": "4:3"
+      },
+      "audio": [
+        {
+          "channels": 1,
+          "outputBitrate": "63217",
+          "identicalDecodedPcm": true
+        },
+        {
+          "channels": 1,
+          "outputBitrate": "62659",
+          "identicalDecodedPcm": true
+        }
+      ],
+      "quality": {
+        "method": "Independent native SSIM/PSNR at unchanged dimensions",
+        "ssim": 0.9965251666666667,
+        "minimumFrameSsim": 0.995469,
+        "psnrDb": 46.1499629745869,
+        "framesMeasured": 24
+      },
+      "note": "Encoded as H.264/AAC MP4 while preserving display dimensions. Original AAC audio was kept without re-encoding. Original video frame timing is preserved.",
+      "targetBytes": 100000,
+      "outcome": "target-met"
+    },
+    {
+      "name": "explicit-compact-audio",
+      "passed": true,
+      "options": {
+        "videoAudio": "64k"
+      },
+      "sourceBytes": 1755915,
+      "sourceSha256": "cfea04534c53a68c1f8997887435a3d35f94c80224eb346b95f4468ba73c8701",
+      "outputBytes": 291976,
+      "outputSha256": "41c95f7a65fce862c114c7a1926e93928a06d755fd351b78cc0ca87475f2e842",
+      "reductionPercent": 83.37186025519459,
+      "durationMs": 8158,
+      "output": {
+        "width": 640,
+        "height": 360,
+        "fps": "24/1",
+        "frames": "144",
+        "duration": "6.016000",
+        "aspect": "16:9"
+      },
+      "audio": [
+        {
+          "channels": 1,
+          "outputBitrate": "65304"
+        }
+      ],
+      "quality": {
+        "method": "Independent native SSIM/PSNR at unchanged dimensions",
+        "ssim": 0.9830120416666668,
+        "minimumFrameSsim": 0.979693,
+        "psnrDb": 38.28818781014236,
+        "framesMeasured": 144
+      },
+      "note": "Encoded as H.264/AAC MP4 while preserving display dimensions. Audio was explicitly encoded at 64 kbps per track. Original video frame timing is preserved.",
+      "outcome": "reduced"
+    },
+    {
+      "name": "vp9-conversion",
+      "passed": true,
+      "options": {
+        "allowWebm": true
+      },
+      "sourceBytes": 48358,
+      "sourceSha256": "a9ca730a21bf31d7d86abdf7573f7bce361f3cddcb12df70dadc6a3c6d64390d",
+      "outputBytes": 95517,
+      "outputSha256": "d37ae4edd443f861be3bca3e66c20d424e53d143d278c6fd4ac3f2afd5e40402",
+      "reductionPercent": -97.52057570619132,
+      "durationMs": 204,
+      "output": {
+        "width": 320,
+        "height": 240,
+        "fps": "12/1",
+        "frames": "18",
+        "duration": "1.500000",
+        "aspect": "4:3"
+      },
+      "audio": [],
+      "quality": {
+        "method": "Independent native SSIM/PSNR at unchanged dimensions",
+        "ssim": 0.9506086666666668,
+        "minimumFrameSsim": 0.850494,
+        "psnrDb": 26.076850047055615,
+        "framesMeasured": 18
+      },
+      "note": "Converted WebM to H.264/AAC MP4 while preserving display dimensions.",
+      "outcome": "converted"
+    },
+    {
+      "name": "compatible-remux",
+      "passed": true,
+      "options": {
+        "allowWebm": true
+      },
+      "sourceBytes": 142383,
+      "sourceSha256": "aae7782465750aac57b7a8e09eb9d104d49ae6fa4d6e55865de53146004ecf51",
+      "outputBytes": 142654,
+      "outputSha256": "8bb9c75566131e5bd96ee5c7b2bdfbdc156ec548708f0b41cea8358d97d1d029",
+      "reductionPercent": -0.19033171094863854,
+      "durationMs": 43,
+      "output": {
+        "width": 320,
+        "height": 240,
+        "fps": "12/1",
+        "frames": "24",
+        "duration": "2.000000",
+        "aspect": "4:3"
+      },
+      "audio": [],
+      "quality": {
+        "method": "Independent native SSIM/PSNR at unchanged dimensions",
+        "ssim": 1,
+        "minimumFrameSsim": 1,
+        "psnrDb": "infinite",
+        "framesMeasured": 24
+      },
+      "note": "Converted to MP4 without re-encoding the compatible H.264 video. Original video quality and display dimensions are preserved.",
+      "outcome": "converted"
+    },
+    {
+      "name": "truncated-original-refused",
+      "passed": true,
+      "expectedRejection": "/decoded completely|frame count|invalid|inspected|corrupt|supported/i"
+    },
+    {
+      "name": "truncated-default-refused",
+      "passed": true,
+      "expectedRejection": "/encoding failed|frame count|invalid|inspected|corrupt|supported/i"
+    },
+    {
+      "name": "recovery-after-rejected-input",
+      "passed": true,
+      "options": {},
+      "sourceBytes": 142526,
+      "sourceSha256": "00ba92b097b3cb1da37fa66c6d6ca50f61e230423d6309bc8a01eaed5d3127ed",
+      "outputBytes": 28304,
+      "outputSha256": "136a0920b93e24d5b7f0d1350b29d57925b991ddd8db582b2d8d78927ba20dfe",
+      "reductionPercent": 80.141167225629,
+      "durationMs": 561,
+      "output": {
+        "width": 320,
+        "height": 240,
+        "fps": "12/1",
+        "frames": "24",
+        "duration": "2.000000",
+        "aspect": "4:3"
+      },
+      "audio": [],
+      "quality": {
+        "method": "Independent native SSIM/PSNR at unchanged dimensions",
+        "ssim": 0.9821814583333333,
+        "minimumFrameSsim": 0.978475,
+        "psnrDb": 37.99909461985659,
+        "framesMeasured": 24
+      },
+      "note": "Encoded as H.264/AAC MP4 while preserving display dimensions. Original video frame timing is preserved.",
+      "outcome": "reduced"
+    }
+  ],
+  "applicationCommit": "dc2244b79ae5ff782d1d4bf59d5d66e1cc8b64db",
+  "sourceBlobs": {
+    "lib/engines/video.ts": "6c874b0973288ebdce2d76cdfc3d73b17a132f19",
+    "lib/engines/media-inspection.ts": "ead9bbd2eb124dbe92443bff5e9d1770fddd9ceb",
+    "lib/video-settings.ts": "e9dd798573e018f50aad0f7af47481f745dac63b",
+    "lib/process.ts": "5b6c707773c88773d6f962e62caf629013675372",
+    "lib/useFileQueue.ts": "8c1714a8e6b8fad186c5edcbd2d8bbf967bcb5f3",
+    "lib/workflow-config.ts": "d6d185f3d085565128e8a9c2579bbeef08406f2c",
+    "components/CompressionSettings.tsx": "ed6e30189ff1fde89855323ad36e0e0634090efd",
+    "components/WorkflowSummary.tsx": "e4f91c9c0e2188fa5d134172c74a68af2b21026d"
+  },
+  "passedCases": 21,
+  "uniqueSuccessfulInputHashes": 11,
+  "recommendedQualityScreen": {
+    "meanSsimMinimum": 0.94,
+    "minimumFrameSsim": 0.85
+  },
+  "limitations": [
+    "Generated variants are not independent natural-video scenes.",
+    "Direct Node transport is not browser UI or physical device certification.",
+    "Individual timings are not medians or p95.",
+    "No user video or frames are included."
+  ]
+}
