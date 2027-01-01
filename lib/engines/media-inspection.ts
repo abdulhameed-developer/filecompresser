@@ -15,6 +15,11 @@ export interface MediaStream {
   channels?: number
   rotation?: number
   attachedPicture?: boolean
+  duration?: number
+  startTime?: number
+  frameRate?: number
+  frameCount?: number
+  sampleAspectRatio?: number
 }
 export interface MediaInspection { streams: MediaStream[]; duration?: number }
 
@@ -25,7 +30,7 @@ export async function inspectMedia(ffmpeg: FFmpeg, filename: string, signal?: Ca
   try {
     const exit = await ffmpeg.ffprobe([
       '-v', 'error', '-show_entries',
-      'stream=index,codec_type,codec_name,pix_fmt,width,height,sample_rate,bit_rate,channels:stream_disposition=attached_pic:stream_side_data=rotation:stream_tags=rotate:format=duration',
+      'stream=index,codec_type,codec_name,pix_fmt,width,height,sample_rate,bit_rate,channels,duration,start_time,avg_frame_rate,nb_frames,sample_aspect_ratio:stream_disposition=attached_pic:stream_side_data=rotation:stream_tags=rotate:format=duration',
       '-of', 'json', filename, '-o', output,
     ], 30_000)
     assertNotCancelled(signal)
@@ -47,6 +52,12 @@ export async function inspectMedia(ffmpeg: FFmpeg, filename: string, signal?: Ca
       const disposition = stream.disposition && typeof stream.disposition === 'object' ? stream.disposition as { attached_pic?: unknown } : {}
       const rawRotation = Number(data.find(item => item.rotation !== undefined)?.rotation ?? tags.rotate ?? 0)
       const index = Number(stream.index)
+      const rate = typeof stream.avg_frame_rate === 'string' ? stream.avg_frame_rate.split('/').map(Number) : []
+      const frameRate = rate.length === 2 && rate[1] > 0 ? positive(rate[0] / rate[1]) : undefined
+      const startTime = Number(stream.start_time)
+      const frameCount = positive(stream.nb_frames)
+      const aspect = typeof stream.sample_aspect_ratio === 'string' ? stream.sample_aspect_ratio.split(':').map(Number) : []
+      const sampleAspectRatio = aspect.length === 2 && aspect[1] > 0 ? positive(aspect[0] / aspect[1]) : undefined
       return [{
         index: Number.isInteger(index) && index >= 0 ? index : undefined,
         codec_type: stream.codec_type,
@@ -56,6 +67,11 @@ export async function inspectMedia(ffmpeg: FFmpeg, filename: string, signal?: Ca
         sample_rate: positive(stream.sample_rate), bit_rate: positive(stream.bit_rate), channels: positive(stream.channels),
         rotation: Number.isFinite(rawRotation) ? rawRotation : 0,
         attachedPicture: Number(disposition.attached_pic) === 1,
+        duration: positive(stream.duration),
+        startTime: stream.start_time !== undefined && Number.isFinite(startTime) ? startTime : undefined,
+        frameRate,
+        frameCount: frameCount && Number.isSafeInteger(frameCount) ? frameCount : undefined,
+        sampleAspectRatio,
       }]
     })
     const duration = Number(parsed.format?.duration)

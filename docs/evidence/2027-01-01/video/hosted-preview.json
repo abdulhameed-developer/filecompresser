@@ -1,0 +1,62 @@
+{
+  "recordedAt": "2027-01-01T11:57:12.860279+00:00",
+  "previewSource": "cb9274bc476b97d2a66689046ed9ced370ca9e78",
+  "deployment": "11f3b4a5-aa25-4754-b1ae-d7e3f74f716a",
+  "browser": "Authenticated built-in browser",
+  "sourceMarker": {
+    "sourceMatchesCommit": true,
+    "indexable": false,
+    "draftRoutes": [],
+    "accessProtectionOperatorVerified": true
+  },
+  "fixtureSourceBytes": 1755915,
+  "downloads": [
+    {
+      "mode": "recommended",
+      "bytes": 314521,
+      "sha256": "770de420500cb79134ffa055491320642ceaa5a6e8def9b7d4d3fcb2dd67f1b9",
+      "nativeFullDecode": "passed",
+      "width": 640,
+      "height": 360,
+      "frames": "144",
+      "fps": "24/1",
+      "duration": "6.000000",
+      "audio": [
+        {
+          "codec": "aac",
+          "channels": 1
+        }
+      ],
+      "matchesLocalExpectedHash": true
+    },
+    {
+      "mode": "target500000",
+      "bytes": 483667,
+      "sha256": "46759028d1d8170ce5839473b38b76941fdf7d76fecab16095a500679c5268cf",
+      "nativeFullDecode": "passed",
+      "width": 640,
+      "height": 360,
+      "frames": "144",
+      "fps": "24/1",
+      "duration": "6.000000",
+      "audio": [
+        {
+          "codec": "aac",
+          "channels": 1
+        }
+      ],
+      "matchesLocalExpectedHash": true
+    }
+  ],
+  "mobile": {
+    "width": 390,
+    "height": 844,
+    "settingsWidth": 352,
+    "settingsHeight": 760,
+    "horizontalOverflow": false,
+    "viewportReset": true
+  },
+  "consoleErrorsAndWarnings": [],
+  "scope": "Hosted default and exact-target outputs verified; prior local cancel/retry/batch evidence remains separate. Private exact original unavailable; no fresh exact-source encode claimed.",
+  "productionReleased": false
+}

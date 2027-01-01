@@ -1,0 +1,102 @@
+{
+  "head": "dc2244b79ae5ff782d1d4bf59d5d66e1cc8b64db",
+  "event": "pull_request",
+  "conclusion": "success",
+  "url": "https://github.com/abdulhameed-developer/filecompresser/actions/runs/53108990289",
+  "jobs": [
+    {
+      "name": "check",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate GitHub Actions workflow syntax and contexts",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm ci",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the private CMS clock worker and SQLite single-flight ledger",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run node scripts/check-source-secrets.mjs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run audit:dependencies -- --output-dir \"/home/runner/work/_temp/filecompresser-dependency-audit\"",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run lint",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm test",
+          "conclusion": "success"
+        },
+        {
+          "name": "Build the local CMS schema and non-indexable static site",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run typecheck",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run npm run check:public",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run node scripts/check-export.mjs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run node scripts/package-site.mjs",
+          "conclusion": "success"
+        },
+        {
+          "name": "Verify the exact published commit and CMS content on the custom domain",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Retain custom-domain publication acceptance",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Retain raw dependency reports and verified disposition",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

@@ -72,6 +72,9 @@ export async function processFile(
             {
               level: options.level,
               resolution: normalizeResolution(options.resolution),
+              videoMode: options.videoMode,
+              videoAudio: options.videoAudio,
+              targetSize: options.targetSize,
             },
             onProgress,
             signal,

@@ -1,0 +1,64 @@
+{
+  "production": {
+    "id": "8796999d-0e12-4ae8-a085-5674bd9b036a",
+    "environment": "production",
+    "source": "b42676562021798097aa1a1f41d3aed8cea97fa3",
+    "branch": "main",
+    "stage": {
+      "name": "deploy",
+      "started_on": "2026-12-31T13:29:24.762267Z",
+      "ended_on": "2026-12-31T13:29:32.216654Z",
+      "status": "success"
+    },
+    "skipped": false,
+    "url": "https://8796999d.filecompresser.pages.dev"
+  },
+  "preview": {
+    "id": "15460ade-9272-4fe7-9e17-8c601b383923",
+    "environment": "preview",
+    "source": "7c8426aa387222410265398cf3e2f537bcde8551",
+    "branch": "fix/video-compression-20270101",
+    "stage": {
+      "name": "queued",
+      "started_on": null,
+      "ended_on": null,
+      "status": "idle"
+    },
+    "skipped": true,
+    "skipReason": "branch_config",
+    "url": "https://15460ade.filecompresser.pages.dev"
+  },
+  "previewPolicy": {
+    "owner": "abdulhameed-developer",
+    "repo": "filecompresser",
+    "productionBranch": "main",
+    "productionEnabled": true,
+    "previewMode": "custom",
+    "previewIncludes": [
+      "phase4/cms-indexing-20261130",
+      "phase4/indexnow-workflow-context-20261130",
+      "phase5/default-images-20261202",
+      "feat/tina-batched-publishing-20261202",
+      "docs/cms-batch-operations-20261203",
+      "feat/phase6-cms-reliability-20261203",
+      "fix/phase6-stale-save-20261203",
+      "fix/cms-preview-store-lifecycle-20261204",
+      "docs/phase6-hosted-acceptance-20261204",
+      "feat/phase7-images-20261207"
+    ],
+    "previewExcludes": [
+      "content-review"
+    ],
+    "pathIncludes": [
+      "*"
+    ],
+    "pathExcludes": []
+  },
+  "access": {
+    "applicationId": "7455a3d7-68f4-452a-9e78-0daf6b3b7958",
+    "domain": "*.filecompresser.pages.dev",
+    "type": "self_hosted",
+    "policyChanged": false
+  },
+  "proposal": "Append only fix/video-compression-20270101 to the existing preview includes, subject to owner approval. No hosting mutation has been performed."
+}

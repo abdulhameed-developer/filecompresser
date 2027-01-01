@@ -61,6 +61,35 @@ async function run() {
   })
 }
 
+const videoFile = () => {
+  const bytes = new Uint8Array(1000)
+  bytes.set([0, 0, 0, 24, ...new TextEncoder().encode('ftypisom'), 0, 0, 0, 0, ...new TextEncoder().encode('isommp42')])
+  return new File([bytes], 'owned-video.mp4', { type: 'video/mp4' }) as unknown as globalThis.File
+}
+
+describe('video target download boundary', () => {
+  it('rejects above-limit engine results before an artifact or download is created', async () => {
+    await mount('video-compressor'); await add([videoFile()])
+    await act(async () => { queue.setSetting('videoMode', 'target'); queue.setSetting('targetSize', 500) })
+    mocks.processFile.mockResolvedValue({ blob: new Blob([new Uint8Array(501)], { type: 'video/mp4' }), filename: 'owned-video-compressed.mp4', mimeType: 'video/mp4', outcome: 'target-met', targetBytes: 500 })
+    await run()
+    expect(mocks.processFile.mock.calls[0][0].options).toMatchObject({ videoMode: 'target', targetSize: 500, videoAudio: 'preserve' })
+    expect(queue.items[0].status).toBe('failed')
+    expect(queue.items[0].error).toContain('No above-limit result was saved')
+    expect(queue.items[0].artifact).toBeUndefined()
+    expect(queue.items[0].result).toBeUndefined()
+  })
+  it('accepts the actual exact byte boundary and preserves the frozen settings', async () => {
+    await mount('video-compressor'); await add([videoFile()])
+    await act(async () => { queue.setSetting('videoMode', 'target'); queue.setSetting('videoAudio', '64k'); queue.setSetting('targetSize', 500) })
+    mocks.processFile.mockResolvedValue({ blob: new Blob([new Uint8Array(500)], { type: 'video/mp4' }), filename: 'owned-video-compressed.mp4', mimeType: 'video/mp4' })
+    await run()
+    expect(queue.items[0].status).toBe('completed')
+    expect(queue.items[0].result).toMatchObject({ outcome: 'target-met', targetBytes: 500 })
+    expect(queue.items[0].appliedConfig?.options).toMatchObject({ videoMode: 'target', targetSize: 500, videoAudio: '64k' })
+  })
+})
+
 describe('queue workflows', () => {
   it.each(['add', 'remove'])('clears an obsolete failed-run banner after idle queue %s while preserving file errors', async mutation => {
     await mount()

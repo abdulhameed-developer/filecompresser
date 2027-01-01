@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { CompressionLevel, SettingValue, ToolDefinition } from '@/lib/types'
 import { MAX_IMAGE_TARGET_BYTES, parseTargetKilobytes, targetKilobytesDisplay } from '@/lib/image-settings'
+import { videoMode } from '@/lib/video-settings'
 
 
 interface CompressionSettingsProps {
@@ -43,9 +44,19 @@ export default function CompressionSettings({ tool, level, onLevel, settings, on
   const presetQuality = mode === 'high-quality' ? 93 : mode === 'maximum' ? 60 : 82
   const customQuality = mode !== 'target' && typeof settings.quality === 'number' && (mode === 'recommended' || quality !== presetQuality)
   const targeting = (hasLossy && mode === 'target') || (hasPng && pngMode === 'target')
+  const video = tool.engine === 'video-compress'
+  const selectedVideoMode = videoMode({ videoMode: settings.videoMode, level })
 
   return <div className={`settings${imageSettings ? ' imageSettings' : ''}`}>
-    {imageSettings ? <>
+    {video ? <>
+      <fieldset className="settingBlock">
+        <legend>Video compression mode</legend>
+        <div className="imageModeGrid" role="group" aria-label="Video compression mode">{([{ value: 'recommended', label: 'Recommended' }, { value: 'maximum', label: 'Strong compression' }, { value: 'target', label: 'Target size' }] as const).map(option => <button key={option.value} type="button" aria-pressed={selectedVideoMode === option.value} className={`imageModeOption${selectedVideoMode === option.value ? ' active' : ''}`} onClick={() => { onSetting('videoMode', option.value); onLevel(option.value === 'maximum' ? 'maximum' : 'recommended') }}><span>{option.label}</span></button>)}</div>
+        <p className="settingHelp">{selectedVideoMode === 'target' ? 'Prioritize a verified byte limit. Two-pass encoding can take longer and may reduce visible detail. Resolution and frame rate are not silently lowered.' : selectedVideoMode === 'maximum' ? 'Stronger lossy video compression. Check fine text and motion before replacing the original.' : 'Balance detail and file size using the source workload. Compatible AAC audio is kept by default. For compatible MP4 inputs, the original is retained if encoding does not save space.'}</p>
+      </fieldset>
+      {selectedVideoMode === 'target' && <TargetSizeField prefix={prefix} value={settings.targetSize} enabled pngOnly={false} video onChange={next => onSetting('targetSize', next)} />}
+      <div className="settingField"><label htmlFor={`${prefix}-video-audio`}>Audio</label><select id={`${prefix}-video-audio`} value={String(settings.videoAudio || 'preserve')} onChange={event => onSetting('videoAudio', event.target.value)}><option value="preserve">Keep original AAC audio</option><option value="64k">Compact audio · 64 kbps per track</option><option value="48k">Compact audio · 48 kbps per track</option></select><p className="settingHelp">Keep original copies compatible AAC without re-encoding; other codecs need AAC conversion. Compact explicitly lowers audio quality. Audio is never silently removed.</p></div>
+    </> : imageSettings ? <>
       {hasLossy && <fieldset className="settingBlock imageModeBlock">
         <legend>{hasPng ? 'JPG / WEBP mode' : 'Compression mode'}{customQuality && <span className="customQualityLabel">Custom quality</span>}</legend>
         <div className="imageModeGrid" role="group" aria-label="Image compression mode">
@@ -87,7 +98,7 @@ export default function CompressionSettings({ tool, level, onLevel, settings, on
   </div>
 }
 
-function TargetSizeField({ prefix, value, enabled, pngOnly, onChange }: { prefix: string; value: SettingValue | undefined; enabled: boolean; pngOnly: boolean; onChange: (value: SettingValue) => void }) {
+function TargetSizeField({ prefix, value, enabled, pngOnly, video = false, onChange }: { prefix: string; value: SettingValue | undefined; enabled: boolean; pngOnly: boolean; video?: boolean; onChange: (value: SettingValue) => void }) {
   const bytes = typeof value === 'number' && Number.isFinite(value) ? value : 0
   // Keep the editing buffer separate from canonical bytes. Replacing50.0
   // with50 on each key press would move the caret and turn50.05 into505.
@@ -105,9 +116,9 @@ function TargetSizeField({ prefix, value, enabled, pngOnly, onChange }: { prefix
   const invalid = value !== undefined && value !== '' && (!Number.isInteger(bytes) || bytes < 1 || bytes > MAX_IMAGE_TARGET_BYTES)
   return <fieldset className="targetSizeBlock" disabled={!enabled}>
     <legend>Maximum output size</legend>
-    <div className="targetPresets" role="group" aria-label="Target size presets">{TARGET_PRESETS.map(preset => <button key={preset} type="button" aria-pressed={bytes === preset} className={bytes === preset ? 'active' : ''} onClick={() => change(preset)}>{preset === 1_000_000 ? '1 MB' : `${preset / 1000} KB`}</button>)}</div>
+    <div className="targetPresets" role="group" aria-label="Target size presets">{(video ? [500_000, 1_000_000, 2_000_000, 5_000_000, 10_000_000] : TARGET_PRESETS).map(preset => <button key={preset} type="button" aria-pressed={bytes === preset} className={bytes === preset ? 'active' : ''} onClick={() => change(preset)}>{preset >= 1_000_000 ? `${preset / 1_000_000} MB` : `${preset / 1000} KB`}</button>)}</div>
     <div className="targetCustomRow"><div className="settingField"><label htmlFor={`${prefix}-target`}>Custom maximum (KB)</label><div className={`numberField${invalid ? ' invalid' : ''}`}><input id={`${prefix}-target`} type="number" inputMode="decimal" min={0.001} max={MAX_IMAGE_TARGET_BYTES / 1000} step={0.001} value={raw} placeholder="e.g. 50" aria-invalid={invalid || undefined} aria-describedby={`${prefix}-target-status ${prefix}-target-hint`} onChange={event => change(parseTargetKilobytes(event.target.value), event.target.value)} /><span className="numberSuffix" aria-hidden="true">KB</span></div></div><p className={`exactTarget${invalid ? ' invalid' : ''}`} id={`${prefix}-target-status`} aria-live="polite">{invalid ? 'Use 0.001 KB steps (whole bytes), up to 200,000 KB.' : bytes > 0 ? <><strong>{bytes.toLocaleString('en-US')} bytes</strong> maximum</> : 'Choose a preset or enter a maximum.'}</p></div>
-    <p className="settingHelp" id={`${prefix}-target-hint`}>Targets count 1 KB as 1,000 bytes, so results also fit upload limits that use 1,024. Custom values must equal whole bytes. {pngOnly ? 'PNG may reduce colors to fit.' : 'JPG / WEBP adjust quality; PNG may reduce colors.'} Only files within the exact byte limit become results. If no tested setting fits, an error explains the limit; your original stays unchanged.</p>
+    <p className="settingHelp" id={`${prefix}-target-hint`}>Targets count 1 KB as 1,000 bytes, so results also fit upload limits that use 1,024. Custom values must equal whole bytes. {video ? 'The limit applies to each video, not the download ZIP. Video bitrate is budgeted after audio and MP4 overhead. If these leave too little room, increase the target or explicitly change audio or resolution.' : pngOnly ? 'PNG may reduce colors to fit.' : 'JPG / WEBP adjust quality; PNG may reduce colors.'} Only files within the exact byte limit become results. If no tested setting fits, an error explains the limit; your original stays unchanged.</p>
     {!enabled && <p className="targetWarning" role="status">Target size is unavailable for this selection.</p>}
   </fieldset>
 }

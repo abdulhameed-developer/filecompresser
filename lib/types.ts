@@ -87,6 +87,8 @@ export interface ProcessingOptions {
   outputPolicy?: 'recommended' | 'original'
   /** Explicit maximum output bytes, independent from display units. */
   targetSize?: number
+  videoMode?: 'recommended' | 'maximum' | 'target'
+  videoAudio?: 'preserve' | '64k' | '48k'
   asPdf?: boolean
   [key: string]: SettingValue | undefined
 }

@@ -1,5 +1,6 @@
 import type { CompressionLevel, EngineKind, ProcessingOptions, QueueItem, SettingValue, ToolDefinition, WorkflowConfig } from './types'
 import { optionsForQueue } from './image-settings'
+import { videoMode } from './video-settings'
 
 // The ordinary action uses adaptive quality and guarded PNG color reduction.
 const DEFAULT_IMAGE_SETTINGS = { imageMode: 'recommended', pngMode: 'recommended', outputPolicy: 'recommended' } as const
@@ -7,6 +8,7 @@ const DEFAULT_IMAGE_SETTINGS = { imageMode: 'recommended', pngMode: 'recommended
 export function workflowDefaults(tool: ToolDefinition): Record<string, SettingValue> {
   return {
     ...(tool.engine === 'image-compress' ? DEFAULT_IMAGE_SETTINGS : {}),
+    ...(tool.engine === 'video-compress' ? { videoMode: 'recommended', videoAudio: 'preserve' } : {}),
     ...Object.fromEntries((tool.settings ?? []).map(setting => [setting.id, setting.defaultValue])),
   }
 }
@@ -56,7 +58,10 @@ export function normalizedWorkflowOptions(engine: EngineKind, format: string | u
     else if (options.outputPolicy === 'original' || outputFormat === format && options.outputPolicy === 'recommended' && automaticMode) result.outputPolicy = 'original'
     return Object.fromEntries(Object.entries(result).filter(([, value]) => value !== undefined))
   }
-  if (engine === 'video-compress') return { level, resolution: ['1080', '720', '480'].includes(String(options.resolution)) ? options.resolution : 'original' }
+  if (engine === 'video-compress') {
+    const mode = videoMode(options)
+    return { level: mode === 'maximum' ? 'maximum' : 'recommended', videoMode: mode, videoAudio: options.videoAudio ?? 'preserve', resolution: ['1080', '720', '480'].includes(String(options.resolution)) ? options.resolution : 'original', ...(mode === 'target' ? { targetSize: numberValue(options.targetSize) } : {}) }
+  }
   if (engine === 'audio-compress') return { bitrate: typeof options.bitrate === 'string' && options.bitrate ? options.bitrate : level === 'maximum' ? '96k' : '192k' }
   if (engine === 'gif-compress') return { level }
   return {}
@@ -64,6 +69,8 @@ export function normalizedWorkflowOptions(engine: EngineKind, format: string | u
 
 export function scopeWorkflowOptions(tool: ToolDefinition, scope: QueueItem[], level: CompressionLevel, settings: Record<string, SettingValue>): ProcessingOptions {
   const options = optionsForQueue(tool, scope, { level, ...settings })
+  // Generic/mixed queues do not display video transformation controls.
+  if (tool.slug === 'compress') { delete options.videoMode; delete options.videoAudio }
   if (tool.slug === 'compress' && (!scope.length || scope.some(item => !['jpeg', 'png', 'webp'].includes(item.inputFormat ?? '')))) {
     for (const key of ['imageMode', 'pngMode', 'quality', 'targetSize', 'outputFormat', 'outputPolicy']) delete options[key]
     options.level = 'recommended'
