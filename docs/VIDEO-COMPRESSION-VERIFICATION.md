@@ -1,6 +1,6 @@
 # Video compression correction — 1 January 2027
 
-Status: [PR #54](https://github.com/abdulhameed-developer/filecompresser/pull/54), application commit `dc2244b79ae5ff782d1d4bf59d5d66e1cc8b64db`. Local Chrome workflow, actual downloads, source/codec/build gates pass. Protected hosted preview and production release await the authorized release process. Not a production release.
+Status: [PR #54](https://github.com/abdulhameed-developer/filecompresser/pull/54), application commit `dc2244b79ae5ff782d1d4bf59d5d66e1cc8b64db`. Local Chrome and authenticated built-in-browser hosted workflows, actual downloads, source/codec/build gates pass. Protected preview deployment `11f3b4a5-aa25-4754-b1ae-d7e3f74f716a` captures verified source `cb9274bc476b97d2a66689046ed9ced370ca9e78`. Production release awaits owner authorization and the normal protected process. Not a production release.
 
 ## Baseline and scope
 
@@ -94,7 +94,8 @@ All five individual browser downloads and both extracted ZIP entries were indepe
 | Safari, Firefox and physical phone performance | Not tested |
 | Equivalent competitor output and quality | Not tested; no competitor upload authorized |
 | Protected PR and exact-head CI/preview | Application CI [53108990289](https://github.com/abdulhameed-developer/filecompresser/actions/runs/53108990289) passes on `dc2244b`; evidence head `7c8426a` also passes exact CI [53114839670](https://github.com/abdulhameed-developer/filecompresser/actions/runs/53114839670). [Application receipt](evidence/2027-01-01/video/application-ci.json). Connected Cloudflare readback confirms preview skipped with `branch_config`: this branch is absent from the ten existing includes. Adding one protected preview branch requires the owner decision; hosting/security settings are unchanged |
-| Production release and actual production downloads | Not released |
+| Protected hosted browser acceptance | Passed on `cb9274b` / preview `11f3b4a5`: real Recommended and 500,000-byte Target downloads independently decode and exactly match local expected hashes; mobile modal and console checks pass. [Receipt](evidence/2027-01-01/video/hosted-preview.json) |
+| Production release and actual production downloads | Not released; owner release decision and exact final-head gates remain required |
 
 Recovery: a complete local source bundle was independently restored and checked with `git fsck --full`. Baseline bundle SHA-256: `4f6a95474dafe5af4ff442f55c282db2afddd9362542e8e6bde04bf493f73f0a`. Its restored feature/base reference resolves to `b42676562021798097aa1a1f41d3aed8cea97fa3`. Final source and private benchmark checkpoints are outside this checkout. Existing recovery archives and unrelated working trees remain intact.
 
@@ -106,3 +107,11 @@ The final PR head must pass its own required CI after this evidence/documentatio
 
 - [FFmpeg libx264 options](https://ffmpeg.org/ffmpeg-codecs.html#libx264).
 - [FFmpeg advanced video options](https://ffmpeg.org/ffmpeg.html#Advanced-Video-options), including two-pass encoding. Bitrate requests are estimates; actual output bytes decide acceptance.
+
+## Protected hosted acceptance — 1 January 2027
+
+The owner approved appending only `fix/video-compression-20270101` to the existing protected preview branch includes. Independent API readback confirmed that production branch, other source/build/deployment settings, domains and the Content Review exclusion were unchanged. Existing Access rules remain in place. The normal Git-linked retry built and deployed `cb9274b` successfully as preview `11f3b4a5-aa25-4754-b1ae-d7e3f74f716a`. Actual initial browser navigation reached Access authentication; after owner sign-in, the built-in browser opened the tool. Dashboard authentication and preview authentication were verified separately.
+
+The served `REVIEW_PREVIEW_ONLY.json` confirms the exact source, `sourceMatchesCommit: true`, no draft routes and `indexable: false`. Through the hosted `/video-compressor` entry point, the generated 1,755,915-byte motion/audio source produced an actual Recommended download of **314,521 bytes** and an explicit 500,000-byte Target download of **483,667 bytes**. Both SHA-256 hashes exactly match the corresponding local pinned-core outputs. Independent native full decoding passes for both: 640 × 360, 144 frames at 24 fps, 6 seconds and one AAC audio track.
+
+The hosted 390 × 844 settings dialog measures 352 × 760 without horizontal overflow; target, kept AAC and original-dimensions controls are visible. The temporary viewport override was reset. Relevant browser error/warning reads are empty. These are hosted default/target and mobile-layout checks; local cancellation, recovery and batch tests remain separately identified. Fresh exact-owner-source encoding, subjective audio listening and physical-device performance are still not certified. No production merge or deployment is implied by this preview acceptance. Current-head CI `53130110361` passes for cb9274b; any documentation successor must pass its own checks before merge.
