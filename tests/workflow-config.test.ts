@@ -54,7 +54,19 @@ describe('effective workflow configuration', () => {
     expect(normalizedWorkflowOptions('zip-create', undefined, { imageMode: 'maximum', quality: 0.6 })).toEqual({})
     expect(normalizedWorkflowOptions('audio-compress', 'mp3', { level: 'maximum', bitrate: '192k' })).toEqual({ bitrate: '192k' })
     expect(normalizedWorkflowOptions('audio-compress', 'mp3', { level: 'recommended', bitrate: '192k' })).toEqual({ bitrate: '192k' })
-    expect(normalizedWorkflowOptions('video-compress', 'mp4', { level: 'maximum', resolution: '720' })).toEqual({ level: 'maximum', resolution: '720' })
+    expect(normalizedWorkflowOptions('video-compress', 'mp4', { level: 'maximum', resolution: '720' })).toEqual({ level: 'maximum', videoMode: 'maximum', videoAudio: 'preserve', resolution: '720' })
+  })
+
+  it('keeps explicit video targets and audio choices in the frozen effective request', () => {
+    const target = normalizedWorkflowOptions('video-compress', 'mp4', { videoMode: 'target', targetSize: 500_000, videoAudio: '64k', resolution: 'original', quality: .1 })
+    expect(target).toEqual({ level: 'recommended', videoMode: 'target', videoAudio: '64k', resolution: 'original', targetSize: 500_000 })
+    expect(normalizedWorkflowOptions('video-compress', 'mp4', { imageMode: 'target', targetSize: 500_000 })).not.toHaveProperty('targetSize')
+    expect(normalizedWorkflowOptions('video-compress', 'mp4', { videoMode: 'recommended', targetSize: 500_000 })).not.toHaveProperty('targetSize')
+    const mixed = [{ inputFormat: 'mp4' }, { inputFormat: 'pdf' }] as QueueItem[]
+    const scope = scopeWorkflowOptions(getTool('compress')!, mixed, 'maximum', { videoMode: 'target', videoAudio: '48k', targetSize: 500_000 })
+    expect(scope).not.toHaveProperty('videoMode')
+    expect(scope).not.toHaveProperty('videoAudio')
+    expect(scope).not.toHaveProperty('targetSize')
   })
 
   it('freezes a copied snapshot while retaining the raw values needed to restore controls', () => {

@@ -47,6 +47,36 @@ async function click(element: HTMLElement) { await act(async () => { element.cli
 async function change(input: HTMLInputElement | HTMLSelectElement, value: string) { await act(async () => { input.value = value; Simulate.change(input); await flush() }) }
 const primary = () => container.querySelector<HTMLButtonElement>('.workflowPrimaryActions > .compressBtn')
 
+it('exposes an explicit video byte target and audio choice through the actual settings dialog', async () => {
+  const bytes = new Uint8Array(100000)
+  bytes.set([0, 0, 0, 24, ...new TextEncoder().encode('ftypisom'), 0, 0, 0, 0, ...new TextEncoder().encode('isommp42')])
+  const video = new File([bytes], 'owned-video.mp4', { type: 'video/mp4' }) as unknown as globalThis.File
+  await mount('video-compressor'); await upload([video])
+  expect(container.querySelector('dialog')?.open).not.toBe(true)
+  expect(primary()?.disabled).toBe(false)
+  await click(button('Settings')!)
+  expect(container.querySelector('dialog')?.open).toBe(true)
+  await click(button('Target size')!)
+  expect(container.querySelector('.settingsValidation')?.textContent).toMatch(/target/i)
+  await click(button('500 KB')!)
+  const audio = container.querySelector<HTMLSelectElement>('select[id$="-video-audio"]')!
+  await change(audio, '64k')
+  expect(container.querySelector('.exactTarget')?.textContent).toContain('500,000 bytes')
+  expect(container.querySelector('.settingsValidation')).toBeNull()
+  await click(button('Done')!)
+  mocks.process.mockResolvedValue({ blob: new Blob([new Uint8Array(45000)], { type: 'video/mp4' }), filename: 'owned-video-compressed.mp4', mimeType: 'video/mp4' })
+  await click(primary()!)
+  expect(mocks.process).toHaveBeenCalledTimes(1)
+  expect(mocks.process.mock.calls[0][0].options).toMatchObject({ videoMode: 'target', targetSize: 500000, videoAudio: '64k', resolution: 'original' })
+  await vi.waitFor(async () => {
+    await act(async () => { await flush() })
+    expect(container.querySelector('.fileCardDetails > summary')).not.toBeNull()
+  }, { timeout: 2000 })
+  await click(container.querySelector<HTMLElement>('.fileCardDetails > summary')!)
+  expect(container.querySelector('.workflowConfig')?.textContent).toContain('500,000 bytes max')
+  expect(container.querySelector('.workflowConfig')?.textContent).toContain('64 kbps audio per track')
+})
+
 it('keeps a focused edited target visible after an open settings viewport shrinks', async () => {
   const callbacks = new Map<number, FrameRequestCallback>()
   let frameId = 0

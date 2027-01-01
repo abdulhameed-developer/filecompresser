@@ -8,6 +8,7 @@ import { detectFormat, validateFileAgainstTool } from './validation'
 import { concurrencyFor, engineForFormat, processFile } from './process'
 import { revokeItemUrl } from './downloads'
 import { imageSettingsError, parseImageTargetBytes } from './image-settings'
+import { parseVideoTargetBytes, videoSettingsError } from './video-settings'
 import { sameWorkflowSources, scopeWorkflowOptions, workflowConfig, workflowDefaults } from './workflow-config'
 import { canProcessQueueItem, isArchiveInputFailureCode } from './queue-eligibility'
 
@@ -24,6 +25,7 @@ function allowedFormats(tool: ToolDefinition): string[] {
 }
 
 function configError(config: WorkflowConfig): string | null {
+  if (config.engine === 'video-compress') return videoSettingsError(config.options)
   if (config.engine !== 'image-compress') return null
   const options = { ...config.options }
   if (options.pngMode) options.imageMode = options.pngMode === 'target' ? 'target' : 'balanced'
@@ -314,6 +316,11 @@ export function useFileQueue(tool: ToolDefinition) {
         if (engine === 'image-compress' && (config.options.pngMode ? config.options.pngMode === 'target' : config.options.imageMode === 'target')) {
           const limit = parseImageTargetBytes(config.options.targetSize)
           if (!limit || outputs.some(output => output.blob.size > limit)) throw new ProcessingError('Target not met. No output fits your maximum-byte limit. Choose another format or use a larger limit. No above-limit result was saved.', 'target-unreachable')
+          outputs.forEach(output => { output.targetBytes = limit; output.outcome = 'target-met' })
+        }
+        if (engine === 'video-compress' && config.options.videoMode === 'target') {
+          const limit = parseVideoTargetBytes(config.options.targetSize)
+          if (!limit || outputs.some(output => output.blob.size > limit)) throw new ProcessingError('Target not met. No verified MP4 fits your exact maximum. No above-limit result was saved. Increase the limit or explicitly change audio/resolution settings.', 'target-unreachable')
           outputs.forEach(output => { output.targetBytes = limit; output.outcome = 'target-met' })
         }
 

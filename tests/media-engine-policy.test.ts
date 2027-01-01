@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { compressVideo } from '@/lib/engines/video'
 import { processAudio } from '@/lib/engines/audio'
 import { compressGif } from '@/lib/engines/gif'
+import { createCancelSignal } from '@/lib/types'
 
 // These are orchestration/policy tests. Real codec output is verified separately
 // by the local pinned-core harness and browser/download checks.
@@ -200,6 +201,109 @@ describe('video dimension and result policy', () => {
     state.source = { streams: [{ index: 0, codec_type: 'video', codec_name: 'mjpeg', width: 600, height: 600, disposition: { attached_pic: 1 } }, { index: 2, codec_type: 'video', codec_name: 'h264', width: 320, height: 240 }, { index: 3, codec_type: 'audio', codec_name: 'aac', channels: 2 }], format: { duration: '2' } }
     await compressVideo(new File([mp4(1000)], 'video.mp4'))
     expect(state.exec.mock.calls[0][0]).toContain('0:2')
+  })
+})
+
+describe('video exact targets and preservation', () => {
+  it('rejects an unexpected change to anamorphic display aspect ratio', async () => {
+    state.source = { ...videoInfo(), streams: videoInfo().streams.map(stream => stream.codec_type === 'video' ? { ...stream, sample_aspect_ratio: '4:3' } : stream) }
+    await expect(compressVideo(new File([mp4(1000)], 'anamorphic.mp4'))).rejects.toThrow(/display aspect ratio/)
+  })
+  beforeEach(() => {
+    const metadata = () => ({ ...videoInfo(), streams: [{ ...videoInfo().streams[0], bit_rate: '120000' }, { ...videoInfo().streams[1], bit_rate: '64000' }] })
+    state.source = metadata()
+    state.output = metadata()
+    state.bytes = mp4(40000)
+  })
+  const source = () => new File([mp4(100000)], 'owned-test.mp4', { type: 'video/mp4' })
+
+  it('uses real two-pass bitrate control, keeps AAC, and verifies bytes before completion', async () => {
+    const progress: number[] = []
+    const result = await compressVideo(source(), { videoMode: 'target', targetSize: 50000 }, value => progress.push(value))
+    expect(state.exec).toHaveBeenCalledTimes(2)
+    const [analysis, encode] = state.exec.mock.calls.map(call => call[0] as string[])
+    expect(analysis.slice(analysis.indexOf('-pass'), analysis.indexOf('-pass') + 2)).toEqual(['-pass', '1'])
+    expect(analysis).toContain('-an')
+    expect(encode.slice(encode.indexOf('-pass'), encode.indexOf('-pass') + 2)).toEqual(['-pass', '2'])
+    expect(encode).not.toContain('-crf')
+    expect(encode).toContain('-b:v')
+    expect(encode.slice(encode.indexOf('-c:a'), encode.indexOf('-c:a') + 2)).toEqual(['-c:a', 'copy'])
+    expect(encode[encode.indexOf('-passlogfile') + 1]).toBe(analysis[analysis.indexOf('-passlogfile') + 1])
+    expect(state.exec.mock.calls.every(call => call[1] > 0 && call[1] <= 300000)).toBe(true)
+    expect(result).toMatchObject({ targetBytes: 50000, outcome: 'target-met' })
+    expect(result.blob.size).toBe(40000)
+    expect(progress.every((value, index) => !index || value >= progress[index - 1])).toBe(true)
+    expect(progress.filter(value => value === 100)).toHaveLength(1)
+    expect(state.deleted.some(name => /pass_.*-0\.log$/.test(name))).toBe(true)
+    expect(state.deleted.some(name => /^analysis_/.test(name))).toBe(true)
+    expect(state.handlers.size).toBe(0)
+  })
+  it('makes at most one measured correction after an above-limit output', async () => {
+    state.exec.mockImplementation(async () => {
+      state.bytes = mp4(state.exec.mock.calls.length < 3 ? 51000 : 45000)
+      return 0
+    })
+    const result = await compressVideo(source(), { videoMode: 'target', targetSize: 50000 })
+    expect(state.exec).toHaveBeenCalledTimes(3)
+    const rates = state.exec.mock.calls.slice(1).map(call => Number(call[0][call[0].indexOf('-b:v') + 1]))
+    expect(rates[1]).toBeLessThan(rates[0])
+    expect(result.blob.size).toBe(45000)
+  })
+  it('never turns an above-limit output into a downloadable success', async () => {
+    state.bytes = mp4(55000)
+    const progress: number[] = []
+    await expect(compressVideo(source(), { videoMode: 'target', targetSize: 50000 }, value => progress.push(value))).rejects.toThrow(/Target not met/)
+    expect(state.exec).toHaveBeenCalledTimes(3)
+    expect(progress).not.toContain(100)
+    expect(state.handlers.size).toBe(0)
+  })
+  it('retains exact original bytes when a verified compatible source already fits', async () => {
+    const original = new File([mp4(1000)], 'already-small.mp4', { type: 'video/mp4' })
+    const result = await compressVideo(original, { videoMode: 'target', targetSize: 50000 })
+    expect(state.exec).toHaveBeenCalledTimes(1)
+    expect(state.exec.mock.calls[0][0]).toEqual(expect.arrayContaining(['-xerror', 'wrapped_avframe', 'null']))
+    expect(state.exec.mock.calls[0][0]).not.toContain('libx264')
+    expect(result).toMatchObject({ filename: original.name, targetBytes: 50000, outcome: 'target-met' })
+    expect(await result.blob.arrayBuffer()).toEqual(await original.arrayBuffer())
+  })
+  it('does not offer a damaged original just because its header is readable and it fits', async () => {
+    state.exec.mockResolvedValue(1)
+    const original = new File([mp4(1000)], 'damaged.mp4', { type: 'video/mp4' })
+    const progress: number[] = []
+    await expect(compressVideo(original, { videoMode: 'target', targetSize: 50000 }, value => progress.push(value))).rejects.toThrow(/decoded completely/)
+    expect(progress).not.toContain(100)
+    expect(state.handlers.size).toBe(0)
+  })
+  it('rejects an impossible audio/size budget and unknown duration before encoding', async () => {
+    await expect(compressVideo(source(), { videoMode: 'target', targetSize: 1000 })).rejects.toThrow(/too little space/)
+    expect(state.exec).not.toHaveBeenCalled()
+    state.source = { streams: videoInfo().streams }
+    await expect(compressVideo(source(), { videoMode: 'target', targetSize: 50000 })).rejects.toThrow(/duration/)
+    expect(state.exec).not.toHaveBeenCalled()
+  })
+  it('preserves explicit audio settings and does not copy audio when compact encoding was requested', async () => {
+    const result = await compressVideo(source(), { videoAudio: '48k' })
+    expect(state.exec.mock.calls[0][0]).toEqual(expect.arrayContaining(['-c:a:0', 'aac', '-b:a:0', '48000']))
+    expect(result.note).toContain('48 kbps per track')
+  })
+  it('does not let Target size bypass frame integrity checks', async () => {
+    state.source = { ...videoInfo(), streams: [{ ...videoInfo().streams[0], nb_frames: '60', avg_frame_rate: '30/1' }, { ...videoInfo().streams[1], bit_rate: '64000' }] }
+    state.output = { ...videoInfo(), streams: [{ ...videoInfo().streams[0], nb_frames: '59', avg_frame_rate: '30/1' }, videoInfo().streams[1]] }
+    await expect(compressVideo(source(), { videoMode: 'target', targetSize: 50000 })).rejects.toThrow(/frame count/)
+  })
+  it('rejects a changed audio/video start offset', async () => {
+    state.source = { ...videoInfo(), streams: [{ ...videoInfo().streams[0], start_time: '0' }, { ...videoInfo().streams[1], start_time: '1' }] }
+    state.output = { ...videoInfo(), streams: [{ ...videoInfo().streams[0], start_time: '0' }, { ...videoInfo().streams[1], start_time: '0' }] }
+    await expect(compressVideo(source())).rejects.toThrow(/start alignment/)
+  })
+  it('cancellation after analysis prevents the final encode and any success', async () => {
+    const signal = createCancelSignal()
+    state.exec.mockImplementation(async () => { signal.cancel('owned test'); return 0 })
+    const progress: number[] = []
+    await expect(compressVideo(source(), { videoMode: 'target', targetSize: 50000 }, value => progress.push(value), signal)).rejects.toMatchObject({ code: 'cancelled' })
+    expect(state.exec).toHaveBeenCalledTimes(1)
+    expect(progress).not.toContain(100)
+    expect(state.handlers.size).toBe(0)
   })
 })
 
