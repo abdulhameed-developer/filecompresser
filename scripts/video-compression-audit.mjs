@@ -117,6 +117,7 @@ const cases = [
   { name: 'vp9-conversion', file: webm, options: { allowWebm: true } },
   { name: 'compatible-remux', file: compatible, options: { allowWebm: true } },
   { name: 'truncated-original-refused', file: truncated, options: { videoMode: 'target', targetSize: 500000 }, error: /decoded completely|frame count|invalid|inspected|corrupt|supported/i },
+  { name: 'truncated-default-refused', file: truncated, error: /encoding failed|frame count|invalid|inspected|corrupt|supported/i },
   { name: 'recovery-after-rejected-input', file: short },
 ]
 if (process.env.VIDEO_QA_SAMPLE) {

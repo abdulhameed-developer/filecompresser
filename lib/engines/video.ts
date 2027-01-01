@@ -213,6 +213,9 @@ async function runFfmpeg(
     if (spec.targetBytes) {
       bitrate = videoByteBudget(spec.targetBytes, source, sourceVideo, audio).videoBitrate
       await execute(analysisName, { ...strategy, videoBitrate: bitrate, pass: 1, passLog, analysis: true }, 9, 30, 'Analyzing video for your target size…')
+      // Pass two needs the small statistics files, not the first-pass MP4.
+      // Release that owned buffer before allocating the final result.
+      try { await ffmpeg.deleteFile(analysisName) } catch { /* final cleanup retries */ }
     }
     let bytes: Uint8Array
     let output: MediaInspection
@@ -319,6 +322,9 @@ export function buildEncodeArgs(
 
   const args = [
     '-y',
+    // Compression is not a damaged-media repair mode. Do not hide decoder
+    // errors by silently salvaging a partial stream as a successful result.
+    '-xerror',
     '-i',
     inputName,
     // Skip cover art / non-video attachments some MOVs carry.
